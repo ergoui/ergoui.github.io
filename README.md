@@ -22,7 +22,7 @@ device with a size, an orientation and a distance from the eye. So it rejects:
 
 ## Status
 
-An alpha, not on npm (`private` at 0.0.1).
+An alpha, not on npm (`private` at 0.0.1). The spec site is at https://ergoui.github.io/.
 
 - **Stable:** the calibration, the type scale, vertical rhythm, the colour tokens, the page units,
   the element defaults and the JS utilities, each held to its claims by computed-value contracts in

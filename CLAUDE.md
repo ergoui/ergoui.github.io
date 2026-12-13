@@ -21,7 +21,8 @@ newcomer can follow, and a correction made in public.
 - **The site is built from ErgoUI alone**, with Tailwind on the library's palette, so anything it
   cannot do is a finding about ErgoUI, fixed there, not a reason to reach for another kit.
 - **Nothing is invented:** there are no adopters, testimonials, case studies, download counts,
-  benchmarks, npm release or public URL, and no page or reply suggests otherwise.
+  benchmarks or npm release, and no page or reply suggests otherwise. The spec site is public, at
+  https://ergoui.github.io/.
 - **A received convention is checked against the premise before it is applied:** "never set the
   root font-size in px" and "touch targets are physical" were each imported whole and retracted
   (see [root-font-scaling](./docs/decisions/2026-02-22-root-font-scaling.md)).
