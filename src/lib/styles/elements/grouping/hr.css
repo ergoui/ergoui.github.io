@@ -1,8 +1,8 @@
 /**
- * hr — ergoui/elements/hr
+ * hr — @ergoui/ergoui/elements/hr
  *
  * A thematic break, and a rule between groups in a row. Needs
- * ergoui/infrastructure. Drawn in --ergo-hr-color and --ergo-hr-thickness,
+ * @ergoui/ergoui/infrastructure. Drawn in --ergo-hr-color and --ergo-hr-thickness,
  * which a theme sets; without them, --ergo-border-subtle-color and 1px. See
  * docs/decisions/2026-10-12-ergo-divider.md.
  */

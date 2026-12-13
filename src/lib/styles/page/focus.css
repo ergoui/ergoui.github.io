@@ -1,5 +1,5 @@
 /*
- * ergoui/page/focus: the fallback focus ring, for every focusable element
+ * @ergoui/ergoui/page/focus: the fallback focus ring, for every focusable element
  * without one of its own. See
  * docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md.
  */

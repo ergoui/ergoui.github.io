@@ -1,6 +1,6 @@
 <script>
 	import { onMount } from 'svelte';
-	import { announce, isFocusable } from 'ergoui';
+	import { announce, isFocusable } from '@ergoui/ergoui';
 
 	let announceCount = $state(0);
 	let lastAnnounced = $state('');
@@ -22,7 +22,7 @@
 		}));
 	});
 
-	const announceSnippet = `import { announce } from 'ergoui';
+	const announceSnippet = `import { announce } from '@ergoui/ergoui';
 
 // Polite: waits for the screen reader to finish speaking
 announce('Item saved successfully');
@@ -30,7 +30,7 @@ announce('Item saved successfully');
 // Assertive: interrupts — reserve for urgent feedback
 announce('Session expired', 'assertive');`;
 
-	const isFocusableSnippet = `import { isFocusable } from 'ergoui';
+	const isFocusableSnippet = `import { isFocusable } from '@ergoui/ergoui';
 
 isFocusable(element); // boolean
 // false for: disabled, aria-disabled, aria-hidden,
@@ -211,8 +211,10 @@ isFocusable(element); // boolean
 		</table>
 	</div>
 	<p class="mt-8 text-ergo-on-surface-muted">
-		All exports are available from both <code>ergoui</code> and <code>ergoui/utils</code>.
-		<code>ergo-sr-only</code> is a CSS class from <code>ergoui/styles</code>, not a JS export.
+		All exports are available from both <code>@ergoui/ergoui</code> and
+		<code>@ergoui/ergoui/utils</code>.
+		<code>ergo-sr-only</code> is a CSS class from <code>@ergoui/ergoui/styles</code>, not a JS
+		export.
 	</p>
 	<p class="mt-4 text-ergo-on-surface-muted">
 		<code>useId</code> and <code>resetIdCounter</code> were removed in Phase 0. Their own JSDoc

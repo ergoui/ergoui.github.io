@@ -20,9 +20,10 @@ newcomer can follow, and a correction made in public.
   reference and the fixtures the contracts and axe run against.
 - **The site is built from ErgoUI alone**, with Tailwind on the library's palette, so anything it
   cannot do is a finding about ErgoUI, fixed there, not a reason to reach for another kit.
-- **Nothing is invented:** there are no adopters, testimonials, case studies, download counts,
-  benchmarks or npm release, and no page or reply suggests otherwise. The spec site is public, at
-  https://ergoui.github.io/.
+- **Nothing is invented:** there are no adopters, testimonials, case studies, download counts or
+  benchmarks, and no page or reply suggests otherwise. The spec site is public, at
+  https://ergoui.github.io/, and the library is on npm as `@ergoui/ergoui`: scoped, not `ergoui`,
+  because npm refuses a name that `ergo-ui` already holds once punctuation is removed.
 - **A received convention is checked against the premise before it is applied:** "never set the
   root font-size in px" and "touch targets are physical" were each imported whole and retracted
   (see [root-font-scaling](./docs/decisions/2026-02-22-root-font-scaling.md)).
@@ -290,7 +291,7 @@ with its colour, its text colour and its surface.
   border token.
 - **`::selection` is never inside `:where()`**, where a pseudo-element is invalid and silently
   dropped.
-- **A theme preset is a file of token overrides on `[data-ergo-theme]`** (`ergoui/themes/moleskine`,
+- **A theme preset is a file of token overrides on `[data-ergo-theme]`** (`@ergoui/ergoui/themes/moleskine`,
   experimental), imported after the library. An override of a token `tokens.css` declares unlayered must be
   unlayered too, or the root's declaration wins: the moleskine ruling held only inside regions
   (measured).
@@ -346,8 +347,8 @@ component and the theme presets live in `src/lib/experimental/`, and their pages
 theme and colour pages, under `/docs/experimental`, so the stable scope is the foundation, the page
 and the element units.
 
-- **One build:** `ergoui` imports the experimental CSS and scripts after the stable parts, and no
-  other entry point does but `ergoui/themes/*`. Not a separate entry, because a consumer would have
+- **One build:** `@ergoui/ergoui` imports the experimental CSS and scripts after the stable parts, and no
+  other entry point does but `@ergoui/ergoui/themes/*`. Not a separate entry, because a consumer would have
   to know which import holds what.
 - **Out of the default test run:** their tests are in `e2e/experimental/` and beside their scripts,
   and `ERGO_EXPERIMENTAL=1` runs them; axe skips `/docs/experimental` without it, and nothing

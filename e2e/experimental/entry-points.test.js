@@ -276,7 +276,7 @@ const DELEGATED = {
  * both renderings alike.
  */
 const DOCS_CSS = readFileSync(join(STYLES, '../../routes/layout.css'), 'utf8').replace(
-	/^@import\s+['"](tailwindcss|ergoui)['"];\s*$/gm,
+	/^@import\s+['"](tailwindcss|@ergoui\/ergoui)['"];\s*$/gm,
 	''
 );
 

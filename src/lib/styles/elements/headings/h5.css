@@ -1,8 +1,8 @@
 /**
- * h5 — ergoui/elements/h5
+ * h5 — @ergoui/ergoui/elements/h5
  *
  * 12u against the 12u body (base), by ratio; leading and margins on the
- * grid. Needs ergoui/infrastructure. Why: elements/headings.css.
+ * grid. Needs @ergoui/ergoui/infrastructure. Why: elements/headings.css.
  */
 
 @layer base {

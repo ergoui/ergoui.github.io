@@ -1,11 +1,11 @@
 /*
- * ergoui/infrastructure: everything that does nothing until a page names it.
+ * @ergoui/ergoui/infrastructure: everything that does nothing until a page names it.
  * Custom properties (palettes, semantic tokens, spacing, the type scale),
  * Tailwind theme values, utilities, variants, and [data-theme] regions, which
  * apply only where the attribute is written. Importing it changes no pixel.
  *
  * Import it exactly once, first, unless you import the whole library
- * (`ergoui`), which includes it. Nothing else imports it: Tailwind does not
+ * (`@ergoui/ergoui`), which includes it. Nothing else imports it: Tailwind does not
  * deduplicate imports, and a second copy after a theme resets the theme. See
  * docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md.
  */

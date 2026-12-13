@@ -1,8 +1,8 @@
 /**
- * blockquote — ergoui/elements/blockquote
+ * blockquote — @ergoui/ergoui/elements/blockquote
  *
  * A quotation, set off from body text by a rule and an indent. Needs
- * ergoui/infrastructure.
+ * @ergoui/ergoui/infrastructure.
  */
 
 @layer base {

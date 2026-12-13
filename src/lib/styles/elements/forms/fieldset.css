@@ -1,8 +1,8 @@
 /**
- * Field groups: fieldset, legend — ergoui/elements/fieldset
+ * Field groups: fieldset, legend — @ergoui/ergoui/elements/fieldset
  *
  * One unit, because a legend exists only inside a fieldset. Needs
- * ergoui/infrastructure.
+ * @ergoui/ergoui/infrastructure.
  */
 
 @layer base {

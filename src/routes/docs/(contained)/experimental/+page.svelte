@@ -9,8 +9,9 @@
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Experimental</h1>
 	<p class="docs-lede">
-		Built, shipped in <code>ergoui</code> and shown here, but in no other entry point and outside
-		the default test run, so any of it may change or go. <code>ERGO_EXPERIMENTAL=1</code> runs its tests.
+		Built, shipped in <code>@ergoui/ergoui</code> and shown here, but in no other entry point and
+		outside the default test run, so any of it may change or go. <code>ERGO_EXPERIMENTAL=1</code> runs
+		its tests.
 	</p>
 </header>
 

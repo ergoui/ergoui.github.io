@@ -1,9 +1,22 @@
 {
-	"name": "ergoui",
-	"private": true,
+	"name": "@ergoui/ergoui",
 	"version": "0.0.1",
+	"description": "An ergonomic Tailwind 4 CSS library and JS utilities in which rem means degrees of visual angle",
 	"license": "MIT",
+	"homepage": "https://ergoui.github.io/",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/ergoui/ergoui.github.io.git"
+	},
 	"type": "module",
+	"files": [
+		"src/lib",
+		"!src/lib/**/*.test.js",
+		"!src/lib/assets"
+	],
+	"publishConfig": {
+		"access": "public"
+	},
 	"exports": {
 		".": {
 			"style": "./src/lib/styles/index.css",
@@ -94,7 +107,6 @@
 		"dev": "vite dev",
 		"build": "vite build",
 		"preview": "vite preview",
-		"prepare": "svelte-kit sync || echo ''",
 		"format": "prettier --write .",
 		"lint": "prettier --check . && eslint .",
 		"test:unit": "vitest",
@@ -106,8 +118,7 @@
 		"generate:og-image": "vite build && node scripts/generate-og-image.js"
 	},
 	"peerDependencies": {
-		"svelte": "^5.0.0",
-		"tailwindcss": "^4.0.0"
+		"tailwindcss": "^4.3.5"
 	},
 	"devDependencies": {
 		"@axe-core/playwright": "^4.14.1",

@@ -1,7 +1,7 @@
 /**
- * pre — ergoui/elements/pre
+ * pre — @ergoui/ergoui/elements/pre
  *
- * Preformatted text; a long line scrolls. Needs ergoui/infrastructure.
+ * Preformatted text; a long line scrolls. Needs @ergoui/ergoui/infrastructure.
  * `code` inside a `pre` is the code unit's business (it inherits the pre's
  * size).
  *

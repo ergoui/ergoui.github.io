@@ -1,8 +1,8 @@
 /**
- * h2 — ergoui/elements/h2
+ * h2 — @ergoui/ergoui/elements/h2
  *
  * 20u against the 12u body (2xl), by ratio; leading and margins on the
- * grid. Needs ergoui/infrastructure. Why: elements/headings.css.
+ * grid. Needs @ergoui/ergoui/infrastructure. Why: elements/headings.css.
  */
 
 @layer base {

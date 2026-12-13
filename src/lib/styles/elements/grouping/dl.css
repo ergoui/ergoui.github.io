@@ -1,8 +1,8 @@
 /**
- * Description lists: dl, dt, dd — ergoui/elements/dl
+ * Description lists: dl, dt, dd — @ergoui/ergoui/elements/dl
  *
  * Terms in bold, each description indented under its term. Needs
- * ergoui/infrastructure.
+ * @ergoui/ergoui/infrastructure.
  */
 
 @layer base {

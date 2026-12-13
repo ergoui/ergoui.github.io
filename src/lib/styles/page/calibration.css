@@ -1,5 +1,5 @@
 /*
- * ergoui/page/calibration: the root font-size per device tier, so that rem
+ * @ergoui/ergoui/page/calibration: the root font-size per device tier, so that rem
  * means degrees. CSS cannot see viewing distance, so the tier stands in for
  * it, and rem is one x-height of 0.367-0.393° (about 22.8′: the BSR/HFES
  * 100-2026 draft, §4.9.1, asks at least 22′ for comfortable reading and under

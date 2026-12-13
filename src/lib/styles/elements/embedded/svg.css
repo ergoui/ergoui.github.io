@@ -1,8 +1,8 @@
 /**
- * svg — ergoui/elements/svg
+ * svg — @ergoui/ergoui/elements/svg
  *
  * Contained to its column, without a descender gap beneath it. Needs
- * ergoui/infrastructure. Why: elements/embedded.css.
+ * @ergoui/ergoui/infrastructure. Why: elements/embedded.css.
  */
 
 @layer base {

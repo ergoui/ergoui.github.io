@@ -19,7 +19,7 @@
  *
  * The markup carries no roles. Without script it is a disclosure, the finished
  * pattern for a list of links. For a menu of actions, initDropdown(popover) from
- * ergoui/utils adds the APG menu button with its roles; not for navigation,
+ * @ergoui/ergoui/utils adds the APG menu button with its roles; not for navigation,
  * which a menu role would announce as an application menu.
  *
  * It opens below the button from its inline-start edge and flips away from any

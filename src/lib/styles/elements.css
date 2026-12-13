@@ -1,8 +1,8 @@
 /*
- * ergoui/elements: every element unit, grouped by the HTML specification's
- * content categories. Each unit (ergoui/elements/hr) and each category
- * (ergoui/elements/grouping) is its own entry point. Needs
- * ergoui/infrastructure, imported first, and nothing else.
+ * @ergoui/ergoui/elements: every element unit, grouped by the HTML specification's
+ * content categories. Each unit (@ergoui/ergoui/elements/hr) and each category
+ * (@ergoui/ergoui/elements/grouping) is its own entry point. Needs
+ * @ergoui/ergoui/infrastructure, imported first, and nothing else.
  *
  * Named for the spec's categories, an unstyled element is a gap in a known
  * list; e2e/element-coverage.test.js holds every rendered element to styled

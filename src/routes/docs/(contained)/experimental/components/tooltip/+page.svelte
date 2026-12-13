@@ -1,6 +1,6 @@
 <script>
 	import { onMount } from 'svelte';
-	import { initTooltips } from 'ergoui';
+	import { initTooltips } from '@ergoui/ergoui';
 
 	/** Which path this browser takes: its own interestfor, or initTooltips(). */
 	let mode = $state('');
@@ -23,7 +23,7 @@
 </button>
 <div id="copy-tip" popover="hint" role="tooltip" class="ergo-tooltip">Copy link</div>`;
 
-	const script = `import { initTooltips } from 'ergoui';
+	const script = `import { initTooltips } from '@ergoui/ergoui';
 
 // Does nothing where the browser has interestfor. Returns a function that undoes it.
 const release = initTooltips();`;

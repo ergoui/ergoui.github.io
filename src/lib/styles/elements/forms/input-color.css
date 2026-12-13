@@ -1,8 +1,8 @@
 /**
- * Colour input — ergoui/elements/input-color
+ * Colour input — @ergoui/ergoui/elements/input-color
  *
  * A touch target, with a visible edge around the swatch. Needs
- * ergoui/infrastructure.
+ * @ergoui/ergoui/infrastructure.
  */
 
 @layer base {

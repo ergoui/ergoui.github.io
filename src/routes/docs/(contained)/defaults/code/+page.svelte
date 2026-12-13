@@ -18,7 +18,7 @@
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<p>
-			Use <code>@import 'ergoui'</code> to include all styles. The main entry point is
+			Use <code>@import '@ergoui/ergoui'</code> to include all styles. The main entry point is
 			<code>src/lib/styles/index.css</code> which imports all submodules.
 		</p>
 		<p>
@@ -103,7 +103,7 @@
 			The compiler returned: <samp>Build successful. 0 errors, 0 warnings.</samp>
 		</p>
 		<p>
-			If the build fails, you may see: <samp>Error: Cannot resolve module 'ergoui'</samp>
+			If the build fails, you may see: <samp>Error: Cannot resolve module '@ergoui/ergoui'</samp>
 		</p>
 		<p>
 			Expected output: <samp>Server running on http://localhost:5173</samp>
@@ -118,11 +118,12 @@
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<p>
-			Type <code>npm install ergoui</code> and press <kbd>Enter</kbd>. You should see:
+			Type <code>npm install @ergoui/ergoui</code> and press <kbd>Enter</kbd>. You should see:
 			<samp>added 1 package in 2s</samp>
 		</p>
 		<p>
-			Then add <code>@import 'ergoui'</code> to your CSS and run <code>bun run dev</code>. Press
+			Then add <code>@import '@ergoui/ergoui'</code> to your CSS and run <code>bun run dev</code>.
+			Press
 			<kbd>Ctrl</kbd>+<kbd>C</kbd> to stop the server.
 		</p>
 	</div>

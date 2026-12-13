@@ -110,7 +110,8 @@
 	<h2>Base Styles</h2>
 	<p class="mb-12 text-ergo-on-surface-muted">
 		Set on the whole page, by
-		<code class="rounded-lg bg-ergo-surface-sunken px-2">ergoui/page/scheme</code> and Tailwind's preflight.
+		<code class="rounded-lg bg-ergo-surface-sunken px-2">@ergoui/ergoui/page/scheme</code> and Tailwind's
+		preflight.
 	</p>
 
 	<div class="space-y-8">

@@ -1,5 +1,5 @@
 <script>
-	import { trapFocus, getFocusableElements, focusNext, focusPrevious } from 'ergoui';
+	import { trapFocus, getFocusableElements, focusNext, focusPrevious } from '@ergoui/ergoui';
 
 	let trapRegion = $state();
 	let releaseTrap = $state(null);
@@ -28,7 +28,7 @@
 		);
 	}
 
-	const trapSnippet = `import { trapFocus } from 'ergoui';
+	const trapSnippet = `import { trapFocus } from '@ergoui/ergoui';
 
 // Trap Tab / Shift+Tab inside a modal or dialog.
 // Focuses the first focusable element, remembers the
@@ -48,13 +48,13 @@ release();`;
 	getFocusableElements,
 	getFirstFocusable,
 	getLastFocusable
-} from 'ergoui';
+} from '@ergoui/ergoui';
 
 const all = getFocusableElements(container); // HTMLElement[]
 const first = getFirstFocusable(container); // HTMLElement | null
 const last = getLastFocusable(container); // HTMLElement | null`;
 
-	const moveSnippet = `import { focusNext, focusPrevious } from 'ergoui';
+	const moveSnippet = `import { focusNext, focusPrevious } from '@ergoui/ergoui';
 
 // Roving focus, e.g. for toolbars or menus
 focusNext(toolbar); // wraps to first after last
@@ -231,6 +231,7 @@ focusPrevious(toolbar, false); // no wrap: stops at first`;
 		</table>
 	</div>
 	<p class="mt-8 text-ergo-on-surface-muted">
-		All functions are exported from both <code>ergoui</code> and <code>ergoui/utils</code>.
+		All functions are exported from both <code>@ergoui/ergoui</code> and
+		<code>@ergoui/ergoui/utils</code>.
 	</p>
 </section>

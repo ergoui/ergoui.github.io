@@ -1,7 +1,7 @@
 <script>
 	import ScrollRegion from '../../../../ScrollRegion.svelte';
 	import { resolve } from '$app/paths';
-	import { initDropdown } from 'ergoui';
+	import { initDropdown } from '@ergoui/ergoui';
 
 	/*
 	 * initDropdown(element) returns its own release, which is the shape of an
@@ -25,7 +25,7 @@
 	</ul>
 </div>`;
 
-	const script = `import { initDropdown } from 'ergoui';
+	const script = `import { initDropdown } from '@ergoui/ergoui';
 
 // For a menu of actions only. Returns a function that undoes it.
 const release = initDropdown(document.getElementById('actions'));`;

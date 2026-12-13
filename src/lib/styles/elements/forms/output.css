@@ -1,7 +1,7 @@
 /**
- * output — ergoui/elements/output
+ * output — @ergoui/ergoui/elements/output
  *
- * A computed value, distinct from the inputs. Needs ergoui/infrastructure.
+ * A computed value, distinct from the inputs. Needs @ergoui/ergoui/infrastructure.
  */
 
 @layer base {

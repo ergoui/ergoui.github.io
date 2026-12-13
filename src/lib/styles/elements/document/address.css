@@ -1,8 +1,8 @@
 /**
- * address — ergoui/elements/address
+ * address — @ergoui/ergoui/elements/address
  *
  * Contact information, upright: italic is harder to read at length. Needs
- * ergoui/infrastructure.
+ * @ergoui/ergoui/infrastructure.
  */
 
 @layer base {

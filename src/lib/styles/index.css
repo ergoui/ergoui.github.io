@@ -1,10 +1,10 @@
 /*
- * ErgoUI, the whole library: `@import 'ergoui'`. Every kind, in cascade
+ * ErgoUI, the whole library: `@import '@ergoui/ergoui'`. Every kind, in cascade
  * order; each is its own entry point too, for a project that wants less:
  *
- *   ergoui/infrastructure  inert: tokens, utilities, variants (always first)
- *   ergoui/page            calibration, scheme, focus, motion
- *   ergoui/elements        element defaults, one unit per element
+ *   @ergoui/ergoui/infrastructure  inert: tokens, utilities, variants (always first)
+ *   @ergoui/ergoui/page            calibration, scheme, focus, motion
+ *   @ergoui/ergoui/elements        element defaults, one unit per element
  *
  * Then the experimental parts (src/lib/experimental), every layout and component
  * among them, which come only with the whole library and are outside the default

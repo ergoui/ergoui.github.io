@@ -1,8 +1,8 @@
 /**
- * Tables: table, caption, thead, tbody, tfoot, tr, th, td — ergoui/elements/table
+ * Tables: table, caption, thead, tbody, tfoot, tr, th, td — @ergoui/ergoui/elements/table
  *
  * One unit, because the rest exist only inside a table. Needs
- * ergoui/infrastructure.
+ * @ergoui/ergoui/infrastructure.
  */
 
 @layer base {

@@ -1,6 +1,6 @@
 <script>
 	import { onMount } from 'svelte';
-	import { initTabs } from 'ergoui';
+	import { initTabs } from '@ergoui/ergoui';
 
 	let automatic = $state();
 	let manual = $state();

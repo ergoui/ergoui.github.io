@@ -1,6 +1,6 @@
 /*
  * ergo-tabs: layout and state for the APG tabs pattern. The behaviour (roles,
- * roving tabindex, arrow keys, panel switching) is initTabs() in ergoui/utils.
+ * roving tabindex, arrow keys, panel switching) is initTabs() in @ergoui/ergoui/utils.
  *
  *   <div class="ergo-tabs">
  *     <ul class="ergo-tabs-list">
@@ -11,7 +11,7 @@
  *     <section class="ergo-tabs-panel" id="install">...</section>
  *   </div>
  *
- *   import { initTabs } from 'ergoui';
+ *   import { initTabs } from '@ergoui/ergoui';
  *   const release = initTabs(document.querySelector('.ergo-tabs'));
  *
  * Before the script runs it is a table of contents above its sections, with

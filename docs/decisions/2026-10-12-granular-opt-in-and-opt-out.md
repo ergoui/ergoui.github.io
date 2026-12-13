@@ -353,3 +353,11 @@ property, so a third inherited declaration on `body` needs the same pair of rule
 The component comparison now renders the "alone" page at the root the docs page had. Without
 `page/calibration.css` the root is whatever the reader's is; the two renders matched without being
 told to only while the mobile root was 16px, the browser default.
+
+## Addendum (2026-12-13) — the package is `@ergoui/ergoui`
+
+The package is published as `@ergoui/ergoui`, under the `ergoui` npm organization, and every entry
+point above keeps its path under that name: `@ergoui/ergoui/infrastructure`,
+`@ergoui/ergoui/elements/hr`. Not the unscoped `ergoui`, because npm refuses a new name equal to an
+existing one once punctuation is removed ([npm's rule](https://blog.npmjs.org/post/168978377570/new-package-moniker-rules);
+not tried), and `ergo-ui`, a React component library, is on npm.

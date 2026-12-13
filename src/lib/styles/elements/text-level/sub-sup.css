@@ -1,8 +1,8 @@
 /**
- * Subscript and superscript: sub, sup — ergoui/elements/sub-sup
+ * Subscript and superscript: sub, sup — @ergoui/ergoui/elements/sub-sup
  *
  * One unit, because the two must render alike, apart from their direction.
- * Needs ergoui/infrastructure.
+ * Needs @ergoui/ergoui/infrastructure.
  *
  * Smaller than the text around it on purpose: a raised or lowered glyph at
  * full size reads as baseline text (an exponent as a multiplier) and pushes the

@@ -1,9 +1,9 @@
 /**
- * label — ergoui/elements/label
+ * label — @ergoui/ergoui/elements/label
  *
  * A field's name, bold, above its control, with space above it to separate one
  * field from the last. A label wrapping a checkbox or radio is the
- * input-checkbox-radio unit's business. Needs ergoui/infrastructure.
+ * input-checkbox-radio unit's business. Needs @ergoui/ergoui/infrastructure.
  */
 
 @layer base {

@@ -1,6 +1,6 @@
 <script>
 	import { onMount } from 'svelte';
-	import { initOrientationExtended } from 'ergoui';
+	import { initOrientationExtended } from '@ergoui/ergoui';
 
 	let currentOrientation = $state('unknown');
 	let isSupported = $state(false);
@@ -150,7 +150,7 @@
 				tabindex="0"
 				role="region"
 				aria-label="Code example"><code
-					>import &#123; initOrientationExtended &#125; from 'ergoui';
+					>import &#123; initOrientationExtended &#125; from '@ergoui/ergoui';
 
 // Initialize (sets data-orientation-extended on &lt;html&gt;)
 const cleanup = initOrientationExtended();

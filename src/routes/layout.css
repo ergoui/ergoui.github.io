@@ -1,6 +1,6 @@
 @import 'tailwindcss';
-@import 'ergoui';
-@import 'ergoui/themes/moleskine';
+@import '@ergoui/ergoui';
+@import '@ergoui/ergoui/themes/moleskine';
 
 /* Every type step, used on a page or not: Tailwind emits only the utilities it
    finds in source, and the contracts probe all nine. */

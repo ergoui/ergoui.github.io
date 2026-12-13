@@ -1,8 +1,8 @@
 /**
- * iframe — ergoui/elements/iframe
+ * iframe — @ergoui/ergoui/elements/iframe
  *
  * Contained to its column, without a descender gap beneath it. Needs
- * ergoui/infrastructure. Why: elements/embedded.css.
+ * @ergoui/ergoui/infrastructure. Why: elements/embedded.css.
  *
  * An unlabelled iframe is announced as "frame" and nothing else: give it a
  * `title` in markup, which CSS cannot supply.

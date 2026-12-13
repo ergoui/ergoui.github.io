@@ -1,11 +1,11 @@
 <script>
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
-	import { initOrientationExtended } from 'ergoui';
+	import { initOrientationExtended } from '@ergoui/ergoui';
 	import LayoutUsage from '../../../../LayoutUsage.svelte';
 
 	const usage = `// once, at app startup — powers the orientation-aware positioning
-import { initOrientationExtended } from 'ergoui';
+import { initOrientationExtended } from '@ergoui/ergoui';
 initOrientationExtended();
 
 <div class="ergo-app-shell--navbar h-dvh">

@@ -1,10 +1,10 @@
 /*
- * ergoui/themes/moleskine: ivory paper, black ink and grey ruling, after a
+ * @ergoui/ergoui/themes/moleskine: ivory paper, black ink and grey ruling, after a
  * Moleskine notebook. Light only: the element it is on is pinned light in
  * every OS setting, and paints itself.
  *
- *   @import 'ergoui';
- *   @import 'ergoui/themes/moleskine';
+ *   @import '@ergoui/ergoui';
+ *   @import '@ergoui/ergoui/themes/moleskine';
  *
  *   <html data-ergo-theme="moleskine">   or any element, for a region
  *

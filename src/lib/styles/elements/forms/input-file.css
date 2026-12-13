@@ -1,8 +1,8 @@
 /**
- * File input — ergoui/elements/input-file
+ * File input — @ergoui/ergoui/elements/input-file
  *
  * A touch target tall, its button drawn like the library's buttons. Needs
- * ergoui/infrastructure.
+ * @ergoui/ergoui/infrastructure.
  */
 
 @layer base {

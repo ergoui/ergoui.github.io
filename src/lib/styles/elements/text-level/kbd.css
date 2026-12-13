@@ -1,7 +1,7 @@
 /**
- * kbd — ergoui/elements/kbd
+ * kbd — @ergoui/ergoui/elements/kbd
  *
- * Keyboard input, drawn as a key. Needs ergoui/infrastructure.
+ * Keyboard input, drawn as a key. Needs @ergoui/ergoui/infrastructure.
  */
 
 @layer base {

@@ -593,14 +593,14 @@ test.describe('Entry points: the data-ergo-defaults boundary', () => {
 });
 
 /*
- * The exports map is the interface: a consumer writes `ergoui/elements/hr`,
+ * The exports map is the interface: a consumer writes `@ergoui/ergoui/elements/hr`,
  * never a path. These hold the map and the files to each other both ways, and
  * compile every CSS entry by its package name.
  */
 test.describe('Entry points: package exports', () => {
 	const PKG = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
 
-	/** Resolve `ergoui/<name>` through the exports map, patterns included. */
+	/** Resolve `@ergoui/ergoui/<name>` through the exports map, patterns included. */
 	function resolveExport(name) {
 		const key = `./${name}`;
 		if (typeof PKG.exports[key] === 'string') return PKG.exports[key];
@@ -639,7 +639,8 @@ test.describe('Entry points: package exports', () => {
 			.map(([name, file]) => [name, file, resolveExport(name)])
 			.filter(([, file, target]) => target !== `./src/lib/styles/${file}`)
 			.map(
-				([name, file, target]) => `ergoui/${name} → ${target} (expected ./src/lib/styles/${file})`
+				([name, file, target]) =>
+					`@ergoui/ergoui/${name} → ${target} (expected ./src/lib/styles/${file})`
 			);
 		expect(wrong).toEqual([]);
 	});
@@ -661,16 +662,19 @@ test.describe('Entry points: package exports', () => {
 		expect(missing).toEqual([]);
 	});
 
-	test('every CSS entry point compiles by its package name, after ergoui/infrastructure', async () => {
-		const bare = await compileImports(['ergoui/infrastructure']);
+	test('every CSS entry point compiles by its package name, after @ergoui/ergoui/infrastructure', async () => {
+		const bare = await compileImports(['@ergoui/ergoui/infrastructure']);
 		const broken = [];
 		for (const [name] of promised()) {
 			if (name === 'infrastructure') continue;
 			try {
-				const css = await compileImports(['ergoui/infrastructure', `ergoui/${name}`]);
-				if (css.length <= bare.length) broken.push(`ergoui/${name} added nothing`);
+				const css = await compileImports([
+					'@ergoui/ergoui/infrastructure',
+					`@ergoui/ergoui/${name}`
+				]);
+				if (css.length <= bare.length) broken.push(`@ergoui/ergoui/${name} added nothing`);
 			} catch (error) {
-				broken.push(`ergoui/${name}: ${error.message.split('\n')[0]}`);
+				broken.push(`@ergoui/ergoui/${name}: ${error.message.split('\n')[0]}`);
 			}
 		}
 		expect(broken).toEqual([]);

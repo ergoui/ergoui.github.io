@@ -1,8 +1,8 @@
 /**
- * Range input — ergoui/elements/input-range
+ * Range input — @ergoui/ergoui/elements/input-range
  *
  * Full width, for precision, and a touch target tall. Needs
- * ergoui/infrastructure.
+ * @ergoui/ergoui/infrastructure.
  */
 
 @layer base {

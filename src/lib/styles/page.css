@@ -1,5 +1,5 @@
 /*
- * ergoui/page: rules on the page as a whole, each its own decision and its
+ * @ergoui/ergoui/page: rules on the page as a whole, each its own decision and its
  * own entry point:
  *
  *   calibration  the root font-size per device tier: rem means degrees
@@ -7,7 +7,7 @@
  *   focus        the fallback focus ring
  *   motion       the reduced-motion stop
  *
- * They need ergoui/infrastructure, imported first.
+ * They need @ergoui/ergoui/infrastructure, imported first.
  */
 
 @import './page/calibration.css';

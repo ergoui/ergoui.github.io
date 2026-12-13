@@ -1,8 +1,8 @@
 /**
- * Select: select, and its options — ergoui/elements/select
+ * Select: select, and its options — @ergoui/ergoui/elements/select
  *
  * A field with an arrow of its own, since `appearance: none` removes the
- * native one; a touch target tall. Needs ergoui/infrastructure.
+ * native one; a touch target tall. Needs @ergoui/ergoui/infrastructure.
  */
 
 @layer base {

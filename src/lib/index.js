@@ -2,8 +2,8 @@
  * ErgoUI's JS entry: the utilities from ./utils. The CSS is the same specifier under the
  * "style" condition.
  *
- *   import { trapFocus, announce } from 'ergoui';
- *   @import 'ergoui';
+ *   import { trapFocus, announce } from '@ergoui/ergoui';
+ *   @import '@ergoui/ergoui';
  */
 
 export * from './utils/index.js';

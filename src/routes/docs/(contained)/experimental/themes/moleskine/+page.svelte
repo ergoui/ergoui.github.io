@@ -44,8 +44,8 @@
 	const fmt = (/** @type {number | undefined} */ n) => (n ? `${n.toFixed(2)}:1` : '…');
 
 	const usage = `@import 'tailwindcss';
-@import 'ergoui';
-@import 'ergoui/themes/moleskine';
+@import '@ergoui/ergoui';
+@import '@ergoui/ergoui/themes/moleskine';
 
 <html data-ergo-theme="moleskine">`;
 </script>

@@ -1,8 +1,8 @@
 /**
- * del — ergoui/elements/del
+ * del — @ergoui/ergoui/elements/del
  *
  * Deleted text, struck through at a thickness that survives small sizes.
- * Needs ergoui/infrastructure.
+ * Needs @ergoui/ergoui/infrastructure.
  */
 
 @layer base {

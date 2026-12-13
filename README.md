@@ -22,24 +22,22 @@ device with a size, an orientation and a distance from the eye. So it rejects:
 
 ## Status
 
-An alpha, not on npm (`private` at 0.0.1). The spec site is at https://ergoui.github.io/.
+An alpha, on npm as `@ergoui/ergoui`. The spec site is at https://ergoui.github.io/.
 
 - **Stable:** the calibration, the type scale, vertical rhythm, the colour tokens, the page units,
   the element defaults and the JS utilities, each held to its claims by computed-value contracts in
   Chromium and WebKit.
 - **Experimental:** ten layouts, eleven components and the moleskine theme preset. They ship in
-  `ergoui` and are shown under `/docs/experimental`, but they may change and are not held to their
+  `@ergoui/ergoui` and are shown under `/docs/experimental`, but they may change and are not held to their
   claims.
 
 ## Installation
 
-Once published:
-
 ```bash
-bun add ergoui
+bun add @ergoui/ergoui
 ```
 
-Peer dependencies: `tailwindcss ^4.0.0`, with its preflight, and `svelte ^5.0.0`.
+Peer dependency: `tailwindcss ^4.3.5`, with its preflight.
 
 ## Usage
 
@@ -47,7 +45,7 @@ Peer dependencies: `tailwindcss ^4.0.0`, with its preflight, and `svelte ^5.0.0`
 
 ```css
 @import 'tailwindcss';
-@import 'ergoui';
+@import '@ergoui/ergoui';
 ```
 
 That is the whole library, experimental parts included. Each other way in is its own import, over
@@ -60,13 +58,13 @@ three kinds of CSS kept apart:
 
 ```css
 @import 'tailwindcss';
-@import 'ergoui/infrastructure'; /* first, exactly once */
-@import 'ergoui/page/calibration';
-@import 'ergoui/elements/tabular'; /* one HTML category */
-@import 'ergoui/elements/hr'; /* one element */
+@import '@ergoui/ergoui/infrastructure'; /* first, exactly once */
+@import '@ergoui/ergoui/page/calibration';
+@import '@ergoui/ergoui/elements/tabular'; /* one HTML category */
+@import '@ergoui/ergoui/elements/hr'; /* one element */
 ```
 
-`ergoui/page` and `ergoui/elements` bring in all of their kind. `data-ergo-defaults="off"` on a
+`@ergoui/ergoui/page` and `@ergoui/ergoui/elements` bring in all of their kind. `data-ergo-defaults="off"` on a
 wrapper stops the element defaults inside it, for markup you did not write; on `<html>` it makes
 them opt-in, region by region, with `data-ergo-defaults="on"`. See
 [granular-opt-in-and-opt-out](./docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md).
@@ -74,15 +72,15 @@ them opt-in, region by region, with `data-ergo-defaults="on"`. See
 ### JavaScript utilities
 
 ```js
-import { trapFocus, announce, initOrientationExtended } from 'ergoui';
-import { getFocusableElements } from 'ergoui/utils';
+import { trapFocus, announce, initOrientationExtended } from '@ergoui/ergoui';
+import { getFocusableElements } from '@ergoui/ergoui/utils';
 
 const release = trapFocus(dialogElement); // focus trap for a modal
 const cleanup = initOrientationExtended(); // orientation, Safari included
 announce('Item saved'); // screen-reader announcement
 ```
 
-`ergoui/utils` holds the stable utilities. `ergoui` also exports the experimental components'
+`@ergoui/ergoui/utils` holds the stable utilities. `@ergoui/ergoui` also exports the experimental components'
 scripts: `initTabs`, `initAllTabs`, `initDropdown` and `initTooltips`.
 
 ## Features
@@ -178,7 +176,7 @@ fallback above.
 ### Focus management
 
 ```js
-import { trapFocus, focusNext, focusPrevious, getFocusableElements } from 'ergoui';
+import { trapFocus, focusNext, focusPrevious, getFocusableElements } from '@ergoui/ergoui';
 
 const release = trapFocus(dialogElement);
 // ...later
@@ -205,7 +203,7 @@ Ships as CSS, so it needs nothing from your Tailwind scanner.
 - **Components:** badge, breadcrumb, card, dialog, divider, drawer, dropdown, nav list, pagination,
   tabs and tooltip, each semantic markup plus an `ergo-*` class. Tabs, the dropdown as a menu, and
   the tooltip's WebKit fallback take one script call.
-- **Theme:** `@import 'ergoui/themes/moleskine'` after the library, then
+- **Theme:** `@import '@ergoui/ergoui/themes/moleskine'` after the library, then
   `data-ergo-theme="moleskine"` on `<html>` or a region: ivory paper, black ink, grey ruling, light
   only.
 

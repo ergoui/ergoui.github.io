@@ -1,5 +1,5 @@
 /*
- * ergoui/page/scheme: the page follows the OS colour scheme. The root maps the
+ * @ergoui/ergoui/page/scheme: the page follows the OS colour scheme. The root maps the
  * tokens onto dark under an OS dark preference, declares
  * `color-scheme: light dark` and paints itself from the tokens; selection is
  * inverse video. Without it the root's tokens stay light, `[data-theme]`

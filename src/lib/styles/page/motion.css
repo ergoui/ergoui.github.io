@@ -1,5 +1,5 @@
 /*
- * ergoui/page/motion: under reduced motion, stops every transition and
+ * @ergoui/ergoui/page/motion: under reduced motion, stops every transition and
  * animation on the page, the consumer's included.
  *
  * Unlayered on purpose: !important reverses layer order, so a layered

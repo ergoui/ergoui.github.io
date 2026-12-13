@@ -18,7 +18,7 @@ import { compileImports } from './compile.js';
 
 /** The whole library, compiled once, for a page with none of the docs' CSS. */
 let compiledLibrary;
-const libraryCss = async () => (compiledLibrary ??= await compileImports(['ergoui']));
+const libraryCss = async () => (compiledLibrary ??= await compileImports(['@ergoui/ergoui']));
 
 /**
  * The type scale in x-height units (1u = 1/12 rem), written out here rather

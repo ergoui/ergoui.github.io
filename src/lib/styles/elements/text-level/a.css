@@ -1,7 +1,7 @@
 /**
- * a — ergoui/elements/a
+ * a — @ergoui/ergoui/elements/a
  *
- * Links. Needs ergoui/infrastructure.
+ * Links. Needs @ergoui/ergoui/infrastructure.
  *
  * With --ergo-link-color defaulting to `inherit`, the underline is all that
  * marks a link (WCAG 1.4.1), so nothing else in the library wears a plain

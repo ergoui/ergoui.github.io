@@ -1,8 +1,8 @@
 /**
- * i — ergoui/elements/i
+ * i — @ergoui/ergoui/elements/i
  *
  * Italic, and upright again when nested in another italic. Needs
- * ergoui/infrastructure. Why: ITALICS in elements/text-level.css.
+ * @ergoui/ergoui/infrastructure. Why: ITALICS in elements/text-level.css.
  */
 
 @layer base {
