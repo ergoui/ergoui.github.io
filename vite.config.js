@@ -19,6 +19,9 @@ export default defineConfig({
 			// and 404.html boots the app for any other URL, so the notebook's 404
 			// (and /500, which only throws) render in the browser.
 			adapter: adapter({ fallback: '404.html' }),
+			// The public site's origin, so the link-preview tags' absolute URLs
+			// (+layout.svelte) name it when pages are rendered at build time.
+			paths: { origin: 'https://ergoui.github.io' },
 			// A link to a missing anchor fails the build on a stable page. The
 			// experimental pages are not held to it: their demo links point nowhere.
 			prerender: {

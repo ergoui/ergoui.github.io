@@ -102,7 +102,8 @@
 		"test:e2e": "playwright test",
 		"snapshots:record": "ERGO_SNAPSHOTS=1 playwright test --project=chromium e2e/snapshots.test.js --update-snapshots=all",
 		"snapshots:compare": "ERGO_SNAPSHOTS=1 playwright test --project=chromium e2e/snapshots.test.js",
-		"generate:hues": "node scripts/generate-hues.js"
+		"generate:hues": "node scripts/generate-hues.js",
+		"generate:og-image": "vite build && node scripts/generate-og-image.js"
 	},
 	"peerDependencies": {
 		"svelte": "^5.0.0",

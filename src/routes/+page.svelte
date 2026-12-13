@@ -1,13 +1,16 @@
 <script>
 	import { resolve } from '$app/paths';
+
+	const title = 'ErgoUI — Ergonomic UI for the Real World';
+	const description =
+		'A Tailwind CSS library in which rem means degrees of visual angle, not font size — so one declaration renders at the same perceived size on a phone at 36cm and a desktop display at 70cm.';
 </script>
 
 <svelte:head>
-	<title>ErgoUI — Ergonomic UI for the Real World</title>
-	<meta
-		name="description"
-		content="A Tailwind CSS library in which rem means degrees of visual angle, not font size — so one declaration renders at the same perceived size on a phone at 36cm and a desktop display at 70cm."
-	/>
+	<title>{title}</title>
+	<meta name="description" content={description} />
+	<meta property="og:title" content={title} />
+	<meta property="og:description" content={description} />
 	<!-- The cover's colour, --docs-cover in layout.css: a meta tag reads no CSS. -->
 	<meta name="theme-color" content="#152236" />
 </svelte:head>
