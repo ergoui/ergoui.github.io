@@ -1,0 +1,128 @@
+# Core, more and extra
+
+## Decision
+
+**The library is re-layered by what each part is for, into three layers, each leaning only on the
+layers below it.** This replaces the three kinds of
+[granular-opt-in-and-opt-out](./2026-10-12-granular-opt-in-and-opt-out.md) (infrastructure, the
+page, elements) and its table of entry points. Its boundary in markup and its rules 2–5 stand.
+
+- **core:** the apparatus the thesis rests on. Six parts, each its own line, importable alone:
+  - `core/breakpoints`: the tier names and their variants;
+  - `core/responsive-rem`: the calibration, which makes one rem the x-height of body text;
+  - `core/spacing-scale`: 1u = 1/12 rem, and the spacing tokens on it;
+  - `core/text-scale`: the `ergo-text-*` steps and their leading;
+  - `core/text-box-trim-utils`: `ergo-trim`, `ergo-trim-compact`, `ergo-trim-off`, `ergo-trim-box`.
+    `ergo-trim-off` is the renamed `ergo-no-trim`, so every class of the part is under `ergo-trim`;
+  - `core/orientation-ext`: the four orientation variants.
+
+  Within core, responsive rem uses the breakpoints and the trim utilities use the spacing scale. The
+  text scale and orientation stand alone.
+
+- **more:** the defaults built on core. The element defaults in their HTML groups, and what only they
+  use: the control utilities (ring, field, disabled), the dialog surface and scroll lock, the fallback
+  focus ring, the reduced-motion stop, line width, touch targets, radii, durations, font families and
+  the glyph-relative tokens.
+- **extra:** named things built on core and more: layouts, components, theme presets, and colour.
+
+**Colour is outside the library's claims for now, and light and dark is not colour.** The palettes,
+the semantic roles and their per-scheme values move to extra, to be bolted on later. More paints
+with the system's colours: `Canvas` and `CanvasText`, borders from the text colour, links inheriting.
+Light and dark is the page's scheme, and Tailwind covers it: `scheme-light-dark` sets
+`color-scheme: light dark`, which the system colours follow, and `dark:` styles the rest (Tailwind
+4.3.5, compiled). ErgoUI sets no scheme.
+
+**A part's layer and its status are separate.** The layer says what a part leans on; the status says
+whether it is held to its claims by contracts and ledgers. Core and more are held. Extra is not, for
+now: layouts, components, theme presets and colour.
+
+**JS utilities sit beside what they serve, case by case.** The orientation script goes with core's
+orientation line, and the scripts of tabs, dropdowns and tooltips with extra.
+
+Recorded before it is built.
+
+## Rationale
+
+- **The kinds cut by mechanism, not by purpose,** so the thesis was mixed with opinion. Infrastructure
+  held the type scale beside the palettes, which were 375 of its 453 custom properties and 28.5 of the
+  30.9 KiB it adds to Tailwind (measured with `e2e/compile.js`). The page held the calibration beside
+  colour painting. A reader could not take the thesis alone.
+- **Core is what "rem means degrees" needs; the rest applies it.** Its parts are orthogonal, so a
+  reader can take one. Orientation shows it: a fundamental property of the viewport, relying on
+  nothing, relied on by nothing yet (the app shell's bar will).
+- **Colour is a topic the library is not ready to stand behind:** contrast across surfaces and
+  schemes, tint budgets, colour blindness, gamut. A consumer usually brings a palette, and the system
+  colours already pair text with its background at the browser's contrast in either scheme.
+- **Light and dark needs no ErgoUI rule.** Tailwind's utility and variant do what the scheme unit,
+  the `[data-theme]` regions and the twice-written dark mapping did, and the system colours need no
+  mapping at all.
+- **A namespace is a dependency boundary.** Entry points and files follow the layers, so a dependency
+  shows in its name.
+
+## Architecture
+
+**Entry points**, proposed:
+
+| Entry point                                  | What it brings in                       |
+| -------------------------------------------- | --------------------------------------- |
+| `@ergoui/ergoui`                             | Everything                              |
+| `@ergoui/ergoui/core`                        | All six core parts                      |
+| `@ergoui/ergoui/core/<part>`                 | One part, such as `core/text-scale`     |
+| `@ergoui/ergoui/more`                        | All of more                             |
+| `@ergoui/ergoui/more/base`                   | What more's units share, before any     |
+| `@ergoui/ergoui/more/<group>`, `more/<unit>` | One HTML group, or one element          |
+| `@ergoui/ergoui/extra/<name>`                | One layout, component, theme, or colour |
+
+Files follow: `src/lib/core/`, `src/lib/more/`, `src/lib/extra/`. The exports map stays the interface.
+
+**Order:** core first, each part exactly once, then more, then extra. A part never imports another,
+because Tailwind does not deduplicate imports, so the order is the consumer's or the aggregate entry
+point's. So more has a part of its own, `more/base`, imported once before any of its units: the
+utilities, radii and durations they share.
+
+**A ledger holds the direction.** It reads the source and fails when a file reads a custom property,
+utility or variant owned by a layer above its own, or a core part reads one it is not recorded as
+needing.
+
+**More without colour:** the page's text and ground stay the browser's; form borders take the text
+colour; the dialog's surface is `Canvas` and its text `CanvasText`. The select's arrow is the open
+problem: today it is an SVG per scheme, because a data URI cannot take `currentColor` and a select has
+no pseudo-elements to mask (see [color-scheme-light](./2026-08-09-color-scheme-light.md)), so drawing
+it in the text colour needs another way, such as gradients in `currentColor`, still to be tried.
+
+## Consequences
+
+- **The entry points published in 0.0.1 change** (`infrastructure`, `page/*`, `elements/*`), so the
+  next release is a new version.
+- **More is re-measured against system colours:** a form border in the text colour on `Canvas` clears
+  3:1 because the text does.
+- **The colour contracts and the palette ledger move with colour** out of the default test run.
+- **A consumer who writes `light-dark()` needs a `color-scheme` declaration,** such as
+  `scheme-light-dark`. ErgoUI no longer supplies one, and Lightning CSS emits its `light-dark()`
+  fallbacks only inside a rule that declares `color-scheme`; with none, the declaration is dropped
+  (see [color-scheme-light](./2026-08-09-color-scheme-light.md)).
+- **The docs wear extra:** the site is built from all of ErgoUI, so it keeps the moleskine theme and
+  its palette.
+- **Revised by this record:** the kinds and entry points of
+  [granular-opt-in-and-opt-out](./2026-10-12-granular-opt-in-and-opt-out.md), the status of
+  [semantic-token-layer](./2026-10-10-semantic-token-layer.md) and
+  [hue-families](./2026-10-11-hue-families.md), and the scope of experimental in CLAUDE.md. Each gets a
+  dated addendum pointing here when this is built.
+
+## Alternatives Considered
+
+- **Colour as a fourth kind beside the three:** not that, because the kinds cut by mechanism, and the
+  calibration would still sit with focus and motion, the type scale with radii and durations.
+- **Colour in core or more:** not core, which is the angular thesis. Not more, which the library holds
+  to its claims, and colour is not ready to be held.
+- **Light and dark in ErgoUI:** not that, because Tailwind's `scheme-*` and `dark:` cover it, and the
+  system colours follow the scheme with no mapping.
+- **Line width and touch targets in core:** both are angles, but applications of the calibration to
+  layout and to interaction, not the unit system itself. Placed in more, open: they move if a core
+  part comes to need them.
+- **Orientation in more or extra:** not that, because like the tier it is a property of the viewport,
+  and it depends on nothing.
+- **One npm package per layer:** not now, because a reader installs one thing and takes subpaths. The
+  layers can split into packages later without moving a file.
+- **Extra as the new name for experimental:** not that, because status is its own axis, and a part of
+  extra can be held to its claims once it is ready.
