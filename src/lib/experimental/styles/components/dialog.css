@@ -1,0 +1,178 @@
+/*
+ * ergo-dialog: a modal on the native <dialog>, opened with showModal(), which
+ * supplies modality, focus containment, an inert page and Esc to close. This
+ * adds a width, a transition and the card's regions (regions.css): each half a
+ * line of padding, the footer the action zone, with a rule above it and its
+ * first action at the start and its last at the end.
+ *
+ *   <button onclick="myDialog.showModal()">Open</button>
+ *
+ *   <dialog id="myDialog" class="ergo-dialog" closedby="any"
+ *     aria-labelledby="myDialog-title">
+ *     <header class="ergo-dialog-header">
+ *       <h2 class="ergo-dialog-title" id="myDialog-title">Title</h2>
+ *       <form method="dialog">
+ *         <button class="ergo-dialog-close" aria-label="Close">&times;</button>
+ *       </form>
+ *     </header>
+ *     <div class="ergo-dialog-body">
+ *       <p>Body content.</p>
+ *     </div>
+ *     <footer class="ergo-dialog-footer">
+ *       <form method="dialog"><button>Cancel</button></form>
+ *       <button>Confirm</button>
+ *     </footer>
+ *   </dialog>
+ *
+ * The header and footer are optional; <form method="dialog"> closes it without
+ * script. While it is open modally the page behind it stops scrolling;
+ * ergo-no-scroll-lock on the dialog lets it scroll. closedby="any" closes it
+ * on a click outside it, on the backdrop: the platform's light dismiss, in the
+ * markup because CSS cannot change behaviour. Leave it off, or where it is
+ * unsupported, and the dialog closes by Esc and its own buttons. Label it:
+ * showModal() gives the role and no name, so point aria-labelledby at the
+ * title, or use aria-label when there is none.
+ *
+ * --ergo-dialog-width: 36rem by default, 13.2-14.1° at the distances
+ * page/calibration.css gives each device (computed). An angle written in rem,
+ * like --ergo-line-width, so a retune of the rem has to recompute it. Clamped
+ * by 90dvw only, not by --ergo-line-width: that is a reading measure, and a
+ * dialog is a task surface. The `dialog` element unit's cap stays for a bare
+ * <dialog> holding prose.
+ *
+ * The surface, edge, shadow, backdrop and scroll lock are the overlay
+ * utilities (overlays.css), so it needs no element unit. See
+ * docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md.
+ */
+
+@layer components {
+	.ergo-dialog {
+		@apply ergo-dialog-surface;
+		flex-direction: column;
+		width: min(90dvw, var(--ergo-dialog-width, 36rem));
+		/* Replaces the element unit's cap at --ergo-line-width, which would
+		   silently cut down a wider --ergo-dialog-width. */
+		max-width: 90dvw;
+		max-height: 85dvh;
+		margin: auto;
+		padding: 0;
+		border-radius: var(--ergo-radius-lg);
+		overflow: hidden;
+	}
+
+	:root:has(.ergo-dialog:modal:not(.ergo-no-scroll-lock)) {
+		@apply ergo-scroll-lock;
+	}
+
+	/* Only claim layout when open; a closed <dialog> keeps its UA display: none. */
+	.ergo-dialog[open] {
+		display: flex;
+	}
+
+	.ergo-dialog-header {
+		@apply ergo-region;
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: var(--ergo-space-8);
+	}
+
+	/*
+	 * The same at every heading level: h3's size by ratio (16u against the 12u
+	 * body) and h3's leading, one line, so it needs no heading unit.
+	 */
+	.ergo-dialog-title {
+		/* Set in the dialog's own padding, not on the page's lines. */
+		@apply ergo-no-trim;
+		margin: 0;
+		font-size: calc(16 / 12 * 1em);
+		font-weight: 600;
+		line-height: var(--ergo-space-12);
+	}
+
+	.ergo-dialog-body {
+		@apply ergo-region;
+		flex: 1;
+		min-height: 0;
+		overflow-y: auto;
+	}
+
+	.ergo-dialog-footer {
+		@apply ergo-action-zone;
+	}
+
+	.ergo-dialog-close {
+		/* Block-level, so the form around it holds no line box taller than the button. */
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		/* One line, as a button is, below the touch target. */
+		min-width: var(--ergo-space-12);
+		min-height: var(--ergo-space-12);
+		margin: 0;
+		padding: 0;
+		border: none;
+		border-radius: var(--ergo-radius-md);
+		background: none;
+		color: inherit;
+		/*
+		 * An icon dimension, not text, so it is off the type scale: the glyph in a
+		 * box one line square, in rem so it follows the tier with it.
+		 */
+		font-size: var(--ergo-dialog-close-size, 1.5rem);
+		line-height: 1;
+		cursor: pointer;
+		/* No double-tap zoom delay; the button unit's rule, not inherited here. */
+		touch-action: manipulation;
+	}
+
+	.ergo-dialog-close:hover {
+		background: color-mix(in srgb, currentColor 8%, transparent);
+	}
+
+	/*
+	 * allow-discrete on display and overlay keeps the dialog in the top layer
+	 * until the exit has played; @starting-style is the state it enters from.
+	 */
+	@media (prefers-reduced-motion: no-preference) {
+		.ergo-dialog {
+			opacity: 0;
+			transform: translateY(var(--ergo-space-8)) scale(0.98);
+			transition:
+				opacity var(--ergo-duration-normal) ease,
+				transform var(--ergo-duration-normal) ease,
+				overlay var(--ergo-duration-normal) allow-discrete,
+				display var(--ergo-duration-normal) allow-discrete;
+		}
+
+		.ergo-dialog[open] {
+			opacity: 1;
+			transform: none;
+		}
+
+		@starting-style {
+			.ergo-dialog[open] {
+				opacity: 0;
+				transform: translateY(var(--ergo-space-8)) scale(0.98);
+			}
+		}
+
+		.ergo-dialog::backdrop {
+			opacity: 0;
+			transition:
+				opacity var(--ergo-duration-normal) ease,
+				overlay var(--ergo-duration-normal) allow-discrete,
+				display var(--ergo-duration-normal) allow-discrete;
+		}
+
+		.ergo-dialog[open]::backdrop {
+			opacity: 1;
+		}
+
+		@starting-style {
+			.ergo-dialog[open]::backdrop {
+				opacity: 0;
+			}
+		}
+	}
+}

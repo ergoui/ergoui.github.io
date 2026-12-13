@@ -1,0 +1,88 @@
+/*
+ * ergoui/themes/moleskine: ivory paper, black ink and grey ruling, after a
+ * Moleskine notebook. Light only: the element it is on is pinned light in
+ * every OS setting, and paints itself.
+ *
+ *   @import 'ergoui';
+ *   @import 'ergoui/themes/moleskine';
+ *
+ *   <html data-ergo-theme="moleskine">   or any element, for a region
+ *
+ * Import it after the library, whose mapping otherwise wins. A [data-theme]
+ * region inside takes the theme's light or the library's dark.
+ *
+ * Paper (sRGB 0.921 0.917 0.859) and ink #111111 are given. The ruling,
+ * #cccebc, is the darkest pixel row of the ruled lines in Moleskine's product
+ * photograph of a ruled notebook (GTIN 8058647629063, image 03, at 3000px), so
+ * the lightest the printed line can be; the paper there measured within 0.004
+ * of the given one. Raised and sunken are the paper moved by eigengrau's light
+ * steps in OKLCH lightness (+1.50 for white over 50, -1.80 for 100 under 50) at
+ * the paper's chroma and hue, computed. Muted text and the border are mixed as
+ * the library mixes them; the roles are the library's. The ruling is the
+ * grouping line (divider, card edge, region rule), at 1.33:1 on the paper
+ * (computed): a grouping line has no 3:1 floor. The hr is ink, 4px thick.
+ */
+
+/* Unlayered, as tokens.css declares it: a layered declaration loses to that on the root. */
+:root[data-ergo-theme='moleskine'],
+[data-ergo-theme='moleskine'] {
+	--ergo-border-subtle-color: #cccebc;
+}
+
+@layer base {
+	/* :root[…] ties page/scheme.css's OS-dark mapping in specificity, and comes after it. */
+	:root[data-ergo-theme='moleskine'],
+	[data-ergo-theme='moleskine'] {
+		color-scheme: light;
+
+		--ergo-surface--light: color(srgb 0.921 0.917 0.859);
+		--ergo-surface-raised--light: oklch(94.83% 0.0197 103.57);
+		--ergo-surface-sunken--light: oklch(91.53% 0.0197 103.57);
+		--ergo-on-surface--light: #111111;
+		/* currentColor, so the hr is the ink of the text it sits in. */
+		--ergo-hr-color: currentColor;
+		--ergo-hr-thickness: 4px;
+
+		/* Declared again so they mix these values here: mixed on :root, they would carry eigengrau into a themed region. */
+		--ergo-on-surface-muted--light: color-mix(
+			in oklab,
+			var(--ergo-on-surface--light) 70%,
+			var(--ergo-surface--light)
+		);
+		--ergo-border--light: color-mix(
+			in oklab,
+			var(--ergo-on-surface--light),
+			var(--ergo-surface--light)
+		);
+
+		/* The muted text colour, #494945 (computed): a data URI takes no custom property. */
+		--ergo-select-arrow--light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23494945' d='M1.4 0L6 4.6 10.6 0 12 1.4l-6 6-6-6z'/%3E%3C/svg%3E");
+
+		/* The light mapping of colors/semantic.css, so no OS preference or outer pin reaches in. */
+		--ergo-surface: var(--ergo-surface--light);
+		--ergo-surface-raised: var(--ergo-surface-raised--light);
+		--ergo-surface-sunken: var(--ergo-surface-sunken--light);
+		--ergo-on-surface: var(--ergo-on-surface--light);
+		--ergo-on-surface-muted: var(--ergo-on-surface-muted--light);
+		--ergo-border: var(--ergo-border--light);
+		--ergo-select-arrow: var(--ergo-select-arrow--light);
+		--ergo-accent: var(--ergo-accent--light);
+		--ergo-on-accent: var(--ergo-on-accent--light);
+		--ergo-accent-surface: var(--ergo-accent-surface--light);
+		--ergo-danger: var(--ergo-danger--light);
+		--ergo-on-danger: var(--ergo-on-danger--light);
+		--ergo-danger-surface: var(--ergo-danger-surface--light);
+		--ergo-warning: var(--ergo-warning--light);
+		--ergo-on-warning: var(--ergo-on-warning--light);
+		--ergo-warning-surface: var(--ergo-warning-surface--light);
+		--ergo-success: var(--ergo-success--light);
+		--ergo-on-success: var(--ergo-on-success--light);
+		--ergo-success-surface: var(--ergo-success-surface--light);
+		--ergo-info: var(--ergo-info--light);
+		--ergo-on-info: var(--ergo-on-info--light);
+		--ergo-info-surface: var(--ergo-info-surface--light);
+
+		background-color: var(--ergo-surface);
+		color: var(--ergo-on-surface);
+	}
+}

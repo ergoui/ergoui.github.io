@@ -1,0 +1,66 @@
+/*
+ * ergo-lt-cover: a column that fills its parent's height (min-height: 100%,
+ * so the parent must have one) and centres content vertically, with an
+ * optional header and footer at the edges.
+ *
+ *   <div class="h-dvh">
+ *     <div class="ergo-lt-cover">
+ *       <header>Logo</header>
+ *       <main>Centred content</main>
+ *       <footer>Copyright</footer>
+ *     </div>
+ *   </div>
+ *
+ * In a flex column, give it a parent with flex-1:
+ *
+ *   <div class="flex flex-col h-dvh">
+ *     <nav class="h-16">...</nav>
+ *     <div class="flex-1"><div class="ergo-lt-cover">...</div></div>
+ *   </div>
+ *
+ * Position decides placement: one child is centred; of two, the first is at
+ * the top and the second centred; of three or more, the first is at the top,
+ * the last at the bottom and the rest centred. ergo-lt-cover-top,
+ * ergo-lt-cover-center and ergo-lt-cover-bottom override it on any child.
+ * Horizontal alignment is Tailwind's: items-center, or items-stretch (the
+ * default).
+ */
+
+@layer components {
+	.ergo-lt-cover {
+		display: flex;
+		flex-direction: column;
+		min-height: 100%;
+	}
+
+	/* Placement by position, in :where() so the explicit classes always win. */
+	.ergo-lt-cover > :where(:only-child) {
+		margin-block: auto;
+	}
+
+	.ergo-lt-cover > :where(:last-child:nth-child(2)) {
+		margin-block: auto;
+	}
+
+	.ergo-lt-cover > :where(:not(:first-child):not(:last-child)) {
+		margin-block: auto;
+	}
+
+	.ergo-lt-cover > :where(:last-child:nth-child(n + 3)) {
+		margin-block-start: auto;
+		margin-block-end: 0;
+	}
+
+	.ergo-lt-cover > .ergo-lt-cover-top {
+		margin-block: 0;
+	}
+
+	.ergo-lt-cover > .ergo-lt-cover-center {
+		margin-block: auto;
+	}
+
+	.ergo-lt-cover > .ergo-lt-cover-bottom {
+		margin-block-start: auto;
+		margin-block-end: 0;
+	}
+}

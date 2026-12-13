@@ -1,0 +1,31 @@
+/*
+ * ErgoUI colours: the one colour entry. Imports every palette (raw Tailwind
+ * `@theme` ramps; the generated hues.css carries its own aliases) and the
+ * semantic token layer, and owns the shorthand aliases for direct CSS use
+ * (var(--eigengrau-500)) and the cross-palette tokens below.
+ */
+
+@import './eigengrau.css';
+@import './hues.css';
+@import './semantic.css';
+
+:root {
+	/* Eigengrau aliases. No bare `--eigengrau`: one colour, one spelling. Use --eigengrau-950. */
+	--eigengrau-50: var(--color-eigengrau-50);
+	--eigengrau-100: var(--color-eigengrau-100);
+	--eigengrau-200: var(--color-eigengrau-200);
+	--eigengrau-300: var(--color-eigengrau-300);
+	--eigengrau-400: var(--color-eigengrau-400);
+	--eigengrau-500: var(--color-eigengrau-500);
+	--eigengrau-600: var(--color-eigengrau-600);
+	--eigengrau-700: var(--color-eigengrau-700);
+	--eigengrau-800: var(--color-eigengrau-800);
+	--eigengrau-900: var(--color-eigengrau-900);
+	--eigengrau-950: var(--color-eigengrau-950);
+
+	/* Read by elements/text-level/a.css: a { color: var(--ergo-link-color, inherit) } */
+	--ergo-link-color: inherit;
+
+	/* Dialog backdrop */
+	--ergo-backdrop-color: rgb(0 0 0 / 0.5);
+}

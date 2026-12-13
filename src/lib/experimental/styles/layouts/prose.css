@@ -1,0 +1,48 @@
+/*
+ * ergo-lt-prose: a centred column at the line width, with vertical rhythm, for
+ * long-form text.
+ *
+ *   <article class="ergo-lt-prose">
+ *     <h1>Title</h1>
+ *     <p>Body text at the line width.</p>
+ *     <img src="photo.jpg" alt="No wider than the column">
+ *   </article>
+ *
+ * --ergo-line-width   maximum width (default 54rem, from tokens.css)
+ * --ergo-prose-gap    gap between children (default 2rem)
+ */
+
+@layer components {
+	.ergo-lt-prose {
+		/* As ergo-lt-center: content-box, so padding does not narrow the line. */
+		box-sizing: content-box;
+		max-width: var(--ergo-line-width);
+		margin-inline: auto;
+
+		/* As ergo-lt-stack. */
+		display: flex;
+		flex-direction: column;
+		gap: var(--ergo-prose-gap, var(--ergo-space-8));
+	}
+
+	/* Media no wider than the column, at its own aspect ratio. */
+	.ergo-lt-prose > :where(img, picture, video, figure) {
+		max-width: 100%;
+		height: auto;
+	}
+
+	/* A figure spans the column, with no inline margin. */
+	.ergo-lt-prose > :where(figure) {
+		margin-inline: 0;
+	}
+
+	/* A heading takes a rem above, on top of the gap, in place of its own
+	   larger margin. */
+	.ergo-lt-prose > :where(h1, h2, h3, h4, h5, h6) {
+		margin-top: var(--ergo-space-4);
+	}
+
+	.ergo-lt-prose > :where(:first-child) {
+		margin-top: 0;
+	}
+}

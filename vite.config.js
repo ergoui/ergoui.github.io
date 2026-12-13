@@ -1,0 +1,67 @@
+import { svelteDevtools } from '@sveltejs/vite-devtools-svelte';
+import adapter from '@sveltejs/adapter-static';
+import tailwindcss from '@tailwindcss/vite';
+import { mdsvex } from 'mdsvex';
+import { defineConfig } from 'vitest/config';
+import { playwright } from '@vitest/browser-playwright';
+import { sveltekit } from '@sveltejs/kit/vite';
+
+// The experimental parts' tests run only on request: ERGO_EXPERIMENTAL=1.
+const experimental = process.env.ERGO_EXPERIMENTAL ? [] : ['src/lib/experimental/**'];
+
+export default defineConfig({
+	plugins: [
+		svelteDevtools(),
+		tailwindcss(),
+		mdsvex({ extensions: ['.svx'] }),
+		sveltekit({
+			// A static site for GitHub Pages: every page is rendered at build time,
+			// and 404.html boots the app for any other URL, so the notebook's 404
+			// (and /500, which only throws) render in the browser.
+			adapter: adapter({ fallback: '404.html' }),
+			// A link to a missing anchor fails the build on a stable page. The
+			// experimental pages are not held to it: their demo links point nowhere.
+			prerender: {
+				handleMissingId: ({ path, message }) => {
+					if (!path.startsWith('/docs/experimental')) throw new Error(message);
+				}
+			},
+			extensions: ['.svelte', '.svx']
+		})
+	],
+
+	test: {
+		expect: { requireAssertions: true },
+
+		projects: [
+			{
+				extends: './vite.config.js',
+
+				test: {
+					name: 'client',
+
+					browser: {
+						enabled: true,
+						provider: playwright(),
+						instances: [{ browser: 'chromium', headless: true }]
+					},
+
+					include: ['src/**/*.svelte.{test,spec}.{js,ts}'],
+					exclude: ['src/lib/server/**', ...experimental]
+				}
+			},
+
+			{
+				extends: './vite.config.js',
+
+				test: {
+					name: 'server',
+					environment: 'node',
+					include: ['src/**/*.{test,spec}.{js,ts}'],
+					exclude: ['src/**/*.svelte.{test,spec}.{js,ts}', ...experimental]
+				}
+			}
+		]
+	},
+	devtools: { apply: 'serve', clientAuth: true }
+});

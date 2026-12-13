@@ -1,0 +1,159 @@
+/*
+ * ErgoUI typography: the x-height type scale (ergo-text-*) and font families
+ * (ergo-font-*).
+ *
+ *   @theme inline { --ergo-font-family-Roboto: 'Roboto', sans-serif; }
+ *   <div class="ergo-font-Roboto ergo-text-base">...</div>
+ *
+ * Each step is an x-height, counted in u (1/12 rem). rem is one x-height, so
+ * `base` (12u) is the x-height page/calibration.css calibrates. The scale
+ * moves in octaves, 2u a step up to 16u and 4u above it, so every doubling
+ * holds four steps. Angles at 0.380° for `base`, the middle of the
+ * calibration's band (±3.4%):
+ *
+ *   xs    8u   0.25°   15′   under the HFES draft's 16′ minimum: labels, not reading
+ *   sm   10u   0.32°   19′   under the draft's 22′ for comfort: secondary text
+ *   base 12u   0.38°   22.8′ body text: the calibrated x-height, one rem
+ *   lg   14u   0.44°   26.6′
+ *   xl   16u   0.51°   30.4′ just over the draft's 30′ ceiling for reading text
+ *   2xl  20u   0.63°   38′
+ *   3xl  24u   0.76°   45.6′ twice base, h1
+ *   4xl  28u   0.89°   53.2′
+ *   5xl  32u   1.01°   60.8′ twice xl
+ *
+ * Critical Print Size (0.200°, Legge & Bigelow 2011) is a floor, not a
+ * target: every step clears it, `xs` by 1.27x. The margin is the reserve for
+ * readers outside normal sight, ageing eyes, fatigue and glare.
+ *
+ * The browser sizes each face. ergo-text-* sets a font-size of twice the step
+ * and `font-size-adjust: 0.5`, and the browser draws the face in use with its
+ * x-height at half that font-size, read from its own glyphs: San Francisco,
+ * B612, B612 Mono, Georgia and Times New Roman each draw a 15.98-16.02px x at
+ * a 32px font-size (measured in Chromium and WebKit). Nothing is configured
+ * per face. The computed font-size, and so `em`, stays nominal.
+ *
+ * No text is sized by hand: under the adjust a 14px font-size is a 7px
+ * x-height, on no step. Use ergo-text-* in markup, ratios between steps in
+ * element defaults (`calc(20 / 12 * 1em)`) and 1em for the size of the
+ * context. e2e/type-scale-ledger.test.js reads every font-size.
+ *
+ * Without font-size-adjust (Chrome before 127) each face is drawn at its
+ * nominal size, off its step by its own proportion: San Francisco +1.6%,
+ * Georgia -3.7%, Times New Roman -10.6%, B612 +11.7% (measured). Layout and
+ * leading are unaffected.
+ *
+ * See docs/decisions/2026-02-21-typography-scale-design.md and
+ * docs/decisions/2026-02-22-root-font-scaling.md.
+ */
+
+@theme inline {
+	/*
+	 * x-height targets, not font-sizes: `font-size: var(--ergo-text-sm)` draws
+	 * at half the step under the inherited adjust. Use the utility.
+	 */
+	--ergo-text-xs: 0.6666rem; /* 8u — 0.25°, labels */
+	--ergo-text-sm: 0.8334rem; /* 10u — 0.32° */
+	--ergo-text-base: 1rem; /* 12u — body text, the calibrated x-height (0.367-0.393°) */
+	--ergo-text-lg: 1.1666rem; /* 14u */
+	--ergo-text-xl: 1.3334rem; /* 16u — the octave: from here, 4u per step */
+	--ergo-text-2xl: 1.6666rem; /* 20u */
+	--ergo-text-3xl: 2rem; /* 24u — h1 */
+	--ergo-text-4xl: 2.3334rem; /* 28u */
+	--ergo-text-5xl: 2.6666rem; /* 32u */
+
+	/* Families for ergo-font-*. A family is all a face needs. Add your own in your @theme. */
+	--ergo-font-family-system-ui: system-ui, sans-serif;
+	--ergo-font-family-Arial: Arial, Helvetica, sans-serif;
+	--ergo-font-family-Georgia: Georgia, serif;
+	--ergo-font-family-Times_New_Roman: 'Times New Roman', Times, serif;
+}
+
+:root {
+	/*
+	 * The only text set below its context, each with its reason: `small` means
+	 * smaller than the text around it, and sub/sup at full size would read as
+	 * baseline text and push the lines apart. Smaller than body needs a reason.
+	 */
+	--ergo-text-relative-small: 0.875;
+	--ergo-text-relative-fine: 0.75;
+
+	/*
+	 * Leading is three x-height targets of the step. A step of n u is n/12 rem,
+	 * so three is n/4 rem: exactly n grid steps at every step of the scale (4
+	 * puts xs and lg off the grid, 3.5 all of them). A multiple of the target,
+	 * a rem length, not of font-size, so the line box is the same in every
+	 * face. See docs/decisions/2026-02-23-named-leading-tokens.md.
+	 */
+	--ergo-leading-x-heights: 3;
+}
+
+/*
+ * ergo-font-*: font-family and nothing else. Through a theme token, not the
+ * suffix: a bare `*` is substituted only in the utility's name, so
+ * `font-family: *, sans-serif` ships the asterisk and is dropped. The token
+ * also lets a name carry spaces (Times_New_Roman) and its own generic family.
+ */
+@utility ergo-font-* {
+	font-family: --value(--ergo-font-family-*);
+}
+
+/*
+ * ergo-text-*: the step's x-height in any face, and its leading. The adjust
+ * inherits, so a face changed further down lands on the step of its text.
+ * It must set leading because a length inherits as a length: body's 3rem
+ * would reach ergo-text-5xl unchanged and the lines would overlap.
+ * contracts.test.js measures the ink at every step, in several faces.
+ */
+@utility ergo-text-* {
+	font-size: calc(2 * --value(--ergo-text-*));
+	font-size-adjust: 0.5;
+	line-height: calc(var(--ergo-leading-x-heights) * --value(--ergo-text-*));
+}
+
+/*
+ * The trim: text trimmed to its x-height and baseline, with all its padding on
+ * top, the lines that hold its capitals less its x-height. So the box is whole
+ * lines and every baseline sits on a line, in any face. Without text-box,
+ * nothing trims. See docs/decisions/2026-10-10-rendered-vertical-rhythm.md.
+ *
+ * On by default for the text elements (p, h1–h6, li, dt, dd, figcaption,
+ * address), which apply ergo-trim-box. Three utilities set it for a whole
+ * subtree, the nearest winning:
+ *
+ *   ergo-trim          whole lines (--ergo-space-12), the default
+ *   ergo-trim-compact  half lines (--ergo-space-6): body text is half a line
+ *                      tall, so its baselines sit on the lines inside a box
+ *                      padded by half a line
+ *   ergo-no-trim       off
+ *
+ * ergo-trim-box makes any other box, such as a div or a flex item holding
+ * text, trim as the text elements do. Not on a box holding text elements,
+ * whose padding would add to its own.
+ */
+@utility ergo-trim {
+	--ergo-trim: initial;
+	--ergo-trim-step: initial;
+}
+
+@utility ergo-trim-compact {
+	--ergo-trim: initial;
+	--ergo-trim-step: var(--ergo-space-6);
+}
+
+@utility ergo-no-trim {
+	--ergo-trim: none;
+}
+
+@utility ergo-trim-box {
+	@supports (text-box: trim-both ex alphabetic) {
+		/* Unset, var(--ergo-trim,) is empty. ergo-no-trim sets it to none, which
+		   makes each declaration invalid, so each falls back to unset. */
+		text-box: var(--ergo-trim,) trim-both ex alphabetic;
+		padding-block: var(--ergo-trim,)
+			calc(round(up, 1cap, var(--ergo-trim-step, var(--ergo-space-12))) - 1ex) 0;
+		/* Not a style choice: Chromium 160 drops the start trim of a block whose
+		   content changes after layout (10.5px at 20px text, measured), and not
+		   under pretty wrapping. */
+		text-wrap-style: var(--ergo-trim,) pretty;
+	}
+}

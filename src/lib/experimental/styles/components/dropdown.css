@@ -1,0 +1,148 @@
+/*
+ * ergo-dropdown: a list of links or actions that opens from a button, as a
+ * popover held against it by anchor positioning. No JS to open or close it.
+ *
+ *   <button class="ergo-dropdown-trigger" popovertarget="actions">Actions</button>
+ *   <div id="actions" popover class="ergo-dropdown">
+ *     <ul>
+ *       <li><button type="button">Duplicate</button></li>
+ *       <li><button type="button">Rename</button></li>
+ *       <li><hr /></li>
+ *       <li><a href="/archive">Open the archive</a></li>
+ *     </ul>
+ *   </div>
+ *
+ * The items are the <a> and <button> in each <li>; an <hr> in an <li> separates
+ * groups. .ergo-dropdown-trigger adds a chevron that is not part of the
+ * button's name. --ergo-dropdown-max-width caps the width (40rem by default);
+ * it is never narrower than its button.
+ *
+ * The markup carries no roles. Without script it is a disclosure, the finished
+ * pattern for a list of links. For a menu of actions, initDropdown(popover) from
+ * ergoui/utils adds the APG menu button with its roles; not for navigation,
+ * which a menu role would announce as an application menu.
+ *
+ * It opens below the button from its inline-start edge and flips away from any
+ * edge it would cross. The anchor is implicit, so there is no anchor-name to
+ * keep unique. Link items are underlined on hover only, as in ergo-nav-list;
+ * button items never are, so the underline still tells a link from an action.
+ *
+ * See docs/decisions/2026-10-11-ergo-dropdown.md.
+ */
+
+@layer components {
+	.ergo-dropdown {
+		/*
+		 * The self- keywords, in the dropdown's own direction. The plain ones
+		 * follow the popover's containing block, the viewport, so a right-to-left
+		 * region would open its menus left to right.
+		 */
+		position-area: self-block-end span-self-inline-end;
+		position-try-fallbacks:
+			flip-block,
+			flip-inline,
+			flip-block flip-inline;
+		inset: auto;
+		width: max-content;
+		min-width: anchor-size(width);
+		/*
+		 * Against the viewport, not 100%: a cap of 100% squeezes a menu near the
+		 * inline end into the space left there, and only an overflow makes it flip.
+		 */
+		max-width: min(var(--ergo-dropdown-max-width, 40rem), 100vw - var(--ergo-space-8));
+		margin: 0;
+		margin-block-start: var(--ergo-space-2);
+		/* Room for an item's focus ring, which is drawn outside the item. */
+		padding: var(--ergo-space-2);
+		/*
+		 * --ergo-border, held to 3:1 on every surface: over a card the menu is the
+		 * card's own surface, and in dark a shadow barely shows.
+		 */
+		border: 1px solid var(--ergo-border);
+		border-radius: var(--ergo-radius-md);
+		background-color: var(--ergo-surface-raised);
+		color: var(--ergo-on-surface);
+		box-shadow: 0 10px 25px -8px rgb(0 0 0 / 0.25);
+	}
+
+	.ergo-dropdown ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.ergo-dropdown li {
+		@apply ergo-no-trim;
+		margin: 0;
+	}
+
+	.ergo-dropdown li > :is(a, button) {
+		display: flex;
+		align-items: center;
+		width: 100%;
+		min-height: var(--ergo-touch-min);
+		margin: 0;
+		padding: var(--ergo-space-4) var(--ergo-space-6);
+		border: none;
+		border-radius: var(--ergo-radius-sm);
+		background: none;
+		color: inherit;
+		font: inherit;
+		text-align: start;
+		text-decoration: none;
+		cursor: pointer;
+	}
+
+	.ergo-dropdown li > :is(a, button):is(:hover, :focus-visible) {
+		background: color-mix(in srgb, currentColor 8%, transparent);
+	}
+
+	.ergo-dropdown li > a:hover {
+		text-decoration: underline;
+	}
+
+	.ergo-dropdown li > hr {
+		margin: var(--ergo-space-2) 0;
+	}
+
+	/*
+	 * The chevron is two borders of a turned square, so it is the text's colour
+	 * and forced colours keeps it; `/ ""` keeps it out of the button's name.
+	 * Physical borders, because logical ones turn it into "<" right to left.
+	 */
+	.ergo-dropdown-trigger {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--ergo-space-4);
+	}
+
+	.ergo-dropdown-trigger::after {
+		content: '' / '';
+		width: var(--ergo-space-4);
+		height: var(--ergo-space-4);
+		margin-block-end: var(--ergo-space-2);
+		border-right: 2px solid currentColor;
+		border-bottom: 2px solid currentColor;
+		rotate: 45deg;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.ergo-dropdown {
+			opacity: 0;
+			transition:
+				opacity var(--ergo-duration-fast) ease,
+				overlay var(--ergo-duration-fast) allow-discrete,
+				display var(--ergo-duration-fast) allow-discrete;
+		}
+
+		.ergo-dropdown:popover-open {
+			opacity: 1;
+		}
+
+		@starting-style {
+			.ergo-dropdown:popover-open {
+				opacity: 0;
+			}
+		}
+	}
+}

@@ -1,0 +1,18 @@
+/*
+ * ErgoUI, the whole library: `@import 'ergoui'`. Every kind, in cascade
+ * order; each is its own entry point too, for a project that wants less:
+ *
+ *   ergoui/infrastructure  inert: tokens, utilities, variants (always first)
+ *   ergoui/page            calibration, scheme, focus, motion
+ *   ergoui/elements        element defaults, one unit per element
+ *
+ * Then the experimental parts (src/lib/experimental), every layout and component
+ * among them, which come only with the whole library and are outside the default
+ * test run. See
+ * docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md.
+ */
+
+@import './infrastructure.css';
+@import './page.css';
+@import './elements.css';
+@import '../experimental/styles/index.css';

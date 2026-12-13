@@ -1,0 +1,74 @@
+/*
+ * ergo-pagination: links to the pages of a long list. No JS.
+ *
+ *   <nav class="ergo-pagination" aria-label="Pagination">
+ *     <ol>
+ *       <li><a href="?page=1" rel="prev">Previous</a></li>
+ *       <li><a href="?page=1">1</a></li>
+ *       <li><span class="ergo-pagination-gap" aria-hidden="true">&hellip;</span></li>
+ *       <li><a href="?page=8" aria-current="page">8</a></li>
+ *       <li><a href="?page=9" rel="next">Next</a></li>
+ *     </ol>
+ *   </nav>
+ *
+ *   --ergo-pagination-gap-size  space between targets (default --ergo-space-2)
+ *
+ * The gap is a <span>, not a link: there is no page it could reach, and a link
+ * to nowhere wastes a tab stop. aria-hidden keeps "ellipsis" out of what is
+ * read. On the first page leave out the previous control rather than disabling
+ * it: a disabled control is still announced, and the reader has to work out
+ * why it does nothing.
+ *
+ * Every target is at least --ergo-touch-min square, on the densest row of small
+ * targets in most interfaces. The links are underlined on hover only; see
+ * docs/decisions/2026-08-09-navigation-underline-inversion.md.
+ */
+
+@layer components {
+	.ergo-pagination ol {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--ergo-pagination-gap-size, var(--ergo-space-2));
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.ergo-pagination li {
+		@apply ergo-no-trim;
+		margin: 0;
+	}
+
+	/* min-width too: a single-digit page number is otherwise one glyph wide. */
+	.ergo-pagination :is(a, .ergo-pagination-gap) {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: var(--ergo-touch-min);
+		min-height: var(--ergo-touch-min);
+		padding-inline: var(--ergo-space-4);
+		border-radius: var(--ergo-radius-md);
+		text-decoration: none;
+	}
+
+	.ergo-pagination a:hover {
+		background: color-mix(in srgb, currentColor 8%, transparent);
+		text-decoration: underline;
+	}
+
+	.ergo-pagination [aria-current] {
+		font-weight: 700;
+		border: 1px solid color-mix(in srgb, currentColor 46%, transparent);
+	}
+
+	/*
+	 * Text, so it needs 4.5:1: 0.65 is the placeholder's figure, computed for
+	 * that. aria-hidden hides it from the accessibility tree, not from sight.
+	 * axe did not flag it under 4.5:1, so contracts.test.js holds it.
+	 */
+	.ergo-pagination-gap {
+		opacity: 0.65;
+		cursor: default;
+	}
+}

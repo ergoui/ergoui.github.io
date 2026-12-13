@@ -1,0 +1,41 @@
+/**
+ * Description lists: dl, dt, dd — ergoui/elements/dl
+ *
+ * Terms in bold, each description indented under its term. Needs
+ * ergoui/infrastructure.
+ */
+
+@layer base {
+	/* The boundary; each rule names its subject with &. See docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md. */
+	:where(
+		:root:not([data-ergo-defaults='off']) *,
+		[data-ergo-defaults='on'],
+		[data-ergo-defaults='on'] *
+	):not(:where(:not(:root)[data-ergo-defaults='off'], :not(:root)[data-ergo-defaults='off'] *)) {
+		dl& {
+			margin-bottom: var(--ergo-space-12);
+		}
+
+		dt& {
+			@apply ergo-trim-box;
+			font-weight: 700;
+			margin-top: var(--ergo-space-12);
+		}
+
+		dt:first-child& {
+			margin-top: 0;
+		}
+
+		dd& {
+			@apply ergo-trim-box;
+			margin-inline-start: var(--ergo-space-12);
+			margin-bottom: 0;
+		}
+
+		/* Untrimmed when it holds a block, as an li is (lists.css). */
+		dd:has(> :is(p, ul, ol, menu, dl, h1, h2, h3, h4, h5, h6))& {
+			text-box: none;
+			padding-block: 0;
+		}
+	}
+}

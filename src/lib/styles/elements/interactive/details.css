@@ -1,0 +1,31 @@
+/**
+ * Disclosure: details, summary — ergoui/elements/details
+ *
+ * One unit, because a summary exists only inside a details. The summary is a
+ * whole touch target. Needs ergoui/infrastructure.
+ */
+
+@layer base {
+	/* The boundary; each rule names its subject with &. See docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md. */
+	:where(
+		:root:not([data-ergo-defaults='off']) *,
+		[data-ergo-defaults='on'],
+		[data-ergo-defaults='on'] *
+	):not(:where(:not(:root)[data-ergo-defaults='off'], :not(:root)[data-ergo-defaults='off'] *)) {
+		details& {
+			margin-bottom: var(--ergo-space-12);
+		}
+
+		summary& {
+			cursor: pointer;
+			font-weight: 600;
+			min-height: var(--ergo-touch-min);
+			display: flex;
+			align-items: center;
+		}
+
+		details[open] > summary& {
+			margin-bottom: 0;
+		}
+	}
+}

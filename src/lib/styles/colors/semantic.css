@@ -1,0 +1,291 @@
+/*
+ * ErgoUI semantic colours: role tokens that decouple everything else from
+ * palette stops.
+ *
+ *   --ergo-surface, -surface-raised, -surface-sunken   page, card, well
+ *   --ergo-on-surface, -on-surface-muted               text: 4.5:1 on every surface
+ *   --ergo-border                                      control edge: 3:1 on every surface
+ *
+ * and for each role (accent, danger, warning, success, info):
+ *
+ *   --ergo-accent             the role as text, a fill or a border, 4.5:1 on
+ *                             every surface under the tint budget
+ *   --ergo-on-accent          text on a filled --ergo-accent
+ *   --ergo-accent-surface     a panel tinted with the role; body text and the
+ *                             role's own text both read on it
+ *
+ * Contracts in e2e/contracts.test.js hold them to WCAG in both schemes,
+ * measured in the browser.
+ *
+ * Each token has a raw value per scheme, `--ergo-surface--light` and
+ * `--ergo-surface--dark`, declared once on :root; that is what a theme
+ * overrides. Three blocks map the public tokens:
+ *
+ *   light   :root, [data-theme="light"] and [data-theme="system"]
+ *   dark    @media (prefers-color-scheme: dark), on [data-theme="system"]
+ *   dark    [data-theme="dark"]
+ *
+ * The root's OS-dark mapping is in page/scheme.css, a page unit: this file
+ * changes no pixel, and without that unit the root stays light. So the dark
+ * mapping is written three times, because a media query and a selector cannot
+ * share a body; a contract holds the copies equal, since drift between them
+ * is this design's failure mode.
+ *
+ * `system` follows the OS inside a subtree an ancestor has pinned; without it
+ * a pin is a one-way door. Every [data-theme] region declares its own
+ * color-scheme and paints itself, or it shows the page through it: dark
+ * tokens, light pixels.
+ *
+ * Not light-dark(): a custom property holding it resolves where it is
+ * declared and inherits resolved, so a [data-theme="dark"] subtree under a
+ * light :root stays light (measured). See
+ * docs/decisions/2026-10-10-semantic-token-layer.md.
+ */
+
+@layer base {
+	:root {
+		/* Light. Raised is white, lighter than the page: that is how a card reads as lifted. */
+		--ergo-surface--light: var(--eigengrau-50);
+		--ergo-surface-raised--light: white;
+		--ergo-surface-sunken--light: var(--eigengrau-100);
+		--ergo-on-surface--light: var(--eigengrau-900);
+
+		/*
+		 * Dark is not an inversion: raised is lighter than the page here too,
+		 * because in the dark lightness is the only elevation cue and a shadow
+		 * does not read. A contract holds the order in both schemes. 950 is
+		 * #16161d, eigengrau's own value, and the floor.
+		 */
+		--ergo-surface--dark: var(--eigengrau-900);
+		--ergo-surface-raised--dark: var(--eigengrau-800);
+		--ergo-surface-sunken--dark: var(--eigengrau-950);
+		--ergo-on-surface--dark: var(--eigengrau-50);
+
+		/*
+		 * Muted text is a position, not a stop: 70% of the way from paper to ink,
+		 * in oklab, so it follows a retuned surface. No stop mirrors across the
+		 * schemes, and dark's 400 fell to 4.19:1 under the 10% tint budget; at 70%
+		 * the worst case under that tint is 5.01:1 dark and 5.50:1 light
+		 * (measured). It is greyer than the ramp's mid stops, which costs nothing
+		 * in thin strokes, where the eye resolves blue-violet worst.
+		 */
+		--ergo-on-surface-muted--light: color-mix(
+			in oklab,
+			var(--ergo-on-surface--light) 70%,
+			var(--ergo-surface--light)
+		);
+		--ergo-on-surface-muted--dark: color-mix(
+			in oklab,
+			var(--ergo-on-surface--dark) 70%,
+			var(--ergo-surface--dark)
+		);
+
+		/*
+		 * The midpoint of ink and paper, in oklab. Derived from the surface, not
+		 * currentColor, which is what lets it guarantee 3:1. Measured on page,
+		 * raised and sunken: light 3.57 / 3.73 / 3.39, dark 4.38 / 3.47 / 4.82.
+		 * Both schemes mix the same two stops, so it is one colour in both.
+		 */
+		--ergo-border--light: color-mix(
+			in oklab,
+			var(--ergo-on-surface--light),
+			var(--ergo-surface--light)
+		);
+		--ergo-border--dark: color-mix(
+			in oklab,
+			var(--ergo-on-surface--dark),
+			var(--ergo-surface--dark)
+		);
+
+		/*
+		 * The select's arrow per scheme. A data URI takes no custom property or
+		 * currentColor, so each holds its colour: eigengrau-600 (#54546e) light,
+		 * eigengrau-400 (#9e9eb6) dark. SYNC: update the hex if eigengrau
+		 * changes. A token, not light-dark(): the build lowers light-dark() to
+		 * custom properties that exist only beside a `color-scheme` declaration,
+		 * which is a page unit.
+		 */
+		--ergo-select-arrow--light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2354546e' d='M1.4 0L6 4.6 10.6 0 12 1.4l-6 6-6-6z'/%3E%3C/svg%3E");
+		--ergo-select-arrow--dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%239e9eb6' d='M1.4 0L6 4.6 10.6 0 12 1.4l-6 6-6-6z'/%3E%3C/svg%3E");
+
+		/*
+		 * Roles, each from one hue family (hues.css): its 600 as text in light and
+		 * its 300 in dark, a panel at 100 and 900. Each family stop has the
+		 * luminance of the same eigengrau stop, so these clear 4.5:1 on all three
+		 * surfaces of their scheme under the tint budget, and the panels are as
+		 * light as existing surfaces. Text on a fill is white or eigengrau-950 for
+		 * every role, since every role stop is equally light.
+		 *
+		 * Accent 255, danger 30, warning 60 (orange, not amber), success 150, info
+		 * 225 (sky, not teal: 195 sits too close to success). Never the only
+		 * signal: under red-green colour blindness they all but merge, so status
+		 * needs a word or an icon too (WCAG 1.4.1). See
+		 * docs/decisions/2026-10-11-hue-families.md.
+		 */
+		--ergo-accent--light: var(--ergo-hue-255-600);
+		--ergo-accent--dark: var(--ergo-hue-255-300);
+		--ergo-on-accent--light: white;
+		--ergo-on-accent--dark: var(--eigengrau-950);
+		--ergo-accent-surface--light: var(--ergo-hue-255-100);
+		--ergo-accent-surface--dark: var(--ergo-hue-255-900);
+		--ergo-danger--light: var(--ergo-hue-30-600);
+		--ergo-danger--dark: var(--ergo-hue-30-300);
+		--ergo-on-danger--light: white;
+		--ergo-on-danger--dark: var(--eigengrau-950);
+		--ergo-danger-surface--light: var(--ergo-hue-30-100);
+		--ergo-danger-surface--dark: var(--ergo-hue-30-900);
+		--ergo-warning--light: var(--ergo-hue-60-600);
+		--ergo-warning--dark: var(--ergo-hue-60-300);
+		--ergo-on-warning--light: white;
+		--ergo-on-warning--dark: var(--eigengrau-950);
+		--ergo-warning-surface--light: var(--ergo-hue-60-100);
+		--ergo-warning-surface--dark: var(--ergo-hue-60-900);
+		--ergo-success--light: var(--ergo-hue-150-600);
+		--ergo-success--dark: var(--ergo-hue-150-300);
+		--ergo-on-success--light: white;
+		--ergo-on-success--dark: var(--eigengrau-950);
+		--ergo-success-surface--light: var(--ergo-hue-150-100);
+		--ergo-success-surface--dark: var(--ergo-hue-150-900);
+		--ergo-info--light: var(--ergo-hue-225-600);
+		--ergo-info--dark: var(--ergo-hue-225-300);
+		--ergo-on-info--light: white;
+		--ergo-on-info--dark: var(--eigengrau-950);
+		--ergo-info-surface--light: var(--ergo-hue-225-100);
+		--ergo-info-surface--dark: var(--ergo-hue-225-900);
+	}
+
+	:root,
+	[data-theme='light'],
+	[data-theme='system'] {
+		--ergo-surface: var(--ergo-surface--light);
+		--ergo-surface-raised: var(--ergo-surface-raised--light);
+		--ergo-surface-sunken: var(--ergo-surface-sunken--light);
+		--ergo-on-surface: var(--ergo-on-surface--light);
+		--ergo-on-surface-muted: var(--ergo-on-surface-muted--light);
+		--ergo-border: var(--ergo-border--light);
+		--ergo-select-arrow: var(--ergo-select-arrow--light);
+		--ergo-accent: var(--ergo-accent--light);
+		--ergo-on-accent: var(--ergo-on-accent--light);
+		--ergo-accent-surface: var(--ergo-accent-surface--light);
+		--ergo-danger: var(--ergo-danger--light);
+		--ergo-on-danger: var(--ergo-on-danger--light);
+		--ergo-danger-surface: var(--ergo-danger-surface--light);
+		--ergo-warning: var(--ergo-warning--light);
+		--ergo-on-warning: var(--ergo-on-warning--light);
+		--ergo-warning-surface: var(--ergo-warning-surface--light);
+		--ergo-success: var(--ergo-success--light);
+		--ergo-on-success: var(--ergo-on-success--light);
+		--ergo-success-surface: var(--ergo-success-surface--light);
+		--ergo-info: var(--ergo-info--light);
+		--ergo-on-info: var(--ergo-on-info--light);
+		--ergo-info-surface: var(--ergo-info-surface--light);
+	}
+
+	[data-theme='light'] {
+		color-scheme: light;
+	}
+
+	/* Native controls follow the OS here too, or the tokens would move and they would not. */
+	[data-theme='system'] {
+		color-scheme: light dark;
+	}
+
+	/* After the light block, which also matches `system` at equal specificity,
+	   so under an OS dark preference this one wins. */
+	@media (prefers-color-scheme: dark) {
+		[data-theme='system'] {
+			--ergo-surface: var(--ergo-surface--dark);
+			--ergo-surface-raised: var(--ergo-surface-raised--dark);
+			--ergo-surface-sunken: var(--ergo-surface-sunken--dark);
+			--ergo-on-surface: var(--ergo-on-surface--dark);
+			--ergo-on-surface-muted: var(--ergo-on-surface-muted--dark);
+			--ergo-border: var(--ergo-border--dark);
+			--ergo-select-arrow: var(--ergo-select-arrow--dark);
+			--ergo-accent: var(--ergo-accent--dark);
+			--ergo-on-accent: var(--ergo-on-accent--dark);
+			--ergo-accent-surface: var(--ergo-accent-surface--dark);
+			--ergo-danger: var(--ergo-danger--dark);
+			--ergo-on-danger: var(--ergo-on-danger--dark);
+			--ergo-danger-surface: var(--ergo-danger-surface--dark);
+			--ergo-warning: var(--ergo-warning--dark);
+			--ergo-on-warning: var(--ergo-on-warning--dark);
+			--ergo-warning-surface: var(--ergo-warning-surface--dark);
+			--ergo-success: var(--ergo-success--dark);
+			--ergo-on-success: var(--ergo-on-success--dark);
+			--ergo-success-surface: var(--ergo-success-surface--dark);
+			--ergo-info: var(--ergo-info--dark);
+			--ergo-on-info: var(--ergo-on-info--dark);
+			--ergo-info-surface: var(--ergo-info-surface--dark);
+		}
+	}
+
+	/* After the light block: on `<html data-theme="dark">` both match at equal
+	   specificity, and the later one has to win. */
+	[data-theme='dark'] {
+		color-scheme: dark;
+		--ergo-surface: var(--ergo-surface--dark);
+		--ergo-surface-raised: var(--ergo-surface-raised--dark);
+		--ergo-surface-sunken: var(--ergo-surface-sunken--dark);
+		--ergo-on-surface: var(--ergo-on-surface--dark);
+		--ergo-on-surface-muted: var(--ergo-on-surface-muted--dark);
+		--ergo-border: var(--ergo-border--dark);
+		--ergo-select-arrow: var(--ergo-select-arrow--dark);
+		--ergo-accent: var(--ergo-accent--dark);
+		--ergo-on-accent: var(--ergo-on-accent--dark);
+		--ergo-accent-surface: var(--ergo-accent-surface--dark);
+		--ergo-danger: var(--ergo-danger--dark);
+		--ergo-on-danger: var(--ergo-on-danger--dark);
+		--ergo-danger-surface: var(--ergo-danger-surface--dark);
+		--ergo-warning: var(--ergo-warning--dark);
+		--ergo-on-warning: var(--ergo-on-warning--dark);
+		--ergo-warning-surface: var(--ergo-warning-surface--dark);
+		--ergo-success: var(--ergo-success--dark);
+		--ergo-on-success: var(--ergo-on-success--dark);
+		--ergo-success-surface: var(--ergo-success-surface--dark);
+		--ergo-info: var(--ergo-info--dark);
+		--ergo-on-info: var(--ergo-on-info--dark);
+		--ergo-info-surface: var(--ergo-info-surface--dark);
+	}
+
+	/* Each themed region paints itself, in its own scheme's tokens. The root
+	   paints itself in page/scheme.css. */
+	[data-theme] {
+		background-color: var(--ergo-surface);
+		color: var(--ergo-on-surface);
+	}
+}
+
+/*
+ * The tokens as Tailwind colours: bg-ergo-surface, text-ergo-on-surface-muted,
+ * border-ergo-border, text-ergo-danger, bg-ergo-accent with
+ * text-ergo-on-accent, and every other colour utility Tailwind derives.
+ *
+ * `inline` is load-bearing: do not remove it. Without it the utility reads
+ * --color-ergo-surface, declared once on :root, and carries the root's scheme
+ * into every [data-theme] region. Inlined, it writes var(--ergo-surface) on
+ * the element, which resolves in its region. A contract holds this. In
+ * hand-written CSS read --ergo-surface, never --color-ergo-surface.
+ */
+@theme inline {
+	--color-ergo-surface: var(--ergo-surface);
+	--color-ergo-surface-raised: var(--ergo-surface-raised);
+	--color-ergo-surface-sunken: var(--ergo-surface-sunken);
+	--color-ergo-on-surface: var(--ergo-on-surface);
+	--color-ergo-on-surface-muted: var(--ergo-on-surface-muted);
+	--color-ergo-border: var(--ergo-border);
+	--color-ergo-accent: var(--ergo-accent);
+	--color-ergo-on-accent: var(--ergo-on-accent);
+	--color-ergo-accent-surface: var(--ergo-accent-surface);
+	--color-ergo-danger: var(--ergo-danger);
+	--color-ergo-on-danger: var(--ergo-on-danger);
+	--color-ergo-danger-surface: var(--ergo-danger-surface);
+	--color-ergo-warning: var(--ergo-warning);
+	--color-ergo-on-warning: var(--ergo-on-warning);
+	--color-ergo-warning-surface: var(--ergo-warning-surface);
+	--color-ergo-success: var(--ergo-success);
+	--color-ergo-on-success: var(--ergo-on-success);
+	--color-ergo-success-surface: var(--ergo-success-surface);
+	--color-ergo-info: var(--ergo-info);
+	--color-ergo-on-info: var(--ergo-on-info);
+	--color-ergo-info-surface: var(--ergo-info-surface);
+}

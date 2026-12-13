@@ -1,0 +1,171 @@
+/*
+ * ergo-drawer: a modal <dialog> that slides in from an edge and rests against
+ * it. Opened with showModal(), it gets what ergo-dialog gets from the platform.
+ *
+ *   <button onclick="filters.showModal()">Filters</button>
+ *
+ *   <dialog id="filters" class="ergo-drawer" aria-labelledby="filters-title">
+ *     <header class="ergo-dialog-header">
+ *       <h2 class="ergo-dialog-title" id="filters-title">Filters</h2>
+ *       <form method="dialog">
+ *         <button class="ergo-dialog-close" aria-label="Close">&times;</button>
+ *       </form>
+ *     </header>
+ *     <div class="ergo-dialog-body">...</div>
+ *     <footer class="ergo-dialog-footer">...</footer>
+ *   </dialog>
+ *
+ * Its regions are the dialog's (components/dialog.css), and it is labelled like
+ * one.
+ *
+ * Edges: the bare class is the inline end, --start the inline start, --bottom a
+ * sheet at the physical bottom, where the thumb is in any script.
+ *
+ * --ergo-drawer-size is a side drawer's width, 22rem by default, 8.1-8.6° at
+ * the calibrated distances (computed); an angle written in rem, like
+ * --ergo-line-width. A sheet is as tall as its content and no wider than
+ * --ergo-line-width.
+ *
+ * A strip of page always shows, at least --ergo-touch-min wide from inside any
+ * notch; with closedby="any" on the dialog it closes the drawer. WebKit has no
+ * closedby, so every drawer needs a close button. Each edge it meets is padded
+ * by its safe-area inset, which is zero unless the viewport meta has
+ * viewport-fit=cover.
+ *
+ * No :dir(): the build rewrites :dir(rtl) as :lang() selectors, which miss a
+ * dir="rtl" page in any other language and an RTL region in an LTR page.
+ * Direction comes from logical properties. No drag handle, because nothing
+ * drags.
+ *
+ * See docs/decisions/2026-10-11-ergo-drawer.md.
+ */
+
+@layer components {
+	.ergo-drawer {
+		/* The surface, edge, shadow and backdrop: see overlays.css. */
+		@apply ergo-dialog-surface;
+		/* The deeper side inset: which side the drawer meets depends on the direction. */
+		--ergo-drawer-inset-side: max(var(--safe-area-inset-left), var(--safe-area-inset-right));
+		/* Border box included, so the slide moves it exactly off the edge. */
+		--ergo-drawer-width: min(
+			var(--ergo-drawer-size, 22rem),
+			calc(100% - var(--ergo-touch-min) - var(--ergo-drawer-inset-side))
+		);
+
+		flex-direction: column;
+		width: var(--ergo-drawer-width);
+		max-width: none;
+		height: auto;
+		max-height: none;
+		margin: 0;
+		margin-inline-start: auto;
+		padding: var(--safe-area-inset-top) 0 var(--safe-area-inset-bottom);
+		padding-inline-end: var(--ergo-drawer-inset-side);
+		border-radius: 0;
+		border-start-start-radius: var(--ergo-radius-lg);
+		border-end-start-radius: var(--ergo-radius-lg);
+		overflow: hidden;
+	}
+
+	/* Only claim layout when open; a closed <dialog> keeps its UA display: none. */
+	.ergo-drawer[open] {
+		display: flex;
+	}
+
+	:root:has(.ergo-drawer:modal) {
+		@apply ergo-scroll-lock;
+	}
+
+	.ergo-drawer--start {
+		margin-inline: 0 auto;
+		padding-inline: var(--ergo-drawer-inset-side) 0;
+		border-radius: 0;
+		border-start-end-radius: var(--ergo-radius-lg);
+		border-end-end-radius: var(--ergo-radius-lg);
+	}
+
+	/* Physical, in any direction: the thumb is at the bottom of the screen. */
+	.ergo-drawer--bottom {
+		width: 100%;
+		max-width: var(--ergo-line-width);
+		height: fit-content;
+		max-height: calc(100% - var(--ergo-touch-min) - var(--safe-area-inset-top));
+		margin: auto auto 0;
+		padding: 0 var(--safe-area-inset-right) var(--safe-area-inset-bottom)
+			var(--safe-area-inset-left);
+		border-radius: var(--ergo-radius-lg) var(--ergo-radius-lg) 0 0;
+	}
+
+	/*
+	 * A side drawer slides on a negative margin of its own width, because
+	 * translate has no logical form; the sheet on translate. allow-discrete keeps
+	 * it in the top layer until the exit has played, except in WebKit, which has
+	 * no overlay property: there it slides in and vanishes.
+	 */
+	@media (prefers-reduced-motion: no-preference) {
+		.ergo-drawer {
+			margin-inline-end: calc(-1 * var(--ergo-drawer-width));
+			transition:
+				margin var(--ergo-duration-normal) ease-in,
+				translate var(--ergo-duration-normal) ease-in,
+				overlay var(--ergo-duration-normal) allow-discrete,
+				display var(--ergo-duration-normal) allow-discrete;
+		}
+
+		.ergo-drawer--start {
+			margin-inline: calc(-1 * var(--ergo-drawer-width)) auto;
+		}
+
+		.ergo-drawer--bottom {
+			margin: auto auto 0;
+			translate: 0 100%;
+		}
+
+		.ergo-drawer[open] {
+			margin-inline-end: 0;
+			translate: none;
+			transition-timing-function: ease-out;
+		}
+
+		.ergo-drawer--start[open] {
+			margin-inline: 0 auto;
+		}
+
+		.ergo-drawer--bottom[open] {
+			margin: auto auto 0;
+		}
+
+		@starting-style {
+			.ergo-drawer[open] {
+				margin-inline-end: calc(-1 * var(--ergo-drawer-width));
+			}
+
+			.ergo-drawer--start[open] {
+				margin-inline: calc(-1 * var(--ergo-drawer-width)) auto;
+			}
+
+			.ergo-drawer--bottom[open] {
+				margin: auto auto 0;
+				translate: 0 100%;
+			}
+		}
+
+		.ergo-drawer::backdrop {
+			opacity: 0;
+			transition:
+				opacity var(--ergo-duration-normal) ease,
+				overlay var(--ergo-duration-normal) allow-discrete,
+				display var(--ergo-duration-normal) allow-discrete;
+		}
+
+		.ergo-drawer[open]::backdrop {
+			opacity: 1;
+		}
+
+		@starting-style {
+			.ergo-drawer[open]::backdrop {
+				opacity: 0;
+			}
+		}
+	}
+}

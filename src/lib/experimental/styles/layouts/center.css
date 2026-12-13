@@ -1,0 +1,21 @@
+/*
+ * ergo-lt-center: content centred horizontally, no wider than the line.
+ *
+ *   <div class="ergo-lt-center px-4">
+ *     <p>Centred content at the line width</p>
+ *   </div>
+ *
+ * --ergo-line-width   maximum width (default 54rem, from tokens.css: 19.6-21.0°
+ *                     where it fits, the whole screen on a phone or a tablet in
+ *                     portrait), or a Tailwind max-w-* utility.
+ *
+ * content-box, so horizontal padding does not narrow the line.
+ */
+
+@layer components {
+	.ergo-lt-center {
+		box-sizing: content-box;
+		max-width: var(--ergo-line-width);
+		margin-inline: auto;
+	}
+}

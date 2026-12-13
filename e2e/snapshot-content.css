@@ -1,0 +1,7 @@
+/* Snapshots show a page's content: the ruler, breadcrumb and pager are left
+   out, so a change to them rewrites the few `chrome` shots, not every page. */
+body::before,
+.docs-breadcrumb,
+.docs-pager {
+	display: none !important;
+}

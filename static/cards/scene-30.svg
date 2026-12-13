@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480">
+	<title>Placeholder scene, hue 30</title>
+	<rect width="960" height="480" fill="oklch(96.844% 0.0155 30)" />
+	<circle cx="720" cy="130" r="64" fill="oklch(87.82% 0.0649 30)" />
+	<path d="M0 340 L220 200 L420 330 L600 230 L960 380 V480 H0z" fill="oklch(54.244% 0.2175 30)" />
+	<path d="M0 420 L300 300 L560 410 L780 330 L960 420 V480 H0z" fill="oklch(40.53% 0.1625 30)" />
+</svg>

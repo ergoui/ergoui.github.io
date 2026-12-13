@@ -1,0 +1,67 @@
+/*
+ * ergo-app-shell--navbar: a grid shell whose navbar moves with the device and
+ * the hand holding it.
+ *
+ *   Portrait:              a bottom bar
+ *   Landscape-primary:     a right sidebar, in reach of a right thumb
+ *   Landscape-secondary:   a left sidebar, in reach of a left thumb
+ *   Laptop and up:         a top navbar
+ *
+ * The landscape sides need initOrientationExtended() to set
+ * data-orientation-extended on <html>; without it, the bar stays at the bottom.
+ *
+ *   <div class="ergo-app-shell--navbar">
+ *     <main class="ergo-app-shell--navbar-main">Page content</main>
+ *     <nav class="ergo-app-shell--navbar-nav">Navigation items</nav>
+ *   </div>
+ *
+ * --ergo-navbar-size   the bar's height, or its width at a side (default one
+ *                      touch target and a rem, 4.5rem; from laptop up, two
+ *                      body lines, 6rem, so the content starts on a line)
+ *
+ * The main area scrolls on its own, so the bar stays put; add
+ * overflow-visible to it for body scroll (pull-to-refresh, a hiding URL bar).
+ * Each bar is padded by the safe-area inset of the screen edge it meets, and
+ * the main area by the side insets.
+ */
+
+@layer components {
+	.ergo-app-shell--navbar {
+		/* From the target it holds, so the two cannot drift apart. */
+		--ergo-navbar-size: calc(var(--ergo-touch-min) + var(--ergo-space-4));
+
+		@variant laptop {
+			--ergo-navbar-size: var(--ergo-space-24);
+		}
+
+		/* Portrait (default): bottom bar, content above it */
+		@apply grid grid-cols-1 grid-rows-[1fr_var(--ergo-navbar-size)] justify-stretch;
+
+		/* Landscape-primary: right sidebar */
+		@apply landscape-primary:grid-cols-[1fr_var(--ergo-navbar-size)] landscape-primary:grid-rows-1;
+
+		/* Landscape-secondary: left sidebar */
+		@apply landscape-secondary:grid-cols-[var(--ergo-navbar-size)_1fr] landscape-secondary:grid-rows-1;
+
+		/* Laptop and up: top navbar. !important, to win over the orientation variants. */
+		@apply laptop:!grid-cols-1 laptop:!grid-rows-[var(--ergo-navbar-size)_1fr];
+
+		.ergo-app-shell--navbar-main {
+			@apply self-stretch overflow-auto pr-[var(--safe-area-inset-right)] pl-[var(--safe-area-inset-left)];
+		}
+
+		.ergo-app-shell--navbar-nav {
+			/* Portrait (default): horizontal bottom bar */
+			@apply order-1 flex flex-row items-center justify-around pb-[var(--safe-area-inset-bottom)];
+
+			/* Landscape-primary: vertical, on the right */
+			@apply landscape-primary:flex-col landscape-primary:justify-start landscape-primary:gap-4 landscape-primary:pr-[var(--safe-area-inset-right)] landscape-primary:pb-0;
+
+			/* Landscape-secondary: vertical, first, on the left */
+			@apply landscape-secondary:order-first landscape-secondary:flex-col landscape-secondary:justify-start landscape-secondary:gap-4 landscape-secondary:pb-0 landscape-secondary:pl-[var(--safe-area-inset-left)];
+
+			/* Laptop and up: horizontal, first, at the top; !important as above */
+			@apply laptop:!order-first laptop:!flex-row laptop:!justify-around laptop:!gap-0 laptop:!pt-[var(--safe-area-inset-top)] laptop:!pr-0 laptop:!pb-0 laptop:!pl-0;
+		}
+	}
+}

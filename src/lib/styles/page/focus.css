@@ -1,0 +1,19 @@
+/*
+ * ergoui/page/focus: the fallback focus ring, for every focusable element
+ * without one of its own. See
+ * docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md.
+ */
+
+@layer base {
+	/*
+	 * :where() gives zero specificity, so any component's or control's own
+	 * :focus-visible rule wins. The outline is transparent, not none: forced
+	 * colours drops every box-shadow and repaints outlines, so there the
+	 * outline is the ring (WCAG 2.4.7). Controls draw theirs with ergo-ring.
+	 */
+	:where(:focus-visible) {
+		outline: var(--ergo-ring-width) solid transparent;
+		outline-offset: var(--ergo-ring-offset);
+		box-shadow: var(--ergo-ring);
+	}
+}

@@ -1,0 +1,44 @@
+/**
+ * Text-level semantics — ergoui/elements/text-level
+ *
+ * The HTML spec's "Text-level semantics" category: a, em, strong, small, s,
+ * cite, q, dfn, abbr, ruby, data, time, code, var, samp, kbd, sub, sup, i, b,
+ * u, mark, bdi, bdo, span, br, wbr. One unit per element, except sub and sup,
+ * which must render alike. `q` and `time` are opted out on purpose (see
+ * e2e/element-coverage.test.js).
+ *
+ * ITALICS. em, i, cite, dfn and var are declared italic, as the UA already
+ * draws them, because each turns upright inside another italic and that needs
+ * a stated baseline: italic inside italic hides the author's emphasis. One unit
+ * each, since icon fonts commonly use <i>.
+ *
+ * SMALLER RUNS INSIDE A LINE. Leading is a length and inherits as one, so
+ * small, inline code, kbd and samp would carry their line's leading around a
+ * smaller or different face, sit lower and grow the line (measured +1-2px).
+ * They take half a rem less: `round(down, calc(1lh - var(--ergo-space-2)),
+ * 1px)`, where `1lh` is the parent's leading. Rounded down because Chromium
+ * rounds a fractional half-leading outward. The unrounded calc() comes first:
+ * Chromium has had `lh` since 109 and `round()` only since 125, and an engine
+ * in between drops the rounded declaration whole. Not `line-height: 0`, as
+ * sub and sup use: that collapses the element's own lines once it is made
+ * block (`<small class="block">`). See
+ * docs/decisions/2026-10-10-rendered-vertical-rhythm.md.
+ */
+
+@import './text-level/a.css';
+@import './text-level/strong.css';
+@import './text-level/b.css';
+@import './text-level/small.css';
+@import './text-level/mark.css';
+@import './text-level/abbr.css';
+@import './text-level/sub-sup.css';
+@import './text-level/em.css';
+@import './text-level/i.css';
+@import './text-level/cite.css';
+@import './text-level/dfn.css';
+@import './text-level/var.css';
+@import './text-level/s.css';
+@import './text-level/u.css';
+@import './text-level/code.css';
+@import './text-level/kbd.css';
+@import './text-level/samp.css';

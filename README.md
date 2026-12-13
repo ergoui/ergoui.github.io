@@ -1,0 +1,232 @@
+# ErgoUI
+
+An ergonomic UI library in which rem means degrees. One rem is the x-height of body text, an angle
+of about 0.38° at each device tier's typical viewing distance, so type, spacing, line width and
+touch targets are stated once and render at about the same perceived size on a phone and on a
+desktop display. It is built on four principles: perceptual, motoric, cognitive and semantic.
+
+Three parts: a Tailwind 4 CSS library, JS utilities, and a SvelteKit site of spec pages. There are
+no Svelte components yet.
+
+## Why
+
+The web's conventions put ideology or developer convenience before the person using the interface.
+ErgoUI starts from that person: a physical being with eyes, hands and cognitive limits, using a
+device with a size, an orientation and a distance from the eye. So it rejects:
+
+- **"Pixel perfect":** pixels are an implementation detail, not a design unit.
+- **"Mobile first":** every device tier deserves primary consideration.
+- **"Fluid everything":** devices come in form factors, with natural boundaries between them.
+- **"60 characters":** line width is an angle, not a character count. That framing is ErgoUI's own
+  position, not a cited result.
+
+## Status
+
+An alpha, not on npm (`private` at 0.0.1).
+
+- **Stable:** the calibration, the type scale, vertical rhythm, the colour tokens, the page units,
+  the element defaults and the JS utilities, each held to its claims by computed-value contracts in
+  Chromium and WebKit.
+- **Experimental:** ten layouts, eleven components and the moleskine theme preset. They ship in
+  `ergoui` and are shown under `/docs/experimental`, but they may change and are not held to their
+  claims.
+
+## Installation
+
+Once published:
+
+```bash
+bun add ergoui
+```
+
+Peer dependencies: `tailwindcss ^4.0.0`, with its preflight, and `svelte ^5.0.0`.
+
+## Usage
+
+### CSS (Tailwind 4)
+
+```css
+@import 'tailwindcss';
+@import 'ergoui';
+```
+
+That is the whole library, experimental parts included. Each other way in is its own import, over
+three kinds of CSS kept apart:
+
+- **Infrastructure:** tokens, utilities and variants. Nothing changes until you name something.
+- **The page:** `calibration` (rem means degrees), `scheme` (follow the OS into dark), `focus` (the
+  fallback ring) and `motion` (the reduced-motion stop).
+- **Elements:** the element defaults, one unit per element.
+
+```css
+@import 'tailwindcss';
+@import 'ergoui/infrastructure'; /* first, exactly once */
+@import 'ergoui/page/calibration';
+@import 'ergoui/elements/tabular'; /* one HTML category */
+@import 'ergoui/elements/hr'; /* one element */
+```
+
+`ergoui/page` and `ergoui/elements` bring in all of their kind. `data-ergo-defaults="off"` on a
+wrapper stops the element defaults inside it, for markup you did not write; on `<html>` it makes
+them opt-in, region by region, with `data-ergo-defaults="on"`. See
+[granular-opt-in-and-opt-out](./docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md).
+
+### JavaScript utilities
+
+```js
+import { trapFocus, announce, initOrientationExtended } from 'ergoui';
+import { getFocusableElements } from 'ergoui/utils';
+
+const release = trapFocus(dialogElement); // focus trap for a modal
+const cleanup = initOrientationExtended(); // orientation, Safari included
+announce('Item saved'); // screen-reader announcement
+```
+
+`ergoui/utils` holds the stable utilities. `ergoui` also exports the experimental components'
+scripts: `initTabs`, `initAllTabs`, `initDropdown` and `initTooltips`.
+
+## Features
+
+### Device tiers
+
+| Tier       | Applies at                      | x-height = root (1rem) |
+| ---------- | ------------------------------- | ---------------------- |
+| Mobile     | under 507px in either dimension | 14px                   |
+| Tablet     | 507px or more in both           | 16px                   |
+| Laptop     | 1200px or more wide             | 18px                   |
+| Desktop    | 1537px or more wide             | 20px                   |
+| Desktop 4K | 2049px or more wide             | 20px                   |
+
+rem is the x-height, about 0.38° of visual angle (22.8 arcminutes) at each tier's typical viewing
+distance, from 34–36cm for a phone to 68–73cm for a 2× desktop display. The root is in px on
+purpose: rem means degrees, so the reader's lever is zoom, not the browser's font-size setting. A
+14–20px root also keeps Tailwind's own numbers (`p-4`, `rounded-lg`, `max-w-md`) near the sizes they
+were designed at. See [root-font-scaling](./docs/decisions/2026-02-22-root-font-scaling.md).
+
+### Type scale
+
+Anchored on the x-height. Each step is an x-height; `ergo-text-*` sets a font-size of twice it and
+`font-size-adjust: 0.5`, so the browser draws any face with its x-height on the step. There are no
+font metrics to configure: a face needs only its family.
+
+```css
+@theme inline {
+	--ergo-font-family-Roboto: 'Roboto', sans-serif;
+}
+```
+
+```html
+<p class="ergo-font-Roboto ergo-text-base">Body text</p>
+```
+
+Scale: `xs` (8u) · `sm` (10u) · `base` (12u) · `lg` (14u) · `xl` (16u) · `2xl` (20u) · `3xl` (24u) ·
+`4xl` (28u) · `5xl` (32u)
+
+1u is 1/12 rem, so `base` is the calibrated x-height itself. Critical Print Size, the floor at which
+reading speed is still maximal, is about 6u: every step clears it. No text is sized by hand: use
+`ergo-text-*` in markup, and ESLint rejects Tailwind's text-size classes. `font-size-adjust` is
+Baseline 2024 (Chrome 127); without it, each face falls back to its own proportions.
+
+### Vertical rhythm
+
+Leading is whole body lines. Text elements (`p`, `h1`–`h6`, `li`, `dt`, `dd`, `figcaption`,
+`address`) are trimmed to their x-height and baseline by default, so every baseline sits on a line,
+in any face. The nearest of `ergo-trim` (whole lines), `ergo-trim-compact` (half lines, for text in
+a box padded by half a line) and `ergo-no-trim` sets it for a subtree, and `ergo-trim-box` trims any
+other box that holds text. Without `text-box` support, nothing trims. See
+[rendered-vertical-rhythm](./docs/decisions/2026-10-10-rendered-vertical-rhythm.md).
+
+### Colour
+
+The eigengrau neutral ramp, twelve hue families at its luminance, and viridis for data only.
+Semantic tokens (surface, raised, sunken, on-surface, muted, border) and five roles (accent, danger,
+warning, success, info) are held to 4.5:1 for text and 3:1 for borders in both schemes. Light by
+default, dark under the OS preference, and `data-theme="light"`, `"dark"` or `"system"` pins a
+region. See [semantic-token-layer](./docs/decisions/2026-10-10-semantic-token-layer.md).
+
+### Element and form defaults
+
+Base styles for HTML elements, importable whole, by HTML category or one element at a time: touch
+targets of 3.5rem (at least 44 CSS px at every tier), keyboard-only focus rings, text on the lines,
+borders tinted from the text colour so they fit any theme, and containment for images and other
+replaced content.
+
+72 of the 103 rendered elements are styled; the other 31 are deliberately unstyled, each with a
+stated reason. `e2e/element-coverage.test.js` holds the ledger and fails if an element is neither.
+
+### Orientation detection
+
+CSS variants for extended orientation types:
+
+```html
+<div class="portrait-primary:pb-16 landscape-primary:pr-16">
+	Orientation-aware safe area padding
+</div>
+```
+
+Set a default in your HTML for a CSS-only fallback before JS loads:
+
+```html
+<html lang="en" data-orientation-extended="portrait-primary"></html>
+```
+
+`initOrientationExtended()` is refcounted, so several independent components can each call it. The
+function it returns releases only that caller's claim; listeners come down when the last one
+releases, and the attribute is restored to whatever the markup had before init, including the
+fallback above.
+
+### Focus management
+
+```js
+import { trapFocus, focusNext, focusPrevious, getFocusableElements } from 'ergoui';
+
+const release = trapFocus(dialogElement);
+// ...later
+release(); // removes the trap and restores focus to where it was
+```
+
+The trap listens on `document`, so it keeps working after focus leaves the container by a route Tab
+never saw: a click on the page behind, an `<iframe>`, a stray `.focus()`. Focus is pulled back to
+where it last was inside.
+
+### Screen-reader-only content
+
+```html
+<span class="ergo-sr-only">Opens in a new tab</span>
+<a href="#main" class="ergo-sr-only ergo-not-sr-only-focus">Skip to content</a>
+```
+
+Ships as CSS, so it needs nothing from your Tailwind scanner.
+
+### Experimental: layouts, components and a theme
+
+- **Layouts:** `ergo-lt-stack`, `-center`, `-cluster`, `-cover`, `-grid`, `-prose`, `-sidebar`,
+  `-split` and `-switcher`, and the app shell, `ergo-app-shell--navbar`, which follows the thumb.
+- **Components:** badge, breadcrumb, card, dialog, divider, drawer, dropdown, nav list, pagination,
+  tabs and tooltip, each semantic markup plus an `ergo-*` class. Tabs, the dropdown as a menu, and
+  the tooltip's WebKit fallback take one script call.
+- **Theme:** `@import 'ergoui/themes/moleskine'` after the library, then
+  `data-ergo-theme="moleskine"` on `<html>` or a region: ivory paper, black ink, grey ruling, light
+  only.
+
+Their pages under `/docs/experimental` show the markup.
+
+## Development
+
+```bash
+bun install
+bun run dev                              # dev server
+bun run build                            # production build
+bun run lint                             # Prettier and ESLint
+bun run test:unit                        # unit tests (Vitest)
+bun run test:e2e                         # contracts, ledgers and axe, stable parts (Playwright)
+ERGO_EXPERIMENTAL=1 bun run test:e2e     # the experimental parts' tests too
+bun run snapshots:record                 # local screenshots before a change...
+bun run snapshots:compare                # ...compared after it
+```
+
+The reasoning behind each choice is in [`docs/decisions/`](./docs/decisions/).
+
+## License
+
+MIT

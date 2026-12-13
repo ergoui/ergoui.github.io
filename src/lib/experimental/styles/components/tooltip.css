@@ -1,0 +1,79 @@
+/*
+ * ergo-tooltip: a short description of a button or link, shown while it is
+ * hovered or focused. A popover="hint" opened by interestfor; where the browser
+ * lacks that, initTooltips() from ergoui/utils does the same.
+ *
+ *   <button interestfor="save-tip" aria-describedby="save-tip">Save</button>
+ *   <div id="save-tip" popover="hint" role="tooltip" class="ergo-tooltip">
+ *     Saves a copy to your drafts
+ *   </div>
+ *
+ * The trigger is a <button> or an <a href>, so focus shows the hint as hover
+ * does. aria-describedby and role="tooltip" are true without script: a
+ * description is read even while it is hidden. On an icon button the hint is
+ * the name, so point aria-labelledby at it instead:
+ *
+ *   <button interestfor="bold-tip" aria-labelledby="bold-tip">B</button>
+ *   <div id="bold-tip" popover="hint" role="tooltip" class="ergo-tooltip">Bold</div>
+ *
+ * A hint is extra: touch has no hover, so nothing anyone needs may be only in
+ * one, and it holds text, never links or buttons.
+ *
+ * Above the trigger and centred on it, below when there is no room. No arrow,
+ * which would point the wrong way after a flip. --ergo-tooltip-max-width caps
+ * the width (32rem by default). The text is the base step whatever the
+ * trigger's size, because it is read.
+ *
+ * See docs/decisions/2026-10-11-ergo-tooltip.md.
+ */
+
+@layer components {
+	.ergo-tooltip {
+		/*
+		 * span-all, not center: a centre area is only as wide as the trigger, so a
+		 * wider hint overflows every position and stays in the first, over its own
+		 * button at the top of the screen. normal alignment still centres it.
+		 */
+		position-area: self-block-start span-all;
+		position-try-fallbacks: flip-block;
+		inset: auto;
+		width: max-content;
+		max-width: min(var(--ergo-tooltip-max-width, 32rem), 100vw - var(--ergo-space-8));
+		/* The gutter it keeps from the screen's side when shifted; equal, so it stays centred. */
+		margin: 0 var(--ergo-space-4);
+		margin-block-end: var(--ergo-space-2);
+		padding: var(--ergo-space-2) var(--ergo-space-4);
+		/*
+		 * Transparent: forced colours paints the background Canvas, like the page,
+		 * and repaints this border in CanvasText.
+		 */
+		border: 1px solid transparent;
+		border-radius: var(--ergo-radius-sm);
+		/* Inverse: the text and surface tokens swapped, as ::selection does. */
+		background-color: var(--ergo-on-surface);
+		color: var(--ergo-surface);
+		/* The base step and its leading, never a hand-set font-size. */
+		@apply ergo-text-base;
+		overflow: visible;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.ergo-tooltip {
+			opacity: 0;
+			transition:
+				opacity var(--ergo-duration-fast) ease,
+				overlay var(--ergo-duration-fast) allow-discrete,
+				display var(--ergo-duration-fast) allow-discrete;
+		}
+
+		.ergo-tooltip:popover-open {
+			opacity: 1;
+		}
+
+		@starting-style {
+			.ergo-tooltip:popover-open {
+				opacity: 0;
+			}
+		}
+	}
+}

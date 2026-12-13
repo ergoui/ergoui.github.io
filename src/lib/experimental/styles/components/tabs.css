@@ -1,0 +1,127 @@
+/*
+ * ergo-tabs: layout and state for the APG tabs pattern. The behaviour (roles,
+ * roving tabindex, arrow keys, panel switching) is initTabs() in ergoui/utils.
+ *
+ *   <div class="ergo-tabs">
+ *     <ul class="ergo-tabs-list">
+ *       <li><a href="#overview">Overview</a></li>
+ *       <li><a href="#install">Install</a></li>
+ *     </ul>
+ *     <section class="ergo-tabs-panel" id="overview">...</section>
+ *     <section class="ergo-tabs-panel" id="install">...</section>
+ *   </div>
+ *
+ *   import { initTabs } from 'ergoui';
+ *   const release = initTabs(document.querySelector('.ergo-tabs'));
+ *
+ * Before the script runs it is a table of contents above its sections, with
+ * nothing selected. For a side tablist add both .ergo-tabs--vertical (the
+ * layout) and data-ergo-tabs-orientation="vertical" (the arrow keys): neither
+ * can read the other.
+ *
+ *   --ergo-tabs-gap        space between tabs (default --ergo-space-2)
+ *   --ergo-tabs-indicator  thickness of the selected-tab bar (default 3px)
+ *
+ * Selection is styled from aria-selected, not from a class the script also
+ * keeps, so the tab that looks selected is the one announced. See
+ * docs/decisions/2026-08-09-aria-roles-from-behaviour.md.
+ */
+
+@layer components {
+	.ergo-tabs-list {
+		display: flex;
+		align-items: stretch;
+		gap: var(--ergo-tabs-gap, var(--ergo-space-2));
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		/*
+		 * Scrolls rather than wraps: a wrapped row reflows every tab and moves the
+		 * one the pointer was heading for. Nothing is lost to the keyboard: the
+		 * arrow keys move between tabs, and a focused tab scrolls into view.
+		 */
+		overflow-x: auto;
+		border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+		/*
+		 * The target plus two grid steps, rule included, so the 1px rule does not
+		 * put the panel off the grid. The tabs stretch to fill it.
+		 */
+		min-height: calc(var(--ergo-touch-min) + var(--ergo-space-2));
+	}
+
+	.ergo-tabs-list li {
+		@apply ergo-no-trim;
+		margin: 0;
+	}
+
+	/*
+	 * height: 100% carries the stretched li's height to the link that holds the
+	 * bar; a stretched item's height is definite. Vertically it falls back to auto.
+	 */
+	.ergo-tabs-list a {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: 100%;
+		min-height: var(--ergo-touch-min);
+		padding-inline: var(--ergo-space-6);
+		/* Transparent on every tab, so selecting one is a colour change, never a reflow. */
+		border-block-end: var(--ergo-tabs-indicator, 3px) solid transparent;
+		text-decoration: none;
+		white-space: nowrap;
+	}
+
+	.ergo-tabs-list a:hover {
+		background: color-mix(in srgb, currentColor 6%, transparent);
+		text-decoration: underline;
+	}
+
+	.ergo-tabs-list [aria-selected='true'] {
+		font-weight: 700;
+		border-block-end-color: currentColor;
+	}
+
+	.ergo-tabs-panel {
+		padding-block: var(--ergo-space-8);
+	}
+
+	/*
+	 * Not left to the UA's [hidden] rule, which loses to any display set on the
+	 * panel and would show every panel at once.
+	 */
+	.ergo-tabs-panel[hidden] {
+		display: none;
+	}
+
+	.ergo-tabs--vertical {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--ergo-space-8);
+	}
+
+	.ergo-tabs--vertical .ergo-tabs-list {
+		flex-direction: column;
+		flex-shrink: 0;
+		overflow-x: visible;
+		border-bottom: none;
+		border-inline-end: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+	}
+
+	.ergo-tabs--vertical .ergo-tabs-list a {
+		justify-content: start;
+		border-block-end: none;
+		border-inline-start: var(--ergo-tabs-indicator, 3px) solid transparent;
+	}
+
+	.ergo-tabs--vertical .ergo-tabs-list [aria-selected='true'] {
+		border-inline-start-color: currentColor;
+	}
+
+	/* min-width: 0, or a flex item is never narrower than its longest word and
+	   the panel runs off a phone's edge. */
+	.ergo-tabs--vertical .ergo-tabs-panel {
+		flex: 1;
+		min-width: 0;
+		padding-block: 0;
+	}
+}

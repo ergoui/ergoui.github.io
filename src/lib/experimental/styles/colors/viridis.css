@@ -1,0 +1,41 @@
+/*
+ * Viridis, a perceptually uniform ramp for data visualisation: chart fills and
+ * strokes, heatmap cells, ramps of measurements. Never text, an accent, a
+ * status, a surface or a brand colour, and no token derives from it. Its hue
+ * travels 216° along the ramp, so no stop has a darker version of itself,
+ * which every role colour needs; those come from one-hue ramps.
+ * palette-ledger.test.js enforces this. See
+ * docs/decisions/2026-10-10-viridis-is-for-data.md.
+ *
+ * Raw Tailwind colours only (fill-viridis-500); the `--ergo-viridis-*` aliases
+ * are in colors.css.
+ */
+
+@theme {
+	--color-viridis-50: rgb(253, 231, 37);
+	--color-viridis-100: rgb(218, 227, 25);
+	--color-viridis-200: rgb(144, 215, 67);
+	--color-viridis-300: rgb(78, 195, 107);
+	--color-viridis-400: rgb(37, 171, 130);
+	--color-viridis-500: rgb(33, 145, 140);
+	--color-viridis-600: rgb(43, 117, 142);
+	--color-viridis-700: rgb(55, 90, 140);
+	--color-viridis-800: rgb(68, 57, 131);
+	--color-viridis-900: rgb(72, 22, 104);
+	--color-viridis-950: rgb(68, 1, 84);
+}
+
+:root {
+	/* Viridis aliases — data visualisation only; nothing below derives from them. */
+	--ergo-viridis-50: var(--color-viridis-50);
+	--ergo-viridis-100: var(--color-viridis-100);
+	--ergo-viridis-200: var(--color-viridis-200);
+	--ergo-viridis-300: var(--color-viridis-300);
+	--ergo-viridis-400: var(--color-viridis-400);
+	--ergo-viridis-500: var(--color-viridis-500);
+	--ergo-viridis-600: var(--color-viridis-600);
+	--ergo-viridis-700: var(--color-viridis-700);
+	--ergo-viridis-800: var(--color-viridis-800);
+	--ergo-viridis-900: var(--color-viridis-900);
+	--ergo-viridis-950: var(--color-viridis-950);
+}

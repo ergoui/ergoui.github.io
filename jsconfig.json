@@ -1,0 +1,10 @@
+{
+	"extends": "$app/tsconfig",
+	"compilerOptions": {
+		"allowJs": true,
+		"checkJs": false,
+		"moduleResolution": "bundler"
+	},
+	"include": ["src", "e2e", "scripts", "*.js"],
+	"exclude": ["src/service-worker"]
+}

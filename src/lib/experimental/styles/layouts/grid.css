@@ -1,0 +1,23 @@
+/*
+ * ergo-lt-grid: as many equal columns as fit above a minimum width, with no
+ * media queries.
+ *
+ *   <div class="ergo-lt-grid">
+ *     <div>Item 1</div>
+ *     <div>Item 2</div>
+ *     <div>Item 3</div>
+ *   </div>
+ *
+ * --ergo-grid-min   minimum column width (default 17rem)
+ * --ergo-grid-gap   gap (default 2rem), or a Tailwind gap-*.
+ */
+
+@layer components {
+	/* min(…, 100%): a container narrower than the minimum gets one column,
+	   not an overflow. */
+	.ergo-lt-grid {
+		display: grid;
+		gap: var(--ergo-grid-gap, var(--ergo-space-8));
+		grid-template-columns: repeat(auto-fit, minmax(min(var(--ergo-grid-min, 17rem), 100%), 1fr));
+	}
+}

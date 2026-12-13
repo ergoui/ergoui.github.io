@@ -1,0 +1,25 @@
+/*
+ * ergo-lt-stack: children in a column, evenly spaced.
+ *
+ *   <div class="ergo-lt-stack">
+ *     <div>First</div>
+ *     <div>Second</div>
+ *   </div>
+ *
+ * --ergo-stack-gap   gap (default 2rem), or a Tailwind gap-*.
+ *
+ * Stacks nest. A nested stack inherits the gap unless it sets its own:
+ *
+ *   <div class="ergo-lt-stack" style="--ergo-stack-gap: 4rem">
+ *     <div>Item</div>
+ *     <div class="ergo-lt-stack" style="--ergo-stack-gap: 1rem">...</div>
+ *   </div>
+ */
+
+@layer components {
+	.ergo-lt-stack {
+		display: flex;
+		flex-direction: column;
+		gap: var(--ergo-stack-gap, var(--ergo-space-8));
+	}
+}

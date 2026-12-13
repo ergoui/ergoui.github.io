@@ -1,0 +1,236 @@
+<script>
+	import { trapFocus, getFocusableElements, focusNext, focusPrevious } from 'ergoui';
+
+	let trapRegion = $state();
+	let releaseTrap = $state(null);
+	let toolbarRegion = $state();
+	let scanRegion = $state();
+	let scanResult = $state([]);
+
+	function activateTrap() {
+		releaseTrap = trapFocus(trapRegion);
+	}
+
+	function deactivateTrap() {
+		releaseTrap?.();
+		releaseTrap = null;
+	}
+
+	function handleTrapKeydown(event) {
+		if (event.key === 'Escape' && releaseTrap) {
+			deactivateTrap();
+		}
+	}
+
+	function scanFocusables() {
+		scanResult = getFocusableElements(scanRegion).map(
+			(el) => el.nodeName.toLowerCase() + (el.getAttribute('type') ? `[${el.type}]` : '')
+		);
+	}
+
+	const trapSnippet = `import { trapFocus } from 'ergoui';
+
+// Trap Tab / Shift+Tab inside a modal or dialog.
+// Focuses the first focusable element, remembers the
+// previously focused element.
+const release = trapFocus(dialogElement);
+
+// Options
+trapFocus(dialogElement, {
+	autoFocus: true, // focus first element on trap (default)
+	initialFocus: closeButton // focus this element instead
+});
+
+// Release the trap and restore previous focus
+release();`;
+
+	const querySnippet = `import {
+	getFocusableElements,
+	getFirstFocusable,
+	getLastFocusable
+} from 'ergoui';
+
+const all = getFocusableElements(container); // HTMLElement[]
+const first = getFirstFocusable(container); // HTMLElement | null
+const last = getLastFocusable(container); // HTMLElement | null`;
+
+	const moveSnippet = `import { focusNext, focusPrevious } from 'ergoui';
+
+// Roving focus, e.g. for toolbars or menus
+focusNext(toolbar); // wraps to first after last
+focusPrevious(toolbar, false); // no wrap: stops at first`;
+</script>
+
+<svelte:window onkeydown={handleTrapKeydown} />
+
+<svelte:head>
+	<title>Focus Utilities | ErgoUI</title>
+</svelte:head>
+
+<header class="docs-page-header">
+	<h1 class="docs-page-title">Focus Utilities</h1>
+
+	<p class="docs-lede">
+		Motoric ergonomics: keyboard users navigate by focus. These utilities implement the common focus
+		patterns — trapping focus inside modals, querying focusable elements, and moving focus
+		programmatically — with the detailed focusability checks (disabled, inert, hidden,
+		<code>aria-disabled</code>, negative tabindex) handled for you.
+	</p>
+</header>
+
+<section>
+	<h2>trapFocus</h2>
+	<p class="mb-8 text-ergo-on-surface-muted">
+		Confines <kbd>Tab</kbd> / <kbd>Shift+Tab</kbd> to a container — the pattern required for modal
+		dialogs. Returns a release function that also restores focus to the previously focused element.
+		Activate the trap below, then press <kbd>Tab</kbd> repeatedly: focus cycles inside the outlined
+		region. Press <kbd>Esc</kbd> or Release to exit.
+	</p>
+	<button onclick={activateTrap} disabled={releaseTrap !== null}> Activate trap </button>
+	<div
+		bind:this={trapRegion}
+		role="group"
+		aria-label="Focus trap demo region"
+		class="mt-8 rounded-2xl border-2 border-dashed p-4 {releaseTrap !== null
+			? 'border-current'
+			: 'border-current/20'}"
+	>
+		<p class="mb-4 text-ergo-on-surface-muted">
+			Trap is <strong>{releaseTrap ? 'active' : 'inactive'}</strong>
+		</p>
+		<div class="flex flex-wrap gap-4">
+			<button>One</button>
+			<button>Two</button>
+			<button>Three</button>
+			<button onclick={deactivateTrap} disabled={releaseTrap === null}>Release</button>
+		</div>
+	</div>
+	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+	<pre
+		class="mt-8 overflow-x-auto rounded-lg bg-ergo-surface-sunken p-4"
+		tabindex="0"
+		role="region"
+		aria-label="Code example"><code>{trapSnippet}</code></pre>
+</section>
+
+<section>
+	<h2>getFocusableElements</h2>
+	<p class="mb-8 text-ergo-on-surface-muted">
+		Returns every element a keyboard user can reach inside a container, in document order.
+		Candidates are pre-filtered with a selector, then verified with
+		<code class="rounded-lg bg-ergo-surface-sunken px-2 text-ergo-on-surface">isFocusable()</code> — so
+		disabled controls, inert subtrees, and hidden elements are excluded. The region below contains six
+		elements; only some are focusable.
+	</p>
+	<div
+		bind:this={scanRegion}
+		role="group"
+		aria-label="Focusable scan demo region"
+		class="mb-8 flex flex-wrap items-center gap-4 rounded-2xl border-2 border-dashed border-current/20 p-4"
+	>
+		<button>Button</button>
+		<button disabled>Disabled</button>
+		<a href="#top">Link</a>
+		<span>Plain span</span>
+		<input type="text" aria-label="Sample text input" placeholder="Input" />
+		<input type="checkbox" aria-label="Sample checkbox" />
+	</div>
+	<button onclick={scanFocusables}>Scan region</button>
+	{#if scanResult.length}
+		<p class="mt-4 text-ergo-on-surface" data-testid="scan-result">
+			{scanResult.length} focusable: <code>{scanResult.join(', ')}</code>
+		</p>
+	{/if}
+	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+	<pre
+		class="mt-8 overflow-x-auto rounded-lg bg-ergo-surface-sunken p-4"
+		tabindex="0"
+		role="region"
+		aria-label="Code example"><code>{querySnippet}</code></pre>
+</section>
+
+<section>
+	<h2>focusNext / focusPrevious</h2>
+	<p class="mb-8 text-ergo-on-surface-muted">
+		Moves focus to the next or previous focusable element inside a container, wrapping around by
+		default. Useful for roving-focus patterns (toolbars, menus). Click inside the toolbar, then use
+		the Next/Previous buttons.
+	</p>
+	<div
+		bind:this={toolbarRegion}
+		role="toolbar"
+		aria-label="Roving focus demo toolbar"
+		class="mb-8 flex flex-wrap gap-4 rounded-2xl border-2 border-dashed border-current/20 p-4"
+	>
+		<button>Bold</button>
+		<button>Italic</button>
+		<button>Underline</button>
+		<button>Link</button>
+	</div>
+	<div class="flex flex-wrap gap-4">
+		<button onclick={() => focusPrevious(toolbarRegion)}>← Previous</button>
+		<button onclick={() => focusNext(toolbarRegion)}>Next →</button>
+	</div>
+	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+	<pre
+		class="mt-8 overflow-x-auto rounded-lg bg-ergo-surface-sunken p-4"
+		tabindex="0"
+		role="region"
+		aria-label="Code example"><code>{moveSnippet}</code></pre>
+</section>
+
+<section>
+	<h2>API Reference</h2>
+	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+	<div
+		class="docs-table-scroll"
+		tabindex="0"
+		role="region"
+		aria-label="Focus utilities API reference"
+	>
+		<table>
+			<thead>
+				<tr>
+					<th>Function</th>
+					<th>Signature</th>
+					<th>Returns</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td><code>trapFocus</code></td>
+					<td><code>(container, options?)</code></td>
+					<td>release function</td>
+				</tr>
+				<tr>
+					<td><code>getFocusableElements</code></td>
+					<td><code>(container)</code></td>
+					<td><code>HTMLElement[]</code></td>
+				</tr>
+				<tr>
+					<td><code>getFirstFocusable</code></td>
+					<td><code>(container)</code></td>
+					<td><code>HTMLElement | null</code></td>
+				</tr>
+				<tr>
+					<td><code>getLastFocusable</code></td>
+					<td><code>(container)</code></td>
+					<td><code>HTMLElement | null</code></td>
+				</tr>
+				<tr>
+					<td><code>focusNext</code></td>
+					<td><code>(container, wrap = true)</code></td>
+					<td><code>void</code></td>
+				</tr>
+				<tr>
+					<td><code>focusPrevious</code></td>
+					<td><code>(container, wrap = true)</code></td>
+					<td><code>void</code></td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	<p class="mt-8 text-ergo-on-surface-muted">
+		All functions are exported from both <code>ergoui</code> and <code>ergoui/utils</code>.
+	</p>
+</section>

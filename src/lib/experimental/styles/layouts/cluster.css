@@ -1,0 +1,22 @@
+/*
+ * ergo-lt-cluster: items in a row that wraps, such as tags, nav items or a
+ * group of buttons.
+ *
+ *   <div class="ergo-lt-cluster">
+ *     <span>Tag 1</span>
+ *     <span>Tag 2</span>
+ *     <span>Tag 3</span>
+ *   </div>
+ *
+ * --ergo-cluster-gap   gap between items (default 2rem), or a Tailwind gap-*.
+ *
+ * Align the items with Tailwind's justify-* and items-* utilities.
+ */
+
+@layer components {
+	.ergo-lt-cluster {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--ergo-cluster-gap, var(--ergo-space-8));
+	}
+}

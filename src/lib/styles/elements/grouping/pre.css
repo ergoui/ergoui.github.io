@@ -1,0 +1,36 @@
+/**
+ * pre — ergoui/elements/pre
+ *
+ * Preformatted text; a long line scrolls. Needs ergoui/infrastructure.
+ * `code` inside a `pre` is the code unit's business (it inherits the pre's
+ * size).
+ *
+ * A scrolling box must take focus to be scrolled by keyboard (WCAG 2.1.1), and
+ * Safari does not focus one by itself. CSS cannot add `tabindex`, so a <pre>
+ * that may overflow needs it in markup:
+ *
+ *   <pre tabindex="0" role="region" aria-label="Code example">...</pre>
+ */
+
+@layer base {
+	/* The boundary; each rule names its subject with &. See docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md. */
+	:where(
+		:root:not([data-ergo-defaults='off']) *,
+		[data-ergo-defaults='on'],
+		[data-ergo-defaults='on'] *
+	):not(:where(:not(:root)[data-ergo-defaults='off'], :not(:root)[data-ergo-defaults='off'] *)) {
+		pre& {
+			margin-bottom: var(--ergo-space-12);
+			overflow-x: auto;
+			/* Half a line, as a card's: lines of code plus this are whole lines. */
+			padding: var(--ergo-space-6);
+			border-radius: var(--ergo-radius-md);
+			background: color-mix(in srgb, currentColor 7%, transparent);
+			/* Body size, as inline code is (see code.css); a long line scrolls. */
+			font-size: 1em;
+			/* Body's leading, so a code block keeps the prose's rhythm. Not a ratio
+			   such as 1.625: a multiple of font-size is on no grid. */
+			line-height: var(--ergo-space-12); /* 3rem */
+		}
+	}
+}

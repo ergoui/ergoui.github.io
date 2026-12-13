@@ -1,0 +1,16 @@
+/*
+ * ergoui/page: rules on the page as a whole, each its own decision and its
+ * own entry point:
+ *
+ *   calibration  the root font-size per device tier: rem means degrees
+ *   scheme       the page follows the OS colour scheme, and paints itself
+ *   focus        the fallback focus ring
+ *   motion       the reduced-motion stop
+ *
+ * They need ergoui/infrastructure, imported first.
+ */
+
+@import './page/calibration.css';
+@import './page/scheme.css';
+@import './page/focus.css';
+@import './page/motion.css';

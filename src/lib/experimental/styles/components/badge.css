@@ -1,0 +1,59 @@
+/*
+ * ergo-badge: a word or a number set apart inside a line of text. No JS.
+ *
+ *   <h2>Pricing <span class="ergo-badge">New</span></h2>
+ *   <td><span class="ergo-badge ergo-badge--danger">Overdue</span></td>
+ *
+ * Variants: --info, --success, --warning, --danger, each a role on its surface.
+ * The bare class is the text it sits in, on a 10% tint of it, so it fits any
+ * surface. No accent variant: accent is the colour of links and buttons.
+ *
+ * 1em of its context, so it needs no size modifier; the fill, round ends and
+ * weight set it apart. A label, not a control: a filter or a removable tag is a
+ * button. A status needs its word, and a count needs words around it ("Inbox,
+ * 12 unread", or an ergo-sr-only span).
+ *
+ * See docs/decisions/2026-10-12-ergo-badge.md.
+ */
+
+@layer components {
+	.ergo-badge {
+		/* On an inline box the block padding takes no space in the line. */
+		padding: var(--ergo-space-1) var(--ergo-space-4);
+		/* Forced colours removes the fill and repaints this border. */
+		border: 1px solid transparent;
+		border-radius: var(--ergo-radius-full);
+		background-color: color-mix(in srgb, currentColor 10%, transparent);
+		font-size: 1em;
+		font-weight: 600;
+		/* A count going from 9 to 10 does not shift the line. */
+		font-variant-numeric: tabular-nums;
+		/*
+		 * Half a rem less than the line's leading, so the line keeps its height.
+		 * Unrounded first, for engines without round(): see elements/text-level.css.
+		 */
+		line-height: calc(1lh - var(--ergo-space-2));
+		line-height: round(down, calc(1lh - var(--ergo-space-2)), 1px);
+		white-space: nowrap;
+	}
+
+	.ergo-badge--info {
+		background-color: var(--ergo-info-surface);
+		color: var(--ergo-info);
+	}
+
+	.ergo-badge--success {
+		background-color: var(--ergo-success-surface);
+		color: var(--ergo-success);
+	}
+
+	.ergo-badge--warning {
+		background-color: var(--ergo-warning-surface);
+		color: var(--ergo-warning);
+	}
+
+	.ergo-badge--danger {
+		background-color: var(--ergo-danger-surface);
+		color: var(--ergo-danger);
+	}
+}

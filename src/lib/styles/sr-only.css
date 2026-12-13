@@ -1,0 +1,60 @@
+/*
+ * ergo-sr-only: content for assistive technology, not painted.
+ *
+ *   <span class="ergo-sr-only">Opens in a new tab</span>
+ *
+ * Shipped as CSS, not a class string in JS: a consumer's Tailwind scanner does
+ * not read node_modules, so the string would never become CSS.
+ *
+ * Not display: none or visibility: hidden, which remove it from the
+ * accessibility tree. Not 0 by 0: some screen readers skip zero-area
+ * elements, so 1px with overflow hidden. `clip` is deprecated but is what
+ * older assistive tech pairs with; `clip-path` is its replacement. nowrap keeps
+ * the text from wrapping into a tall column some browsers expose as a
+ * scrollable region.
+ */
+
+@utility ergo-sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border-width: 0;
+}
+
+/*
+ * Reveals ergo-sr-only content again, on focus for a skip link:
+ *
+ *   <a href="#main" class="ergo-sr-only ergo-not-sr-only-focus">Skip to content</a>
+ */
+@utility ergo-not-sr-only {
+	position: static;
+	width: auto;
+	height: auto;
+	padding: 0;
+	margin: 0;
+	overflow: visible;
+	clip: auto;
+	clip-path: none;
+	white-space: normal;
+}
+
+@utility ergo-not-sr-only-focus {
+	&:focus,
+	&:focus-visible {
+		position: static;
+		width: auto;
+		height: auto;
+		padding: 0;
+		margin: 0;
+		overflow: visible;
+		clip: auto;
+		clip-path: none;
+		white-space: normal;
+	}
+}

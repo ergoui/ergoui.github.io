@@ -1,0 +1,34 @@
+/*
+ * ergo-lt-split: two panels side by side in a ratio, stacking when either
+ * would be narrower than its minimum.
+ *
+ *   <div class="ergo-lt-split" style="--ergo-split-fraction: 2">
+ *     <div>Two thirds</div>
+ *     <div>One third</div>
+ *   </div>
+ *
+ * --ergo-split-fraction   the first panel's flex-grow against the second's 1
+ *                         (default 1; 2 is a 2:1 split, 0.5 is 1:2)
+ * --ergo-split-min        each panel's minimum width (default 17rem)
+ * --ergo-split-gap        gap (default 2rem), or a Tailwind gap-*.
+ */
+
+@layer components {
+	.ergo-lt-split {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--ergo-split-gap, var(--ergo-space-8));
+	}
+
+	.ergo-lt-split > :first-child {
+		flex-grow: var(--ergo-split-fraction, 1);
+		flex-basis: 0;
+		min-inline-size: var(--ergo-split-min, 17rem);
+	}
+
+	.ergo-lt-split > :last-child {
+		flex-grow: 1;
+		flex-basis: 0;
+		min-inline-size: var(--ergo-split-min, 17rem);
+	}
+}

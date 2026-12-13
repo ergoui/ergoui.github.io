@@ -1,0 +1,850 @@
+@import 'tailwindcss';
+@import 'ergoui';
+@import 'ergoui/themes/moleskine';
+
+/* Every type step, used on a page or not: Tailwind emits only the utilities it
+   finds in source, and the contracts probe all nine. */
+@source inline('ergo-text-{xs,sm,base,lg,xl,2xl,3xl,4xl,5xl}');
+
+/* Skip-to-content link for keyboard navigation */
+.ergo-skip-link {
+	position: absolute;
+	left: -9999px;
+	top: auto;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	z-index: 9999;
+}
+
+.ergo-skip-link:focus {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: auto;
+	height: auto;
+	padding: var(--ergo-space-6) var(--ergo-space-12);
+	background: Canvas;
+	color: CanvasText;
+	font-weight: 600;
+	text-decoration: none;
+	box-shadow: var(--ergo-ring);
+	/* Transparent, not none, as in the library: forced colours keeps it. */
+	outline: var(--ergo-ring-width) solid transparent;
+	outline-offset: var(--ergo-ring-offset);
+}
+
+/*
+ * Docs site only, not part of the library.
+ *
+ * The docs follow the OS, chrome included: the root paints the chrome
+ * (page/scheme.css), and the text sits on it with no surface of its own. Only
+ * specimens that show a scheme on purpose are pinned with data-theme. Colour that names
+ * a role is a token utility or a currentColor tint; palette utilities are for
+ * specimens, boxes that paint their own surface and text.
+ */
+
+/*
+ * Values that differ by scheme, mapped as the library maps its tokens
+ * (colors/semantic.css): a raw value per scheme, and blocks that pick one.
+ * The dark block is written twice because a media query and a selector cannot
+ * share a body.
+ *
+ *   --docs-signika  the heading face: Signika on a light ground, Signika
+ *                   Negative on a dark one
+ */
+@layer base {
+	:root {
+		--docs-signika--light: 'Signika', sans-serif;
+		--docs-signika--dark: 'Signika Negative', sans-serif;
+	}
+
+	:root,
+	[data-theme='light'],
+	[data-theme='system'] {
+		--docs-signika: var(--docs-signika--light);
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:root:not([data-theme]),
+		[data-theme='system'] {
+			--docs-signika: var(--docs-signika--dark);
+		}
+	}
+
+	[data-theme='dark'] {
+		--docs-signika: var(--docs-signika--dark);
+	}
+}
+
+/*
+ * The vertical rhythm, drawn on the site's ground: a line centred on the top
+ * of every body line box but the first, one body leading (--ergo-space-12)
+ * apart, from one line below the top of the page. In rem, it follows the tier
+ * with no media query.
+ *
+ * The line is 0.1rem thick, 3.3% of the line it rules, as a notebook's ruling
+ * is: Moleskine's weighs 3.2-3.5% of its spacing (measured on its product
+ * photograph of a ruled notebook). In rem, not px, so the ratio holds at every
+ * tier: 1.4px on a phone, 2px on a desktop.
+ *
+ * On a layer behind <body>'s content, not on the root: WebKit resolves rem in
+ * the root element's own properties at 16px whatever the root's font-size
+ * (measured), and on any other element against the root. The layer is <body>'s
+ * size and takes its rounded corners, masked to the centred --ergo-line-width,
+ * or the screen where that is narrower: a background cannot stop a horizontal
+ * repeat.
+ *
+ * The mid-line is dotted across the page, a dot as thick as the line in
+ * every grid step.
+ * Lines and dots are centred on their grid positions, as an hr is.
+ *
+ * One colour, the text's mixed into the surface at 10%, opaque so crossing
+ * marks do not darken. 10% is the ceiling, because the lines run behind
+ * text, and the contracts hold every text token to 4.5:1 on a tint that heavy
+ * (CURRENTCOLOR_TINT_CEILING in e2e/fixtures.js). The palette ledger reads
+ * library CSS only, so this comment is what holds it here.
+ */
+:root {
+	--docs-shell-width: var(--ergo-line-width);
+}
+
+/* A formatting context, so a first heading's margin stays inside <body> and the
+   ruler starts where the lines do: collapsed through it, the margin moved
+   <body> and the ruler down by a length that is not a line. */
+body {
+	display: flow-root;
+	min-height: 100dvh;
+	/* The ruler's containing block, and its stacking context, so the ruler at
+	   z-index -1 paints over the page's paper, not under it. */
+	position: relative;
+	isolation: isolate;
+	/* The page is the paper, its fore-edge corners rounded one line, as a
+	   notebook page's are: Moleskine's measures 0.95-1.00 of its line spacing
+	   (fitted on its product photograph of a ruled notebook). The cover's colour
+	   shows behind them. */
+	background-color: var(--ergo-surface);
+	border-start-end-radius: var(--ergo-space-12);
+	border-end-end-radius: var(--ergo-space-12);
+	--docs-rhythm-strong: color-mix(in srgb, currentColor 10%, var(--ergo-surface));
+	--docs-rhythm-thickness: 0.1rem;
+	--docs-rhythm-rule-strong: linear-gradient(
+		to bottom,
+		var(--docs-rhythm-strong) var(--docs-rhythm-thickness),
+		transparent var(--docs-rhythm-thickness)
+	);
+	/* The page's own colour over the first line: a repeat cannot skip its first tile. */
+	--docs-rhythm-first: linear-gradient(var(--ergo-surface), var(--ergo-surface));
+	/* One dot in the top-left corner of a tile one grid step wide and a line tall. */
+	--docs-rhythm-dot: conic-gradient(
+		at var(--docs-rhythm-thickness) var(--docs-rhythm-thickness),
+		transparent 75%,
+		var(--docs-rhythm-strong) 0
+	);
+}
+
+body::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	border-radius: inherit;
+	--docs-rhythm-inset: max(0px, calc(50% - var(--ergo-line-width) / 2));
+	mask-image: linear-gradient(
+		to right,
+		transparent var(--docs-rhythm-inset),
+		#000 0,
+		#000 calc(100% - var(--docs-rhythm-inset)),
+		transparent 0
+	);
+	/* Top layer first: the cover over the first line, a grid step tall, not the
+	   line's thickness: at 1.6px the line's edge showed a row below a cover as
+	   thick (measured at the tablet tier). */
+	background-image:
+		var(--docs-rhythm-first), var(--docs-rhythm-rule-strong), var(--docs-rhythm-dot);
+	background-repeat: no-repeat, repeat-y, repeat;
+	background-size:
+		100% var(--ergo-space-1),
+		100% var(--ergo-space-12),
+		var(--ergo-space-1) var(--ergo-space-12);
+	background-position:
+		0 0,
+		0 calc(var(--docs-rhythm-thickness) / -2),
+		0 calc(var(--ergo-space-6) - var(--docs-rhythm-thickness) / 2);
+}
+
+/*
+ * Under the moleskine theme the ruler is the notebook's ruling, darker than
+ * the 10% tint (1.33:1 on the paper, against 1.23:1), but every text colour
+ * still clears 4.5:1 on the pixel row a line crosses: role text 4.57:1, muted
+ * 5.65:1 (computed).
+ */
+:root[data-ergo-theme='moleskine'] body {
+	--docs-rhythm-strong: var(--ergo-border-subtle-color);
+}
+
+/*
+ * Docs page chrome: one class per part of a spec page, in place of repeated
+ * utility strings. None sets a font-size: the element defaults size the
+ * headings, and the docs do not override the scale they demonstrate.
+ */
+
+/* States its text colour rather than inheriting the root's: page/scheme.css
+   paints the root, and entry-points.test.js renders the component pages
+   without the page units. */
+.docs-chrome {
+	color: var(--ergo-on-surface);
+}
+
+/* Breadcrumb at the top, pager at the bottom even on a short page. */
+.docs-shell {
+	width: 100%;
+	max-width: var(--docs-shell-width);
+	display: flex;
+	min-height: 100dvh;
+	flex-direction: column;
+	gap: var(--ergo-space-12);
+}
+
+.docs-shell-body {
+	flex: 1;
+}
+
+.docs-page-header {
+	margin-block-end: var(--ergo-space-12);
+}
+
+/* No margins: the lede follows the title on the next line, so it sits on a
+   ruler line, not the mid-line a heading's half line below would put it on. */
+.docs-page-title {
+	margin-block: 0;
+}
+
+/* The page's text colour, not muted: size and face set the title apart. */
+.docs-lede {
+	max-width: var(--ergo-line-width);
+	text-wrap: pretty;
+}
+
+/* A cover's hero starts two lines down, so its trimmed title sits on the third
+   line and an error's title where the landing's is. */
+.docs-cover {
+	padding-block-start: calc(2 * var(--ergo-space-12));
+}
+
+/*
+ * The landing is the notebook's cover, the docs its ruled pages: a dark region
+ * in the cover's colour and leather grain, its text the paper, with the elastic
+ * band down the inline end. Sampled from Moleskine's product photograph of a
+ * closed sapphire notebook (GTIN 8051272893601, image 01): the grain a 256px
+ * tile cut from the cover's evenly lit middle, its light falloff removed and
+ * its edges blended to tile, and the band #222d41, a median. The cover's
+ * colour, --docs-cover, is the grain averaged in linear light (computed): the
+ * page around the cover takes it too, and the root behind the docs' rounded
+ * page corners, and so does the browser's tab bar (theme-color in +page.svelte).
+ * The band is a rem wide, a line outside the reading column, or a rem from the
+ * edge where the column fills the screen; the column keeps clear of it.
+ *
+ * A server error is a red notebook's cover (.docs-cover--red, +error.svelte):
+ * the same grain, with the mean colour and grain contrast of Moleskine's
+ * photograph of a closed red notebook (GTIN 9788862930048, image 01), each
+ * channel moving with the grain by its slope regressed on that photograph's
+ * own. Its colour is that grain averaged in linear light, its band a median.
+ */
+:root {
+	--docs-cover: #152236;
+	--docs-band: #222d41;
+}
+
+:root:has(.docs-cover--red) {
+	--docs-cover: #bb0c1d;
+	--docs-band: #b5081a;
+}
+
+:root,
+:root:has(.docs-cover) body {
+	background-color: var(--docs-cover);
+}
+
+.docs-cover {
+	--ergo-surface--dark: var(--docs-cover);
+	--ergo-on-surface--dark: var(--ergo-surface--light);
+	--docs-band-width: var(--ergo-space-4);
+	--docs-band-inset: max(
+		var(--ergo-space-4),
+		calc((100% - var(--ergo-line-width)) / 2 - var(--ergo-space-12))
+	);
+	position: relative;
+	background-image: url('../lib/assets/cover-grain.webp');
+}
+
+.docs-cover--red {
+	background-image: url('../lib/assets/cover-grain-red.webp');
+}
+
+/* The groove the band has pressed into the cover, under it, so it shows only
+   while the band is pulled off: the grain pressed smooth and darker, its
+   spine-side wall in shadow and its fore-edge wall catching the light. */
+.docs-cover::before {
+	content: '';
+	position: absolute;
+	inset-block: 0;
+	inset-inline-end: var(--docs-band-inset);
+	inline-size: var(--docs-band-width);
+	background-color: color-mix(
+		in srgb,
+		color-mix(in srgb, var(--docs-cover), black 20%) 70%,
+		transparent
+	);
+	box-shadow:
+		inset 2px 0 2px -1px rgb(0 0 0 / 0.5),
+		inset -1px 0 1px -1px rgb(255 255 255 / 0.15);
+	pointer-events: none;
+}
+
+/* The band is an element, not a pseudo-element, so the cover transition can
+   capture it on its own and slide it off before the cover opens. */
+.docs-cover-band {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-end: var(--docs-band-inset);
+	inline-size: var(--docs-band-width);
+	background-color: var(--docs-band);
+	pointer-events: none;
+}
+
+.docs-cover > .ergo-lt-center {
+	padding-inline-end: max(
+		var(--ergo-space-4),
+		calc(
+			var(--docs-band-inset) + var(--docs-band-width) + var(--ergo-space-4) -
+				max(0px, (100% - var(--ergo-line-width)) / 2)
+		)
+	);
+}
+
+/* A cover's one link is filled like a button, in the paper and the cover's
+   colour. Its padding is inline, so it moves no baseline, and still part of
+   the target. */
+.docs-cover-action {
+	padding: var(--ergo-space-3) var(--ergo-space-6);
+	border-radius: var(--ergo-radius-md);
+	background-color: var(--ergo-on-surface);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+/* The label, not the link, takes the cover's colour: the focus ring is the
+   link's own colour, and in the cover's it would vanish on the cover. */
+.docs-cover-action > span {
+	color: var(--docs-cover);
+}
+
+.docs-cover-action:hover {
+	background-color: color-mix(in srgb, var(--ergo-on-surface) 85%, var(--docs-cover));
+}
+
+/*
+ * A missing page asks to be returned, on the notebook's first page: "please
+ * return it to:", four blank lines and a reward, as in Moleskine's photograph
+ * of it (GTIN 8051272893601, image 02): one ruling apart and centred
+ * (measured). A ruling is a body line. Every line of the form is ruled as the
+ * docs' ruler is, its text on the rules; the rest of that page is unruled, so
+ * the docs' ruler is hidden.
+ */
+:root:has(.docs-lost) body::before {
+	display: none;
+}
+
+.docs-lost {
+	position: relative;
+	inline-size: min(100% - 2 * var(--ergo-space-4), 24rem);
+	margin-inline: auto;
+	padding-block-start: var(--ergo-space-12);
+	color: var(--ergo-on-surface-muted);
+	/* A printed form's text, broken between words. */
+	hyphens: manual;
+}
+
+/* From the first line of text, one line below the padding, to the last: the
+   rules centred on their lines, the last one's lower half below the box. */
+.docs-lost::before {
+	content: '';
+	position: absolute;
+	inset-inline: 0;
+	inset-block: calc(2 * var(--ergo-space-12) - var(--docs-rhythm-thickness) / 2)
+		calc(var(--docs-rhythm-thickness) / -2);
+	z-index: -1;
+	background-image: var(--docs-rhythm-rule-strong);
+	background-size: 100% var(--ergo-space-12);
+}
+
+/* On consecutive lines, the heading too. */
+.docs-lost :is(h1, p) {
+	margin-block: 0;
+}
+
+.docs-lost-blank {
+	min-block-size: var(--ergo-space-12);
+}
+
+/* A table wider than the column scrolls inside it rather than running off
+   its edge. The wrapper takes the table's place in the rhythm, so the table drops
+   its margin. ScrollRegion.svelte adds the tabindex, role and name: Safari
+   does not focus an overflowing box, and CSS cannot add tabindex. */
+.docs-table-scroll {
+	overflow-x: auto;
+	margin-block-end: var(--ergo-space-12);
+}
+
+.docs-table-scroll > table {
+	margin-block-end: 0;
+}
+
+/* The breadcrumb and the pager take their colour from currentColor: both
+   render on the chrome and inside a layout demo's footer. */
+.docs-breadcrumb {
+	color: color-mix(in srgb, currentColor 80%, transparent);
+}
+
+.docs-breadcrumb [aria-current] {
+	color: inherit;
+}
+
+/*
+ * Leaving the landing opens the cover: the band's top end is pulled a quarter
+ * of the way off the fore-edge, then the whole band slides off, and the old page
+ * swings open about its inline-start edge, the spine, and out of sight past
+ * edge-on, over the docs, which lighten as it lifts. Coming back closes it,
+ * faster, and puts the band back the same way in reverse. The band's move
+ * overlaps the cover's, so opening takes 900ms and closing 600ms: the page
+ * cannot be used while either runs.
+ * Set by onNavigate in +layout.svelte. Not mix-blend-mode plus-lighter, the
+ * browser's cross-fade, which would add the two pages' light together.
+ */
+:root[data-cover] .docs-cover-band {
+	view-transition-name: docs-band;
+}
+
+:root[data-cover]::view-transition-old(root),
+:root[data-cover]::view-transition-new(root) {
+	mix-blend-mode: normal;
+	animation-duration: 675ms;
+	animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+	animation-fill-mode: both;
+	transform-origin: left center;
+	backface-visibility: hidden;
+}
+
+/* Off past the screen's edge, never faded: its inset and width from the edge,
+   in the screen's width, not the cover's, which the pseudo-element cannot see. */
+:root[data-cover]::view-transition-old(docs-band),
+:root[data-cover]::view-transition-new(docs-band) {
+	--docs-band-travel: calc(
+		max(var(--ergo-space-4), (100vw - var(--ergo-line-width)) / 2 - var(--ergo-space-12)) +
+			var(--ergo-space-4)
+	);
+	transform-origin: bottom;
+	animation: docs-band-off 300ms both;
+}
+
+:root[data-cover='open']::view-transition-old(root) {
+	z-index: 1;
+	animation-name: docs-cover-open;
+	animation-delay: 225ms;
+}
+
+:root[data-cover='open']::view-transition-new(root) {
+	animation-name: docs-pages-lighten;
+	animation-delay: 225ms;
+}
+
+/* Lifted as it is pulled, so it casts a shadow: on the group, not the band, so
+   the shadow falls the same way while the band turns. */
+:root[data-cover]::view-transition-group(docs-band) {
+	animation: docs-band-lift 300ms ease-out both;
+}
+
+:root[data-cover='close']::view-transition-new(docs-band),
+:root[data-cover='close']::view-transition-group(docs-band) {
+	animation-direction: reverse;
+	animation-duration: 250ms;
+	animation-delay: 350ms;
+}
+
+:root[data-cover='close']::view-transition-new(root) {
+	animation-duration: 500ms;
+	z-index: 1;
+	animation-name: docs-cover-open;
+	animation-direction: reverse;
+}
+
+:root[data-cover='close']::view-transition-old(root) {
+	animation-duration: 500ms;
+	animation-name: docs-pages-lighten;
+	animation-direction: reverse;
+}
+
+@keyframes docs-cover-open {
+	from {
+		transform: perspective(200vw) rotateY(0deg);
+	}
+	to {
+		transform: perspective(200vw) rotateY(-100deg);
+	}
+}
+
+/* A line pulled off the edge: stretched past both screen edges (a flat colour,
+   so nothing shows it), it turns on the screen's bottom edge until its top is
+   a quarter of the way off, then slides off at that slant. One list of functions in every
+   keyframe, so they interpolate one by one. */
+@keyframes docs-band-off {
+	from {
+		transform: translateX(0) rotate(0deg) translateY(-50%) scaleY(3) translateY(50%);
+		/* Back easing: a tug against the pull, then off; closing, reversed, it
+		   overshoots upright and settles, as an elastic does. */
+		animation-timing-function: cubic-bezier(0.36, 0, 0.66, -0.56);
+	}
+	50% {
+		transform: translateX(0) rotate(atan2(var(--docs-band-travel) / 4, 100dvh)) translateY(-50%)
+			scaleY(3) translateY(50%);
+		animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0);
+	}
+	to {
+		transform: translateX(var(--docs-band-travel))
+			rotate(atan2(var(--docs-band-travel) / 4, 100dvh)) translateY(-50%) scaleY(3) translateY(50%);
+	}
+}
+
+@keyframes docs-band-lift {
+	from {
+		filter: drop-shadow(0 0 0 rgb(0 0 0 / 0));
+	}
+	25%,
+	to {
+		filter: drop-shadow(
+			var(--ergo-space-2) var(--ergo-space-3) var(--ergo-space-3) rgb(0 0 0 / 0.5)
+		);
+	}
+}
+
+@keyframes docs-pages-lighten {
+	from {
+		filter: brightness(0.55);
+	}
+	to {
+		filter: brightness(1);
+	}
+}
+
+/* The root crumb, ErgoUI, leads back to the cover, so it is the cover's colour. */
+.docs-breadcrumb li:first-child > a {
+	color: var(--docs-cover);
+}
+
+/* Inline, not flex, so ergo-trim-box on the list reaches its text and the
+   trail's baselines sit on the lines. */
+.docs-breadcrumb ol {
+	display: block;
+}
+
+.docs-breadcrumb li {
+	display: inline;
+}
+
+.docs-pager {
+	/* The rule's pixel comes out of the padding, so the links start on a line. */
+	padding-block-start: calc(var(--ergo-space-12) - 1px);
+	border-block-start: 1px solid var(--ergo-border-subtle-color);
+}
+
+/* Top-aligned, so a one-line label beside a wrapped one stays on its lines. */
+.docs-pager ol {
+	align-items: start;
+	justify-content: space-between;
+	gap: var(--ergo-space-12) var(--ergo-space-8);
+}
+
+/* A lone "next" stays on the right, so the direction of travel does not
+   depend on how far through the site you are. */
+.docs-pager .docs-pager-next {
+	margin-inline-start: auto;
+}
+
+/* ergo-pagination centres its targets, which is right for page numbers and
+   wrong for a two-line label. Sizing is left to the component. */
+.docs-pager .docs-pager-link {
+	justify-content: flex-start;
+	gap: var(--ergo-space-6);
+	padding-block: 0;
+	max-width: 20rem;
+	text-align: start;
+}
+
+/* A code name grows its link rather than break at its own hyphens. */
+.docs-pager .docs-pager-link:has(code) {
+	max-width: none;
+}
+
+.docs-pager .docs-pager-next .docs-pager-link {
+	justify-content: flex-end;
+	text-align: end;
+}
+
+/* ergo-pagination turns the trim off for its items; the pager turns it back
+   on, so its text sits on the lines. */
+.docs-pager-text {
+	@apply ergo-trim;
+	display: flex;
+	min-width: 0;
+	flex-direction: column;
+}
+
+.docs-pager-dir,
+.docs-pager-label {
+	@apply ergo-trim-box;
+}
+
+/* Sentence case at body size: colour and weight set the direction apart from
+   the title under it, not size. */
+.docs-pager-dir {
+	color: color-mix(in srgb, currentColor 65%, transparent);
+}
+
+/* A long label wraps, inside the link's 20rem. */
+.docs-pager-label {
+	color: inherit;
+	font-weight: 600;
+}
+
+.docs-pager-chevron {
+	flex: none;
+	color: color-mix(in srgb, currentColor 65%, transparent);
+}
+
+.docs-pager a:hover .docs-pager-chevron {
+	color: inherit;
+}
+
+/* The section index, a list of its own children. */
+
+.docs-index-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.docs-index-list li {
+	margin: 0;
+}
+
+.docs-index-link {
+	display: block;
+	padding: var(--ergo-space-4) var(--ergo-space-6);
+	border-radius: var(--ergo-radius-sm);
+	color: inherit;
+	text-decoration: none;
+}
+
+.docs-index-link:hover {
+	background: color-mix(in srgb, currentColor 7%, transparent);
+}
+
+.docs-index-link:hover .docs-index-label {
+	text-decoration: underline;
+}
+
+.docs-index-label {
+	font-weight: 700;
+}
+
+.docs-index-desc {
+	display: block;
+	color: color-mix(in srgb, currentColor 70%, transparent);
+}
+
+/* The index map: one column, in nav.js's reading order. Not CSS columns:
+   they read down then across, so a section sat beside one it does not
+   follow, and each held under half the reading measure. */
+.docs-map {
+	/* Hangs --ergo-space-4 outside the shell, and every child pads itself back
+	   in, so text lines up with the title and a link's hover tint has room.
+	   The chrome's padding holds it exactly, so it may not grow. */
+	margin-inline: calc(-1 * var(--ergo-space-4));
+}
+
+.docs-map-section {
+	margin-block-end: var(--ergo-space-16);
+}
+
+.docs-map-section:last-child {
+	margin-block-end: 0;
+}
+
+.docs-map-title {
+	margin-block: 0 var(--ergo-space-2);
+	padding-inline: var(--ergo-space-4);
+}
+
+.docs-map-blurb {
+	margin-block: 0 var(--ergo-space-6);
+	padding-inline: var(--ergo-space-4);
+	color: var(--ergo-on-surface-muted);
+	text-wrap: pretty;
+}
+
+.docs-map-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.docs-map-list li {
+	margin: 0;
+}
+
+/* Depth as inset text, not an inset box: indenting the <ul> would shrink the
+   hit area once per level, as ergo-nav-list avoids too. */
+.docs-map-list li.is-nested .docs-map-link {
+	padding-inline-start: calc(var(--ergo-space-4) + var(--ergo-space-8));
+}
+
+/* Room either side of the text for the hover tint, as .docs-index-link has;
+   the overhang that keeps the text aligned is on .docs-map. */
+.docs-map-link {
+	display: block;
+	min-height: calc(var(--ergo-touch-min) * 0.6);
+	padding-block: var(--ergo-space-2);
+	padding-inline: var(--ergo-space-4);
+	border-radius: var(--ergo-radius-sm);
+	color: inherit;
+	text-decoration: none;
+}
+
+.docs-map-link:hover {
+	background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.docs-map-link:hover .docs-map-label {
+	text-decoration: underline;
+}
+
+.docs-map-label {
+	font-weight: 600;
+}
+
+.docs-map-desc {
+	display: block;
+	color: var(--ergo-on-surface-muted);
+}
+
+/*
+ * Text on the grid, on the /docs index: every baseline of the section list
+ * sits on a line of the ruler, whole or half.
+ *
+ * text-box: trim-both ex alphabetic makes a block run from its first line's
+ * x-height to its last baseline. Those edges are font metrics elsewhere; here
+ * font-size-adjust has put every face's x-height on its step, so they are the
+ * same in every face (measured in seven faces, both engines).
+ *
+ * The next block's baseline then lands on a line when the gap above it is
+ * calc(k * line - 1ex), since 1ex is the step's x-height in every face
+ * (measured). k is 1 for a section heading's own text and under a blurb, 3
+ * before a section; a section heading pays its 1 as padding. The title and
+ * lede trim as on every page. Gaps are top margins only, because collapsing
+ * keeps the larger. Leading is whole lines
+ * too, so a wrapped heading stays on them. Without text-box support the trim
+ * is skipped, and text sits off the lines by its half-leading.
+ */
+/* Its own trims, so not the library's, whose padding would add to them. */
+.docs-on-grid {
+	@apply ergo-no-trim;
+	--docs-line: var(--ergo-space-12);
+	--docs-row-pad: var(--ergo-space-4);
+}
+
+.docs-on-grid :is(.docs-map-title, .docs-map-blurb, .docs-map-link) {
+	text-box: trim-both ex alphabetic;
+}
+
+.docs-on-grid .docs-map-section {
+	margin-block: 0;
+}
+
+.docs-on-grid .docs-map-blurb {
+	margin-block: calc(var(--docs-line) - 1ex) 0;
+}
+
+.docs-on-grid .docs-map-title {
+	/* Padding, not margin, which would merge with the rule's above it. */
+	margin-block: 0;
+	padding-block-start: calc(var(--docs-line) - 1ex);
+	line-height: var(--docs-line);
+}
+
+/* After a section, the last row's bottom padding is part of the gap. */
+.docs-on-grid .docs-map-section + .docs-map-section .docs-map-title {
+	margin-block-start: calc(2 * var(--docs-line) - var(--docs-row-pad));
+}
+
+.docs-on-grid .docs-map-list {
+	margin-block-start: calc(var(--docs-line) - var(--docs-row-pad) - 1ex);
+}
+
+.docs-on-grid .docs-map-link {
+	min-height: 0;
+	padding-block: var(--docs-row-pad);
+}
+
+/* B612's Bold has its own ascent and descent, so a bold run in a Regular line
+   grows the line box, by up to a pixel a row (measured, both engines), and the
+   rows add up. So the label takes half a rem less leading than its line, the
+   library's repair for code and small. Unrounded first, for engines with lh
+   but no round(). */
+.docs-on-grid .docs-map-label {
+	line-height: calc(1lh - var(--ergo-space-2));
+	line-height: round(down, calc(1lh - var(--ergo-space-2)), 1px);
+}
+
+/*
+ * The docs faces. A family is all a face needs: font-size-adjust has the
+ * browser measure each one (see typography.css). B612 is Regular and Bold
+ * only, so 500 renders at 400 and 600 at 700. Signika is variable, loaded
+ * 400-700, with no italic. Roboto, Inter and EB Garamond are specimens on the
+ * typography page.
+ *
+ * ergo-font-Signika names --docs-signika, mapped per scheme at the top of this
+ * file. `@theme inline` writes the var() on the element, so it resolves in
+ * that element's region, as bg-ergo-surface does. Signika Negative is cut for
+ * light text on a dark ground, where a weight looks heavier; on a light
+ * ground it looks thin.
+ */
+@theme inline {
+	--ergo-font-family-B612: 'B612', sans-serif;
+	--ergo-font-family-B612_Mono: 'B612 Mono', ui-monospace, monospace;
+	/* Tailwind's mono, and through preflight code, kbd, samp and pre. */
+	--font-mono: var(--ergo-font-family-B612_Mono);
+	--ergo-font-family-Signika: var(--docs-signika);
+	--ergo-font-family-Roboto: 'Roboto', sans-serif;
+	--ergo-font-family-Inter: 'Inter', sans-serif;
+	--ergo-font-family-EB_Garamond: 'EB Garamond', serif;
+}
+
+/*
+ * Headings in Signika, in the grade for their region's scheme. The element
+ * defaults size them as ratios and the inherited font-size-adjust puts each
+ * face's x-height on the step, so nothing here sizes them. Scoped to the B612
+ * regions so the library's contracts, which probe on <body>, measure the
+ * library rather than the docs. h6's italic is synthesised: the face has none.
+ *
+ * Tracked open by 0.03em: in em, unlike every length in the library, because
+ * tracking has to grow with the glyphs, as the underline offset does (see
+ * spacing-scale.test.js's exemptions).
+ */
+@layer base {
+	.ergo-font-B612 :where(h1, h2, h3, h4, h5, h6) {
+		@apply ergo-font-Signika;
+		letter-spacing: 0.03em;
+	}
+}

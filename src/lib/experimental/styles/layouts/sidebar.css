@@ -1,0 +1,57 @@
+/*
+ * ergo-lt-sidebar: a narrow sidebar beside content that takes the rest of the
+ * width, stacking when the content would be too narrow.
+ *
+ *   <div class="ergo-lt-sidebar">
+ *     <aside>Sidebar</aside>
+ *     <main>Content</main>
+ *   </div>
+ *
+ * With the sidebar last, at the inline end, add ergo-lt-sidebar-end:
+ *
+ *   <div class="ergo-lt-sidebar ergo-lt-sidebar-end">
+ *     <main>Content</main>
+ *     <aside>Sidebar</aside>
+ *   </div>
+ *
+ * --ergo-sidebar-width         the sidebar's width (default 17rem)
+ * --ergo-sidebar-content-min   the content's minimum before it stacks (default 50%)
+ * --ergo-sidebar-gap           gap (default 2rem), or a Tailwind gap-*.
+ */
+
+@layer components {
+	.ergo-lt-sidebar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--ergo-sidebar-gap, var(--ergo-space-8));
+	}
+
+	.ergo-lt-sidebar > :first-child {
+		flex-basis: var(--ergo-sidebar-width, 17rem);
+		flex-grow: 0;
+		flex-shrink: 0;
+	}
+
+	/* The content takes all the free space, and the row stacks once it would be
+	   narrower than its minimum. */
+	.ergo-lt-sidebar > :last-child {
+		flex-basis: 0;
+		flex-grow: 999;
+		min-inline-size: var(--ergo-sidebar-content-min, 50%);
+	}
+
+	/* ergo-lt-sidebar-end: the same two roles, reversed. */
+	.ergo-lt-sidebar-end > :first-child {
+		flex-basis: 0;
+		flex-grow: 999;
+		flex-shrink: 1;
+		min-inline-size: var(--ergo-sidebar-content-min, 50%);
+	}
+
+	.ergo-lt-sidebar-end > :last-child {
+		flex-basis: var(--ergo-sidebar-width, 17rem);
+		flex-grow: 0;
+		flex-shrink: 0;
+		min-inline-size: 0;
+	}
+}

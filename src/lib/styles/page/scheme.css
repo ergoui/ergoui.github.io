@@ -1,0 +1,76 @@
+/*
+ * ergoui/page/scheme: the page follows the OS colour scheme. The root maps the
+ * tokens onto dark under an OS dark preference, declares
+ * `color-scheme: light dark` and paints itself from the tokens; selection is
+ * inverse video. Without it the root's tokens stay light, `[data-theme]`
+ * regions still work, and the page keeps its own colours. See
+ * docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md.
+ */
+
+@layer base {
+	html {
+		/*
+		 * Load-bearing. Canvas and CanvasText, and so --ergo-ring-offset-color,
+		 * follow the OS from here. It goes with the painting below: a widened
+		 * scheme with nothing following it puts dark controls on light surfaces.
+		 * And Lightning CSS lowers a consumer's light-dark() to custom
+		 * properties it emits only beside a `color-scheme` declaration; without
+		 * one, both branches are substituted and the declaration is dropped.
+		 * See docs/decisions/2026-08-09-color-scheme-light.md.
+		 */
+		color-scheme: light dark;
+
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+
+	/*
+	 * The third copy of the dark mapping (colors/semantic.css);
+	 * `Contract: scheme switching` holds all three equal. Not on a pinned root,
+	 * which semantic.css maps by its own block.
+	 */
+	@media (prefers-color-scheme: dark) {
+		:root:not([data-theme]) {
+			--ergo-surface: var(--ergo-surface--dark);
+			--ergo-surface-raised: var(--ergo-surface-raised--dark);
+			--ergo-surface-sunken: var(--ergo-surface-sunken--dark);
+			--ergo-on-surface: var(--ergo-on-surface--dark);
+			--ergo-on-surface-muted: var(--ergo-on-surface-muted--dark);
+			--ergo-border: var(--ergo-border--dark);
+			--ergo-select-arrow: var(--ergo-select-arrow--dark);
+			--ergo-accent: var(--ergo-accent--dark);
+			--ergo-on-accent: var(--ergo-on-accent--dark);
+			--ergo-accent-surface: var(--ergo-accent-surface--dark);
+			--ergo-danger: var(--ergo-danger--dark);
+			--ergo-on-danger: var(--ergo-on-danger--dark);
+			--ergo-danger-surface: var(--ergo-danger-surface--dark);
+			--ergo-warning: var(--ergo-warning--dark);
+			--ergo-on-warning: var(--ergo-on-warning--dark);
+			--ergo-warning-surface: var(--ergo-warning-surface--dark);
+			--ergo-success: var(--ergo-success--dark);
+			--ergo-on-success: var(--ergo-on-success--dark);
+			--ergo-success-surface: var(--ergo-success-surface--dark);
+			--ergo-info: var(--ergo-info--dark);
+			--ergo-on-info: var(--ergo-on-info--dark);
+			--ergo-info-surface: var(--ergo-info-surface--dark);
+		}
+	}
+
+	/* Without this the tokens switch and the page does not: dark tokens, light pixels. */
+	:root {
+		background-color: var(--ergo-surface);
+		color: var(--ergo-on-surface);
+	}
+
+	/*
+	 * Inverse video: the highlight stands off the page by the full text
+	 * contrast in both schemes, and selected text reads on it. Plain
+	 * `::selection`, not `:where(::selection)`: a pseudo-element is invalid in
+	 * :where(), a forgiving list, so that rule matched nothing. A component
+	 * still wins with `.thing::selection`.
+	 */
+	::selection {
+		background: var(--ergo-on-surface);
+		color: var(--ergo-surface);
+	}
+}

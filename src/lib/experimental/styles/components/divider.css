@@ -1,0 +1,56 @@
+/*
+ * ergo-divider: a short label with a rule either side of it, such as "or"
+ * between two ways to sign in. No JS.
+ *
+ *   <p class="ergo-divider">or</p>
+ *   <h2 class="ergo-divider">Yesterday</h2>
+ *
+ * Put the class on the element the label already is; a heading keeps the size
+ * and leading of the text around it. A break with no label is an <hr> and needs
+ * no class; <hr aria-orientation="vertical"> is a rule between groups in a row.
+ *
+ * No role="separator": a separator's children are presentational, so the label
+ * would not be read. The rules are empty generated content and add nothing to
+ * what is read.
+ *
+ * See docs/decisions/2026-10-12-ergo-divider.md.
+ */
+
+@layer components {
+	/* Not on an hr, which is void and already a rule. */
+	.ergo-divider:not(hr) {
+		display: flex;
+		align-items: center;
+		gap: var(--ergo-space-6);
+		/* The hr's spacing, a line either side, collapsing as the hr's does. */
+		margin-block: var(--ergo-space-12);
+		/* A heading here labels a break, so it keeps the text's size and leading. */
+		font-size: inherit;
+		line-height: inherit;
+		text-align: center;
+		/* Not trimmed as the paragraph or heading it is: see below. */
+		@apply ergo-no-trim;
+	}
+
+	/*
+	 * The text after it is spaced by its margin, as after an hr, not by the top
+	 * margin a paragraph takes after text. A flex container cannot be trimmed,
+	 * so the divider is a whole line box and stays off the lines.
+	 */
+	.ergo-divider:not(hr) + p {
+		margin-top: 0;
+	}
+
+	/*
+	 * Flex items with no height, centred on the label's line, so the divider is
+	 * one line tall and on the grid. min-width keeps both rules showing when a
+	 * long label wraps.
+	 */
+	.ergo-divider:not(hr)::before,
+	.ergo-divider:not(hr)::after {
+		content: '';
+		flex: 1 1 0;
+		min-width: var(--ergo-space-8);
+		border-block-start: 1px solid var(--ergo-border-subtle-color);
+	}
+}

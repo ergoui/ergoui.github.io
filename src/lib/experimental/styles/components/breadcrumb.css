@@ -1,0 +1,68 @@
+/*
+ * ergo-breadcrumb: a trail showing where the page sits. No JS.
+ *
+ *   <nav class="ergo-breadcrumb" aria-label="Breadcrumb">
+ *     <ol>
+ *       <li><a href="/">Home</a></li>
+ *       <li><a href="/docs">Docs</a></li>
+ *       <li><a href="/docs/here" aria-current="page">Here</a></li>
+ *     </ol>
+ *   </nav>
+ *
+ * aria-label tells this landmark from the page's other <nav>s, and
+ * aria-current="page" marks the end of the trail; CSS can supply neither. The
+ * trail wraps rather than truncating, which would hide what it is there to show.
+ *
+ *   --ergo-breadcrumb-separator  glyph between items (default "/")
+ *   --ergo-breadcrumb-gap        space around the separator (default --ergo-space-4)
+ *
+ * The separator is generated content with empty alternative text, `/ ""`.
+ * A plain `content: "/"` is read aloud ("Docs slash Components") and renders
+ * the same, so only a contract can tell them apart. Not an aria-hidden <span>
+ * in the markup, which every consumer would have to remember on every item.
+ *
+ * Its links keep their underline: a trail is a run of text, not a list of
+ * targets. See docs/decisions/2026-08-09-navigation-underline-inversion.md.
+ */
+
+@layer components {
+	.ergo-breadcrumb ol {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.ergo-breadcrumb li {
+		@apply ergo-no-trim;
+		display: flex;
+		align-items: center;
+		margin: 0;
+	}
+
+	/* li + li, so a one-item trail has no separator to suppress. */
+	.ergo-breadcrumb li + li::before {
+		content: var(--ergo-breadcrumb-separator, '/') / '';
+		margin-inline: var(--ergo-breadcrumb-gap, var(--ergo-space-4));
+		opacity: 0.5;
+	}
+
+	.ergo-breadcrumb a {
+		display: inline-flex;
+		align-items: center;
+		min-height: calc(var(--ergo-touch-min) * 0.6);
+		border-radius: var(--ergo-radius-sm);
+	}
+
+	/*
+	 * The end of the trail: the weight and the dropped underline show what
+	 * aria-current announces. This is not the navigation underline exception.
+	 */
+	.ergo-breadcrumb [aria-current] {
+		font-weight: 700;
+		text-decoration: none;
+		cursor: default;
+	}
+}

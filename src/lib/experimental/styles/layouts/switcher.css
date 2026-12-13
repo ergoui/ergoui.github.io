@@ -1,0 +1,31 @@
+/*
+ * ergo-lt-switcher: equal columns that become a stack when the container is
+ * narrower than a threshold, with no media queries.
+ *
+ *   <div class="ergo-lt-switcher">
+ *     <div>Column 1</div>
+ *     <div>Column 2</div>
+ *     <div>Column 3</div>
+ *   </div>
+ *
+ * --ergo-switcher-threshold   container width at which it switches (default 34rem)
+ * --ergo-switcher-gap         gap (default 2rem), or a Tailwind gap-*.
+ */
+
+@layer components {
+	.ergo-lt-switcher {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--ergo-switcher-gap, var(--ergo-space-8));
+	}
+
+	/*
+	 * Wider than the threshold, the basis is negative and clamps to 0, so the
+	 * items share the row; narrower, it is far wider than the container, so each
+	 * item wraps to a line of its own.
+	 */
+	.ergo-lt-switcher > * {
+		flex-grow: 1;
+		flex-basis: calc((var(--ergo-switcher-threshold, 34rem) - 100%) * 999);
+	}
+}

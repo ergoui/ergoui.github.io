@@ -1,0 +1,50 @@
+/**
+ * Select: select, and its options — ergoui/elements/select
+ *
+ * A field with an arrow of its own, since `appearance: none` removes the
+ * native one; a touch target tall. Needs ergoui/infrastructure.
+ */
+
+@layer base {
+	/* The boundary; each rule names its subject with &. See docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md. */
+	:where(
+		:root:not([data-ergo-defaults='off']) *,
+		[data-ergo-defaults='on'],
+		[data-ergo-defaults='on'] *
+	):not(:where(:not(:root)[data-ergo-defaults='off'], :not(:root)[data-ergo-defaults='off'] *)) {
+		select& {
+			@apply ergo-field;
+			margin-bottom: var(--ergo-space-12);
+			/* The border is paid out of the block padding, as ergo-field does. */
+			padding-block: calc(var(--ergo-space-4) - 1px);
+			padding-inline-start: var(--ergo-space-6);
+			padding-inline-end: var(--ergo-space-16);
+			appearance: none;
+			/*
+			 * The arrow is the token --ergo-select-arrow, an SVG per scheme: a data
+			 * URI cannot take a custom property or currentColor, and a select has no
+			 * pseudo-elements to mask. Not light-dark(), which the build lowers to
+			 * properties that exist only beside a page unit's color-scheme, and an
+			 * element unit may depend on infrastructure only.
+			 */
+			background-image: var(--ergo-select-arrow);
+			background-repeat: no-repeat;
+			background-position: calc(100% - var(--ergo-space-6)) center;
+			background-size: var(--ergo-space-6);
+		}
+
+		select:focus-visible& {
+			@apply ergo-ring;
+		}
+
+		select:disabled& {
+			@apply ergo-disabled;
+		}
+
+		select[multiple]& {
+			min-height: calc(var(--ergo-touch-min) * 3);
+			padding: var(--ergo-space-4) var(--ergo-space-6);
+			background-image: none;
+		}
+	}
+}
