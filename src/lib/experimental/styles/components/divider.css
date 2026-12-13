@@ -29,7 +29,7 @@
 		line-height: inherit;
 		text-align: center;
 		/* Not trimmed as the paragraph or heading it is: see below. */
-		@apply ergo-no-trim;
+		@apply ergo-trim-off;
 	}
 
 	/*

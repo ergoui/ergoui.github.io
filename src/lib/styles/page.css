@@ -10,7 +10,7 @@
  * They need @ergoui/ergoui/infrastructure, imported first.
  */
 
-@import './page/calibration.css';
+@import './core/responsive-rem.css';
 @import './page/scheme.css';
 @import './page/focus.css';
 @import './page/motion.css';

@@ -105,14 +105,14 @@
 	</p>
 	<div class="grid gap-8" data-testid="badge-schemes">
 		<div data-theme="light" class="rounded-2xl p-4">
-			<p class="flex flex-wrap gap-4 ergo-no-trim">
+			<p class="flex flex-wrap gap-4 ergo-trim-off">
 				{#each VARIANTS as variant (variant.label)}
 					<span class={variant.cls}>{variant.label}</span>
 				{/each}
 			</p>
 		</div>
 		<div data-theme="dark" class="rounded-2xl p-4">
-			<p class="flex flex-wrap gap-4 ergo-no-trim">
+			<p class="flex flex-wrap gap-4 ergo-trim-off">
 				{#each VARIANTS as variant (variant.label)}
 					<span class={variant.cls}>{variant.label}</span>
 				{/each}

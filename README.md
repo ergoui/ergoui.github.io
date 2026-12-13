@@ -48,18 +48,28 @@ Peer dependency: `tailwindcss ^4.3.5`, with its preflight.
 @import '@ergoui/ergoui';
 ```
 
+```html
+<html class="ergo-yolo"></html>
+```
+
+`ergo-yolo` makes rem mean degrees: the root font-size follows the device tier. It overrides the
+reader's font-size preference, so it is a class you add; without it rem is the browser's.
+
 That is the whole library, experimental parts included. Each other way in is its own import, over
 three kinds of CSS kept apart:
 
 - **Infrastructure:** tokens, utilities and variants. Nothing changes until you name something.
-- **The page:** `calibration` (rem means degrees), `scheme` (follow the OS into dark), `focus` (the
-  fallback ring) and `motion` (the reduced-motion stop).
+- **Core:** `@ergoui/ergoui/core`, or one part at a time: `core/breakpoints`, `core/responsive-rem`
+  (`ergo-yolo`, after the breakpoints), `core/spacing-scale`, `core/text-scale`,
+  `core/text-box-trim-utils` (after the spacing scale) and `core/orientation-ext`.
+- **The page:** `scheme` (follow the OS into dark), `focus` (the fallback ring) and `motion` (the
+  reduced-motion stop).
 - **Elements:** the element defaults, one unit per element.
 
 ```css
 @import 'tailwindcss';
 @import '@ergoui/ergoui/infrastructure'; /* first, exactly once */
-@import '@ergoui/ergoui/page/calibration';
+@import '@ergoui/ergoui/core/responsive-rem'; /* ergo-yolo */
 @import '@ergoui/ergoui/elements/tabular'; /* one HTML category */
 @import '@ergoui/ergoui/elements/hr'; /* one element */
 ```
@@ -130,7 +140,7 @@ Baseline 2024 (Chrome 127); without it, each face falls back to its own proporti
 Leading is whole body lines. Text elements (`p`, `h1`–`h6`, `li`, `dt`, `dd`, `figcaption`,
 `address`) are trimmed to their x-height and baseline by default, so every baseline sits on a line,
 in any face. The nearest of `ergo-trim` (whole lines), `ergo-trim-compact` (half lines, for text in
-a box padded by half a line) and `ergo-no-trim` sets it for a subtree, and `ergo-trim-box` trims any
+a box padded by half a line) and `ergo-trim-off` sets it for a subtree, and `ergo-trim-box` trims any
 other box that holds text. Without `text-box` support, nothing trims. See
 [rendered-vertical-rhythm](./docs/decisions/2026-10-10-rendered-vertical-rhythm.md).
 

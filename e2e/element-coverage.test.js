@@ -12,9 +12,13 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ELEMENTS_DIR = fileURLToPath(new URL('../src/lib/styles/elements', import.meta.url));
-const UTILITY_FILES = ['controls.css', 'overlays.css', 'typography.css'].map((f) =>
-	fileURLToPath(new URL(`../src/lib/styles/${f}`, import.meta.url))
-);
+const UTILITY_FILES = [
+	'controls.css',
+	'overlays.css',
+	'typography.css',
+	'core/text-scale.css',
+	'core/text-box-trim-utils.css'
+].map((f) => fileURLToPath(new URL(`../src/lib/styles/${f}`, import.meta.url)));
 
 /**
  * Every rendered HTML element, by the spec's content categories, the axis

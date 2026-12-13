@@ -50,7 +50,7 @@
 	}
 
 	.ergo-tabs-list li {
-		@apply ergo-no-trim;
+		@apply ergo-trim-off;
 		margin: 0;
 	}
 

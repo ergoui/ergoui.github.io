@@ -1,7 +1,7 @@
 /*
- * Device-tier breakpoints: tablet, laptop, desktop and desktop-4k variants,
- * by form factor rather than arbitrary widths. page/calibration.css gives
- * each tier its root, so rem keeps one visual angle across them.
+ * @ergoui/ergoui/core/breakpoints: the tablet, laptop, desktop and desktop-4k
+ * variants, by form factor rather than arbitrary widths. core/responsive-rem
+ * gives each tier its root, so rem keeps one visual angle across them.
  *
  * 507px is the iPad Split View half width, the narrowest viewport Safari
  * gives a half-screen app on iPad, Air and mini. Under 507px on either axis

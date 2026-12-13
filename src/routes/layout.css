@@ -761,7 +761,7 @@ body::before {
  */
 /* Its own trims, so not the library's, whose padding would add to them. */
 .docs-on-grid {
-	@apply ergo-no-trim;
+	@apply ergo-trim-off;
 	--docs-line: var(--ergo-space-12);
 	--docs-row-pad: var(--ergo-space-4);
 }
@@ -816,7 +816,7 @@ body::before {
 
 /*
  * The docs faces. A family is all a face needs: font-size-adjust has the
- * browser measure each one (see typography.css). B612 is Regular and Bold
+ * browser measure each one (see core/text-scale.css). B612 is Regular and Bold
  * only, so 500 renders at 400 and 600 at 700. Signika is variable, loaded
  * 400-700, with no italic. Roboto, Inter and EB Garamond are specimens on the
  * typography page.

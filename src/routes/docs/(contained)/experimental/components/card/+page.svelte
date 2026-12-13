@@ -14,7 +14,7 @@
 	<article class="ergo-card" data-testid="card-inner-text">Inner text</article>
 
 	<article class="ergo-card" data-testid="card-untrimmed">
-		<p class="ergo-no-trim">An untrimmed paragraph.</p>
+		<p class="ergo-trim-off">An untrimmed paragraph.</p>
 	</article>
 
 	<article class="ergo-card" data-testid="card-trimmed-top">

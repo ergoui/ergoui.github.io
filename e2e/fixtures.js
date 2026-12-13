@@ -6,7 +6,7 @@ import { readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 /**
- * Viewport presets for the device tiers in breakpoints/devices.css. Desktop 4K
+ * Viewport presets for the device tiers in core/breakpoints.css. Desktop 4K
  * is not tested, a CI limitation.
  */
 export const VIEWPORTS = {

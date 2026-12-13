@@ -36,9 +36,9 @@
 	<h2>The Solution</h2>
 	<p class="text-ergo-on-surface-muted">
 		Infer device tier from screen resolution, give each tier an x-height, and set the root font-size
-		to two of them. This makes <code class="font-mono">rem</code> a practical stand-in for degrees.
-		The angle is the x-height of body text, 0.367&ndash;0.393&deg; (about 22.8 arcminutes), at the
-		foot of the 22&ndash;30 arcminutes the
+		to it. This makes <code class="font-mono">rem</code> a practical stand-in for degrees. The angle
+		is the x-height of body text, 0.367&ndash;0.393&deg; (about 22.8 arcminutes), at the foot of the
+		22&ndash;30 arcminutes the
 		<strong>BSR/HFES 100-2026</strong> draft (Human Factors Engineering of Computer Workstations, &sect;4.9.1)
 		gives body text: comfortable reading needs at least 22, and below 30 reading stays fast. Normally
 		sighted readers choose about 0.21&deg; for themselves; the reserve above it is for everyone else.
@@ -46,9 +46,21 @@
 </section>
 
 <section>
+	<h2>Opt in</h2>
+	<p class="text-ergo-on-surface-muted">
+		It overrides the reader's font-size preference, so a page asks for it: put
+		<code>ergo-yolo</code> on the root element, <code>&lt;html class="ergo-yolo"&gt;</code>. It
+		comes with the whole library, or alone with <code>@ergoui/ergoui/core/responsive-rem</code>
+		after
+		<code>core/breakpoints</code>. Without it rem is the browser's, and ErgoUI's sizes keep their
+		proportions but not their angles.
+	</p>
+</section>
+
+<section>
 	<h2>Scale</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		The x-height is one unit, <code class="font-mono">--ergo-calibration-unit</code> (2 CSS px by default,
+		The x-height is one unit, <code class="font-mono">--ergo-responsive-rem-unit</code> (2 CSS px by default,
 		four device pixels on a 2&times; display), times the tier's multiplier, 7 through 10. The root font-size
 		is the x-height, so a rem is one x-height and the base step of the type scale is one rem. The distance
 		is the one at which a typical device of the tier shows that x-height at 0.367&ndash;0.393&deg;.

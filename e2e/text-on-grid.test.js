@@ -32,8 +32,8 @@ const PAGES = [
 	{
 		url: '/docs/text-box-trim',
 		// The two untrimmed specimens are off the lines on purpose.
-		text: 'main :is(header, section) :is(h1, h2, p:not(.ergo-no-trim), dt, dd, .ergo-trim-box)',
-		trimmed: 'main :is(header, section) :is(h1, h2, p:not(.ergo-no-trim), dt, dd, .ergo-trim-box)',
+		text: 'main :is(header, section) :is(h1, h2, p:not(.ergo-trim-off), dt, dd, .ergo-trim-box)',
+		trimmed: 'main :is(header, section) :is(h1, h2, p:not(.ergo-trim-off), dt, dd, .ergo-trim-box)',
 		atLeast: 30
 	}
 ];

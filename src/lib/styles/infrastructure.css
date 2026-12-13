@@ -11,12 +11,15 @@
  */
 
 @import './colors/colors.css';
+@import './core/spacing-scale.css';
 @import './tokens.css';
 @import './theme.css';
+@import './core/text-scale.css';
 @import './typography.css';
-@import './breakpoints/devices.css';
+@import './core/text-box-trim-utils.css';
+@import './core/breakpoints.css';
 @import './containers.css';
-@import './orientation-extended.css';
+@import './core/orientation-ext.css';
 @import './sr-only.css';
 @import './controls.css';
 @import './overlays.css';

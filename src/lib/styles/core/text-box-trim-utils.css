@@ -1,0 +1,50 @@
+/*
+ * @ergoui/ergoui/core/text-box-trim-utils: the trim regimes. Needs
+ * core/spacing-scale before it.
+ *
+ * The trim: text trimmed to its x-height and baseline, with all its padding on
+ * top, the lines that hold its capitals less its x-height. So the box is whole
+ * lines and every baseline sits on a line, in any face. Without text-box,
+ * nothing trims. See docs/decisions/2026-10-10-rendered-vertical-rhythm.md.
+ *
+ * On by default for the text elements (p, h1–h6, li, dt, dd, figcaption,
+ * address), which apply ergo-trim-box. Three utilities set it for a whole
+ * subtree, the nearest winning:
+ *
+ *   ergo-trim          whole lines (--ergo-space-12), the default
+ *   ergo-trim-compact  half lines (--ergo-space-6): body text is half a line
+ *                      tall, so its baselines sit on the lines inside a box
+ *                      padded by half a line
+ *   ergo-trim-off      off
+ *
+ * ergo-trim-box makes any other box, such as a div or a flex item holding
+ * text, trim as the text elements do. Not on a box holding text elements,
+ * whose padding would add to its own.
+ */
+@utility ergo-trim {
+	--ergo-trim: initial;
+	--ergo-trim-step: initial;
+}
+
+@utility ergo-trim-compact {
+	--ergo-trim: initial;
+	--ergo-trim-step: var(--ergo-space-6);
+}
+
+@utility ergo-trim-off {
+	--ergo-trim: none;
+}
+
+@utility ergo-trim-box {
+	@supports (text-box: trim-both ex alphabetic) {
+		/* Unset, var(--ergo-trim,) is empty. ergo-trim-off sets it to none, which
+		   makes each declaration invalid, so each falls back to unset. */
+		text-box: var(--ergo-trim,) trim-both ex alphabetic;
+		padding-block: var(--ergo-trim,)
+			calc(round(up, 1cap, var(--ergo-trim-step, var(--ergo-space-12))) - 1ex) 0;
+		/* Not a style choice: Chromium 160 drops the start trim of a block whose
+		   content changes after layout (10.5px at 20px text, measured), and not
+		   under pretty wrapping. */
+		text-wrap-style: var(--ergo-trim,) pretty;
+	}
+}

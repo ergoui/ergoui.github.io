@@ -680,3 +680,85 @@ test.describe('Entry points: package exports', () => {
 		expect(broken).toEqual([]);
 	});
 });
+
+test.describe('Entry points: core', () => {
+	/**
+	 * Each core part and the core parts it needs before it. Read from the source
+	 * below, so a dependency added or dropped fails here until it is recorded.
+	 */
+	const NEEDS = {
+		breakpoints: [],
+		'responsive-rem': ['breakpoints'],
+		'spacing-scale': [],
+		'text-scale': [],
+		'text-box-trim-utils': ['spacing-scale'],
+		'orientation-ext': []
+	};
+	/** Read by core but owned by Tailwind. */
+	const TAILWIND = ['--spacing'];
+
+	const source = (part) =>
+		readFileSync(join(STYLES, 'core', `${part}.css`), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+	const defines = (css) => ({
+		vars: [...css.matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]),
+		variants: [
+			...[...css.matchAll(/@custom-variant\s+([\w-]+)/g)].map((m) => m[1]),
+			...[...css.matchAll(/--breakpoint-([\w-]+)\s*:/g)].map((m) => m[1])
+		]
+	});
+
+	test.beforeEach(({ browserName }) => {
+		test.skip(browserName !== 'chromium', 'reads files and compiles in Node; no engine involved');
+	});
+
+	test('every file in core is a recorded part', () => {
+		const files = readdirSync(join(STYLES, 'core')).map((f) => f.replace('.css', ''));
+		expect(files.sort()).toEqual(Object.keys(NEEDS).sort());
+	});
+
+	test('each part needs exactly the parts recorded for it, and nothing outside core', () => {
+		const wrong = [];
+		for (const [part, recorded] of Object.entries(NEEDS)) {
+			const css = source(part);
+			const own = defines(css);
+			const needed = new Set();
+			const owner = (test) =>
+				Object.keys(NEEDS).find((other) => other !== part && test(defines(source(other))));
+			for (const [, name] of css.matchAll(/var\(\s*(--[\w-]+)/g)) {
+				if (own.vars.includes(name) || TAILWIND.includes(name)) continue;
+				const found = owner((d) => d.vars.includes(name));
+				if (found) needed.add(found);
+				else wrong.push(`${part} reads ${name}, which no core part defines`);
+			}
+			for (const [, name] of css.matchAll(/@variant\s+([\w-]+)/g)) {
+				if (own.variants.includes(name)) continue;
+				const found = owner((d) => d.variants.includes(name));
+				if (found) needed.add(found);
+				else wrong.push(`${part} uses @variant ${name}, which no core part defines`);
+			}
+			const actual = [...needed].sort();
+			if (actual.join() !== [...recorded].sort().join())
+				wrong.push(`${part} needs [${actual}], recorded [${recorded}]`);
+		}
+		expect(wrong).toEqual([]);
+	});
+
+	test('core and each part compile by package name, after the parts they need', async () => {
+		const broken = [];
+		const tries = [
+			['core'],
+			...Object.entries(NEEDS).map(([part, needs]) => [
+				...needs.map((n) => `core/${n}`),
+				`core/${part}`
+			])
+		];
+		for (const names of tries) {
+			try {
+				await compileImports(names.map((n) => `@ergoui/ergoui/${n}`));
+			} catch (error) {
+				broken.push(`${names.join(' + ')}: ${error.message.split('\n')[0]}`);
+			}
+		}
+		expect(broken).toEqual([]);
+	});
+});

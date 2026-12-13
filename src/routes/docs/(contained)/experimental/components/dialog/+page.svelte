@@ -20,7 +20,7 @@
 </header>
 
 <section aria-label="Examples">
-	<p class="ergo-lt-cluster gap-y-12 ergo-no-trim">
+	<p class="ergo-lt-cluster gap-y-12 ergo-trim-off">
 		<button onclick={() => open('dialog-structured')}>Open structured dialog</button>
 		<button onclick={() => open('dialog-body')}>Open body-only dialog</button>
 		<button onclick={() => open('dialog-wide')}>Open wide dialog</button>

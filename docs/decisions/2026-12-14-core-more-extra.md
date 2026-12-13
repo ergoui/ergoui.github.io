@@ -9,7 +9,9 @@ page, elements) and its table of entry points. Its boundary in markup and its ru
 
 - **core:** the apparatus the thesis rests on. Six parts, each its own line, importable alone:
   - `core/breakpoints`: the tier names and their variants;
-  - `core/responsive-rem`: the calibration, which makes one rem the x-height of body text;
+  - `core/responsive-rem`: the calibration, which makes one rem the x-height of body text. Opt-in,
+    on `<html class="ergo-yolo">`, because it overrides the reader's font-size preference, so
+    importing core changes no pixel;
   - `core/spacing-scale`: 1u = 1/12 rem, and the spacing tokens on it;
   - `core/text-scale`: the `ergo-text-*` steps and their leading;
   - `core/text-box-trim-utils`: `ergo-trim`, `ergo-trim-compact`, `ergo-trim-off`, `ergo-trim-box`.
@@ -73,7 +75,8 @@ Recorded before it is built.
 | `@ergoui/ergoui/more/<group>`, `more/<unit>` | One HTML group, or one element          |
 | `@ergoui/ergoui/extra/<name>`                | One layout, component, theme, or colour |
 
-Files follow: `src/lib/core/`, `src/lib/more/`, `src/lib/extra/`. The exports map stays the interface.
+Files follow, under `src/lib/styles/`: `core/`, `more/`, `extra/`. The exports map stays the
+interface.
 
 **Order:** core first, each part exactly once, then more, then extra. A part never imports another,
 because Tailwind does not deduplicate imports, so the order is the consumer's or the aggregate entry
@@ -92,8 +95,8 @@ it in the text colour needs another way, such as gradients in `currentColor`, st
 
 ## Consequences
 
-- **The entry points published in 0.0.1 change** (`infrastructure`, `page/*`, `elements/*`), so the
-  next release is a new version.
+- **The entry points published in 0.0.1 change** (`infrastructure`, `page/*`, `elements/*`), and a
+  0.0.1 page loses the calibration until it adds `ergo-yolo`, so the next release is a new version.
 - **More is re-measured against system colours:** a form border in the text colour on `Canvas` clears
   3:1 because the text does.
 - **The colour contracts and the palette ledger move with colour** out of the default test run.

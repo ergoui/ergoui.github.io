@@ -1,7 +1,7 @@
 /*
- * Orientation variants for the four Screen Orientation API types:
- * portrait-primary, portrait-secondary (upside down), landscape-primary and
- * landscape-secondary. They need a class or attribute on an ancestor, which
+ * @ergoui/ergoui/core/orientation-ext: variants for the four Screen
+ * Orientation API types: portrait-primary, portrait-secondary (upside down),
+ * landscape-primary and landscape-secondary. They need a class or attribute on an ancestor, which
  * initOrientationExtended() sets:
  *
  *   <html data-orientation-extended="portrait-primary">

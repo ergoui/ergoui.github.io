@@ -136,6 +136,9 @@ is ±3.4%, as wide as whole-pixel rounding.
   calibration travels on, and the preference corrects for sites that do not calibrate, so applying
   it on top double-counts. Not percentages, because that removes the calibration. The reader's lever
   is zoom, which scales type, spacing, targets and line width together.
+- **The calibration is opt-in, on `<html class="ergo-yolo">`** (`core/responsive-rem`): overriding
+  the reader's preference is the page's decision, so the page says it out loud. Without the class,
+  rem is the browser's. The docs put it in `src/app.html`.
 - **Anything not in rem opts out of the calibration**, invisibly at the default tier, so spacing and
   leading are rem-only and held by source ledgers, and a raw em is a defect. px is right only for
   borders and ring widths.
@@ -222,7 +225,7 @@ See [typography-scale-design](./docs/decisions/2026-02-21-typography-scale-desig
   hold its capitals less its x-height. So the box is whole lines and every baseline sits on a ruler
   line, in any face, with margins left free. Without `text-box`, nothing trims.
 - **The nearest of three utilities sets it for a subtree:** `ergo-trim` (whole lines),
-  `ergo-trim-compact` (half lines, for text in a box padded by half a line) and `ergo-no-trim`.
+  `ergo-trim-compact` (half lines, for text in a box padded by half a line) and `ergo-trim-off`.
   `ergo-trim-box` trims any other box holding text, never one holding text elements, whose padding
   would add to its own. Components opt their lists and titles out.
 - **An `li` or `dd` holding a block stays untrimmed:** the trim cannot end its own text, and the
@@ -320,10 +323,16 @@ consumer who skipped it is not tested for.
 entry point**, over three kinds of CSS kept apart:
 
 - **infrastructure:** tokens, utilities and variants; inert until named, imported once and first;
-- **the page:** calibration, scheme, focus and motion;
+- **the page:** scheme, focus and motion;
 - **elements:** one unit per element, in the HTML specification's content categories.
 
 The `exports` map in `package.json` is the interface; the file layout is not.
+
+**Core is built; more and extra are not yet**
+([core-more-extra](./docs/decisions/2026-12-14-core-more-extra.md)). Core's six parts are files in
+`src/lib/styles/core/` and entry points of their own, `@ergoui/ergoui/core/<part>`; infrastructure
+and the page import them where they used to be. A part never imports another, and the parts each one
+needs are recorded in `e2e/entry-points.test.js`, read from the source.
 
 - **`data-ergo-defaults="off"` stops the element units on a subtree**; on the root it makes them
   opt-in, with `"on"` marking the regions that get them. Not `@scope`, because its proximity

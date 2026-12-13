@@ -547,7 +547,7 @@ test.describe('Contract: table footers', () => {
 
 /**
  * The spacing scale in x-height units (1u = 1/12 rem), written out rather than
- * read from tokens.css. Tailwind's quantum (0.25rem) is exactly 3u, which lets
+ * read from core/spacing-scale.css. Tailwind's quantum (0.25rem) is exactly 3u, which lets
  * one rem scale serve the type scale, the tiers and Tailwind at once.
  */
 const SPACE_SCALE_UNITS = {
@@ -600,7 +600,7 @@ test.describe('Contract: spacing scale', () => {
 	});
 
 	/*
-	 * Why the scale is in rem: page/calibration.css scales the root per tier, and
+	 * Why the scale is in rem: core/responsive-rem.css scales the root per tier, and
 	 * spacing must ride it. An em scale would pass the test above and fail this.
 	 */
 	test('spacing scales with the device tier, like every other rem token', async ({ page }) => {
@@ -1091,7 +1091,7 @@ const RHYTHM_SPECIMENS = {
 /**
  * Text that wraps, and every inline run a line box has to absorb, in sections,
  * so a section's last paragraph meets the heading that opens the next. It
- * trims by default; the untrimmed flow is the same text under ergo-no-trim.
+ * trims by default; the untrimmed flow is the same text under ergo-trim-off.
  */
 const FLOW_ON_THE_LINES =
 	'<section><h1>A first-level heading long enough to wrap on a phone</h1>' +
@@ -1109,7 +1109,7 @@ const FLOW_ON_THE_LINES =
 	'<h5>Fifth level</h5><p>Text.</p>' +
 	'<h6>Sixth level</h6><p>Text.</p></section>';
 
-const UNTRIMMED_FLOW = `<div class="ergo-no-trim">${FLOW_ON_THE_LINES}</div>`;
+const UNTRIMMED_FLOW = `<div class="ergo-trim-off">${FLOW_ON_THE_LINES}</div>`;
 
 /**
  * Lays out a flow in a host at the top of the page and reads every block's
@@ -1180,7 +1180,7 @@ test.describe('Contract: whole lines', () => {
 		await waitForStyleSettle(page);
 	});
 
-	test('text elements trim by default, and ergo-no-trim stops it', async ({ page }) => {
+	test('text elements trim by default, and ergo-trim-off stops it', async ({ page }) => {
 		const tags = [
 			'p',
 			'h1',
@@ -1211,12 +1211,12 @@ test.describe('Contract: whole lines', () => {
 			return {
 				supported: CSS.supports('text-box', 'trim-both ex alphabetic'),
 				on: read(''),
-				off: read('ergo-no-trim')
+				off: read('ergo-trim-off')
 			};
 		}, tags);
 		expect(trims.supported, 'precondition: this engine trims text boxes').toBe(true);
 		expect(trims.on).toEqual(tags.map((t) => `${t}: trim-both`));
-		expect(trims.off, 'under ergo-no-trim').toEqual(tags.map((t) => `${t}: none`));
+		expect(trims.off, 'under ergo-trim-off').toEqual(tags.map((t) => `${t}: none`));
 	});
 
 	/*
@@ -1635,7 +1635,7 @@ test.describe('Contract: the type scale utilities carry their own leading', () =
 test.describe('Contract: the root font-size belongs to the calibration', () => {
 	/*
 	 * A deliberate accessibility trade, asserted so it is not reversed as a bug.
-	 * page/calibration.css sets the root in px per tier, discarding the reader's
+	 * core/responsive-rem.css sets the root in px per tier, discarding the reader's
 	 * font-size preference: rem here means degrees and the root is the channel
 	 * the calibration travels on, so deferring to the preference would remove
 	 * the calibration, not fix it. The reader's lever is zoom.
@@ -1668,7 +1668,7 @@ test.describe('Contract: the root font-size belongs to the calibration', () => {
 		expect(
 			atRaised,
 			'The root font-size must stay on the tier value. If this now tracks the ' +
-				'reader preference, someone has changed page/calibration.css to a relative unit — ' +
+				'reader preference, someone has changed core/responsive-rem.css to a relative unit — ' +
 				'which removes the angular calibration rather than fixing it. Read the ' +
 				'2026-08-14 addendum on docs/decisions/2026-02-22-root-font-scaling.md ' +
 				'before changing this test.'
@@ -1676,7 +1676,7 @@ test.describe('Contract: the root font-size belongs to the calibration', () => {
 	});
 
 	/*
-	 * The root is `--ergo-calibration-unit` (2px) times the tier's multiplier, 7
+	 * The root is `--ergo-responsive-rem-unit` (2px) times the tier's multiplier, 7
 	 * to 10 (4K keeps the desktop multiplier). A landscape phone is wider than the
 	 * tablet threshold but not taller, and stays on the mobile root.
 	 */
@@ -1703,7 +1703,7 @@ test.describe('Contract: the root font-size belongs to the calibration', () => {
 	test('the calibration unit moves every tier together', async ({ page }) => {
 		await page.goto('/docs/defaults/headings');
 		await page.evaluate(() =>
-			document.documentElement.style.setProperty('--ergo-calibration-unit', '2.5px')
+			document.documentElement.style.setProperty('--ergo-responsive-rem-unit', '2.5px')
 		);
 		for (const [viewport, multiplier] of [
 			[VIEWPORTS.mobile, 7],

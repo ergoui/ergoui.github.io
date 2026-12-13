@@ -20,10 +20,10 @@ const SPACING_PROPERTY =
 	/^(margin|padding|gap|row-gap|column-gap|inset)(-(block|inline|top|right|bottom|left|start|end|x|y))*$|^border[a-z-]*radius$/;
 
 /**
- * Where the scale is defined, so the one file allowed raw lengths. By name,
- * not pattern, so no second file acquires the licence.
+ * Where the scales are defined, so the only files allowed raw lengths. By
+ * name, not pattern, so no other file acquires the licence.
  */
-const SCALE_SOURCE = 'tokens.css';
+const SCALE_SOURCES = ['core/spacing-scale.css', 'tokens.css'].map((f) => join(STYLES, f));
 
 /**
  * Leading is on the grid from `--ergo-space-*`, or as `--ergo-leading-x-heights`
@@ -87,7 +87,7 @@ test.describe('Spacing scale ledger', () => {
 		const offenders = [];
 
 		for (const file of cssFiles(LIB)) {
-			if (file.endsWith(SCALE_SOURCE)) continue;
+			if (SCALE_SOURCES.includes(file)) continue;
 			for (const { property, value } of declarations(readFileSync(file, 'utf8'))) {
 				if (!SPACING_PROPERTY.test(property)) continue;
 				const raw = rawLengths(value);
@@ -106,15 +106,14 @@ test.describe('Spacing scale ledger', () => {
 	});
 
 	/*
-	 * The scales are rem because page/calibration.css makes rem the angular unit;
+	 * The scales are rem because core/responsive-rem.css makes rem the angular unit;
 	 * an em token would pass the test above and defeat it. The exceptions are
 	 * glyph-relative: an underline has to clear the descenders of its own text.
 	 */
 	test('the scales themselves contain no em', () => {
-		const source = readFileSync(join(STYLES, SCALE_SOURCE), 'utf8').replace(
-			/\/\*[\s\S]*?\*\//g,
-			''
-		);
+		const source = SCALE_SOURCES.map((f) => readFileSync(f, 'utf8'))
+			.join('\n')
+			.replace(/\/\*[\s\S]*?\*\//g, '');
 
 		const GLYPH_RELATIVE = [
 			'--ergo-underline-offset',

@@ -1,16 +1,22 @@
 /*
- * @ergoui/ergoui/page/calibration: the root font-size per device tier, so that rem
- * means degrees. CSS cannot see viewing distance, so the tier stands in for
- * it, and rem is one x-height of 0.367-0.393° (about 22.8′: the BSR/HFES
- * 100-2026 draft, §4.9.1, asks at least 22′ for comfortable reading and under
- * 30′). That is 0.380° ±3.4%, as wide as rounding to whole pixels.
+ * @ergoui/ergoui/core/responsive-rem: the root font-size per device tier, so
+ * that rem means degrees. CSS cannot see viewing distance, so the tier stands
+ * in for it, and rem is one x-height of 0.367-0.393° (about 22.8′: the
+ * BSR/HFES 100-2026 draft, §4.9.1, asks at least 22′ for comfortable reading
+ * and under 30′). That is 0.380° ±3.4%, as wide as rounding to whole pixels.
  *
- * A page unit: it reaches every rem on the page, the consumer's Tailwind
- * spacing included. Without it rem is the reader's, and ErgoUI's sizes keep
- * their proportions but not their angles. See
- * docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md.
+ * Opt-in, on the root element, because it overrides the reader's font-size
+ * preference (below) and the page should say so out loud:
  *
- * The x-height is --ergo-calibration-unit (2 CSS px) times the tier's
+ *   <html class="ergo-yolo">
+ *
+ * Importing it changes nothing until then. It reaches every rem on the page,
+ * the consumer's Tailwind spacing included, and needs core/breakpoints before
+ * it. Without it rem is the reader's, and ErgoUI's sizes keep their
+ * proportions but not their angles. See
+ * docs/decisions/2026-12-14-core-more-extra.md.
+ *
+ * The x-height is --ergo-responsive-rem-unit (2 CSS px) times the tier's
  * multiplier, and rem is that x-height:
  *
  *   | Device     | Multiplier | x-height = root (1rem) |
@@ -65,27 +71,27 @@
  * about zoom gets nothing from it here. See the 2026-08-14 addendum on
  * docs/decisions/2026-02-22-root-font-scaling.md.
  *
- * --ergo-calibration-unit moves every tier together; set it on :root,
- * unlayered, as this rule is. Keep it in px: in rem or % it would carry the
- * font-size preference into the root. It is a CSS pixel, which a 2x display
+ * --ergo-responsive-rem-unit moves every tier together; set it on :root,
+ * unlayered, which beats the utility's layer. Keep it in px: in rem or % it
+ * would carry the font-size preference into the root. It is a CSS pixel, which a 2x display
  * draws with four device pixels.
  *
- * The tiers are the variants in breakpoints/devices.css. A wider tier comes
+ * The tiers are the variants in core/breakpoints. A wider tier comes
  * later and wins; desktop-4k has no rule and keeps ×10.
  */
-:root {
-	--ergo-calibration-unit: 2px;
+@utility ergo-yolo {
+	--ergo-responsive-rem-unit: 2px;
 
 	/* rem = the x-height: the unit times the tier's multiplier */
-	font-size: calc(var(--ergo-calibration-unit) * 7);
+	font-size: calc(var(--ergo-responsive-rem-unit) * 7);
 
 	@variant tablet {
-		font-size: calc(var(--ergo-calibration-unit) * 8);
+		font-size: calc(var(--ergo-responsive-rem-unit) * 8);
 	}
 	@variant laptop {
-		font-size: calc(var(--ergo-calibration-unit) * 9);
+		font-size: calc(var(--ergo-responsive-rem-unit) * 9);
 	}
 	@variant desktop {
-		font-size: calc(var(--ergo-calibration-unit) * 10);
+		font-size: calc(var(--ergo-responsive-rem-unit) * 10);
 	}
 }

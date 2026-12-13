@@ -21,7 +21,7 @@
 		<code>text-box</code> support, nothing trims.
 	</p>
 	<p class="bg-current/10">Trimmed: whole lines, the baseline on a line.</p>
-	<p class="bg-current/10 ergo-no-trim">Untrimmed: whole lines, the baseline between two.</p>
+	<p class="bg-current/10 ergo-trim-off">Untrimmed: whole lines, the baseline between two.</p>
 </section>
 
 <section>
@@ -35,7 +35,7 @@
 		<dd>whole lines, the default</dd>
 		<dt><code>ergo-trim-compact</code></dt>
 		<dd>half lines</dd>
-		<dt><code>ergo-no-trim</code></dt>
+		<dt><code>ergo-trim-off</code></dt>
 		<dd>off</dd>
 	</dl>
 	<!-- Compact text ends the box half a line past a line; the margin's extra half

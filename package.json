@@ -23,6 +23,8 @@
 			"default": "./src/lib/index.js"
 		},
 		"./styles": "./src/lib/styles/index.css",
+		"./core": "./src/lib/styles/core.css",
+		"./core/*": "./src/lib/styles/core/*.css",
 		"./infrastructure": "./src/lib/styles/infrastructure.css",
 		"./page": "./src/lib/styles/page.css",
 		"./page/*": "./src/lib/styles/page/*.css",

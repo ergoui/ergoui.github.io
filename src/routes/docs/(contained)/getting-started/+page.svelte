@@ -7,8 +7,9 @@
 	// Every line within 43 characters, what a code block holds from laptop up (measured).
 	const partSnippet = `@import 'tailwindcss';
 @import '@ergoui/ergoui/infrastructure';
-@import '@ergoui/ergoui/page/calibration';
 @import '@ergoui/ergoui/elements/hr';`;
+
+	const htmlSnippet = `<html class="ergo-yolo">`;
 
 	const scriptSnippet = `import { announce } from '@ergoui/ergoui';
 
@@ -22,8 +23,9 @@ announce('Saved'); // for screen readers`;
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Getting started</h1>
 	<p class="docs-lede">
-		Install the package and import it after Tailwind. Plain HTML is then sized from the x-height of
-		body text, at about the same visual angle on a phone and on a desktop display.
+		Install the package, import it after Tailwind, and add one class to the root element. Plain HTML
+		is then sized from the x-height of body text, at about the same visual angle on a phone and on a
+		desktop display.
 	</p>
 </header>
 
@@ -47,9 +49,15 @@ announce('Saved'); // for screen readers`;
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 	<pre tabindex="0" role="region" aria-label="Import the whole library"><code>{importSnippet}</code
 		></pre>
+	<p>Then switch the root to degrees:</p>
+	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+	<pre tabindex="0" role="region" aria-label="The class on the root element"><code
+			>{htmlSnippet}</code
+		></pre>
 	<ul>
 		<li>
-			The root font-size follows the device tier, so one rem is the x-height of body text: see
+			The root font-size follows the device tier, so one rem is the x-height of body text. It
+			overrides the reader's font-size preference, which is why it is a class you add: see
 			<a href={resolve('/docs/responsive-rem')}>Responsive rem</a>.
 		</li>
 		<li>
@@ -74,8 +82,9 @@ announce('Saved'); // for screen readers`;
 	<h2 class="mb-0">Take only part</h2>
 	<p>
 		The infrastructure (tokens, utilities and variants) comes first, exactly once, and changes
-		nothing until you name something. The page comes in four units (calibration, scheme, focus and
-		motion), and the element defaults one per element or one per HTML category.
+		nothing until you name something. <code>ergo-yolo</code> comes with
+		<code>@ergoui/ergoui/core/responsive-rem</code>, after it. The page comes in three units
+		(scheme, focus and motion), and the element defaults one per element or one per HTML category.
 	</p>
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 	<pre tabindex="0" role="region" aria-label="Import part of the library"><code>{partSnippet}</code

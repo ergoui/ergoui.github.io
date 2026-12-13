@@ -87,8 +87,8 @@
 		The widths are Tailwind breakpoints, so <code>laptop:</code>, <code>desktop:</code> and
 		<code>desktop-4k:</code> are width variants. <code>tablet:</code> takes both axes, so its 507px
 		is written into the variant, and overriding <code>--breakpoint-tablet</code> does not move it.
-		Each tier's root is <code>--ergo-calibration-unit</code> times 7, 8, 9, 10 and 10: set the unit
-		on <code>:root</code>, unlayered and in px, to move every tier together.
+		Each tier's root is <code>--ergo-responsive-rem-unit</code> times 7, 8, 9, 10 and 10: set the
+		unit on <code>:root</code>, unlayered and in px, to move every tier together.
 	</p>
 	<ScrollRegion label="Breakpoint tokens">
 		<table class="whitespace-nowrap">
@@ -116,7 +116,7 @@
 					<td>2049px</td>
 				</tr>
 				<tr>
-					<td><code>--ergo-calibration-unit</code></td>
+					<td><code>--ergo-responsive-rem-unit</code></td>
 					<td>2px</td>
 				</tr>
 			</tbody>

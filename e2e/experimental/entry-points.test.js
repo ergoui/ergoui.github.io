@@ -373,7 +373,7 @@ test.describe('Entry points: the experimental components', () => {
 				candidates: classCandidates(html),
 				append: DOCS_CSS
 			});
-			// The same rem: without page/calibration.css the root would be the
+			// The same rem: without core/responsive-rem.css the root would be the
 			// browser's default.
 			await render(page, `${css}\n:root { font-size: ${rootSize}; }`, html, attributes);
 			const alone = await measure(page, own);
