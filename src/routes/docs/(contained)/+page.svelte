@@ -19,8 +19,11 @@
 	<!-- One column, in reading order: see .docs-map. -->
 	<div class="docs-map">
 		{#each sections as section (section.title)}
-			<!-- The experimental pages are listed on /docs/experimental, so that section is its title, linked. -->
-			{@const listed = section.links.filter((l) => !l.href.startsWith('/docs/experimental'))}
+			<!-- A section with no page of its own to list is its title, linked: Experimental, whose pages
+			     /docs/experimental lists, and a section whose one page has the section's name. -->
+			{@const listed = section.links.filter(
+				(l) => !l.href.startsWith('/docs/experimental') && l.label !== section.title
+			)}
 			<section class="docs-map-section">
 				<h2 class="docs-map-title ergo-text-lg">
 					{#if listed.length}

@@ -9,6 +9,17 @@
 
 export const sections = [
 	{
+		title: 'Getting started',
+		blurb: 'Install the package, import it, and what changes.',
+		links: [
+			{
+				href: '/docs/getting-started',
+				label: 'Getting started',
+				desc: 'install, import, take only part, and the JS utilities'
+			}
+		]
+	},
+	{
 		title: 'Core',
 		blurb: 'The apparatus everything else is measured against.',
 		links: [

@@ -1,0 +1,99 @@
+<script>
+	import { resolve } from '$app/paths';
+
+	const importSnippet = `@import 'tailwindcss';
+@import '@ergoui/ergoui';`;
+
+	// Every line within 43 characters, what a code block holds from laptop up (measured).
+	const partSnippet = `@import 'tailwindcss';
+@import '@ergoui/ergoui/infrastructure';
+@import '@ergoui/ergoui/page/calibration';
+@import '@ergoui/ergoui/elements/hr';`;
+
+	const scriptSnippet = `import { announce } from '@ergoui/ergoui';
+
+announce('Saved'); // for screen readers`;
+</script>
+
+<svelte:head>
+	<title>Getting started | ErgoUI</title>
+</svelte:head>
+
+<header class="docs-page-header">
+	<h1 class="docs-page-title">Getting started</h1>
+	<p class="docs-lede">
+		Install the package and import it after Tailwind. Plain HTML is then sized from the x-height of
+		body text, at about the same visual angle on a phone and on a desktop display.
+	</p>
+</header>
+
+<hr />
+
+<section>
+	<h2 class="mb-0">Install</h2>
+	<p>It needs Tailwind CSS 4.3.5 or later, with its preflight, which ErgoUI does not repeat.</p>
+	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+	<pre tabindex="0" role="region" aria-label="Install command"><code>bun add @ergoui/ergoui</code
+		></pre>
+	<p>Or <code>npm install @ergoui/ergoui</code>. It is an alpha.</p>
+</section>
+
+<section>
+	<h2 class="mb-0">Import</h2>
+	<p>
+		After Tailwind, in your main stylesheet. That is the whole library, the experimental layouts and
+		components included.
+	</p>
+	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+	<pre tabindex="0" role="region" aria-label="Import the whole library"><code>{importSnippet}</code
+		></pre>
+	<ul>
+		<li>
+			The root font-size follows the device tier, so one rem is the x-height of body text: see
+			<a href={resolve('/docs/responsive-rem')}>Responsive rem</a>.
+		</li>
+		<li>
+			Plain HTML gets its <a href={resolve('/docs/defaults')}>defaults</a>, on the type scale and on
+			whole lines.
+		</li>
+		<li>Tailwind's spacing is on the same grid: <code>p-6</code> is half a body line.</li>
+	</ul>
+</section>
+
+<section>
+	<h2 class="mb-0">Size text with the scale</h2>
+	<p>
+		Text takes a step of the <a href={resolve('/docs/typography')}>type scale</a>,
+		<code>ergo-text-xs</code> to <code>ergo-text-5xl</code>, not Tailwind's <code>text-sm</code> or a
+		size in rem. The scale draws every face with its x-height on the step; a size in rem is a different
+		x-height in every face.
+	</p>
+</section>
+
+<section>
+	<h2 class="mb-0">Take only part</h2>
+	<p>
+		The infrastructure (tokens, utilities and variants) comes first, exactly once, and changes
+		nothing until you name something. The page comes in four units (calibration, scheme, focus and
+		motion), and the element defaults one per element or one per HTML category.
+	</p>
+	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+	<pre tabindex="0" role="region" aria-label="Import part of the library"><code>{partSnippet}</code
+		></pre>
+	<p>
+		For markup you did not write, <code>data-ergo-defaults="off"</code> on a wrapper stops the element
+		defaults inside it.
+	</p>
+</section>
+
+<section>
+	<h2 class="mb-0">JavaScript</h2>
+	<p>
+		For what CSS cannot do: <a href={resolve('/docs/utils/focus')}>focus</a>,
+		<a href={resolve('/docs/utils/accessibility')}>announcements</a> and
+		<a href={resolve('/docs/orientation-extended')}>orientation</a>.
+	</p>
+	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+	<pre tabindex="0" role="region" aria-label="JavaScript utilities"><code>{scriptSnippet}</code
+		></pre>
+</section>

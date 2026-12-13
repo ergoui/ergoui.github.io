@@ -788,6 +788,11 @@ body::before {
 	margin-block-start: calc(2 * var(--docs-line) - var(--docs-row-pad));
 }
 
+/* After a section that is only its title and blurb, no row pays part of it. */
+.docs-on-grid .docs-map-section:not(:has(.docs-map-list)) + .docs-map-section .docs-map-title {
+	margin-block-start: calc(2 * var(--docs-line));
+}
+
 .docs-on-grid .docs-map-list {
 	margin-block-start: calc(var(--docs-line) - var(--docs-row-pad) - 1ex);
 }
