@@ -369,10 +369,13 @@ test.describe('Entry points: the experimental components', () => {
 			// Everything but the page and element units. The spec pages arrange
 			// components with the layout classes, which are experimental, and nest
 			// one in another, and neither is a dependency this test is about.
-			const css = await compileEntries(['infrastructure.css', '../experimental/styles/index.css'], {
-				candidates: classCandidates(html),
-				append: DOCS_CSS
-			});
+			const css = await compileEntries(
+				['infrastructure.css', 'more/base.css', '../experimental/styles/index.css'],
+				{
+					candidates: classCandidates(html),
+					append: DOCS_CSS
+				}
+			);
 			// The same rem: without core/responsive-rem.css the root would be the
 			// browser's default.
 			await render(page, `${css}\n:root { font-size: ${rootSize}; }`, html, attributes);

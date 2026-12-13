@@ -25,6 +25,8 @@
 		"./styles": "./src/lib/styles/index.css",
 		"./core": "./src/lib/styles/core.css",
 		"./core/*": "./src/lib/styles/core/*.css",
+		"./more": "./src/lib/styles/more.css",
+		"./more/base": "./src/lib/styles/more/base.css",
 		"./infrastructure": "./src/lib/styles/infrastructure.css",
 		"./page": "./src/lib/styles/page.css",
 		"./page/*": "./src/lib/styles/page/*.css",

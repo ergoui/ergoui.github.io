@@ -387,24 +387,27 @@ test.describe('Entry points', () => {
 		expect(units().length).toBeGreaterThanOrEqual(50);
 	});
 
-	test('infrastructure alone renders exactly what Tailwind alone renders', async ({ page }) => {
-		const all = ['html', 'body', 'body *'].join(', ');
-		await render(page, await compileEntries([]), SPECIMEN);
-		const bare = await styles(page, all);
-		await render(page, await compileEntries(['infrastructure.css']), SPECIMEN);
-		const withInfrastructure = await styles(page, all);
+	// Core is inert too: responsive rem waits for ergo-yolo, which SPECIMEN does not write.
+	for (const files of [['core.css'], ['core.css', 'more/base.css'], ['infrastructure.css']]) {
+		test(`${files.join(' + ')} renders exactly what Tailwind alone renders`, async ({ page }) => {
+			const all = ['html', 'body', 'body *'].join(', ');
+			await render(page, await compileEntries([]), SPECIMEN);
+			const bare = await styles(page, all);
+			await render(page, await compileEntries(files), SPECIMEN);
+			const imported = await styles(page, all);
 
-		expect(
-			differences(bare, withInfrastructure),
-			'infrastructure must be inert: these changed by importing it'
-		).toEqual([]);
-	});
+			expect(
+				differences(bare, imported),
+				`${files.join(' + ')} must be inert: these changed by importing it`
+			).toEqual([]);
+		});
+	}
 
 	for (const unit of units()) {
 		test(`${unit} changes nothing outside its own elements`, async ({ page }) => {
 			const mine = elementsOf(unit);
-			const bare = await compileEntries(['infrastructure.css']);
-			const withUnit = await compileEntries(['infrastructure.css', unit]);
+			const bare = await compileEntries(['infrastructure.css', 'more/base.css']);
+			const withUnit = await compileEntries(['infrastructure.css', 'more/base.css', unit]);
 			await render(page, bare, SPECIMEN);
 			const before = await styles(page, 'body *');
 			await render(page, withUnit, SPECIMEN);
@@ -490,8 +493,8 @@ function topLevelRules(file) {
 }
 
 test.describe('Entry points: the data-ergo-defaults boundary', () => {
-	const WITH = ['infrastructure.css', 'page.css', 'elements.css'];
-	const WITHOUT = ['infrastructure.css', 'page.css'];
+	const WITH = ['infrastructure.css', 'more/base.css', 'page.css', 'elements.css'];
+	const WITHOUT = ['infrastructure.css', 'more/base.css', 'page.css'];
 
 	test.beforeEach(async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.mobile);
@@ -616,6 +619,8 @@ test.describe('Entry points: package exports', () => {
 	function promised() {
 		const out = [
 			['infrastructure', 'infrastructure.css'],
+			['more', 'more.css'],
+			['more/base', 'more/base.css'],
 			['page', 'page.css'],
 			['elements', 'elements.css']
 		];
@@ -662,16 +667,14 @@ test.describe('Entry points: package exports', () => {
 		expect(missing).toEqual([]);
 	});
 
-	test('every CSS entry point compiles by its package name, after @ergoui/ergoui/infrastructure', async () => {
-		const bare = await compileImports(['@ergoui/ergoui/infrastructure']);
+	test('every CSS entry point compiles by its package name, after infrastructure and more/base', async () => {
+		const FIRST = ['@ergoui/ergoui/infrastructure', '@ergoui/ergoui/more/base'];
+		const bare = await compileImports(FIRST);
 		const broken = [];
 		for (const [name] of promised()) {
-			if (name === 'infrastructure') continue;
+			if (name === 'infrastructure' || name === 'more/base') continue;
 			try {
-				const css = await compileImports([
-					'@ergoui/ergoui/infrastructure',
-					`@ergoui/ergoui/${name}`
-				]);
+				const css = await compileImports([...FIRST, `@ergoui/ergoui/${name}`]);
 				if (css.length <= bare.length) broken.push(`@ergoui/ergoui/${name} added nothing`);
 			} catch (error) {
 				broken.push(`@ergoui/ergoui/${name}: ${error.message.split('\n')[0]}`);

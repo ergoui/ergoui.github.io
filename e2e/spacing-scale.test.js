@@ -23,7 +23,9 @@ const SPACING_PROPERTY =
  * Where the scales are defined, so the only files allowed raw lengths. By
  * name, not pattern, so no other file acquires the licence.
  */
-const SCALE_SOURCES = ['core/spacing-scale.css', 'tokens.css'].map((f) => join(STYLES, f));
+const SCALE_SOURCES = ['core/spacing-scale.css', 'more/base/tokens.css'].map((f) =>
+	join(STYLES, f)
+);
 
 /**
  * Leading is on the grid from `--ergo-space-*`, or as `--ergo-leading-x-heights`

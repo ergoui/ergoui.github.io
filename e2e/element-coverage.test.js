@@ -13,9 +13,9 @@ import { fileURLToPath } from 'node:url';
 
 const ELEMENTS_DIR = fileURLToPath(new URL('../src/lib/styles/elements', import.meta.url));
 const UTILITY_FILES = [
-	'controls.css',
-	'overlays.css',
-	'typography.css',
+	'more/base/controls.css',
+	'more/base/overlays.css',
+	'more/base/typography.css',
 	'core/text-scale.css',
 	'core/text-box-trim-utils.css'
 ].map((f) => fileURLToPath(new URL(`../src/lib/styles/${f}`, import.meta.url)));

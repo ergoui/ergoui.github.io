@@ -1,5 +1,5 @@
 /*
- * ErgoUI control utilities (infrastructure): declarations several element
+ * ErgoUI control utilities (more/base): declarations several element
  * units must keep identical, written once and applied with `@apply`. Each is
  * a class too, so a page without the element units can give one element a
  * default's look:

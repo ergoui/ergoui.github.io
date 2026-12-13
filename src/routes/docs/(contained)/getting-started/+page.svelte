@@ -7,6 +7,7 @@
 	// Every line within 43 characters, what a code block holds from laptop up (measured).
 	const partSnippet = `@import 'tailwindcss';
 @import '@ergoui/ergoui/infrastructure';
+@import '@ergoui/ergoui/more/base';
 @import '@ergoui/ergoui/elements/hr';`;
 
 	const htmlSnippet = `<html class="ergo-yolo">`;
@@ -81,8 +82,9 @@ announce('Saved'); // for screen readers`;
 <section>
 	<h2 class="mb-0">Take only part</h2>
 	<p>
-		The infrastructure (tokens, utilities and variants) comes first, exactly once, and changes
-		nothing until you name something. <code>ergo-yolo</code> comes with
+		The infrastructure (the colours and the inert core) comes first, exactly once, then
+		<code>more/base</code>, which the element defaults share, once, before them. Neither changes
+		anything until you name something. <code>ergo-yolo</code> comes with
 		<code>@ergoui/ergoui/core/responsive-rem</code>, after it. The page comes in three units
 		(scheme, focus and motion), and the element defaults one per element or one per HTML category.
 	</p>

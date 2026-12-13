@@ -1,5 +1,5 @@
 /*
- * ErgoUI overlay utilities (infrastructure): what a modal surface needs,
+ * ErgoUI overlay utilities (more/base): what a modal surface needs,
  * written once and applied with `@apply` by the `dialog` element unit,
  * ergo-dialog and ergo-drawer, so neither component depends on the element
  * unit and the three cannot drift. Each is a class too.

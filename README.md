@@ -55,21 +55,23 @@ Peer dependency: `tailwindcss ^4.3.5`, with its preflight.
 `ergo-yolo` makes rem mean degrees: the root font-size follows the device tier. It overrides the
 reader's font-size preference, so it is a class you add; without it rem is the browser's.
 
-That is the whole library, experimental parts included. Each other way in is its own import, over
-three kinds of CSS kept apart:
+That is the whole library, experimental parts included. Each other way in is its own import:
 
-- **Infrastructure:** tokens, utilities and variants. Nothing changes until you name something.
 - **Core:** `@ergoui/ergoui/core`, or one part at a time: `core/breakpoints`, `core/responsive-rem`
   (`ergo-yolo`, after the breakpoints), `core/spacing-scale`, `core/text-scale`,
   `core/text-box-trim-utils` (after the spacing scale) and `core/orientation-ext`.
+- **More:** `@ergoui/ergoui/more`, or `more/base` (tokens and the utilities the element defaults
+  share, once, before any of them) and then the element defaults, one unit per element.
+- **Infrastructure,** for now: the colours and core's inert parts. The element defaults still read
+  the colours. Nothing changes until you name something.
 - **The page:** `scheme` (follow the OS into dark), `focus` (the fallback ring) and `motion` (the
   reduced-motion stop).
-- **Elements:** the element defaults, one unit per element.
 
 ```css
 @import 'tailwindcss';
 @import '@ergoui/ergoui/infrastructure'; /* first, exactly once */
 @import '@ergoui/ergoui/core/responsive-rem'; /* ergo-yolo */
+@import '@ergoui/ergoui/more/base'; /* before any element */
 @import '@ergoui/ergoui/elements/tabular'; /* one HTML category */
 @import '@ergoui/ergoui/elements/hr'; /* one element */
 ```

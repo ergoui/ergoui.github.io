@@ -1,0 +1,10 @@
+/*
+ * @ergoui/ergoui/more: the defaults built on core. The shared base, the
+ * fallback focus ring, the reduced-motion stop and every element unit. Needs
+ * core before it. See docs/decisions/2026-12-14-core-more-extra.md.
+ */
+
+@import './more/base.css';
+@import './page/focus.css';
+@import './page/motion.css';
+@import './elements.css';

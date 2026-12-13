@@ -320,29 +320,31 @@ inputs have no ring, which renders poorly on a slider. See
 consumer who skipped it is not tested for.
 
 **A rule on an element reaches markup the page did not write, so each way of integrating is its own
-entry point**, over three kinds of CSS kept apart:
+entry point**, in layers that lean only on those below
+([core-more-extra](./docs/decisions/2026-12-14-core-more-extra.md)):
 
-- **infrastructure:** tokens, utilities and variants; inert until named, imported once and first;
-- **the page:** scheme, focus and motion;
-- **elements:** one unit per element, in the HTML specification's content categories.
+- **core** (`src/lib/styles/core/`): six parts, each its own entry point, `@ergoui/ergoui/core/<part>`.
+  Inert until named, `ergo-yolo` included. A part never imports another; the parts each needs are
+  recorded in `e2e/entry-points.test.js`, read from the source.
+- **more:** `more/base` (tokens, font families, line width, the control, overlay and screen-reader
+  utilities), imported once before any unit and inert; then the focus and motion units, and one unit
+  per element, in the HTML specification's content categories.
+- **The colours and the scheme sit between them** until they move to extra; the element units still
+  read colour tokens.
+- **extra is not cut yet:** the experimental layouts, components and themes.
 
+`infrastructure` (the colours and core's inert parts) and `page` stay as entry points for 0.0.1 pages.
 The `exports` map in `package.json` is the interface; the file layout is not.
-
-**Core is built; more and extra are not yet**
-([core-more-extra](./docs/decisions/2026-12-14-core-more-extra.md)). Core's six parts are files in
-`src/lib/styles/core/` and entry points of their own, `@ergoui/ergoui/core/<part>`; infrastructure
-and the page import them where they used to be. A part never imports another, and the parts each one
-needs are recorded in `e2e/entry-points.test.js`, read from the source.
 
 - **`data-ergo-defaults="off"` stops the element units on a subtree**; on the root it makes them
   opt-in, with `"on"` marking the regions that get them. Not `@scope`, because its proximity
   outranked a consumer's later rules (measured, both engines). The boundary gives back what markup
   without the units would inherit.
-- **A component depends on infrastructure only** and renders the same with no page or element rules
+- **A component depends on infrastructure and `more/base` only** and renders the same with no page or element rules
   (`e2e/experimental/entry-points.test.js`).
 - **An element rule lives in its element's unit, or in the page**, never in a component or layout. A
-  declaration several units share is an infrastructure utility, never a copy.
-- **A unit never imports infrastructure:** Tailwind does not deduplicate imports (measured), and a
+  declaration several units share is a `more/base` utility, never a copy.
+- **A unit never imports what comes before it:** Tailwind does not deduplicate imports (measured), and a
   copy after a theme resets the theme.
 - **No `!important` inside a layer:** it reverses the layer order and beats everything a consumer
   writes. The reduced-motion stop is unlayered, so a consumer can bring motion back.
