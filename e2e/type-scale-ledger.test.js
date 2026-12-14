@@ -50,14 +50,14 @@ const NOT_TEXT = {
 		'The root at the laptop tier: the grid unit.',
 	'lib/styles/core/responsive-rem.css — font-size: calc(var(--ergo-responsive-rem-unit) * 10)':
 		'The root at the desktop tiers: the grid unit.',
-	'lib/styles/elements/document/body.css — font-size: 1rem':
+	'lib/styles/more/document/body.css — font-size: 1rem':
 		'Given back on a data-ergo-defaults="off" boundary: what markup that asked ' +
 		'for no element defaults would inherit without the body unit. Not a size ' +
 		'anyone chose.',
-	'lib/styles/elements/document/body.css — font-size-adjust: none':
+	'lib/styles/more/document/body.css — font-size-adjust: none':
 		'Given back on the same boundary, with the root’s font-size: markup without ' +
 		'the element units inherits no adjust.',
-	'lib/experimental/styles/components/dialog.css — font-size: var(--ergo-dialog-close-size, 1.5rem)':
+	'lib/styles/extra/components/dialog.css — font-size: var(--ergo-dialog-close-size, 1.5rem)':
 		'.ergo-dialog-close. The × is an icon drawn with a glyph, sized to its ' +
 		'touch target, never read as text.',
 	'routes/docs/(contained)/defaults/embedded/+page.svelte — font: 16px system-ui':

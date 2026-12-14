@@ -1,0 +1,87 @@
+/*
+ * ergo-card: a box on the raised surface, with an edge, that spaces what is in
+ * it. No JS.
+ *
+ *   <article class="ergo-card">
+ *     <p>Programmable, in principle, since 1837.</p>
+ *   </article>
+ *
+ * Half a line of padding on every side, so an empty card is one line tall
+ * and a card of whole lines of text is whole lines. The padding is the whole
+ * inset: the first child's top margin and the last child's bottom margin are
+ * zero.
+ *
+ * Regions split it: .ergo-card-header, .ergo-card-body, .ergo-card-footer.
+ * Each is padded as the card is, so two in a row are a line apart, and a card
+ * holding them gives up its own padding. The footer is the action zone: a rule
+ * above it, its actions pulled to either end, and in a row of cards it sits at
+ * the bottom of each.
+ *
+ *   <article class="ergo-card">
+ *     <header class="ergo-card-header"><h3>Analytical engine</h3></header>
+ *     <div class="ergo-card-body"><p>Programmable, in principle.</p></div>
+ *     <footer class="ergo-card-footer"><p>Never finished.</p></footer>
+ *   </article>
+ *
+ * See docs/decisions/2026-10-12-ergo-card.md.
+ */
+
+@layer components {
+	.ergo-card {
+		position: relative;
+		margin-bottom: var(--ergo-space-12);
+		padding: var(--ergo-space-6);
+		border-radius: var(--ergo-radius-lg);
+		background-color: var(--ergo-surface-raised);
+		/* Stated, not inherited: contrast is held only for this token on the surface. */
+		color: var(--ergo-on-surface);
+	}
+
+	/*
+	 * The edge, because the surfaces barely separate. The divider colour, not
+	 * --ergo-border, in which a card would read as a field. Drawn over the
+	 * content, so it takes no space; a border, so forced colours keeps it.
+	 */
+	.ergo-card::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border: 1px solid var(--ergo-border-subtle-color);
+		border-radius: inherit;
+		pointer-events: none;
+	}
+
+	/* The padding is the whole inset; children's own margins would add to it. */
+	.ergo-card > :first-child {
+		margin-top: 0;
+	}
+
+	.ergo-card > :last-child {
+		margin-bottom: 0;
+	}
+
+	/*
+	 * A card with regions is a column, and its footer, the action zone, takes
+	 * the space left over above it, so in a row of cards stretched to one height
+	 * every footer is at the bottom.
+	 */
+	.ergo-card:has(> :is(.ergo-card-header, .ergo-card-body, .ergo-card-footer)) {
+		display: flex;
+		flex-direction: column;
+		padding: 0;
+	}
+
+	.ergo-card-footer {
+		margin-top: auto;
+	}
+
+	/* The regions and the action zone are shared with ergo-dialog (extra/regions.css). */
+	.ergo-card-header,
+	.ergo-card-body {
+		@apply ergo-region;
+	}
+
+	.ergo-card-footer {
+		@apply ergo-action-zone;
+	}
+}

@@ -9,12 +9,15 @@
  *                                element units
  *
  * Colour comes before more while the element units read its tokens. Then the
- * experimental parts (src/lib/experimental), every layout and component among
- * them, which come only with the whole library and are outside the default
- * test run. See docs/decisions/2026-12-14-core-more-extra.md.
+ * rest of extra, experimental: viridis, the regions, every layout and every
+ * component, which come only with the whole library and are outside the
+ * default test run. See docs/decisions/2026-12-14-core-more-extra.md.
  */
 
 @import './core.css';
 @import './extra/colors.css';
 @import './more.css';
-@import '../experimental/styles/index.css';
+@import './extra/colors/viridis.css';
+@import './extra/regions.css';
+@import './extra/layouts.css';
+@import './extra/components.css';

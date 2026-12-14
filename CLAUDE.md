@@ -327,9 +327,10 @@ entry point**, in layers that lean only on those below
 - **core** (`src/lib/styles/core/`): six parts, each its own entry point, `@ergoui/ergoui/core/<part>`.
   Inert until named, `ergo-yolo` included. A part never imports another; the parts each needs are
   recorded in `e2e/entry-points.test.js`, read from the source.
-- **more:** `more/base` (tokens, font families, line width, the control, overlay and screen-reader
-  utilities), imported once before any unit and inert; then the focus and motion units, and one unit
-  per element, in the HTML specification's content categories.
+- **more** (`src/lib/styles/more/`): `more/base` (tokens, font families, line width, the control,
+  overlay and screen-reader utilities), imported once before any unit and inert; then `more/focus`,
+  `more/motion`, and one unit per element (`more/hr`), grouped in the HTML specification's content
+  categories (`more/grouping`, folders of the same name); `more/elements` is every unit.
 - **extra:** colour (`@ergoui/ergoui/extra/colors`: the palettes, the semantic tokens, the regions
   and the scheme) and the experimental layouts, components and themes. Colour comes before more in
   the whole library because the element units still read its tokens.
@@ -354,9 +355,10 @@ See [granular-opt-in-and-opt-out](./docs/decisions/2026-10-12-granular-opt-in-an
 ## Experimental
 
 **Experimental is built, shipped and shown, but not held to its claims.** Every layout and
-component and the theme presets live in `src/lib/experimental/`, and their pages, with the token,
-theme and colour pages, under `/docs/experimental`, so the stable scope is the foundation, the page
-and the element units.
+component and the theme presets are extra, in `src/lib/styles/extra/`, their scripts in
+`src/lib/experimental/utils/`, and their pages, with the token, theme and colour pages, under
+`/docs/experimental`, so the stable scope is core and more. Experimental is a status, not a folder:
+colour is extra too, and held.
 
 - **One build:** `@ergoui/ergoui` imports the experimental CSS and scripts after the stable parts, and no
   other entry point does but `@ergoui/ergoui/themes/*`. Not a separate entry, because a consumer would have
@@ -397,7 +399,7 @@ and the element units.
 
 All experimental (see Experimental): this is their design so far.
 
-**Layouts** are ten primitives in `src/lib/experimental/styles/layouts/` that accept Tailwind gap and alignment
+**Layouts** are ten primitives in `src/lib/styles/extra/layouts/` that accept Tailwind gap and alignment
 utilities as overrides: stack, center, cluster, cover, grid, prose, sidebar, split, switcher, and the
 app shell. The centre keeps its padding out of the content width; the grid and the switcher stay
 inside narrow screens without media queries. **The app shell follows the thumb:** a bottom bar in

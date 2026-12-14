@@ -41,19 +41,19 @@ const ON_THE_GRID = /var\(--ergo-space-|var\(--ergo-leading-x-heights\)/;
  * every line-height it ever grows. A stale key fails as loudly as a missing one.
  */
 const LEADING_OPT_OUT = {
-	'styles/elements/document/body.css — line-height: 1.5':
+	'styles/more/document/body.css — line-height: 1.5':
 		'Preflight\'s ratio, given back on a data-ergo-defaults="off" boundary: the ' +
 		"library's leading stops there, and what is inside gets the leading it would " +
 		'have had with no element defaults.',
-	'styles/elements/text-level/sub-sup.css — line-height: 0':
+	'styles/more/text-level/sub-sup.css — line-height: 0':
 		'sub/sup. Zeroes the line box so a superscript cannot grow the line it ' +
 		'sits in. This is line-box suppression, not leading — there is no ' +
 		'baseline-to-baseline distance being expressed.',
-	'experimental/styles/components/dialog.css — line-height: 1':
+	'styles/extra/components/dialog.css — line-height: 1':
 		'.ergo-dialog-close. Centres a × glyph inside a box already fixed by ' +
 		'--ergo-touch-min. An icon dimension, like the font-size beside it, and ' +
 		'deliberately off the reading scales.',
-	'experimental/styles/components/divider.css — line-height: inherit':
+	'styles/extra/components/divider.css — line-height: inherit':
 		'.ergo-divider. Undoes the leading a heading brings with it when one is ' +
 		'used as the label, so the divider is one line of the text around it. ' +
 		'With font-size: inherit beside it; it states no leading of its own.'

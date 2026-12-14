@@ -39,7 +39,7 @@ export function classCandidates(html) {
 }
 
 /**
- * Compile import specifiers as a consumer writes them (`@ergoui/ergoui/elements/hr`),
+ * Compile import specifiers as a consumer writes them (`@ergoui/ergoui/more/hr`),
  * resolved through the package's `exports` map, the interface being promised.
  *
  * @param {string[]} specifiers

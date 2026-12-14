@@ -1,0 +1,47 @@
+/*
+ * ErgoUI region utilities (extra): the parts of a box that is split
+ * into a header, a body and a footer, written once and applied with `@apply` by
+ * ergo-card and ergo-dialog, so the two cannot drift. Each is a class too.
+ *
+ *   ergo-region       half a line of padding on every side, which is the whole
+ *                     inset: the first child's top margin and the last child's
+ *                     bottom margin are zero. Two in a row are a line apart.
+ *   ergo-action-zone  a region with a rule above it, its actions in a row, the
+ *                     first at the start and the last at the end, wrapped rows
+ *                     a line apart.
+ *
+ * Whole lines in, whole lines out: a region of whole lines is whole lines.
+ */
+
+@utility ergo-region {
+	padding: var(--ergo-space-6);
+
+	& > :first-child {
+		margin-top: 0;
+	}
+
+	& > :last-child {
+		margin-bottom: 0;
+	}
+}
+
+/* The rule's pixel is paid out of the padding, so the zone stays whole lines. */
+@utility ergo-action-zone {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--ergo-space-12) var(--ergo-space-8);
+	border-top: 1px solid var(--ergo-border-subtle-color);
+	padding: calc(var(--ergo-space-6) - 1px) var(--ergo-space-6) var(--ergo-space-6);
+
+	/* Every action is on the row, so none keeps a block margin (a form has one). */
+	& > * {
+		margin-block: 0;
+	}
+
+	/* At the end even when it wraps onto a row of its own. */
+	& > :last-child:not(:first-child) {
+		margin-inline-start: auto;
+	}
+}

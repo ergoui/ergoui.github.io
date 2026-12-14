@@ -23,7 +23,7 @@
 	--eigengrau-900: var(--color-eigengrau-900);
 	--eigengrau-950: var(--color-eigengrau-950);
 
-	/* Read by elements/text-level/a.css: a { color: var(--ergo-link-color, inherit) } */
+	/* Read by more/text-level/a.css: a { color: var(--ergo-link-color, inherit) } */
 	--ergo-link-color: inherit;
 
 	/* Dialog backdrop */

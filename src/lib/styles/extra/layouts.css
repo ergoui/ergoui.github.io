@@ -1,0 +1,16 @@
+/*
+ * Every layout, experimental: in @ergoui/ergoui after the element units, and
+ * in no other entry point. Each needs core, the colours and more/base. See
+ * docs/decisions/2026-12-14-core-more-extra.md.
+ */
+
+@import './layouts/center.css';
+@import './layouts/cluster.css';
+@import './layouts/cover.css';
+@import './layouts/grid.css';
+@import './layouts/prose.css';
+@import './layouts/sidebar.css';
+@import './layouts/split.css';
+@import './layouts/stack.css';
+@import './layouts/switcher.css';
+@import './layouts/app-shell--navbar.css';

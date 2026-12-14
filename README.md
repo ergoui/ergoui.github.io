@@ -71,11 +71,11 @@ That is the whole library, experimental parts included. Each other way in is its
 @import '@ergoui/ergoui/core'; /* first, exactly once */
 @import '@ergoui/ergoui/extra/colors';
 @import '@ergoui/ergoui/more/base'; /* before any element */
-@import '@ergoui/ergoui/elements/tabular'; /* one HTML category */
-@import '@ergoui/ergoui/elements/hr'; /* one element */
+@import '@ergoui/ergoui/more/tabular'; /* one HTML category */
+@import '@ergoui/ergoui/more/hr'; /* one element */
 ```
 
-`@ergoui/ergoui/elements` brings in every element unit. `data-ergo-defaults="off"` on a
+`@ergoui/ergoui/more/elements` brings in every element unit. `data-ergo-defaults="off"` on a
 wrapper stops the element defaults inside it, for markup you did not write; on `<html>` it makes
 them opt-in, region by region, with `data-ergo-defaults="on"`. See
 [granular-opt-in-and-opt-out](./docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md).

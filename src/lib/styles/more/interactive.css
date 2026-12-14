@@ -1,0 +1,8 @@
+/**
+ * Interactive elements — @ergoui/ergoui/more/interactive
+ *
+ * The HTML spec's "Interactive elements" category: details, summary, dialog.
+ */
+
+@import './interactive/details.css';
+@import './interactive/dialog.css';

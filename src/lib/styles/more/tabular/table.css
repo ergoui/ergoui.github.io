@@ -1,0 +1,74 @@
+/**
+ * Tables: table, caption, thead, tbody, tfoot, tr, th, td — @ergoui/ergoui/more/table
+ *
+ * One unit, because the rest exist only inside a table. Needs
+ * @ergoui/ergoui/more/base.
+ */
+
+@layer base {
+	/* The boundary; each rule names its subject with &. See docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md. */
+	:where(
+		:root:not([data-ergo-defaults='off']) *,
+		[data-ergo-defaults='on'],
+		[data-ergo-defaults='on'] *
+	):not(:where(:not(:root)[data-ergo-defaults='off'], :not(:root)[data-ergo-defaults='off'] *)) {
+		table& {
+			margin-bottom: var(--ergo-space-12);
+			/* Separate, not collapsed: a collapsed border is shared, half in each
+			   cell, so a cell could not pay for its own. */
+			border-collapse: separate;
+			border-spacing: 0;
+			width: 100%;
+			font-variant-numeric: tabular-nums;
+		}
+
+		/*
+		 * Half a line above and below, as a card's region, so a row is whole
+		 * lines. Each cell pays for its bottom border out of its bottom padding;
+		 * otherwise each rule adds a pixel, and what follows a table lands off the
+		 * lines by one per row.
+		 */
+		th&,
+		td& {
+			padding: var(--ergo-space-6);
+			padding-block-end: calc(var(--ergo-space-6) - 1px);
+			text-align: start;
+			border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+		}
+
+		th& {
+			font-weight: 700;
+		}
+
+		thead th& {
+			border-bottom-width: 2px;
+			padding-block-end: calc(var(--ergo-space-6) - 2px);
+		}
+
+		caption& {
+			padding: var(--ergo-space-6) var(--ergo-space-4);
+			caption-side: bottom;
+			/* Set apart by colour, not size, as figcaption is. */
+			opacity: 0.7;
+		}
+
+		/*
+		 * A faint tint under the pointer keeps the eye on one record across a wide
+		 * row. Only in tbody, since the header is not a record, and faint, so it
+		 * never reads as selected.
+		 */
+		tbody tr:hover& {
+			background: color-mix(in srgb, currentColor 4%, transparent);
+		}
+
+		/*
+		 * Totals, set off from the data by a doubled border, as thead's: its 1px
+		 * under the last row's 1px. A total misread as a row changes what the
+		 * number means.
+		 */
+		tfoot :is(th, td)& {
+			border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+			padding-block-start: calc(var(--ergo-space-6) - 1px);
+		}
+	}
+}

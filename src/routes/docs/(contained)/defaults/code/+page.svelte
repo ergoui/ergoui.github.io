@@ -68,7 +68,7 @@
 		keyboard, so its overflowing content is unreachable without a pointer (WCAG 2.1.1). Chrome and
 		Firefox now focus overflowing containers automatically; Safari does not, and CSS cannot add
 		<code>tabindex</code> — so the library documents this rather than fixing it. See
-		<code>elements/grouping/pre.css</code>.
+		<code>more/grouping/pre.css</code>.
 	</p>
 </section>
 

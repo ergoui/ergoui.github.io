@@ -328,7 +328,7 @@ function isOwn(difference, name) {
 		);
 }
 
-const COMPONENTS = readdirSync(join(STYLES, '../experimental/styles/components'))
+const COMPONENTS = readdirSync(join(STYLES, 'extra/components'))
 	.filter((f) => f.endsWith('.css'))
 	.map((f) => f.replace(/\.css$/, ''))
 	.sort();
@@ -374,7 +374,10 @@ test.describe('Entry points: the experimental components', () => {
 					'core.css',
 					'extra/colors/colors.css',
 					'more/base.css',
-					'../experimental/styles/index.css'
+					'extra/colors/viridis.css',
+					'extra/regions.css',
+					'extra/layouts.css',
+					'extra/components.css'
 				],
 				{
 					candidates: classCandidates(html),

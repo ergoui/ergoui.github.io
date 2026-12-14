@@ -9,7 +9,7 @@
 @import '@ergoui/ergoui/core';
 @import '@ergoui/ergoui/extra/colors';
 @import '@ergoui/ergoui/more/base';
-@import '@ergoui/ergoui/elements/hr';`;
+@import '@ergoui/ergoui/more/hr';`;
 
 	const htmlSnippet = `<html class="ergo-yolo">`;
 

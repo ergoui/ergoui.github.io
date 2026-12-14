@@ -1,5 +1,5 @@
 /**
- * The form units (elements/forms/) apply on the form defaults page: borders, targets, the select's arrow, sizes,
+ * The form units (more/forms/) apply on the form defaults page: borders, targets, the select's arrow, sizes,
  * disabled, labels, fieldset, placeholder.
  */
 

@@ -11,7 +11,11 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ELEMENTS_DIR = fileURLToPath(new URL('../src/lib/styles/elements', import.meta.url));
+const MORE_DIR = fileURLToPath(new URL('../src/lib/styles/more', import.meta.url));
+/** The element units: every folder in more/ but base. */
+const UNIT_DIRS = readdirSync(MORE_DIR)
+	.filter((entry) => entry !== 'base' && statSync(join(MORE_DIR, entry)).isDirectory())
+	.map((entry) => join(MORE_DIR, entry));
 const UTILITY_FILES = [
 	'more/base/controls.css',
 	'more/base/overlays.css',
@@ -220,16 +224,17 @@ function utilityProperties() {
 	return found;
 }
 
-/** Strip CSS comments, then collect every (element, property) pair authored in elements/. */
+/** Strip CSS comments, then collect every (element, property) pair authored in the element units. */
 function styledElements() {
 	const files = [];
-	(function walk(dir) {
-		for (const entry of readdirSync(dir)) {
-			const path = join(dir, entry);
-			if (statSync(path).isDirectory()) walk(path);
-			else if (entry.endsWith('.css')) files.push(path);
-		}
-	})(ELEMENTS_DIR);
+	for (const unitDir of UNIT_DIRS)
+		(function walk(dir) {
+			for (const entry of readdirSync(dir)) {
+				const path = join(dir, entry);
+				if (statSync(path).isDirectory()) walk(path);
+				else if (entry.endsWith('.css')) files.push(path);
+			}
+		})(unitDir);
 
 	const utilities = utilityProperties();
 
@@ -273,7 +278,7 @@ test.describe('Element coverage', () => {
 		}
 		expect(
 			unconsidered,
-			'Each of these renders but has no rule in elements/ and no OPT_OUT entry. ' +
+			'Each of these renders but has no rule in an element unit and no OPT_OUT entry. ' +
 				'Style it, or opt it out with a reason.'
 		).toEqual([]);
 	});
@@ -363,7 +368,7 @@ test.describe('Element coverage', () => {
 
 		expect(
 			missing,
-			'Authored in elements/ but absent from the built CSSOM — the build dropped it.'
+			'Authored in an element unit but absent from the built CSSOM — the build dropped it.'
 		).toEqual([]);
 	});
 });

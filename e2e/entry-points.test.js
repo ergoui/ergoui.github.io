@@ -351,13 +351,16 @@ const SPECIMEN = `
 /** What an element unit is compiled after: core, the colours it still reads, and more/base. */
 const BASE = ['core.css', 'extra/colors/colors.css', 'more/base.css'];
 
+/** The HTML categories: the folders in more/ but base. */
+const CATEGORIES = readdirSync(join(STYLES, 'more')).filter(
+	(entry) => entry !== 'base' && statSync(join(STYLES, 'more', entry)).isDirectory()
+);
+
 /** Every element unit, by its path under src/lib/styles. */
 function units() {
 	const out = [];
-	const dir = join(STYLES, 'elements');
-	for (const category of readdirSync(dir)) {
-		const path = join(dir, category);
-		if (!statSync(path).isDirectory()) continue;
+	for (const category of CATEGORIES) {
+		const path = join(STYLES, 'more', category);
 		for (const file of readdirSync(path)) {
 			if (file.endsWith('.css')) out.push(relative(STYLES, join(path, file)));
 		}
@@ -497,7 +500,11 @@ function topLevelRules(file) {
 
 test.describe('Entry points: the data-ergo-defaults boundary', () => {
 	const WITHOUT = [...BASE, 'extra/colors/scheme.css', 'more/focus.css', 'more/motion.css'];
-	const WITH = [...WITHOUT, 'elements.css'];
+	const WITH = [...WITHOUT, 'more/elements.css'];
+	// Calibrated, as a page using the defaults is: responsive rem waits for ergo-yolo.
+	const compile = (files, options = {}) =>
+		compileEntries(files, { ...options, candidates: ['ergo-yolo'] });
+	const YOLO = 'class="ergo-yolo"';
 
 	test.beforeEach(async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.mobile);
@@ -530,9 +537,9 @@ test.describe('Entry points: the data-ergo-defaults boundary', () => {
 	}) => {
 		const markup = `<div data-ergo-defaults="off">${SPECIMEN}</div>`;
 		const inside = '[data-ergo-defaults="off"], [data-ergo-defaults="off"] *';
-		await render(page, await compileEntries(WITHOUT), markup);
+		await render(page, await compile(WITHOUT), markup, YOLO);
 		const [noneBoundary, ...none] = await styles(page, inside);
-		await render(page, await compileEntries(WITH), markup);
+		await render(page, await compile(WITH), markup, YOLO);
 		const [offBoundary, ...off] = await styles(page, inside);
 
 		expect(
@@ -552,11 +559,11 @@ test.describe('Entry points: the data-ergo-defaults boundary', () => {
 		const bare = '#bare, #bare *';
 		const region = '[data-ergo-defaults="on"] *';
 
-		await render(page, await compileEntries(WITHOUT), markup);
+		await render(page, await compile(WITHOUT), markup, YOLO);
 		const none = await styles(page, bare);
-		await render(page, await compileEntries(WITH), markup);
+		await render(page, await compile(WITH), markup, YOLO);
 		const everywhere = await styles(page, region);
-		await render(page, await compileEntries(WITH), markup, 'data-ergo-defaults="off"');
+		await render(page, await compile(WITH), markup, `${YOLO} data-ergo-defaults="off"`);
 		const optInBare = await styles(page, bare);
 		const optInRegion = await styles(page, region);
 
@@ -574,9 +581,9 @@ test.describe('Entry points: the data-ergo-defaults boundary', () => {
 		const markup = `<section data-ergo-defaults="on"><div data-ergo-defaults="off">${SPECIMEN}</div></section>`;
 		// div: on this page <html> carries data-ergo-defaults="off" as well.
 		const inside = 'div[data-ergo-defaults="off"] *';
-		await render(page, await compileEntries(WITHOUT), markup);
+		await render(page, await compile(WITHOUT), markup, YOLO);
 		const none = await styles(page, inside);
-		await render(page, await compileEntries(WITH), markup, 'data-ergo-defaults="off"');
+		await render(page, await compile(WITH), markup, `${YOLO} data-ergo-defaults="off"`);
 		const hole = await styles(page, inside);
 
 		expect(differences(none, hole, DERIVED)).toEqual([]);
@@ -586,7 +593,7 @@ test.describe('Entry points: the data-ergo-defaults boundary', () => {
 		page
 	}) => {
 		const consumer = `@layer base { h2 { margin-top: 7px; } hr { padding-top: 3px; } }`;
-		await render(page, await compileEntries(WITH, { append: consumer }), SPECIMEN);
+		await render(page, await compile(WITH, { append: consumer }), SPECIMEN, YOLO);
 		const result = await page.evaluate(() => ({
 			h2: getComputedStyle(document.querySelector('h2')).marginTop,
 			hr: getComputedStyle(document.querySelector('hr')).paddingTop
@@ -599,7 +606,7 @@ test.describe('Entry points: the data-ergo-defaults boundary', () => {
 });
 
 /*
- * The exports map is the interface: a consumer writes `@ergoui/ergoui/elements/hr`,
+ * The exports map is the interface: a consumer writes `@ergoui/ergoui/more/hr`,
  * never a path. These hold the map and the files to each other both ways, and
  * compile every CSS entry by its package name.
  */
@@ -626,14 +633,11 @@ test.describe('Entry points: package exports', () => {
 			['more/focus', 'more/focus.css'],
 			['more/motion', 'more/motion.css'],
 			['extra/colors', 'extra/colors.css'],
-			['elements', 'elements.css']
+			['more/elements', 'more/elements.css']
 		];
-		for (const entry of readdirSync(join(STYLES, 'elements'))) {
-			if (entry.endsWith('.css'))
-				out.push([`elements/${entry.replace('.css', '')}`, `elements/${entry}`]);
-		}
+		for (const category of CATEGORIES) out.push([`more/${category}`, `more/${category}.css`]);
 		for (const unit of units())
-			out.push([`elements/${unit.split('/').pop().replace('.css', '')}`, unit]);
+			out.push([`more/${unit.split('/').pop().replace('.css', '')}`, unit]);
 		return out;
 	}
 

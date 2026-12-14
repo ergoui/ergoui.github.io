@@ -1,0 +1,36 @@
+/**
+ * Subscript and superscript: sub, sup — @ergoui/ergoui/more/sub-sup
+ *
+ * One unit, because the two must render alike, apart from their direction.
+ * Needs @ergoui/ergoui/more/base.
+ *
+ * Smaller than the text around it on purpose: a raised or lowered glyph at
+ * full size reads as baseline text (an exponent as a multiplier) and pushes the
+ * lines apart. `line-height: 0` suppresses the line box rather than setting
+ * leading, for the same reason.
+ */
+
+@layer base {
+	/* The boundary; each rule names its subject with &. See docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md. */
+	:where(
+		:root:not([data-ergo-defaults='off']) *,
+		[data-ergo-defaults='on'],
+		[data-ergo-defaults='on'] *
+	):not(:where(:not(:root)[data-ergo-defaults='off'], :not(:root)[data-ergo-defaults='off'] *)) {
+		sub&,
+		sup& {
+			font-size: calc(var(--ergo-text-relative-fine) * 1em);
+			line-height: 0;
+			position: relative;
+			vertical-align: baseline;
+		}
+
+		sup& {
+			top: var(--ergo-sup-offset);
+		}
+
+		sub& {
+			bottom: var(--ergo-sub-offset);
+		}
+	}
+}

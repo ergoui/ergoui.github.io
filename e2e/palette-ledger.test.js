@@ -20,8 +20,7 @@ import { renderHuesCss } from '../scripts/generate-hues.js';
 // The whole library, experimental parts included: a ledger reads all of it.
 const LIB = new URL('../src/lib', import.meta.url).pathname;
 const PALETTE_SOURCE = join(LIB, 'styles', 'extra', 'colors');
-const PALETTE_SOURCES = [PALETTE_SOURCE, join(LIB, 'experimental', 'styles', 'colors')];
-const isPalette = (file) => PALETTE_SOURCES.some((dir) => file.startsWith(dir));
+const isPalette = (file) => file.startsWith(PALETTE_SOURCE);
 const short = (file) => file.replace(`${LIB}/`, '');
 const ROUTES = new URL('../src/routes', import.meta.url).pathname;
 const RAW_STOP = /(eigengrau|viridis)-\d+|hue-\d+-\d+/;
@@ -101,10 +100,10 @@ test.describe('Tint budget', () => {
 });
 
 test.describe('Viridis is data', () => {
-	const VIRIDIS_DEFINITION = join(LIB, 'experimental', 'styles', 'colors', 'viridis.css');
-	const AGGREGATOR = join(LIB, 'experimental', 'styles', 'index.css');
+	const VIRIDIS_DEFINITION = join(PALETTE_SOURCE, 'viridis.css');
+	const AGGREGATOR = join(LIB, 'styles', 'index.css');
 	const ALIAS = /^\s*--ergo-viridis-(\d+):\s*var\(--color-viridis-\1\);\s*$/;
-	const IMPORT = /^@import '\.\/colors\/viridis\.css';$/;
+	const IMPORT = /^@import '\.\/extra\/colors\/viridis\.css';$/;
 
 	test('no library rule or token derives from viridis', () => {
 		const offenders = [];

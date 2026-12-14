@@ -1,0 +1,13 @@
+/**
+ * Edits — @ergoui/ergoui/more/edits
+ *
+ * The HTML spec's "Edits" category: ins, del.
+ *
+ * A link may be marked by its underline alone (--ergo-link-color defaults to
+ * `inherit`), so no other element wears a plain solid one. `ins` keeps the
+ * underline insertion has always had, doubled: it still reads as inserted and
+ * is not a false link.
+ */
+
+@import './edits/ins.css';
+@import './edits/del.css';
