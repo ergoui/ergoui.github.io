@@ -1,0 +1,87 @@
+---
+title: Breakpoints
+lede: Five tiers, by viewing distance rather than screen size. Tablet and up need both dimensions, so a phone held sideways stays a phone.
+---
+
+<script>
+	import ScrollRegion from '../../../ScrollRegion.svelte';
+	import { onMount } from 'svelte';
+
+	let windowWidth = $state(0);
+	let windowHeight = $state(0);
+	let rootFontSize = $state(0);
+
+	onMount(() => {
+		function update() {
+			windowWidth = window.innerWidth;
+			windowHeight = window.innerHeight;
+			rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
+		}
+		update();
+		window.addEventListener('resize', update);
+		return () => window.removeEventListener('resize', update);
+	});
+</script>
+
+<!-- The current tier's row is bold, by the tier variants themselves. -->
+<ScrollRegion label="Tiers">
+	<table>
+		<thead>
+			<tr>
+				<th scope="col">Tier</th>
+				<th scope="col">Applies at</th>
+				<th scope="col">Root</th>
+				<th scope="col">Distance</th>
+			</tr>
+		</thead>
+		<tbody data-testid="tier-rows">
+			<tr class="font-bold tablet:font-normal">
+				<td>Mobile</td>
+				<td>&lt; 507px either way</td>
+				<td>14px</td>
+				<td>34–36cm</td>
+			</tr>
+			<tr class="tablet:font-bold laptop:font-normal">
+				<td>Tablet</td>
+				<td>≥ 507px both ways</td>
+				<td>16px</td>
+				<td>36–48cm</td>
+			</tr>
+			<tr class="laptop:font-bold desktop:font-normal">
+				<td>Laptop</td>
+				<td>≥ 1200px wide</td>
+				<td>18px</td>
+				<td>52–56cm</td>
+			</tr>
+			<tr class="desktop:font-bold desktop-4k:font-normal">
+				<td>Desktop</td>
+				<td>≥ 1537px wide</td>
+				<td>20px</td>
+				<td>56–62cm</td>
+			</tr>
+			<tr class="desktop-4k:font-bold">
+				<td>Desktop 4K</td>
+				<td>≥ 2049px wide</td>
+				<td>20px</td>
+				<td>68–73cm</td>
+			</tr>
+		</tbody>
+	</table>
+</ScrollRegion>
+
+This window: {windowWidth} × {windowHeight}px, root {rootFontSize}px.
+
+## Tokens
+
+The widths are Tailwind breakpoints, so `laptop:`, `desktop:` and `desktop-4k:` are width variants. `tablet:` takes both axes, so its 507px is written into the variant, and overriding `--breakpoint-tablet` does not move it. Each tier's root comes from [Responsive rem](/docs/core/responsive-rem), under `ergo-yolo`.
+
+<ScrollRegion label="Breakpoint tokens">
+
+	| Token                     | Value  |
+	| ------------------------- | ------ |
+	| `--breakpoint-tablet`     | 507px  |
+	| `--breakpoint-laptop`     | 1200px |
+	| `--breakpoint-desktop`    | 1537px |
+	| `--breakpoint-desktop-4k` | 2049px |
+
+</ScrollRegion>

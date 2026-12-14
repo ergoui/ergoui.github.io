@@ -14,7 +14,15 @@ export default defineConfig({
 	plugins: [
 		svelteDevtools(),
 		tailwindcss(),
-		mdsvex({ extensions: ['.svx'] }),
+		// The docs written in markdown: bare elements, so the element defaults have to
+		// carry them (DocsTemplate.svelte, e2e/docs-markdown.test.js).
+		mdsvex({
+			extensions: ['.svx'],
+			// A plain <pre><code>: the pre default, not a highlighter's theme.
+			highlight: false,
+			templates: { default: new URL('./src/routes/docs/DocsTemplate.svelte', import.meta.url) },
+			links: { base: { import: 'resolve', from: '$app/paths' } }
+		}),
 		sveltekit({
 			// A static site for GitHub Pages: every page is rendered at build time,
 			// and 404.html boots the app for any other URL, so the notebook's 404

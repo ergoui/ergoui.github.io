@@ -1,0 +1,40 @@
+---
+title: text-box-trim utilities
+lede: Text trimmed to its x-height and baseline, with its padding on top, so a box of text is whole lines tall and its baselines sit on the lines, in any face.
+---
+
+## On by default
+
+With the element defaults, `p`, `h1`–`h6`, `li`, `dt`, `dd`, `figcaption` and `address` trim. An `li` or `dd` holding a block does not, because its text cannot end the box. Without `text-box` support, nothing trims.
+
+<p class="bg-current/10">Trimmed: whole lines, the baseline on a line.</p>
+
+<p class="bg-current/10 ergo-trim-off">Untrimmed: whole lines, the baseline between two.</p>
+
+## For a subtree
+
+Three utilities set the trim for everything inside, the nearest winning. Compact is for text in a box padded by half a line, so its baselines still land on the lines.
+
+<dl>
+	<dt>`ergo-trim`</dt>
+	<dd>whole lines, the default</dd>
+	<dt>`ergo-trim-compact`</dt>
+	<dd>half lines</dd>
+	<dt>`ergo-trim-off`</dt>
+	<dd>off</dd>
+</dl>
+
+<div class="ergo-card ergo-trim-compact">
+
+	In `ergo-trim-compact`, in a card padded by half a line: each baseline on a line.
+
+</div>
+
+## Any other box
+
+`ergo-trim-box` trims a box the default does not reach, such as a `div` or a flex item holding text. Not on a box holding text elements, whose padding would add to its own.
+
+<div class="ergo-lt-cluster">
+	<span class="ergo-trim-box">A trimmed flex item</span>
+	<span>An untrimmed one</span>
+</div>

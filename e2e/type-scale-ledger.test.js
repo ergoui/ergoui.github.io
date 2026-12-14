@@ -65,18 +65,19 @@ const NOT_TEXT = {
 		'has no root calibration and no scale to size by.'
 };
 
-/** Every .css file, and every .svelte file (for <style> blocks and style attributes). */
+/** Every .css file, and every .svelte and .svx file (for <style> blocks and style attributes). */
 function sourceFiles(dir) {
 	const out = [];
 	for (const entry of readdirSync(dir)) {
 		const full = join(dir, entry);
 		if (statSync(full).isDirectory()) out.push(...sourceFiles(full));
-		else if (entry.endsWith('.css') || entry.endsWith('.svelte')) out.push(full);
+		else if (['.css', '.svelte', '.svx'].some((extension) => entry.endsWith(extension)))
+			out.push(full);
 	}
 	return out;
 }
 
-/** The CSS a file holds: all of it for .css; <style> blocks and style attributes for .svelte. */
+/** The CSS a file holds: all of it for .css; <style> blocks and style attributes for a page. */
 function cssOf(file, source) {
 	if (file.endsWith('.css')) return [source];
 	return [

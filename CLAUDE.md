@@ -549,6 +549,12 @@ which forced colours would keep. See [ergo-divider](./docs/decisions/2026-10-12-
   for light text on dark ground). The adjust draws them all at the x-height of the sentence they are
   in.
 - **Spec pages do not override the type scale:** the element defaults size their headings.
+- **The core pages are markdown** (`+page.svx`, mdsvex, opened by `DocsTemplate.svelte` from their
+  frontmatter's title and lede), so their prose is bare elements and only the element defaults can
+  style it: a default that looks wrong there is fixed in the library, not on the page. A class on one
+  is `ergo-*` or a specimen's, named with its reason in `e2e/docs-markdown.test.js`. Every fence
+  needs `label="…"`, its region's name. mdsvex 1.2.0 writes the closing tag twice for a Svelte block
+  opened and closed on one line (pngwn/MDsveX#1345, open), so a block goes on lines of its own.
 - **A specimen heading is `role="none"`**, so a page's outline is its own title and sections, and a
   full-width demo, which has no title on screen, has a visually hidden `h1`.
 - **A wide table goes in `ScrollRegion.svelte`**, which gives the scrolling box its focus, role and

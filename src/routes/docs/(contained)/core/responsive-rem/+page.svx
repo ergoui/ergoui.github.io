@@ -1,0 +1,65 @@
+---
+title: Responsive rem
+lede: The x-height of body text is held at the same visual angle on every device tier, and `rem` is the x-height, so every length in rem holds its angle too.
+---
+
+<script>
+	import ScrollRegion from '../../../ScrollRegion.svelte';
+	import { onMount } from 'svelte';
+
+	let rootFontSize = $state(0);
+
+	onMount(() => {
+		function update() {
+			rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
+		}
+		update();
+		window.addEventListener('resize', update);
+		return () => window.removeEventListener('resize', update);
+	});
+</script>
+
+## Degrees, not pixels
+
+What matters is how large something looks, an angle at the eye, and CSS cannot see viewing distance. The device tier stands in for it: each tier gets a root font-size, and the root is the x-height of body text, 0.367–0.393° (about 22.8 arcminutes) at the tier's typical distance. That is the foot of the 22–30 arcminutes the **BSR/HFES 100-2026** draft (§4.9.1) gives body text: comfortable reading needs at least 22, and below 30 reading stays fast. Normally sighted readers choose about 0.21° for themselves; the reserve above it is for everyone else.
+
+## Opt in
+
+It overrides the reader's font-size preference, so a page asks for it: put `ergo-yolo` on the root element, `<html class="ergo-yolo">`. It comes with the whole library, or alone with `@ergoui/ergoui/core/responsive-rem` after `core/breakpoints`. Without it rem is the browser's, and ErgoUI's sizes keep their proportions but not their angles. The reader's lever is zoom, which scales type, spacing, targets and line width together.
+
+## Scale
+
+The x-height is one unit, `--ergo-responsive-rem-unit` (2 CSS px), times the tier's multiplier, 7 through 10, on the [breakpoints](/docs/core/breakpoints)' tiers. To move every tier together, set the unit on `:root`, unlayered and in px: in rem or % it would carry the font-size preference into the root.
+
+<ScrollRegion label="x-height (the root font-size) and distance per tier">
+
+	| Tier       | Multiplier | x-height = root (1rem) | Distance                                        |
+	| ---------- | ---------- | ---------------------- | ----------------------------------------------- |
+	| Mobile     | ×7         | 14px                   | 34–36cm, a phone                                |
+	| Tablet     | ×8         | 16px                   | 36–48cm, an iPad mini to an iPad Air            |
+	| Laptop     | ×9         | 18px                   | 52–56cm, a 13–14" MacBook                       |
+	| Desktop    | ×10        | 20px                   | 56–62cm, a 15–16" MacBook; 81–86cm, a 24" 1080p |
+	| Desktop 4K | ×10        | 20px                   | 68–73cm, a 24–32" 2× display                    |
+
+</ScrollRegion>
+
+## Distances
+
+<dl>
+	<dt>A 390px phone</dt>
+	<dd>~28rem ≈ 10–11°</dd>
+	<dt>The line width</dt>
+	<dd>54rem ≈ 19.6–21.0° where it fits</dd>
+</dl>
+
+The distances are computed from physical display width ÷ CSS pixel width on a typical device of each tier, every pixel a CSS pixel. Measured distances agree: phones are held at 32–37cm (Bababekova 2011, Boccardo 2020), desk monitors sit at 56–62cm in offices (_Eye_ 2024) and 67–71cm across 24–40" screens (Gallagher 2021), and the draft prefers 75–83cm. The outlier is a low-density screen with a scaled CSS pixel: a 14" Windows laptop, 1920×1200 at 150%, needs 62–66cm. A reader at another distance sees another angle.
+
+## Live demo
+
+The root font-size, and so the x-height, is **{rootFontSize}px** here. These cards are sized in rem, so on every tier they subtend about the same angle at its distance.
+
+<div class="ergo-card w-40 max-w-full">10rem wide</div>
+
+<div class="ergo-card w-80 max-w-full">20rem wide</div>
+
+<div class="ergo-card w-(--ergo-line-width) max-w-full">54rem wide, the line width</div>

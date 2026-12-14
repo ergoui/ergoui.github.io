@@ -1,0 +1,124 @@
+---
+title: Orientation
+lede: 'Variants for which way up the screen is held: portrait or landscape, primary or secondary. A media query tells only portrait from landscape, so a script reads the rest.'
+---
+
+<script>
+	import { onMount } from 'svelte';
+	import { initOrientationExtended } from '@ergoui/ergoui';
+	import ScrollRegion from '../../../ScrollRegion.svelte';
+
+	let currentOrientation = $state('unknown');
+	let isSupported = $state(false);
+
+	onMount(() => {
+		const cleanup = initOrientationExtended();
+
+		// Read the attribute, not the API, to show what the CSS variants see.
+		const observer = new MutationObserver(() => {
+			const type = document.documentElement.getAttribute('data-orientation-extended');
+			currentOrientation = type || 'not available';
+			isSupported = type !== null;
+		});
+
+		observer.observe(document.documentElement, {
+			attributes: true,
+			attributeFilter: ['data-orientation-extended']
+		});
+
+		const type = document.documentElement.getAttribute('data-orientation-extended');
+		currentOrientation = type || 'not available';
+		isSupported = type !== null;
+
+		return () => {
+			observer.disconnect();
+			cleanup();
+		};
+	});
+</script>
+
+## This screen
+
+<p data-testid="orientation-now"><code>{currentOrientation}</code></p>
+
+{#if isSupported}
+
+	Rotate the device to see it change. A desktop browser cannot: try a phone, a tablet or a simulator.
+
+{:else}
+
+	This browser reports no orientation, so no variant applies.
+
+{/if}
+
+## The four variants
+
+Which way primary and secondary turn varies by device, so the variants name the reading and the layout decides what it means. The active one is bold, by the variants themselves.
+
+<ScrollRegion label="Orientation variants">
+	<table>
+		<thead>
+			<tr>
+				<th scope="col">Variant</th>
+				<th scope="col">The screen</th>
+			</tr>
+		</thead>
+		<tbody data-testid="orientation-rows">
+			<tr class="portrait-primary:font-bold">
+				<td><code>portrait-primary:</code></td>
+				<td>Upright</td>
+			</tr>
+			<tr class="portrait-secondary:font-bold">
+				<td><code>portrait-secondary:</code></td>
+				<td>Upside down</td>
+			</tr>
+			<tr class="landscape-primary:font-bold">
+				<td><code>landscape-primary:</code></td>
+				<td>Landscape, one way</td>
+			</tr>
+			<tr class="landscape-secondary:font-bold">
+				<td><code>landscape-secondary:</code></td>
+				<td>Landscape, the other way</td>
+			</tr>
+		</tbody>
+	</table>
+</ScrollRegion>
+
+## Styling by orientation
+
+This card takes extra padding on one side per orientation, as a layout might keep clear of a notch or a thumb.
+
+<div
+	class="ergo-card portrait-primary:pb-32 portrait-secondary:pt-32 landscape-primary:pr-32 landscape-secondary:pl-32"
+	data-testid="orientation-box"
+>
+
+	- `portrait-primary:` extra padding below
+	- `portrait-secondary:` above
+	- `landscape-primary:` on the right
+	- `landscape-secondary:` on the left
+
+</div>
+
+## Use
+
+`initOrientationExtended()` sets `data-orientation-extended` on the root and keeps it current; the function it returns releases the page's claim.
+
+```js label="Start orientation detection"
+import {
+  initOrientationExtended
+} from '@ergoui/ergoui';
+
+const release = initOrientationExtended();
+// later: release();
+```
+
+Without script no variant applies, so write a default on the root; the script replaces it with the reading.
+
+```html label="A default orientation and the variants"
+<html data-orientation-extended=
+  "portrait-primary">
+
+<div class="portrait-primary:pb-32
+            landscape-primary:pr-32">
+```

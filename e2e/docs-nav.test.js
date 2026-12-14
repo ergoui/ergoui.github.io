@@ -22,7 +22,7 @@ function routesOnDisk(dir, prefix = '/docs') {
 		const segment = entry.startsWith('(') ? '' : `/${entry}`;
 		out.push(...routesOnDisk(join(dir, entry), prefix + segment));
 	}
-	if (entries.includes('+page.svelte')) out.push(prefix);
+	if (entries.includes('+page.svelte') || entries.includes('+page.svx')) out.push(prefix);
 	return out;
 }
 

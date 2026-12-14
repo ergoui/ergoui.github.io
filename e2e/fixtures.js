@@ -146,7 +146,7 @@ function docsRoutes(dir, prefix = '') {
 		out.push(...docsRoutes(join(dir, entry), prefix + segment));
 	}
 	// SvelteKit's rule: any +page file makes a route, so /500, a +page.js alone, counts.
-	if (entries.some((entry) => /^\+page(\.server)?\.(svelte|js|ts)$/.test(entry))) {
+	if (entries.some((entry) => /^\+page(\.server)?\.(svelte|svx|js|ts)$/.test(entry))) {
 		out.push(prefix || '/');
 	}
 	return out;
