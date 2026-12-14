@@ -3,7 +3,7 @@
  *
  * The raised surface over a backdrop, and the scroll lock a modal dialog sets
  * on the root; ergo-no-scroll-lock on the dialog opts it out. Needs
- * @ergoui/ergoui/infrastructure. `.ergo-dialog` and `.ergo-drawer` do not depend on
+ * @ergoui/ergoui/more/base. `.ergo-dialog` and `.ergo-drawer` do not depend on
  * this unit: all three apply the utilities in overlays.css.
  */
 

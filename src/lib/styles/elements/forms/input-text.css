@@ -1,7 +1,7 @@
 /**
  * Text inputs: every text-like input type, and input with no type — @ergoui/ergoui/elements/input-text
  *
- * One unit, because they must look alike. Needs @ergoui/ergoui/infrastructure.
+ * One unit, because they must look alike. Needs @ergoui/ergoui/more/base.
  */
 
 @layer base {

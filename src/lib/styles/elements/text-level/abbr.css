@@ -2,7 +2,7 @@
  * abbr — @ergoui/ergoui/elements/abbr
  *
  * An abbreviation with its expansion: a dotted underline, never a link's
- * solid one. Needs @ergoui/ergoui/infrastructure.
+ * solid one. Needs @ergoui/ergoui/more/base.
  */
 
 @layer base {

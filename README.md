@@ -60,23 +60,22 @@ That is the whole library, experimental parts included. Each other way in is its
 - **Core:** `@ergoui/ergoui/core`, or one part at a time: `core/breakpoints`, `core/responsive-rem`
   (`ergo-yolo`, after the breakpoints), `core/spacing-scale`, `core/text-scale`,
   `core/text-box-trim-utils` (after the spacing scale) and `core/orientation-ext`.
+- **Colours:** `@ergoui/ergoui/extra/colors`, the palettes, the semantic tokens and the scheme (the
+  page follows the OS into dark). The element defaults still read its tokens.
 - **More:** `@ergoui/ergoui/more`, or `more/base` (tokens and the utilities the element defaults
-  share, once, before any of them) and then the element defaults, one unit per element.
-- **Infrastructure,** for now: the colours and core's inert parts. The element defaults still read
-  the colours. Nothing changes until you name something.
-- **The page:** `scheme` (follow the OS into dark), `focus` (the fallback ring) and `motion` (the
-  reduced-motion stop).
+  share, once, before any of them), `more/focus` (the fallback ring), `more/motion` (the
+  reduced-motion stop) and the element defaults, one unit per element.
 
 ```css
 @import 'tailwindcss';
-@import '@ergoui/ergoui/infrastructure'; /* first, exactly once */
-@import '@ergoui/ergoui/core/responsive-rem'; /* ergo-yolo */
+@import '@ergoui/ergoui/core'; /* first, exactly once */
+@import '@ergoui/ergoui/extra/colors';
 @import '@ergoui/ergoui/more/base'; /* before any element */
 @import '@ergoui/ergoui/elements/tabular'; /* one HTML category */
 @import '@ergoui/ergoui/elements/hr'; /* one element */
 ```
 
-`@ergoui/ergoui/page` and `@ergoui/ergoui/elements` bring in all of their kind. `data-ergo-defaults="off"` on a
+`@ergoui/ergoui/elements` brings in every element unit. `data-ergo-defaults="off"` on a
 wrapper stops the element defaults inside it, for markup you did not write; on `<html>` it makes
 them opt-in, region by region, with `data-ergo-defaults="on"`. See
 [granular-opt-in-and-opt-out](./docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md).

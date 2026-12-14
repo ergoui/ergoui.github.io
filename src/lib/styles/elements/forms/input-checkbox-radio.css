@@ -1,7 +1,7 @@
 /**
  * Checkbox and radio inputs, and the label that wraps one — @ergoui/ergoui/elements/input-checkbox-radio
  *
- * One unit, because the two must look alike. Needs @ergoui/ergoui/infrastructure.
+ * One unit, because the two must look alike. Needs @ergoui/ergoui/more/base.
  *
  * The box is well under --ergo-touch-min, and growing it to a target would
  * distort the native glyph or leave a large box with a small hit area. A

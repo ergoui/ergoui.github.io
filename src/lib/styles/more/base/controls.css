@@ -15,7 +15,7 @@
 
 /*
  * Transparent, not none: forced colours removes box-shadows and repaints the
- * outline, so there the outline is the ring (see page/focus.css).
+ * outline, so there the outline is the ring (see more/focus.css).
  */
 @utility ergo-ring {
 	outline: var(--ergo-ring-width) solid transparent;

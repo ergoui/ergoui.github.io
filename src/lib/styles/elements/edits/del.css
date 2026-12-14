@@ -2,7 +2,7 @@
  * del — @ergoui/ergoui/elements/del
  *
  * Deleted text, struck through at a thickness that survives small sizes.
- * Needs @ergoui/ergoui/infrastructure.
+ * Needs @ergoui/ergoui/more/base.
  */
 
 @layer base {

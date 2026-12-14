@@ -21,7 +21,7 @@
  * paints the background in Canvas, the page's colour, while the backdrop
  * keeps its alpha, so nothing would separate the dialog from the page. It
  * repaints a transparent border in CanvasText, and that is the edge. A
- * border, not an outline: the focus fallback (page/focus.css) owns a focused
+ * border, not an outline: the focus fallback (more/focus.css) owns a focused
  * dialog's outline.
  *
  * The surface is the raised token, not the UA's Canvas: in dark Canvas is the

@@ -2,18 +2,19 @@
  * ErgoUI, the whole library: `@import '@ergoui/ergoui'`. Each layer is its own
  * entry point too, for a project that wants less:
  *
- *   @ergoui/ergoui/core  the six parts the thesis rests on (always first)
- *   @ergoui/ergoui/more  the defaults built on core: more/base, the focus ring,
- *                        the reduced-motion stop, the element units
+ *   @ergoui/ergoui/core          the six parts the thesis rests on (always first)
+ *   @ergoui/ergoui/extra/colors  the palettes, semantic tokens and scheme
+ *   @ergoui/ergoui/more          the defaults built on core: more/base, the
+ *                                focus ring, the reduced-motion stop, the
+ *                                element units
  *
- * The colours and the scheme sit between them until they move to extra. Then
- * the experimental parts (src/lib/experimental), every layout and component
- * among them, which come only with the whole library and are outside the
- * default test run. See docs/decisions/2026-12-14-core-more-extra.md.
+ * Colour comes before more while the element units read its tokens. Then the
+ * experimental parts (src/lib/experimental), every layout and component among
+ * them, which come only with the whole library and are outside the default
+ * test run. See docs/decisions/2026-12-14-core-more-extra.md.
  */
 
 @import './core.css';
-@import './colors/colors.css';
-@import './page/scheme.css';
+@import './extra/colors.css';
 @import './more.css';
 @import '../experimental/styles/index.css';

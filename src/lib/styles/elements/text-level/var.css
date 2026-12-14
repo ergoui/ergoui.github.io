@@ -2,7 +2,7 @@
  * var — @ergoui/ergoui/elements/var
  *
  * Italic, and upright again when nested in another italic. Needs
- * @ergoui/ergoui/infrastructure. Why: ITALICS in elements/text-level.css.
+ * @ergoui/ergoui/more/base. Why: ITALICS in elements/text-level.css.
  */
 
 @layer base {

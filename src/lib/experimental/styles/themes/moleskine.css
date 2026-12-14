@@ -30,7 +30,7 @@
 }
 
 @layer base {
-	/* :root[…] ties page/scheme.css's OS-dark mapping in specificity, and comes after it. */
+	/* :root[…] ties extra/colors/scheme.css's OS-dark mapping in specificity, and comes after it. */
 	:root[data-ergo-theme='moleskine'],
 	[data-ergo-theme='moleskine'] {
 		color-scheme: light;
@@ -58,7 +58,7 @@
 		/* The muted text colour, #494945 (computed): a data URI takes no custom property. */
 		--ergo-select-arrow--light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23494945' d='M1.4 0L6 4.6 10.6 0 12 1.4l-6 6-6-6z'/%3E%3C/svg%3E");
 
-		/* The light mapping of colors/semantic.css, so no OS preference or outer pin reaches in. */
+		/* The light mapping of extra/colors/semantic.css, so no OS preference or outer pin reaches in. */
 		--ergo-surface: var(--ergo-surface--light);
 		--ergo-surface-raised: var(--ergo-surface-raised--light);
 		--ergo-surface-sunken: var(--ergo-surface-sunken--light);

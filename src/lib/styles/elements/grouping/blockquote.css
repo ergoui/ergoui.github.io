@@ -2,7 +2,7 @@
  * blockquote — @ergoui/ergoui/elements/blockquote
  *
  * A quotation, set off from body text by a rule and an indent. Needs
- * @ergoui/ergoui/infrastructure.
+ * @ergoui/ergoui/more/base.
  */
 
 @layer base {

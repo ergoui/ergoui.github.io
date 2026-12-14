@@ -2,7 +2,7 @@
  * Field groups: fieldset, legend — @ergoui/ergoui/elements/fieldset
  *
  * One unit, because a legend exists only inside a fieldset. Needs
- * @ergoui/ergoui/infrastructure.
+ * @ergoui/ergoui/more/base.
  */
 
 @layer base {

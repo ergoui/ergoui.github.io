@@ -25,8 +25,8 @@
  *   dark    @media (prefers-color-scheme: dark), on [data-theme="system"]
  *   dark    [data-theme="dark"]
  *
- * The root's OS-dark mapping is in page/scheme.css, a page unit: this file
- * changes no pixel, and without that unit the root stays light. So the dark
+ * The root's OS-dark mapping is in scheme.css: this file changes no pixel,
+ * and without the scheme the root stays light. So the dark
  * mapping is written three times, because a media query and a selector cannot
  * share a body; a contract holds the copies equal, since drift between them
  * is this design's failure mode.
@@ -103,7 +103,7 @@
 		 * eigengrau-400 (#9e9eb6) dark. SYNC: update the hex if eigengrau
 		 * changes. A token, not light-dark(): the build lowers light-dark() to
 		 * custom properties that exist only beside a `color-scheme` declaration,
-		 * which is a page unit.
+		 * which is the scheme's.
 		 */
 		--ergo-select-arrow--light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2354546e' d='M1.4 0L6 4.6 10.6 0 12 1.4l-6 6-6-6z'/%3E%3C/svg%3E");
 		--ergo-select-arrow--dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%239e9eb6' d='M1.4 0L6 4.6 10.6 0 12 1.4l-6 6-6-6z'/%3E%3C/svg%3E");
@@ -248,7 +248,7 @@
 	}
 
 	/* Each themed region paints itself, in its own scheme's tokens. The root
-	   paints itself in page/scheme.css. */
+	   paints itself in scheme.css. */
 	[data-theme] {
 		background-color: var(--ergo-surface);
 		color: var(--ergo-on-surface);

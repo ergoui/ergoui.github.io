@@ -2,7 +2,7 @@
  * ins — @ergoui/ergoui/elements/ins
  *
  * Inserted text: a doubled underline, visibly not a link. Needs
- * @ergoui/ergoui/infrastructure. Why: elements/edits.css.
+ * @ergoui/ergoui/more/base. Why: elements/edits.css.
  */
 
 @layer base {

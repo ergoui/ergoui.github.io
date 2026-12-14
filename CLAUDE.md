@@ -253,7 +253,8 @@ in `tokens.css` so it can be argued with.
 
 ## Colour
 
-Three palettes, aggregated by `colors/colors.css`:
+Colour is extra, `@ergoui/ergoui/extra/colors`, and still held by its contracts. Three palettes,
+aggregated by `extra/colors/colors.css`:
 
 - **Eigengrau** is the neutral ramp, in OKLCH, its lightness deliberately uneven: 50–300 close
   together for several surfaces, 300–500 carrying the big steps. See
@@ -329,20 +330,19 @@ entry point**, in layers that lean only on those below
 - **more:** `more/base` (tokens, font families, line width, the control, overlay and screen-reader
   utilities), imported once before any unit and inert; then the focus and motion units, and one unit
   per element, in the HTML specification's content categories.
-- **The colours and the scheme sit between them** until they move to extra; the element units still
-  read colour tokens.
-- **extra is not cut yet:** the experimental layouts, components and themes.
+- **extra:** colour (`@ergoui/ergoui/extra/colors`: the palettes, the semantic tokens, the regions
+  and the scheme) and the experimental layouts, components and themes. Colour comes before more in
+  the whole library because the element units still read its tokens.
 
-`infrastructure` (the colours and core's inert parts) and `page` stay as entry points for 0.0.1 pages.
-The `exports` map in `package.json` is the interface; the file layout is not.
+The 0.0.1 entry points `infrastructure` and `page` are gone. The `exports` map in `package.json` is the interface; the file layout is not.
 
 - **`data-ergo-defaults="off"` stops the element units on a subtree**; on the root it makes them
   opt-in, with `"on"` marking the regions that get them. Not `@scope`, because its proximity
   outranked a consumer's later rules (measured, both engines). The boundary gives back what markup
   without the units would inherit.
-- **A component depends on infrastructure and `more/base` only** and renders the same with no page or element rules
+- **A component depends on core, the colours and `more/base` only** and renders the same with no element rules
   (`e2e/experimental/entry-points.test.js`).
-- **An element rule lives in its element's unit, or in the page**, never in a component or layout. A
+- **An element rule lives in its element's unit, or in more's focus or motion unit**, never in a component or layout. A
   declaration several units share is a `more/base` utility, never a copy.
 - **A unit never imports what comes before it:** Tailwind does not deduplicate imports (measured), and a
   copy after a theme resets the theme.

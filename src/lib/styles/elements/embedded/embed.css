@@ -2,7 +2,7 @@
  * embed — @ergoui/ergoui/elements/embed
  *
  * Contained to its column, without a descender gap beneath it. Needs
- * @ergoui/ergoui/infrastructure. Why: elements/embedded.css.
+ * @ergoui/ergoui/more/base. Why: elements/embedded.css.
  */
 
 @layer base {

@@ -370,7 +370,12 @@ test.describe('Entry points: the experimental components', () => {
 			// components with the layout classes, which are experimental, and nest
 			// one in another, and neither is a dependency this test is about.
 			const css = await compileEntries(
-				['infrastructure.css', 'more/base.css', '../experimental/styles/index.css'],
+				[
+					'core.css',
+					'extra/colors/colors.css',
+					'more/base.css',
+					'../experimental/styles/index.css'
+				],
 				{
 					candidates: classCandidates(html),
 					append: DOCS_CSS

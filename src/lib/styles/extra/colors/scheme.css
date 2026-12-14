@@ -1,10 +1,10 @@
 /*
- * @ergoui/ergoui/page/scheme: the page follows the OS colour scheme. The root maps the
- * tokens onto dark under an OS dark preference, declares
+ * The scheme, part of @ergoui/ergoui/extra/colors: the page follows the OS
+ * colour scheme. The root maps the tokens onto dark under an OS dark preference, declares
  * `color-scheme: light dark` and paints itself from the tokens; selection is
  * inverse video. Without it the root's tokens stay light, `[data-theme]`
  * regions still work, and the page keeps its own colours. See
- * docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md.
+ * docs/decisions/2026-12-14-core-more-extra.md.
  */
 
 @layer base {

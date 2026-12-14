@@ -1,11 +1,11 @@
 /**
- * Entry points: each kind of CSS keeps to itself. Infrastructure alone changes
- * nothing, an element unit only its elements, a component needs only
- * infrastructure, and data-ergo-defaults bounds the units. The docs site shows
+ * Entry points: each layer keeps to itself. Core and more/base alone change
+ * nothing, an element unit only its elements, a core part needs only the parts
+ * recorded for it, and data-ergo-defaults bounds the units. The docs site shows
  * one configuration, so each test compiles its own (e2e/compile.js), renders it
  * and compares computed styles, minus what comes from context: inherited
  * properties and derived geometry. Both engines, since the boundary's selector
- * matching is the engine's. See docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md.
+ * matching is the engine's. See docs/decisions/2026-12-14-core-more-extra.md.
  */
 
 import { expect, test } from '@playwright/test';
@@ -348,6 +348,9 @@ const SPECIMEN = `
 	</main>
 	<footer>Footer</footer>`;
 
+/** What an element unit is compiled after: core, the colours it still reads, and more/base. */
+const BASE = ['core.css', 'extra/colors/colors.css', 'more/base.css'];
+
 /** Every element unit, by its path under src/lib/styles. */
 function units() {
 	const out = [];
@@ -388,7 +391,7 @@ test.describe('Entry points', () => {
 	});
 
 	// Core is inert too: responsive rem waits for ergo-yolo, which SPECIMEN does not write.
-	for (const files of [['core.css'], ['core.css', 'more/base.css'], ['infrastructure.css']]) {
+	for (const files of [['core.css'], ['core.css', 'more/base.css']]) {
 		test(`${files.join(' + ')} renders exactly what Tailwind alone renders`, async ({ page }) => {
 			const all = ['html', 'body', 'body *'].join(', ');
 			await render(page, await compileEntries([]), SPECIMEN);
@@ -406,8 +409,8 @@ test.describe('Entry points', () => {
 	for (const unit of units()) {
 		test(`${unit} changes nothing outside its own elements`, async ({ page }) => {
 			const mine = elementsOf(unit);
-			const bare = await compileEntries(['infrastructure.css', 'more/base.css']);
-			const withUnit = await compileEntries(['infrastructure.css', 'more/base.css', unit]);
+			const bare = await compileEntries(BASE);
+			const withUnit = await compileEntries([...BASE, unit]);
 			await render(page, bare, SPECIMEN);
 			const before = await styles(page, 'body *');
 			await render(page, withUnit, SPECIMEN);
@@ -493,8 +496,8 @@ function topLevelRules(file) {
 }
 
 test.describe('Entry points: the data-ergo-defaults boundary', () => {
-	const WITH = ['infrastructure.css', 'more/base.css', 'page.css', 'elements.css'];
-	const WITHOUT = ['infrastructure.css', 'more/base.css', 'page.css'];
+	const WITHOUT = [...BASE, 'extra/colors/scheme.css', 'more/focus.css', 'more/motion.css'];
+	const WITH = [...WITHOUT, 'elements.css'];
 
 	test.beforeEach(async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.mobile);
@@ -618,14 +621,13 @@ test.describe('Entry points: package exports', () => {
 	/** Every CSS entry point the ADR promises, by name, with the file it must reach. */
 	function promised() {
 		const out = [
-			['infrastructure', 'infrastructure.css'],
 			['more', 'more.css'],
 			['more/base', 'more/base.css'],
-			['page', 'page.css'],
+			['more/focus', 'more/focus.css'],
+			['more/motion', 'more/motion.css'],
+			['extra/colors', 'extra/colors.css'],
 			['elements', 'elements.css']
 		];
-		for (const f of readdirSync(join(STYLES, 'page')))
-			out.push([`page/${f.replace('.css', '')}`, `page/${f}`]);
 		for (const entry of readdirSync(join(STYLES, 'elements'))) {
 			if (entry.endsWith('.css'))
 				out.push([`elements/${entry.replace('.css', '')}`, `elements/${entry}`]);
@@ -639,7 +641,7 @@ test.describe('Entry points: package exports', () => {
 		test.skip(browserName !== 'chromium', 'reads files and compiles in Node; no engine involved');
 	});
 
-	test('every unit, category and page unit has an entry point', () => {
+	test('every unit, category and layer part has an entry point', () => {
 		const wrong = promised()
 			.map(([name, file]) => [name, file, resolveExport(name)])
 			.filter(([, file, target]) => target !== `./src/lib/styles/${file}`)
@@ -667,12 +669,16 @@ test.describe('Entry points: package exports', () => {
 		expect(missing).toEqual([]);
 	});
 
-	test('every CSS entry point compiles by its package name, after infrastructure and more/base', async () => {
-		const FIRST = ['@ergoui/ergoui/infrastructure', '@ergoui/ergoui/more/base'];
+	test('every CSS entry point compiles by its package name, after core, the colours and more/base', async () => {
+		const FIRST = [
+			'@ergoui/ergoui/core',
+			'@ergoui/ergoui/extra/colors',
+			'@ergoui/ergoui/more/base'
+		];
 		const bare = await compileImports(FIRST);
 		const broken = [];
 		for (const [name] of promised()) {
-			if (name === 'infrastructure' || name === 'more/base') continue;
+			if (FIRST.includes(`@ergoui/ergoui/${name}`)) continue;
 			try {
 				const css = await compileImports([...FIRST, `@ergoui/ergoui/${name}`]);
 				if (css.length <= bare.length) broken.push(`@ergoui/ergoui/${name} added nothing`);

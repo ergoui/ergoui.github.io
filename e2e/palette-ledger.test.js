@@ -19,7 +19,7 @@ import { renderHuesCss } from '../scripts/generate-hues.js';
 
 // The whole library, experimental parts included: a ledger reads all of it.
 const LIB = new URL('../src/lib', import.meta.url).pathname;
-const PALETTE_SOURCE = join(LIB, 'styles', 'colors');
+const PALETTE_SOURCE = join(LIB, 'styles', 'extra', 'colors');
 const PALETTE_SOURCES = [PALETTE_SOURCE, join(LIB, 'experimental', 'styles', 'colors')];
 const isPalette = (file) => PALETTE_SOURCES.some((dir) => file.startsWith(dir));
 const short = (file) => file.replace(`${LIB}/`, '');

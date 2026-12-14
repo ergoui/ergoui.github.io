@@ -2,7 +2,7 @@
  * h4 — @ergoui/ergoui/elements/h4
  *
  * 14u against the 12u body (lg), by ratio; leading and margins on the
- * grid. Needs @ergoui/ergoui/infrastructure. Why: elements/headings.css.
+ * grid. Needs @ergoui/ergoui/more/base. Why: elements/headings.css.
  */
 
 @layer base {

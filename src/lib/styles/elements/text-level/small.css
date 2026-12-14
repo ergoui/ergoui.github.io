@@ -3,7 +3,7 @@
  *
  * Side comments: smaller than the text around it, by semantics; that is what
  * the element means, so a page that writes <small> has asked for it. Needs
- * @ergoui/ergoui/infrastructure.
+ * @ergoui/ergoui/more/base.
  */
 
 @layer base {

@@ -66,7 +66,7 @@
 	/*
 	 * Every rule that draws --ergo-ring also draws a transparent outline of
 	 * the same geometry, which forced colours repaints when it removes the
-	 * shadow (page/focus.css). The offset is Canvas, not a surface token: only
+	 * shadow (more/focus.css). The offset is Canvas, not a surface token: only
 	 * currentColor and system colours resolve at the focused element, so a
 	 * token would carry the root's scheme into every [data-theme] region.
 	 */

@@ -2,7 +2,7 @@
  * p — @ergoui/ergoui/elements/p
  *
  * A paragraph: the block margin, which every block element's unit carries
- * from the same token. Needs @ergoui/ergoui/infrastructure.
+ * from the same token. Needs @ergoui/ergoui/more/base.
  */
 
 @layer base {

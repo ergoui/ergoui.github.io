@@ -38,7 +38,7 @@
  * Docs site only, not part of the library.
  *
  * The docs follow the OS, chrome included: the root paints the chrome
- * (page/scheme.css), and the text sits on it with no surface of its own. Only
+ * (extra/colors/scheme.css), and the text sits on it with no surface of its own. Only
  * specimens that show a scheme on purpose are pinned with data-theme. Colour that names
  * a role is a token utility or a currentColor tint; palette utilities are for
  * specimens, boxes that paint their own surface and text.
@@ -190,7 +190,7 @@ body::before {
  * headings, and the docs do not override the scale they demonstrate.
  */
 
-/* States its text colour rather than inheriting the root's: page/scheme.css
+/* States its text colour rather than inheriting the root's: extra/colors/scheme.css
    paints the root, and entry-points.test.js renders the component pages
    without the page units. */
 .docs-chrome {

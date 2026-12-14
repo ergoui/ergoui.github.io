@@ -1,7 +1,7 @@
 /**
  * Buttons: button, and input of type button, submit and reset — @ergoui/ergoui/elements/button
  *
- * One unit, because they must look alike. Needs @ergoui/ergoui/infrastructure.
+ * One unit, because they must look alike. Needs @ergoui/ergoui/more/base.
  * A line and a half tall: a line of text and a quarter line of padding above
  * and below, with the border's pixel paid out of the padding, so a label that
  * wraps adds whole lines. `touch-action: manipulation` removes the double-tap

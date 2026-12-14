@@ -1,7 +1,7 @@
 /**
  * mark — @ergoui/ergoui/elements/mark
  *
- * Highlighted text, in the system's Mark colours. Needs @ergoui/ergoui/infrastructure.
+ * Highlighted text, in the system's Mark colours. Needs @ergoui/ergoui/more/base.
  */
 
 @layer base {

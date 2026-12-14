@@ -2,7 +2,7 @@
  * Lists: ul, ol, menu, li — @ergoui/ergoui/elements/lists
  *
  * One unit, because the three share `li` and the rules for nested lists.
- * Needs @ergoui/ergoui/infrastructure.
+ * Needs @ergoui/ergoui/more/base.
  */
 
 @layer base {

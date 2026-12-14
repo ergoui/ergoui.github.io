@@ -3,7 +3,7 @@
  *
  * The document's text: the base step of the type scale, with its leading on
  * the spacing grid, and the same leading on the root, so 1rlh is one line.
- * Needs @ergoui/ergoui/infrastructure.
+ * Needs @ergoui/ergoui/more/base.
  */
 
 @layer base {

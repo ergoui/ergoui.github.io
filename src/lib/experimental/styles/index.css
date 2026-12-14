@@ -2,8 +2,8 @@
  * The experimental parts of the library: in `@ergoui/ergoui`, after the element units,
  * and in no other entry point. Not in the default test run
  * (ERGO_EXPERIMENTAL=1 runs their tests); their pages are under
- * /docs/experimental. Each needs @ergoui/ergoui/infrastructure, and the layouts and
- * components what is imported above them here.
+ * /docs/experimental. Each needs core, the colours and more/base, and the
+ * layouts and components what is imported above them here.
  */
 
 @import './colors/viridis.css';

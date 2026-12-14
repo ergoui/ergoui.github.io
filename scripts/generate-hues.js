@@ -1,5 +1,5 @@
 /**
- * Generates src/lib/styles/colors/hues.css, the twelve hue families:
+ * Generates src/lib/styles/extra/colors/hues.css, the twelve hue families:
  *
  *     bun run generate:hues
  *
@@ -26,8 +26,8 @@ export const MEANINGFUL_STOPS = [300, 500, 600];
 /** OKLab ΔE of a just-noticeable difference. */
 export const JND = 0.02;
 
-const OUTPUT = new URL('../src/lib/styles/colors/hues.css', import.meta.url);
-const EIGENGRAU = new URL('../src/lib/styles/colors/eigengrau.css', import.meta.url);
+const OUTPUT = new URL('../src/lib/styles/extra/colors/hues.css', import.meta.url);
+const EIGENGRAU = new URL('../src/lib/styles/extra/colors/eigengrau.css', import.meta.url);
 
 // Colours travel as extended linear sRGB, which carries Display P3 too
 // (components outside 0–1), so luminance and OKLab need no second code path.

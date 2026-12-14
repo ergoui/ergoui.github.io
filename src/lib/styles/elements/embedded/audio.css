@@ -2,7 +2,7 @@
  * audio — @ergoui/ergoui/elements/audio
  *
  * Contained to its column, without a descender gap beneath it. Needs
- * @ergoui/ergoui/infrastructure. Why: elements/embedded.css.
+ * @ergoui/ergoui/more/base. Why: elements/embedded.css.
  *
  * Not `width: 100%`: the UA's control bar has an intrinsic width, and
  * stretching it to the page's measure makes a scrub target hundreds of pixels

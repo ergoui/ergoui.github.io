@@ -2,7 +2,7 @@
  * Disclosure: details, summary — @ergoui/ergoui/elements/details
  *
  * One unit, because a summary exists only inside a details. The summary is a
- * whole touch target. Needs @ergoui/ergoui/infrastructure.
+ * whole touch target. Needs @ergoui/ergoui/more/base.
  */
 
 @layer base {

@@ -6,7 +6,8 @@
 
 	// Every line within 43 characters, what a code block holds from laptop up (measured).
 	const partSnippet = `@import 'tailwindcss';
-@import '@ergoui/ergoui/infrastructure';
+@import '@ergoui/ergoui/core';
+@import '@ergoui/ergoui/extra/colors';
 @import '@ergoui/ergoui/more/base';
 @import '@ergoui/ergoui/elements/hr';`;
 
@@ -82,11 +83,12 @@ announce('Saved'); // for screen readers`;
 <section>
 	<h2 class="mb-0">Take only part</h2>
 	<p>
-		The infrastructure (the colours and the inert core) comes first, exactly once, then
-		<code>more/base</code>, which the element defaults share, once, before them. Neither changes
-		anything until you name something. <code>ergo-yolo</code> comes with
-		<code>@ergoui/ergoui/core/responsive-rem</code>, after it. The page comes in three units
-		(scheme, focus and motion), and the element defaults one per element or one per HTML category.
+		Core comes first, exactly once, and changes nothing until you name something, <code>
+			ergo-yolo
+		</code>
+		included. The colours come next, because the element defaults still read them, then
+		<code>more/base</code>, which the element defaults share, once, before them. The element
+		defaults come one per element or one per HTML category.
 	</p>
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 	<pre tabindex="0" role="region" aria-label="Import part of the library"><code>{partSnippet}</code

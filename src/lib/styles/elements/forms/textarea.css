@@ -2,7 +2,7 @@
  * textarea — @ergoui/ergoui/elements/textarea
  *
  * The text input's field box, two targets tall, resizing only vertically so
- * it cannot break the layout sideways. Needs @ergoui/ergoui/infrastructure.
+ * it cannot break the layout sideways. Needs @ergoui/ergoui/more/base.
  */
 
 @layer base {

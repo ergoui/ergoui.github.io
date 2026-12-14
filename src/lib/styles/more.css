@@ -5,6 +5,6 @@
  */
 
 @import './more/base.css';
-@import './page/focus.css';
-@import './page/motion.css';
+@import './more/focus.css';
+@import './more/motion.css';
 @import './elements.css';

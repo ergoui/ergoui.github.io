@@ -2,7 +2,7 @@
  * u — @ergoui/ergoui/elements/u
  *
  * Non-textual annotation (a misspelling, a proper name in Chinese), wavy.
- * Needs @ergoui/ergoui/infrastructure.
+ * Needs @ergoui/ergoui/more/base.
  */
 
 @layer base {
