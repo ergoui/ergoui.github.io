@@ -29,8 +29,8 @@
 <section>
 	<h2>Address</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		The address element uses font-style: normal instead of the browser default italic, improving
-		readability for contact information.
+		Contact information, upright rather than the browser's italic, which is harder to read at
+		length, and a line below it, like a paragraph.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<address>
@@ -40,7 +40,7 @@
 		</address>
 
 		<address>
-			Contact: support@ergoui.dev<br />
+			Contact: support@example.com<br />
 			Phone: (555) 123-4567
 		</address>
 	</div>

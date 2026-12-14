@@ -1,14 +1,16 @@
 <svelte:head>
-	<title>Form Defaults | ErgoUI</title>
+	<title>Forms | ErgoUI</title>
 </svelte:head>
 
 <header class="docs-page-header">
-	<h1 class="docs-page-title">Form Defaults</h1>
-	<p>
-		All form elements below use <strong>zero utility classes</strong> for styling. They rely
-		entirely on ErgoUI's <code>forms.css</code> base layer.
+	<h1 class="docs-page-title">Forms</h1>
+	<p class="docs-lede">
+		Every form element as its default draws it, with no classes. Each element is its own unit,
+		<code>@ergoui/ergoui/more/&lt;element&gt;</code>, and <code>more/forms</code> is them all.
 	</p>
 </header>
+
+<hr />
 
 <section>
 	<h2>Text Inputs</h2>

@@ -16,11 +16,14 @@ const ORIENTATIONS = [
 ];
 
 test.describe('Orientation Extended', () => {
-	test('page loads and shows orientation not available (in Playwright)', async ({ page }) => {
+	test('the page shows the orientation the root attribute holds', async ({ page }) => {
 		await page.goto('/docs/core/orientation-ext', { waitUntil: 'networkidle' });
 
-		const status = page.locator('text=not available');
-		await expect(status).toBeVisible();
+		const attribute = await page.evaluate(() =>
+			document.documentElement.getAttribute('data-orientation-extended')
+		);
+		expect(ORIENTATIONS).toContain(attribute);
+		await expect(page.locator('section').first().locator('span').first()).toHaveText(attribute);
 	});
 
 	test('orientation indicators highlight correctly', async ({ page }) => {

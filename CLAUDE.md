@@ -311,8 +311,9 @@ See [semantic-token-layer](./docs/decisions/2026-10-10-semantic-token-layer.md).
 paired with a transparent outline, never none**: forced colours removes shadows and repaints
 outlines, so the outline is the ring there. The ring's gap is the system colour Canvas, resolved at
 the focused element, deliberately: a token on the root would bake the root's surface into every
-themed region. The page fallback has zero specificity, so a component's ring always wins. Range
-inputs have no ring, which renders poorly on a slider. See
+themed region. The page fallback has zero specificity, so a component's ring always wins. A range
+input takes an outline in the ring's tokens instead, because a box-shadow wraps a slider's track
+awkwardly. See
 [focus-ring-box-shadow](./docs/decisions/2026-02-22-focus-ring-box-shadow.md).
 
 ## Integration

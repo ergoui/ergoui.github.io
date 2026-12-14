@@ -36,8 +36,7 @@
 		margin-inline: 0;
 	}
 
-	/* A heading takes a rem above, on top of the gap, in place of its own
-	   larger margin. */
+	/* A heading takes a rem above, on top of the gap. */
 	.ergo-lt-prose > :where(h1, h2, h3, h4, h5, h6) {
 		margin-top: var(--ergo-space-4);
 	}

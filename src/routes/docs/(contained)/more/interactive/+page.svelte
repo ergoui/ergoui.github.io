@@ -12,32 +12,32 @@
 <section>
 	<h2>Details &amp; Summary</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Summary elements have font-weight 600, pointer cursor, and min-height matching the touch target
-		minimum. When open, summary gets a 1rem bottom margin.
+		A summary is a whole touch target, semibold, with a pointer cursor, and a details keeps a line
+		below it. One unit, <code>@ergoui/ergoui/more/details</code>, because a summary exists only
+		inside a details.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<details>
 			<summary>What is Critical Print Size?</summary>
 			<p>
 				Critical Print Size (CPS) is the smallest print size at which reading speed reaches its
-				maximum. Below CPS, reading speed decreases as text gets smaller. Every step of ErgoUI's
-				type scale clears it, and the base step is about twice it: a reserve for readers whose CPS
-				is larger.
+				maximum; below it, reading slows as text gets smaller. ErgoUI treats it as a floor, not a
+				target: every step of the type scale clears it, and the base step is a reserve above it for
+				readers whose CPS is larger.
 			</p>
 		</details>
 		<details>
 			<summary>Why x-height anchoring?</summary>
 			<p>
-				Different fonts at the same font-size can appear very different in size because their
-				x-heights differ. By anchoring to x-height, we ensure consistent apparent size regardless of
-				font choice.
+				The same font-size draws a different x-height in every face: at 1rem, 0.56rem in B612 and
+				0.45rem in Times New Roman (measured). The scale sets the x-height instead, so a step is the
+				same size in any face.
 			</p>
 		</details>
 		<details open>
 			<summary>This one starts open</summary>
 			<p>
-				Details elements can start in the open state. Notice the 1rem margin below the summary when
-				open, creating space for the content.
+				A details with the <code>open</code> attribute starts open.
 			</p>
 		</details>
 	</div>
@@ -46,29 +46,21 @@
 <section>
 	<h2>Dialog</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Dialogs are the raised surface, with a 1px transparent border (the edge forced colours draws),
-		1rem border-radius, 1.5rem padding, a heavy box-shadow, and max-width of min(90dvw,
-		var(--ergo-line-width)). The backdrop uses the theme backdrop color.
+		A dialog is the raised surface, as wide as its content up to the line width (90% of a narrower
+		screen), with an edge forced colours draws. Opened modally, it dims and blurs the page behind,
+		and the page stops scrolling; <code>ergo-no-scroll-lock</code> on the dialog opts it out of the
+		lock. Tailwind's <code>backdrop:</code> variant changes the overlay on one dialog.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<p>
 			Click the button to open a native <code>&lt;dialog&gt;</code> element.
 		</p>
-		<button
-			class="rounded-lg bg-eigengrau-800 px-8 py-4 text-white"
-			onclick={() => document.getElementById('demo-dialog')?.showModal()}
-		>
-			Open Dialog
-		</button>
-		<dialog id="demo-dialog">
-			<h3>Dialog Title</h3>
-			<p>
-				This is a native dialog with ErgoUI default styling. It centers on the viewport with a
-				backdrop overlay.
-			</p>
-			<p>The constrained max-width focuses attention on the dialog content.</p>
+		<button onclick={() => document.getElementById('demo-dialog')?.showModal()}>Open Dialog</button>
+		<dialog id="demo-dialog" aria-labelledby="demo-dialog-title">
+			<h3 id="demo-dialog-title">Dialog Title</h3>
+			<p>A native dialog, opened modally. Esc closes it, and so does the button.</p>
 			<form method="dialog">
-				<button class="rounded-lg bg-eigengrau-800 px-8 py-4 text-white">Close</button>
+				<button>Close</button>
 			</form>
 		</dialog>
 	</div>

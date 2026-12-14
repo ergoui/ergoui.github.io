@@ -42,6 +42,8 @@ const release = initTooltips();`;
 	</p>
 </header>
 
+<hr />
+
 <section>
 	<h2>Hover or Focus</h2>
 	<p class="text-ergo-on-surface-muted">

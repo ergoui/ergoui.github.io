@@ -16,9 +16,9 @@
 	<h2>The ring</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
 		The ring is a <code>box-shadow</code>, not an <code>outline</code>, for control over its offset
-		and colour, and it shows on <code>:focus-visible</code> only, so a click draws none. Its gap is
-		the system colour <code>Canvas</code>, resolved at the focused element, so it matches whatever
-		surface the element sits on.
+		and colour, and it shows on <code>:focus-visible</code>, so clicking a button or a link draws
+		none. Its gap is the system colour <code>Canvas</code>, resolved at the focused element, so it
+		follows the element's colour scheme, not the root's.
 	</p>
 
 	<div class="mb-12 flex flex-wrap items-center gap-8">
@@ -57,7 +57,6 @@
 		<code>:where(:focus-visible)</code>, at zero specificity, so a component's or a control's own
 		ring always wins. Its outline is transparent, not none: forced colours removes every box-shadow
 		and paints outlines in a system colour, so there the outline is the ring. The form controls
-		apply
-		<code>ergo-ring</code> themselves.
+		apply <code>ergo-ring</code> themselves. Leave the import out to keep the browser's own ring.
 	</p>
 </section>

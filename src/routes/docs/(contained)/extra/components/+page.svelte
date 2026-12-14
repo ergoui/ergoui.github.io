@@ -10,10 +10,14 @@
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Components</h1>
 	<p class="docs-lede">
-		Semantic markup plus a class name, and no JavaScript. The stable components are the two the docs
-		navigate by; the rest are <a href={resolve('/docs/extra')}>experimental</a>.
+		Semantic markup plus a class name, with a script only where the behaviour needs one: tabs, a
+		menu of actions and the tooltip fallback. All are <a href={resolve('/docs/extra')}>
+			experimental
+		</a>.
 	</p>
 </header>
+
+<hr />
 
 <section>
 	<h2>Patterns</h2>
@@ -29,10 +33,10 @@
 		stop, so it follows the region it sits in.
 	</p>
 	<p>
-		Inside a navigation landmark the underline rule inverts. Everywhere else a solid underline means
-		"link" and nothing else may wear one; <code>ergo-pagination</code> drops it at rest, because its pages
-		are discrete targets in a list of targets and the layout already carries the affordance. It returns
-		on hover, and the focus ring covers the keyboard.
+		Everywhere else a solid underline means "link" and nothing else may wear one. Inside a
+		navigation landmark the rule inverts: the nav list, the pagination and a dropdown's links drop
+		it at rest, because they are discrete targets in a list and the layout carries the affordance.
+		It returns on hover, and the focus ring covers the keyboard.
 	</p>
 	<p>
 		The breadcrumb and pager at the top and foot of this page are the components themselves, not

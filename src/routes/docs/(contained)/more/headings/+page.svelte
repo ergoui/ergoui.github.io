@@ -1,29 +1,31 @@
 <svelte:head>
-	<title>Heading Defaults | ErgoUI</title>
+	<title>Headings | ErgoUI</title>
 </svelte:head>
 
 <header class="docs-page-header">
-	<h1 class="docs-page-title">Heading Defaults</h1>
+	<h1 class="docs-page-title">Headings</h1>
 	<p class="docs-lede">
-		Size-based hierarchy for h1&ndash;h6 with consistent vertical rhythm. Headings use margin-top
-		for spacing between sections and margin-bottom for proximity to content.
+		h1&ndash;h6, each a step of the type scale, with whole-line leading and half a line below. Each
+		level is its own unit, <code>@ergoui/ergoui/more/h1</code> to <code>more/h6</code>.
 	</p>
 </header>
+
+<hr />
 
 <section>
 	<h2>Heading Hierarchy</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		All six heading levels with their step of the type scale and their weight. Each size is a ratio
-		to body text, so a heading lands on its step in any face. h1&ndash;h3 use font-weight 700,
-		h4&ndash;h6 use 600, and h6 is italic.
+		Each size is a ratio to body text, so a heading lands on its step in any face and follows the
+		text around it. h1&ndash;h3 are bold and h4&ndash;h6 semibold. h6 is as large as h5 and set
+		apart by italics: a smaller h6 would drop below the paragraph it heads.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
-		<h1 role="none">Heading Level 1 &mdash; 3xl, twice body, bold</h1>
-		<h2 role="none">Heading Level 2 &mdash; 2xl, 10/6 of body, bold</h2>
-		<h3 role="none">Heading Level 3 &mdash; xl, 8/6 of body, bold</h3>
-		<h4 role="none">Heading Level 4 &mdash; lg, 7/6 of body, semibold</h4>
-		<h5 role="none">Heading Level 5 &mdash; base, body size, semibold</h5>
-		<h6 role="none">Heading Level 6 &mdash; base, body size, semibold italic</h6>
+		<h1 role="none">Heading Level 1 &mdash; 3xl, 24u, bold</h1>
+		<h2 role="none">Heading Level 2 &mdash; 2xl, 20u, bold</h2>
+		<h3 role="none">Heading Level 3 &mdash; xl, 16u, bold</h3>
+		<h4 role="none">Heading Level 4 &mdash; lg, 14u, semibold</h4>
+		<h5 role="none">Heading Level 5 &mdash; base, 12u, semibold</h5>
+		<h6 role="none">Heading Level 6 &mdash; base, 12u, semibold italic</h6>
 	</div>
 </section>
 
@@ -44,10 +46,7 @@
 		<h3 role="none">Subsection Heading</h3>
 		<p>The hierarchy continues with h3, one step down the scale.</p>
 		<h4 role="none">Detail Heading</h4>
-		<p>
-			h4 uses slightly lighter weight (600 instead of 700) to further differentiate it from
-			higher-level headings.
-		</p>
+		<p>h4 is semibold, a step lighter than the headings above it.</p>
 	</div>
 </section>
 
@@ -59,8 +58,6 @@
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<h1 role="none">A Longer Heading That May Wrap to Multiple Lines on Smaller Viewports</h1>
-		<h2 role="none">
-			Another Multi-Line Heading Example Demonstrating the Compact Line Height for Visual Cohesion
-		</h2>
+		<h2 role="none">Another Heading Long Enough to Wrap, Two Body Lines to Each of Its Lines</h2>
 	</div>
 </section>

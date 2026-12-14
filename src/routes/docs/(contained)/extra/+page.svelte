@@ -9,18 +9,17 @@
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Extra</h1>
 	<p class="docs-lede">
-		Colour, a theme, layouts and components, built on core and more. Shipped in
-		<code>@ergoui/ergoui</code> and shown here, but outside the default test run, so any of it may
-		change or go. <code>ERGO_EXPERIMENTAL=1</code> runs its tests.
+		Layouts, components and a theme, built on core and more. Shipped in <code>@ergoui/ergoui</code>
+		and shown here, but not held to their claims, so any of them may change or go;
+		<code>ERGO_EXPERIMENTAL=1</code> runs their tests. Colour,
+		<code>@ergoui/ergoui/extra/colors</code>, is extra too, and still held by its contracts.
 	</p>
 </header>
 
+<hr />
+
 <section>
 	<h2>Theme and colour</h2>
-	<p>
-		Colour, <code>@ergoui/ergoui/extra/colors</code>, is still held by its contracts, though its
-		pages are here.
-	</p>
 	<SectionIndex parent="/docs/extra/colors" />
 	<SectionIndex parent="/docs/extra/themes" />
 </section>

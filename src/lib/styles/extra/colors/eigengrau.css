@@ -3,8 +3,8 @@
  * in OKLCH. Raw Tailwind colours only (bg-eigengrau-500); the `--eigengrau-*`
  * aliases are in colors.css.
  *
- * Lightness is not linear, on purpose, and matches Tailwind's `gray` at every
- * stop. The light end (50-300) is packed, to give several barely separated
+ * Lightness is not linear, on purpose, and matches Tailwind's `gray` from 50
+ * to 400. The light end (50-300) is packed, to give several barely separated
  * surfaces (page, card, sunken, hover); 300-500 carries the big steps, for
  * well separated text and border tones. Even steps give no near-white stop.
  *

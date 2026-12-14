@@ -15,8 +15,10 @@
 <section>
 	<h2 class="mb-0">On by default</h2>
 	<p>
-		<code>p</code>, <code>h1</code>–<code>h6</code>, <code>li</code>, <code>dt</code>,
-		<code>dd</code>, <code>figcaption</code> and <code>address</code> trim. An <code>li</code> or
+		With the element defaults, <code>p</code>, <code>h1</code>–<code>h6</code>, <code>li</code>,
+		<code>dt</code>, <code>dd</code>, <code>figcaption</code> and <code>address</code> trim. An
+		<code>li</code>
+		or
 		<code>dd</code> holding a block does not, because its text cannot end the box. Without
 		<code>text-box</code> support, nothing trims.
 	</p>

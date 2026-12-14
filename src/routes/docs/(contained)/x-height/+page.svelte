@@ -142,16 +142,18 @@
 	</p>
 </header>
 
+<hr />
+
 <section>
 	<h2>The x and the line</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
 		Each x is set at the base step, <code class="font-mono">ergo-text-base</code>: a font-size of
 		2rem and <code class="font-mono">font-size-adjust: 0.5</code>, so the browser draws the face
 		with its x-height at one rem. Each line is an SVG drawn
-		<code class="font-mono">--ergo-text-base</code> tall: one rem, by geometry alone. The calibration
-		makes a rem one x-height of 0.367&ndash;0.393&deg;, so the line is that angle at the distance the
-		calibration gives your kind of device. The browser cannot know your screen&rsquo;s size or your distance,
-		so the angle holds only as far as those assumptions fit your screen.
+		<code class="font-mono">--ergo-text-base</code> tall: one rem, by geometry alone. With
+		<code class="font-mono">ergo-yolo</code> on the root, a rem is one x-height of 0.367&ndash;0.393&deg;
+		at the distance the calibration gives your kind of device. The browser cannot know your screen&rsquo;s
+		size or your distance, so the angle holds only as far as those assumptions fit.
 	</p>
 
 	<div class="grid gap-8 sm:grid-cols-2">

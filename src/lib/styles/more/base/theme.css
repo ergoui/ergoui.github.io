@@ -4,11 +4,6 @@
  */
 
 @theme {
-	/* Motion */
-	--duration-fast: var(--ergo-duration-fast);
-	--duration-normal: var(--ergo-duration-normal);
-	--duration-slow: var(--ergo-duration-slow);
-
 	/* Safe area insets (0px fallback for non-notched devices) */
 	--safe-area-inset-top: env(safe-area-inset-top, 0px);
 	--safe-area-inset-right: env(safe-area-inset-right, 0px);

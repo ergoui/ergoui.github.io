@@ -78,11 +78,13 @@ background: var(--ergo-warning-surface);`;
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Hue Families</h1>
 	<p class="docs-lede">
-		Twelve colour families on the 15° grid. Each holds one hue from 50 to 950, and every stop is
-		exactly as light as the same eigengrau stop, so every contrast ratio measured for eigengrau
-		holds for every family.
+		Twelve colour families on the 15° grid. Each holds one hue from 50 to 950, and every stop is as
+		light as the same eigengrau stop, so every contrast ratio measured for eigengrau holds for every
+		family.
 	</p>
 </header>
+
+<hr />
 
 <section data-testid="hue-ramps">
 	<h2>The Ramps</h2>
@@ -194,9 +196,9 @@ background: var(--ergo-warning-surface);`;
 	</ScrollRegion>
 	<p class="mt-8 text-ergo-on-surface-muted">
 		Each role also has <code>--ergo-on-&lt;role&gt;</code> for text on a filled role and
-		<code>--ergo-&lt;role&gt;-surface</code> for a tinted panel. Warning is orange, not amber: with danger
-		at 30°, an amber warning left no room for an orange anywhere in the set. Info is sky, not teal: teal
-		sits too close to success.
+		<code>--ergo-&lt;role&gt;-surface</code> for a tinted panel. Warning is orange, not amber, because
+		with danger at 30° an amber warning leaves no room for an orange in the set. Info is sky, not teal,
+		because teal sits too close to success.
 	</p>
 </section>
 
@@ -230,8 +232,9 @@ background: var(--ergo-warning-surface);`;
 		{#if measured}
 			The closest pair is {closestPair}, {closest.toFixed(2)} noticeable differences apart on your screen.
 		{/if}
-		With all twenty-four steps, two pairs between blue and violet fell below one in P3, and seven in sRGB:
-		side by side, the same colour.
+		Not all twenty-four steps, because neighbours closer than one noticeable difference look the same
+		side by side: two pairs in P3, both between blue and violet, and seven in sRGB (computed with the
+		generator's solver).
 	</p>
 </section>
 

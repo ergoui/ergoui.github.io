@@ -1,6 +1,5 @@
 <script>
 	import ScrollRegion from '../../../../ScrollRegion.svelte';
-	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { hex as contrastHex } from 'wcag-contrast';
 	import { contrastOf } from '../../../../measured-color.js';
@@ -66,12 +65,11 @@
 	const MARK_FLOOR = 3;
 	const TEXT_FLOOR = 4.5;
 
-	/** Each stop against each surface token, read off the rendered table. */
-	let table = $state();
 	/** @type {Record<string, Record<string, number>>} */
 	let ratios = $state({});
 
-	function measure() {
+	/** Each stop against each surface token, read off the rendered table. */
+	function measure(/** @type {HTMLElement} */ table) {
 		const out = {};
 		for (const cell of table.querySelectorAll('[data-surface]')) {
 			const mark = getComputedStyle(cell.querySelector('[data-mark]')).backgroundColor;
@@ -83,8 +81,6 @@
 		}
 		ratios = out;
 	}
-
-	onMount(measure);
 
 	const measured = $derived(Object.keys(ratios).length > 0);
 	const stopsAbove = (floor, surfaceKeys) =>
@@ -100,7 +96,7 @@
 </script>
 
 <svelte:head>
-	<title>Viridis Colors | ErgoUI</title>
+	<title>Viridis Palette | ErgoUI</title>
 </svelte:head>
 
 <header class="docs-page-header">
@@ -110,6 +106,8 @@
 		not for text, branding or state.
 	</p>
 </header>
+
+<hr />
 
 <section>
 	<h2>Swatch Grid</h2>
@@ -154,7 +152,7 @@
 	</p>
 
 	<ScrollRegion label="On the Surfaces">
-		<table class="w-full border-collapse font-mono" bind:this={table}>
+		<table class="w-full border-collapse font-mono" {@attach measure}>
 			<thead>
 				<tr>
 					<th scope="col" rowspan="2" class="p-2 text-left">stop</th>
@@ -243,7 +241,7 @@
 		</li>
 		<li>Inside a chart, colour that marks state competes with the colour that encodes the data.</li>
 		<li>
-			Role colours are the <a href={resolve('/docs/extra/colors/semantic')}> semantic tokens </a>,
+			Role colours are the <a href={resolve('/docs/extra/colors/semantic')}>semantic tokens</a>,
 			which take one hue per role.
 		</li>
 	</ul>

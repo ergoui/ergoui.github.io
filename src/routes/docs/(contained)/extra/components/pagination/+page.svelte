@@ -4,18 +4,19 @@
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">ergo-pagination</h1>
-	<p>
-		Page navigation with touch-sized hit areas. Semantic <code>&lt;nav&gt;</code> +
+	<p class="docs-lede">
+		Page navigation with touch-sized targets. Semantic <code>&lt;nav&gt;</code> and
 		<code>&lt;ol&gt;</code>, no JavaScript.
 	</p>
 </header>
 
+<hr />
+
 <section>
 	<h2>Default</h2>
 	<p class="text-ergo-on-surface-muted">
-		Every target is at least <code>--ergo-touch-min</code> square. Pagination is the densest row of small
-		targets in a typical interface, and a mis-tap costs a page load — the one place where undersized hit
-		areas are both most likely and most expensive.
+		Every target is at least <code>--ergo-touch-min</code> square, a single-digit page included. Pagination
+		is a dense row of small targets, and a mis-tap costs a page load.
 	</p>
 	<nav class="ergo-pagination" aria-label="Pagination" data-testid="pagination">
 		<ol>
@@ -33,9 +34,9 @@
 <section>
 	<h2>Truncated ranges</h2>
 	<p class="text-ergo-on-surface-muted">
-		The ellipsis is a <code>&lt;span&gt;</code>, not a link — there is no page it could go to. It is
-		marked <code>aria-hidden</code> so it is not announced as a list item with the word "ellipsis",
-		and being a <code>span</code> it is not focusable, so Tab moves between real destinations only.
+		The ellipsis is a <code>&lt;span&gt;</code>, not a link: there is no page it could go to. It is
+		<code>aria-hidden</code>, so it is not announced, and not focusable, so Tab moves between real
+		pages only.
 	</p>
 	<nav
 		class="ergo-pagination"
@@ -58,8 +59,8 @@
 	<h2>Edges</h2>
 	<p class="text-ergo-on-surface-muted">
 		On the first page there is no previous page, so that control is
-		<strong>absent rather than disabled</strong>. A disabled control is still announced, still
-		occupies a tab stop in some implementations, and asks the user to work out why it does nothing.
+		<strong>absent rather than disabled</strong>: a disabled control is still announced, and asks
+		the reader to work out why it does nothing.
 	</p>
 	<nav class="ergo-pagination" aria-label="Pagination, first page" data-testid="pagination-first">
 		<ol>

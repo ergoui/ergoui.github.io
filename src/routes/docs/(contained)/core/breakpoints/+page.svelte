@@ -1,4 +1,5 @@
 <script>
+	import { resolve } from '$app/paths';
 	import ScrollRegion from '../../../ScrollRegion.svelte';
 	import { onMount } from 'svelte';
 
@@ -87,8 +88,8 @@
 		The widths are Tailwind breakpoints, so <code>laptop:</code>, <code>desktop:</code> and
 		<code>desktop-4k:</code> are width variants. <code>tablet:</code> takes both axes, so its 507px
 		is written into the variant, and overriding <code>--breakpoint-tablet</code> does not move it.
-		Each tier's root is <code>--ergo-responsive-rem-unit</code> times 7, 8, 9, 10 and 10: set the
-		unit on <code>:root</code>, unlayered and in px, to move every tier together.
+		Each tier's root comes from <a href={resolve('/docs/core/responsive-rem')}>Responsive rem</a>,
+		under <code>ergo-yolo</code>.
 	</p>
 	<ScrollRegion label="Breakpoint tokens">
 		<table class="whitespace-nowrap">
@@ -114,10 +115,6 @@
 				<tr>
 					<td><code>--breakpoint-desktop-4k</code></td>
 					<td>2049px</td>
-				</tr>
-				<tr>
-					<td><code>--ergo-responsive-rem-unit</code></td>
-					<td>2px</td>
 				</tr>
 			</tbody>
 		</table>

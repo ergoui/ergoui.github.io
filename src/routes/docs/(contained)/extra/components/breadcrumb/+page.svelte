@@ -8,11 +8,14 @@
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">ergo-breadcrumb</h1>
-	<p>
-		A trail showing where the current page sits in a hierarchy. Semantic <code>&lt;nav&gt;</code> +
+	<p class="docs-lede">
+		A trail showing where the current page sits in a hierarchy. Semantic <code>&lt;nav&gt;</code>
+		and
 		<code>&lt;ol&gt;</code>, no JavaScript, separators drawn by CSS.
 	</p>
 </header>
+
+<hr />
 
 <section>
 	<h2>Default</h2>
@@ -31,35 +34,25 @@
 	<h2>The separator is drawn, not written</h2>
 	<p class="text-ergo-on-surface-muted">
 		The <code>/</code> between items is a CSS <code>::before</code>, so it is never part of the
-		document text. That alone is not enough: generated content is exposed to the accessibility tree
-		in every current engine, so a bare <code>content: "/"</code> is announced — "Docs slash
-		Components slash Breadcrumb". The alternative-text syntax,
-		<code>content: "/" / ""</code>, draws the glyph and contributes nothing to the accessible name.
-	</p>
-	<p class="text-ergo-on-surface-muted">
-		An <code>aria-hidden</code> <code>&lt;span&gt;</code> in the markup would work too, and is what most
-		libraries ship. It puts a presentational decision in every consumer's HTML, and one they have to remember
-		on every instance.
+		document text. Generated content is announced, so a bare <code>content: "/"</code> would read
+		"Docs slash Components slash Breadcrumb"; <code>content: "/" / ""</code> draws the glyph with
+		empty alternative text. Not an <code>aria-hidden</code> span in the markup, which every page would
+		have to remember on every instance.
 	</p>
 </section>
 
 <section>
 	<h2>Current page</h2>
 	<p class="text-ergo-on-surface-muted">
-		The last item carries <code>aria-current="page"</code>, which is what screen readers announce.
-		It is also weighted and de-underlined visually — the two channels have to agree, and
-		<code>aria-current</code> alone would leave sighted users with a trail whose end looks like every
-		other link.
+		The last item carries <code>aria-current="page"</code>, which screen readers announce, and is
+		weighted and not underlined, so the trail's end looks as different as it sounds.
 	</p>
 	<nav class="ergo-breadcrumb" aria-label="Breadcrumb, single level" data-testid="breadcrumb-short">
 		<ol>
 			<li><a href={resolve('/docs')} aria-current="page">Docs</a></li>
 		</ol>
 	</nav>
-	<p class="mt-8 text-ergo-on-surface-muted">
-		A single-item trail draws no separator at all — the rule targets
-		<code>li + li</code>, so there is nothing to suppress.
-	</p>
+	<p class="mt-8 text-ergo-on-surface-muted">A single-item trail draws no separator.</p>
 </section>
 
 <section>

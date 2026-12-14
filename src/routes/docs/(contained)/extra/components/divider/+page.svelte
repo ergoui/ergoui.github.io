@@ -25,6 +25,8 @@
 	</p>
 </header>
 
+<hr />
+
 <section>
 	<h2>A Label Between Two Rules</h2>
 	<p class="text-ergo-on-surface-muted">
@@ -80,12 +82,12 @@
 <section>
 	<h2>One Rule</h2>
 	<p class="text-ergo-on-surface-muted">
-		All three draw the same 1px rule in <code>--ergo-border-subtle-color</code>, the colour the
-		tokens keep for dividers: 30% of the text colour, so it is lighter than the text on any surface.
-		It is a grouping cue, not a control, so it has no contrast minimum of its own. Under forced
-		colours it is repainted at full strength. The <code>&lt;hr&gt;</code> used to fade its rule with
-		<code>opacity</code>, which forced colours keeps, so it came out at about 1.8:1 in the mode a
-		reader picks for more contrast.
+		The labelled divider draws a 1px rule in <code>--ergo-border-subtle-color</code>, 30% of the
+		text colour, so it is lighter than the text on any surface. It is a grouping cue, not a control,
+		so it has no contrast minimum of its own, and forced colours repaints it at full strength. An
+		<code>&lt;hr&gt;</code> draws the same rule unless a theme sets <code>--ergo-hr-color</code> and
+		<code>--ergo-hr-thickness</code>, as the moleskine theme these docs wear does: a 4px rule in the
+		text colour.
 	</p>
 	<p class="text-ergo-on-surface-muted">
 		The rules beside a label are generated content with nothing in them, so they add nothing to what

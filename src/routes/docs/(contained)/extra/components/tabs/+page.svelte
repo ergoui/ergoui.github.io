@@ -20,11 +20,13 @@
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">ergo-tabs</h1>
-	<p>
+	<p class="docs-lede">
 		Tabbed panels following the ARIA Authoring Practices pattern. CSS for layout and state,
 		<code>initTabs()</code> for the behaviour.
 	</p>
 </header>
+
+<hr />
 
 <section>
 	<h2>Default — automatic activation</h2>
@@ -64,9 +66,8 @@
 	</p>
 	<p class="text-ergo-on-surface-muted">
 		<strong>The roles are added by the code that implements them.</strong> A
-		<code>role="tab"</code> sitting in static markup with no script behind it announces a tab that cannot
-		be operated: it promises a keyboard model the page does not provide, which is worse than the plain
-		list of links it replaced. A list of links is at least honest about what it does.
+		<code>role="tab"</code> in static markup with no script behind it promises a keyboard model the page
+		does not provide, which is worse than the honest list of links it replaced.
 	</p>
 	<div class="ergo-tabs" bind:this={unenhanced} data-testid="tabs-unenhanced">
 		<ul class="ergo-tabs-list">
@@ -125,13 +126,13 @@
 			<li><a href="#v-three">Colour</a></li>
 		</ul>
 		<section class="ergo-tabs-panel" id="v-one">
-			<p>x-height anchored scale derived from Critical Print Size.</p>
+			<p>A type scale anchored on the x-height of body text.</p>
 		</section>
 		<section class="ergo-tabs-panel" id="v-two">
 			<p>Device tiers based on ergonomic viewing distance.</p>
 		</section>
 		<section class="ergo-tabs-panel" id="v-three">
-			<p>Two perceptually uniform palettes: eigengrau and viridis.</p>
+			<p>Three palettes: eigengrau, twelve hue families and viridis.</p>
 		</section>
 	</div>
 </section>

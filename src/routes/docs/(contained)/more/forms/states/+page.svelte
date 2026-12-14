@@ -5,16 +5,16 @@
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Form States &amp; Labels</h1>
 	<p class="docs-lede">
-		Disabled states, placeholder styling, label defaults (block display, bold weight), and
-		fieldset/legend grouping for form organization.
+		How a disabled control, a placeholder, a label and a fieldset look, the same on every control.
 	</p>
 </header>
+
+<hr />
 
 <section>
 	<h2>Disabled States</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Disabled form elements receive opacity: 0.5 and cursor: not-allowed. This applies uniformly to
-		inputs, textareas, selects, buttons, checkboxes, and radios.
+		A disabled control is at half opacity, with a not-allowed cursor (<code>ergo-disabled</code>).
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<label for="disabled-text">Disabled text input</label>
@@ -60,15 +60,15 @@
 <section>
 	<h2>Placeholder Styling</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Placeholder text uses currentColor at 0.5 opacity, making it visually distinct from actual input
-		values while adapting to any text color context.
+		A placeholder is the text colour at 0.65 opacity, which clears 4.5:1 against the field (WCAG
+		1.4.3) in both schemes, held by a contract.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<label for="placeholder-text">With placeholder</label>
 		<input
 			id="placeholder-text"
 			type="text"
-			placeholder="This is placeholder text at 0.5 opacity"
+			placeholder="This is placeholder text at 0.65 opacity"
 		/>
 
 		<label for="placeholder-email">Email placeholder</label>
@@ -85,17 +85,17 @@
 <section>
 	<h2>Label Defaults</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Labels get display: block, font-weight: 600, margin-bottom: 0.5rem and margin-top: 1.5rem. The
-		top margin is dropped for the first label and for a label right after a heading or a legend.
+		A label is a bold (600) block, one line (3rem) above its field and nothing below it. The first
+		label in its container, and one right after a heading or a legend, has no space above it.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
-		<label for="label-first">First label (no top margin)</label>
+		<label for="label-first">First label (no space above)</label>
 		<input id="label-first" type="text" placeholder="Input after first label" />
 
-		<label for="label-second">Second label (1.5rem top margin)</label>
+		<label for="label-second">Second label (one line above)</label>
 		<input id="label-second" type="text" placeholder="Input after second label" />
 
-		<label for="label-third">Third label (1.5rem top margin)</label>
+		<label for="label-third">Third label (one line above)</label>
 		<input id="label-third" type="text" placeholder="Input after third label" />
 	</div>
 </section>
@@ -103,10 +103,9 @@
 <section>
 	<h2>Fieldset &amp; Legend</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Fieldsets provide visual grouping with a 1px border in the subtle divider colour (<code>
-			--ergo-border-subtle-color
-		</code>), border-radius, and 1rem padding (less the border, in the block direction). Legends get
-		font-weight: 700 and horizontal padding for separation from the border line.
+		A fieldset is a 1px edge tinted from the text colour (<code>--ergo-border-subtle-color</code>),
+		with 1rem of padding, the border paid out of it, so the group stays on the grid. Its legend is
+		bold (700), with 0.5rem either side where it breaks the edge.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<fieldset>
@@ -140,8 +139,7 @@
 <section>
 	<h2>Nested Fieldsets</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Fieldsets can be nested for deeper grouping. Each level receives its own border and padding,
-		creating clear visual hierarchy.
+		A nested fieldset draws its own edge and padding inside its parent's.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<fieldset>

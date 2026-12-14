@@ -29,22 +29,38 @@
 			cleanup();
 		};
 	});
+
+	// Every line within 43 characters, what a code block holds from laptop up.
+	const scriptSnippet = `import {
+  initOrientationExtended
+} from '@ergoui/ergoui';
+
+const release = initOrientationExtended();
+// later: release();`;
+
+	const markupSnippet = `<html data-orientation-extended=
+  "portrait-primary">
+
+<div class="portrait-primary:pb-32
+            landscape-primary:pr-32">`;
 </script>
 
 <svelte:head>
-	<title>Orientation Extended | ErgoUI</title>
+	<title>Orientation | ErgoUI</title>
 </svelte:head>
 
 <header class="docs-page-header">
-	<h1 class="docs-page-title">Orientation Extended</h1>
+	<h1 class="docs-page-title">Orientation</h1>
 	<p class="docs-lede">
-		Portrait and landscape, plus which way up. Safari fires <code>orientationchange</code> before it updates
-		the value it is announcing, so the reading is polled with exponential backoff until it settles.
+		Variants for which way up the screen is held: portrait or landscape, primary or secondary. A
+		media query tells only portrait from landscape, so a script reads the rest.
 	</p>
 </header>
 
+<hr />
+
 <section>
-	<h2>Current Orientation</h2>
+	<h2>This screen</h2>
 	<div class="mb-8">
 		<span
 			class="rounded-full px-8 py-4 font-mono {isSupported
@@ -56,52 +72,57 @@
 	</div>
 	<p class="text-ergo-on-surface-muted">
 		{#if isSupported}
-			Orientation API is supported. Rotate your device to see changes.
+			Rotate the device to see it change.
 		{:else}
-			Orientation API not available (desktop browser or unsupported device).
+			This browser reports no orientation, so no variant applies.
 		{/if}
+		A desktop browser cannot rotate: try a phone, a tablet or a simulator.
 	</p>
 </section>
 
 <section>
-	<h2>Orientation Type Indicators</h2>
-	<p class="mb-8 text-ergo-on-surface-muted">The active orientation is shown in inverse.</p>
+	<h2>The four variants</h2>
+	<p class="mb-8 text-ergo-on-surface-muted">
+		The active one is shown in inverse. Which way primary and secondary turn varies by device, so
+		the variants name the reading and the layout decides what it means.
+	</p>
 	<div class="grid grid-cols-2 gap-8">
 		<div
 			class="rounded-2xl bg-current/10 p-4 text-center text-ergo-on-surface-muted portrait-primary:bg-ergo-on-surface portrait-primary:text-ergo-surface"
 		>
-			<div class="ergo-text-2xl">📱</div>
+			<div class="ergo-text-2xl" aria-hidden="true">📱</div>
 			<div class="mt-4 font-medium">portrait-primary</div>
-			<div>Normal portrait</div>
+			<div>Upright</div>
 		</div>
 		<div
 			class="rounded-2xl bg-current/10 p-4 text-center text-ergo-on-surface-muted portrait-secondary:bg-ergo-on-surface portrait-secondary:text-ergo-surface"
 		>
-			<div class="ergo-text-2xl">🙃</div>
+			<div class="ergo-text-2xl" aria-hidden="true">🙃</div>
 			<div class="mt-4 font-medium">portrait-secondary</div>
-			<div>Upside-down</div>
+			<div>Upside down</div>
 		</div>
 		<div
 			class="rounded-2xl bg-current/10 p-4 text-center text-ergo-on-surface-muted landscape-primary:bg-ergo-on-surface landscape-primary:text-ergo-surface"
 		>
-			<div class="ergo-text-2xl">📱</div>
+			<div class="ergo-text-2xl" aria-hidden="true">📱</div>
 			<div class="mt-4 font-medium">landscape-primary</div>
-			<div>Rotated left</div>
+			<div>Landscape, one way</div>
 		</div>
 		<div
 			class="rounded-2xl bg-current/10 p-4 text-center text-ergo-on-surface-muted landscape-secondary:bg-ergo-on-surface landscape-secondary:text-ergo-surface"
 		>
-			<div class="ergo-text-2xl">📱</div>
+			<div class="ergo-text-2xl" aria-hidden="true">📱</div>
 			<div class="mt-4 font-medium">landscape-secondary</div>
-			<div>Rotated right</div>
+			<div>Landscape, the other way</div>
 		</div>
 	</div>
 </section>
 
 <section>
-	<h2>Conditional Styling Demo</h2>
+	<h2>Styling by orientation</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		This box changes padding based on orientation (simulating safe area adjustments).
+		This box takes extra padding on one side per orientation, as a layout might keep clear of a
+		notch or a thumb.
 	</p>
 	<div
 		class="rounded-2xl bg-eigengrau-800 p-4 text-eigengrau-50 portrait-primary:pb-32 portrait-secondary:pt-32 landscape-primary:pr-32 landscape-secondary:pl-32"
@@ -116,60 +137,21 @@
 </section>
 
 <section>
-	<h2>Testing Limitations</h2>
-	<div class="space-y-4 text-ergo-on-surface">
-		<p>
-			<strong>Playwright cannot emulate device orientation.</strong>
-			The Screen Orientation API and
-			<code class="rounded-lg bg-current/10 px-2">window.orientation</code> are not available in Playwright's
-			browser contexts.
-		</p>
-		<p>
-			Automated tests simulate orientation by manually setting the
-			<code class="rounded-lg bg-current/10 px-2">data-orientation-extended</code> attribute. This tests
-			CSS variants but not JS detection.
-		</p>
-		<p class="font-medium">For real orientation testing:</p>
-		<ul class="ml-8 list-disc">
-			<li>Use physical iOS/Android devices</li>
-			<li>Use iOS Simulator or Android Emulator</li>
-			<li>Chrome DevTools mobile emulation (inconsistent)</li>
-			<li>Safari Responsive Design Mode does NOT work</li>
-		</ul>
-	</div>
-</section>
-
-<section>
-	<h2>API Reference</h2>
-	<div class="space-y-8">
-		<div>
-			<h3 class="font-medium">JavaScript</h3>
-			<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-			<pre
-				class="mt-2 overflow-x-auto rounded-lg bg-ergo-surface-sunken p-4"
-				tabindex="0"
-				role="region"
-				aria-label="Code example"><code
-					>import &#123; initOrientationExtended &#125; from '@ergoui/ergoui';
-
-// Initialize (sets data-orientation-extended on &lt;html&gt;)
-const cleanup = initOrientationExtended();
-
-// Later: cleanup();</code
-				></pre>
-		</div>
-		<div>
-			<h3 class="font-medium">CSS Variants</h3>
-			<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-			<pre
-				class="mt-2 overflow-x-auto rounded-lg bg-ergo-surface-sunken p-4"
-				tabindex="0"
-				role="region"
-				aria-label="Code example"><code
-					>&lt;div class="portrait-primary:pb-32 landscape-primary:pr-32"&gt;
-  Orientation-aware padding
-&lt;/div&gt;</code
-				></pre>
-		</div>
-	</div>
+	<h2>Use</h2>
+	<p>
+		<code>initOrientationExtended()</code> sets <code>data-orientation-extended</code> on the root and
+		keeps it current; the function it returns releases the page's claim.
+	</p>
+	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+	<pre tabindex="0" role="region" aria-label="Start orientation detection"><code
+			>{scriptSnippet}</code
+		></pre>
+	<p>
+		Without script no variant applies, so write a default on the root; the script replaces it with
+		the reading.
+	</p>
+	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+	<pre tabindex="0" role="region" aria-label="A default orientation and the variants"><code
+			>{markupSnippet}</code
+		></pre>
 </section>

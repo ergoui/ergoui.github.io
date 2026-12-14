@@ -56,8 +56,12 @@
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Moleskine</h1>
-	<p class="docs-lede">Ivory paper, black ink and grey ruling, in the light scheme only.</p>
+	<p class="docs-lede">
+		Ivory paper, black ink and grey ruling, in the light scheme only. These docs wear it.
+	</p>
 </header>
+
+<hr />
 
 <section>
 	<h2>A Page of It</h2>
@@ -137,7 +141,7 @@
 	</div>
 	<p>
 		Contrast measured in this browser. Text clears 4.5:1 and the control edge 3:1 on every surface.
-		The ruling does not reach 3:1, and needs not: it groups, it marks no control.
+		The ruling does not reach 3:1, and need not: it groups, and marks no control.
 	</p>
 </section>
 
@@ -150,8 +154,9 @@
 		reach in, and a <code>data-theme</code> region inside takes the theme's light or the library's dark.
 	</p>
 	<p>
-		Paper, ink and ruling are given. Raised and sunken are the paper moved by eigengrau's own light
-		steps, muted ink and the control edge are mixed as the library mixes them, and the roles are the
-		library's.
+		Paper and ink are given; the ruling is the darkest row of a printed line in Moleskine's own
+		photograph of a ruled notebook (measured). Raised and sunken are the paper moved by eigengrau's
+		light steps, muted ink and the control edge are mixed as the library mixes them, the roles are
+		the library's, and the <code>hr</code> is ink, 4px thick.
 	</p>
 </section>

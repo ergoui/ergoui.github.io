@@ -48,6 +48,8 @@
 	</p>
 </header>
 
+<hr />
+
 <section>
 	<h2>Edges</h2>
 	<p class="text-ergo-on-surface-muted">
@@ -162,11 +164,10 @@
 		</dialog>
 	</div>
 	<p class="text-ergo-on-surface-muted">
-		None of this uses <code>:dir()</code>. Tailwind's build rewrites <code>:dir(rtl)</code> as a
-		list of languages (<code>:lang(ar)</code>, <code>:lang(he)</code>, …), so it would miss a
-		right-to-left page whose <code>lang</code> is not on the list, and an RTL region inside an LTR
-		page. Margins, padding and corners are logical properties instead, and the slide is a logical
-		margin. This region declares <code>lang="ar"</code> because its text is Arabic, not to help the drawer.
+		It follows the region's <code>dir</code> whatever its language: margins, padding, corners and
+		the slide are logical properties. Not <code>:dir()</code>, which the build rewrites as a list of
+		languages and so misses any language not on it. This region declares <code>lang="ar"</code>
+		because its text is Arabic, not to help the drawer.
 	</p>
 </section>
 
@@ -179,7 +180,7 @@
 		size of a button that closes the drawer.
 	</p>
 	<p class="text-ergo-on-surface-muted">
-		<code>closedby="any"</code> is the platform's, and WebKit does not support it yet. There the
+		<code>closedby="any"</code> is the platform's, and WebKit does not support it. There the
 		backdrop does nothing, which is why every drawer needs a close button. This one asks for
 		<code>200rem</code> and has <code>closedby="any"</code>:
 	</p>

@@ -4,11 +4,13 @@
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">ergo-nav-list</h1>
-	<p>
-		Vertical navigation with nesting and an active state. For sidebars. Semantic
-		<code>&lt;nav&gt;</code> + <code>&lt;ul&gt;</code>, no JavaScript.
+	<p class="docs-lede">
+		Vertical navigation with nesting and an active state, for sidebars. Semantic
+		<code>&lt;nav&gt;</code> and <code>&lt;ul&gt;</code>, no JavaScript.
 	</p>
 </header>
+
+<hr />
 
 <section>
 	<h2>Default</h2>
@@ -32,11 +34,11 @@
 <section>
 	<h2>Why these links are not underlined</h2>
 	<p class="text-ergo-on-surface-muted">
-		Everywhere else in ErgoUI, a solid underline means "link" and nothing else may wear one — with
-		<code>--ergo-link-color</code> defaulting to <code>inherit</code>, it is the only signal a link
-		has. Inside a navigation landmark that reasoning inverts: the link is a discrete block-level
-		target in a list of targets, and the affordance comes from the layout rather than the stroke.
-		WCAG 1.4.1 is specifically about links <em>within blocks of text</em>, which these are not.
+		Everywhere else in ErgoUI a solid underline means "link", and with
+		<code>--ergo-link-color</code> defaulting to <code>inherit</code> it is the only signal a link
+		has. Inside a navigation landmark the rule inverts: each link is a discrete target in a list of
+		targets, and the layout carries the affordance. WCAG 1.4.1 is about links
+		<em>within blocks of text</em>, which these are not.
 	</p>
 	<p class="text-ergo-on-surface-muted">
 		The underline returns on hover, and the focus ring on keyboard focus, so both interaction
@@ -48,9 +50,8 @@
 	<h2>The current item is marked twice</h2>
 	<p class="text-ergo-on-surface-muted">
 		<code>aria-current="page"</code> for assistive technology, and visually a weight change
-		<em>plus</em> a start-edge marker. The marker is what makes it legible without colour — a tint alone
-		would fail WCAG 1.4.1 for anyone who cannot separate it from the surrounding surface, which on a low-contrast
-		neutral is a large group.
+		<em>plus</em> a start-edge marker. The marker makes it legible without colour: a tint alone would
+		fail WCAG 1.4.1 for anyone who cannot tell it from the surface around it.
 	</p>
 	<nav class="ergo-nav-list" aria-label="Settings" data-testid="nav-list-current">
 		<ul>
@@ -64,12 +65,9 @@
 <section>
 	<h2>Nesting</h2>
 	<p class="text-ergo-on-surface-muted">
-		Nesting indents the <em>label</em>, not the box. The obvious implementation —
-		<code>padding-inline-start</code> on the nested <code>&lt;ul&gt;</code> — moves the whole target
-		inward and shrinks the hit area once per level, so the deepest items end up the smallest targets
-		in the sidebar despite usually being the most numerous. Instead each level sets
-		<code>--ergo-nav-depth</code> and the link turns it into its own padding: every target keeps both
-		edges and the full width, and only the text steps in.
+		Nesting indents the <em>label</em>, not the box, so every target keeps both edges and the full
+		width, and the deepest items, usually the most numerous, are not the smallest targets. Not
+		padding on the nested <code>&lt;ul&gt;</code>, which would shrink the target once per level.
 	</p>
 	<nav class="ergo-nav-list" aria-label="Deeply nested" data-testid="nav-list-nested">
 		<ul>

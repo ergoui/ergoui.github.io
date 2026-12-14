@@ -62,8 +62,8 @@ export const sections = [
 			},
 			{
 				href: '/docs/core/orientation-ext',
-				label: 'orientation-extended',
-				desc: 'Screen Orientation API with Safari/iOS fallback'
+				label: 'Orientation',
+				desc: 'portrait and landscape, and which way round'
 			}
 		]
 	},
@@ -141,7 +141,7 @@ export const sections = [
 			},
 			{
 				href: '/docs/more/forms/input-text',
-				label: 'Text-inputs',
+				label: 'Text inputs',
 				desc: 'text, email, password, number, etc.',
 				indent: true
 			},
@@ -153,7 +153,7 @@ export const sections = [
 			},
 			{
 				href: '/docs/more/forms/input-checkbox-radio',
-				label: 'Checkbox-radio',
+				label: 'Checkbox and radio',
 				desc: 'native checkbox and radio inputs',
 				indent: true
 			},

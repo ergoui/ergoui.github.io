@@ -19,6 +19,8 @@
 	</p>
 </header>
 
+<hr />
+
 <section aria-label="Examples">
 	<p class="ergo-lt-cluster gap-y-12 ergo-trim-off">
 		<button onclick={() => open('dialog-structured')}>Open structured dialog</button>

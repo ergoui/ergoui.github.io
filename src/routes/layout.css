@@ -37,8 +37,8 @@
 /*
  * Docs site only, not part of the library.
  *
- * The docs follow the OS, chrome included: the root paints the chrome
- * (extra/colors/scheme.css), and the text sits on it with no surface of its own. Only
+ * The docs wear the moleskine theme, light in every OS setting (src/app.html): the
+ * root paints the chrome, and the text sits on it with no surface of its own. Only
  * specimens that show a scheme on purpose are pinned with data-theme. Colour that names
  * a role is a token utility or a currentColor tint; palette utilities are for
  * specimens, boxes that paint their own surface and text.
@@ -176,7 +176,7 @@ body::before {
 
 /*
  * Under the moleskine theme the ruler is the notebook's ruling, darker than
- * the 10% tint (1.33:1 on the paper, against 1.23:1), but every text colour
+ * the 10% tint (1.32:1 on the paper, against 1.23:1), but every text colour
  * still clears 4.5:1 on the pixel row a line crosses: role text 4.57:1, muted
  * 5.65:1 (computed).
  */

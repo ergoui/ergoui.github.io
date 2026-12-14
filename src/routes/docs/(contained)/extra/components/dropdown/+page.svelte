@@ -44,6 +44,8 @@ const release = initDropdown(document.getElementById('actions'));`;
 	</p>
 </header>
 
+<hr />
+
 <section>
 	<h2>A Menu of Actions</h2>
 	<p class="text-ergo-on-surface-muted">

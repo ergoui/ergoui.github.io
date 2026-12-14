@@ -43,6 +43,8 @@
 	</p>
 </header>
 
+<hr />
+
 <section>
 	<h2>Sized by the Text Around It</h2>
 	<div data-testid="badge-sizes">
@@ -54,11 +56,9 @@
 		<p><small>Fine print can hold one too <span class="ergo-badge">Beta</span>.</small></p>
 	</div>
 	<p class="text-ergo-on-surface-muted">
-		A badge is <code>--ergo-text-relative-small</code> of the text it sits in, like
-		<code>&lt;small&gt;</code>: in a heading it is part of the heading. So it needs no size
-		modifier, and no fixed small size falls below the Critical Print Size in body text. It takes a
-		grid step less leading than its line, as inline code does, so nothing after it moves off the
-		grid.
+		A badge is 1em of the text it sits in: in a heading it is part of the heading, so it needs no
+		size modifier. The fill, round ends and weight set it apart. It takes half a rem less leading
+		than its line, as inline code does, so the line keeps its height.
 	</p>
 </section>
 

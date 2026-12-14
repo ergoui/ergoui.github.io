@@ -7,6 +7,8 @@
 	<p class="docs-lede">A box on the raised surface, with an edge, that spaces what is in it.</p>
 </header>
 
+<hr />
+
 <section>
 	<h2>A Plain Box</h2>
 	<article class="ergo-card" data-testid="card-empty"></article>

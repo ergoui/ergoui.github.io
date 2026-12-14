@@ -3,25 +3,27 @@
 </script>
 
 <svelte:head>
-	<title>Table Defaults | ErgoUI</title>
+	<title>Tabular | ErgoUI</title>
 </svelte:head>
 
 <header class="docs-page-header">
-	<h1 class="docs-page-title">Table Defaults</h1>
+	<h1 class="docs-page-title">Tabular</h1>
 	<p class="docs-lede">
-		Borders, padding, and alignment for scannable, accessible tables. Tables use border-collapse,
-		tabular-nums for aligned numbers, and distinct header borders.
+		Tables whose rows are whole lines, with aligned numbers and the header and totals set off from
+		the data.
 	</p>
 </header>
+
+<hr />
 
 <section>
 	<h2>Basic Data Table</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		A table with thead, tbody, and caption. The thead border is 2px (double the body borders) to
-		clearly separate headers from data. Caption appears at the bottom.
+		The header's border is 2px, double a row's, to set it off from the data. The caption goes below
+		the table, set apart by 70% opacity.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
-		<ScrollRegion label="ErgoUI type scale based on Critical Print Size">
+		<ScrollRegion label="ErgoUI type scale">
 			<table>
 				<caption>ErgoUI type scale, in x-height units of 1/12 rem</caption>
 				<thead>
@@ -69,6 +71,24 @@
 						<td>20/12 rem</td>
 						<td>h2</td>
 					</tr>
+					<tr>
+						<td>3xl</td>
+						<td>24u</td>
+						<td>2rem</td>
+						<td>h1</td>
+					</tr>
+					<tr>
+						<td>4xl</td>
+						<td>28u</td>
+						<td>28/12 rem</td>
+						<td>No element default</td>
+					</tr>
+					<tr>
+						<td>5xl</td>
+						<td>32u</td>
+						<td>32/12 rem</td>
+						<td>No element default</td>
+					</tr>
 				</tbody>
 			</table>
 		</ScrollRegion>
@@ -78,56 +98,35 @@
 <section>
 	<h2>Footers and Row Tracking</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		A <code>tfoot</code> holds totals, not further records. With only the shared cell border it
-		reads as one more data row — and a totals line mistaken for a record is the one boundary error
-		in a table that changes what a number means. It gets a doubled top border, mirroring
-		<code>thead</code> on the other edge.
-	</p>
-	<p class="mb-8 text-ergo-on-surface-muted">
-		Hovering a body row tints it. Reading across a wide row means tracking horizontally with no
-		vertical cue, and the eye slips to a neighbour — the same failure long line lengths cause in
-		prose, which is what <code>--ergo-line-width</code> exists to prevent. The tint is scoped to
-		<code>tbody</code>, so the header does not respond and cannot be mistaken for something
-		selectable.
+		A <code>tfoot</code> holds totals, and a total misread as one more row changes what the number
+		means, so it gets a doubled top border, as <code>thead</code> has. Hovering a body row tints it 4%,
+		which keeps the eye on one record across a wide row; the header is not a record, so it does not respond.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
-		<ScrollRegion label="Device tiers and their share of a sample session log">
+		<ScrollRegion label="Element units per HTML category">
 			<table data-testid="footer-table">
-				<caption>Device tiers and their share of a sample session log</caption>
+				<caption>Element units per HTML category, counted in src/lib/styles/more</caption>
 				<thead>
 					<tr>
-						<th>Tier</th>
-						<th>Sessions</th>
-						<th>Share</th>
+						<th>Category</th>
+						<th>Units</th>
 					</tr>
 				</thead>
 				<tbody>
-					<tr>
-						<td>Mobile</td>
-						<td>1284</td>
-						<td>52%</td>
-					</tr>
-					<tr>
-						<td>Tablet</td>
-						<td>310</td>
-						<td>13%</td>
-					</tr>
-					<tr>
-						<td>Laptop</td>
-						<td>642</td>
-						<td>26%</td>
-					</tr>
-					<tr>
-						<td>Desktop</td>
-						<td>221</td>
-						<td>9%</td>
-					</tr>
+					<tr><td>Document</td><td>2</td></tr>
+					<tr><td>Headings</td><td>6</td></tr>
+					<tr><td>Grouping</td><td>7</td></tr>
+					<tr><td>Text-level</td><td>17</td></tr>
+					<tr><td>Edits</td><td>2</td></tr>
+					<tr><td>Embedded</td><td>8</td></tr>
+					<tr><td>Tabular</td><td>1</td></tr>
+					<tr><td>Interactive</td><td>2</td></tr>
+					<tr><td>Forms</td><td>14</td></tr>
 				</tbody>
 				<tfoot>
 					<tr>
 						<th>Total</th>
-						<td>2457</td>
-						<td>100%</td>
+						<td>59</td>
 					</tr>
 				</tfoot>
 			</table>
@@ -138,8 +137,8 @@
 <section>
 	<h2>Numeric Data</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Tables use font-variant-numeric: tabular-nums so numeric columns align properly. Notice how
-		numbers of different lengths stay visually aligned.
+		Figures are tabular (<code>font-variant-numeric: tabular-nums</code>), so digits line up down a
+		column.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<ScrollRegion label="Breakpoint thresholds and root font sizes">
@@ -157,31 +156,31 @@
 					<tr>
 						<td>Mobile</td>
 						<td>0px</td>
-						<td>28px</td>
+						<td>14px</td>
 						<td>1.00</td>
 					</tr>
 					<tr>
 						<td>Tablet</td>
-						<td>507px</td>
-						<td>32px</td>
+						<td>507px, both ways</td>
+						<td>16px</td>
 						<td>1.143</td>
 					</tr>
 					<tr>
 						<td>Laptop</td>
 						<td>1200px</td>
-						<td>36px</td>
+						<td>18px</td>
 						<td>1.286</td>
 					</tr>
 					<tr>
 						<td>Desktop</td>
 						<td>1537px</td>
-						<td>40px</td>
+						<td>20px</td>
 						<td>1.429</td>
 					</tr>
 					<tr>
 						<td>Desktop 4K</td>
 						<td>2049px</td>
-						<td>40px</td>
+						<td>20px</td>
 						<td>1.429</td>
 					</tr>
 				</tbody>
@@ -193,8 +192,8 @@
 <section>
 	<h2>Cell Padding &amp; Borders</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Cells use 1rem vertical and 1.5rem horizontal padding. Bottom borders at 15% opacity create
-		subtle row separation. Start-aligned text is the default.
+		A cell has half a line of padding (1.5rem) and a bottom border at 15% of the text colour, paid
+		out of that padding, so every row is whole lines. Text aligns to the start.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<ScrollRegion label="Cell Padding & Borders">
@@ -209,8 +208,8 @@
 				<tbody>
 					<tr>
 						<td>border-collapse</td>
-						<td>collapse</td>
-						<td>Eliminates double borders between cells</td>
+						<td>separate, spacing 0</td>
+						<td>Each cell pays for its own border</td>
 					</tr>
 					<tr>
 						<td>font-variant-numeric</td>

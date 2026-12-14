@@ -25,7 +25,7 @@
 			 * URI cannot take a custom property or currentColor, and a select has no
 			 * pseudo-elements to mask. Not light-dark(), which the build lowers to
 			 * properties that exist only beside a page unit's color-scheme, and an
-			 * element unit may depend on infrastructure only.
+			 * element unit may depend on core and more/base only.
 			 */
 			background-image: var(--ergo-select-arrow);
 			background-repeat: no-repeat;

@@ -28,35 +28,32 @@
 </script>
 
 <svelte:head>
-	<title>Eigengrau Colors | ErgoUI</title>
+	<title>Eigengrau Palette | ErgoUI</title>
 </svelte:head>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Eigengrau Palette</h1>
 	<p class="docs-lede">
-		Near-neutral OKLCH ramp — the library's single neutral, 11 stops from 50 to 950
+		The library's one neutral: a near-neutral OKLCH ramp of 11 stops, from 50 to 950.
 	</p>
 </header>
 
+<hr />
+
 <section>
 	<h2>Swatch Grid</h2>
-	<p class="mb-8 text-ergo-on-surface-muted">
-		All 11 stops rendered with their CSS variable. Dark text on light swatches (50-400), light text
-		on dark swatches (500-950).
-	</p>
 	<p class="mb-12 text-ergo-on-surface-muted">
-		Lightness is not evenly spaced. 50 through 300 sit close together — 50 and 100 are 1.8% L apart
-		— while 300&ndash;500 carries steps of 16.5% and 18.8%. A neutral ramp is asked for two
-		different jobs at its two ends: several barely-separated <em>surfaces</em> at the light end
-		(page, card, sunken, hover), and well-separated <em>text and border</em> tones through the
-		middle. Even steps serve neither, and leave no near-white stop at all. This is the same
-		distribution Tailwind's <code>gray</code> uses, matching at every stop.
+		Lightness is uneven on purpose. 50 to 300 sit close together (50 and 100 are 1.8% L apart), for
+		several barely separated <em>surfaces</em>: page, card, sunken, hover. 300 to 500 take steps of
+		16.5% and 18.8%, for well separated <em>text and border</em> tones. Even steps would serve
+		neither and leave no near-white stop. From 50 to 400 the lightness is Tailwind's
+		<code>gray</code>'s.
 	</p>
 
 	<div class="grid grid-cols-2 gap-6">
 		{#each eigengrauStops as swatch (swatch.stop)}
 			<!-- The border is load-bearing, not decoration: 50 and 100 are near-white and
-			     would otherwise have no visible edge against this white card. -->
+			     would otherwise have no visible edge against the paper. -->
 			<div
 				class="flex min-h-48 flex-col justify-between rounded-2xl border border-eigengrau-300 p-6 {lightStops.includes(
 					swatch.stop
@@ -76,9 +73,8 @@
 <section data-testid="contrast-matrix">
 	<h2>WCAG Contrast Matrix</h2>
 	<p class="mb-12 text-ergo-on-surface-muted">
-		Every background/foreground pairing scored. Each cell uses that pairing — the text is literally
-		rendered in the foreground color on the background color. Rows = background, columns =
-		foreground.
+		Every pairing, computed from the hex values with <code>wcag-contrast</code> and drawn in its own colours:
+		rows are the background, columns the foreground.
 	</p>
 
 	<ScrollRegion label="WCAG Contrast Matrix">
@@ -133,13 +129,14 @@
 </section>
 
 <section>
-	<h2>Semantic Tokens</h2>
+	<h2>Link and Backdrop</h2>
 	<p class="mb-12 text-ergo-on-surface-muted">
-		Color tokens with semantic meaning, defined alongside the eigengrau palette.
+		Two more tokens come with the colours: the link colour, which the link default reads, and the
+		backdrop behind a modal dialog. Override either on the root.
 	</p>
 
 	<div class="space-y-8">
-		<div class="rounded-lg border border-current/10 p-4">
+		<div class="rounded-lg border border-current/10 p-4" id="link-demo">
 			<code class="mb-4 block text-ergo-on-surface-muted">--ergo-link-color</code>
 			<p>
 				<a href="#link-demo" style="color: var(--ergo-link-color, inherit)">
@@ -187,7 +184,7 @@
 <section>
 	<h2>Usage</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Eigengrau colors are available as Tailwind utilities and CSS custom properties.
+		Every stop is a Tailwind colour and a CSS custom property.
 	</p>
 
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->

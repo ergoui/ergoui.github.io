@@ -153,9 +153,11 @@
 	<p class="docs-lede">
 		Role-based colours (surfaces, text, a border, and the accent, danger, warning, success and info
 		roles) that resolve per scheme, so a component names what a colour is for and the scheme decides
-		which colour that is.
+		which colour that is. They come with <code>@ergoui/ergoui/extra/colors</code>.
 	</p>
 </header>
+
+<hr />
 
 <section data-theme="system" data-testid="schemes">
 	<h2>Three schemes, side by side</h2>
@@ -250,8 +252,8 @@
 	<pre tabindex="0" role="region" aria-label="data-theme example"><code>{themeSnippet}</code></pre>
 	<p class="text-ergo-on-surface-muted">
 		<code>data-theme</code> takes the three values a theme setting offers. With no attribute, the
-		page follows the OS; <code>system</code> restores that inside a subtree an ancestor has pinned.
-		This site's chrome is always dark and its cards use <code>system</code>.
+		page follows the OS; <code>system</code> restores that inside a subtree an ancestor has pinned. This
+		site's theme pins it light, so dark shows only in regions pinned like these.
 	</p>
 </section>
 

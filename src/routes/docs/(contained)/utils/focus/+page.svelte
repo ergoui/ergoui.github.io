@@ -1,5 +1,6 @@
 <script>
 	import { trapFocus, getFocusableElements, focusNext, focusPrevious } from '@ergoui/ergoui';
+	import ScrollRegion from '../../../ScrollRegion.svelte';
 
 	let trapRegion = $state();
 	let releaseTrap = $state(null);
@@ -71,20 +72,20 @@ focusPrevious(toolbar, false); // no wrap: stops at first`;
 	<h1 class="docs-page-title">Focus Utilities</h1>
 
 	<p class="docs-lede">
-		Motoric ergonomics: keyboard users navigate by focus. These utilities implement the common focus
-		patterns — trapping focus inside modals, querying focusable elements, and moving focus
-		programmatically — with the detailed focusability checks (disabled, inert, hidden,
-		<code>aria-disabled</code>, negative tabindex) handled for you.
+		Keyboard users move by focus. These functions trap it inside a modal, list what can take it, and
+		move it, skipping what is disabled, inert, hidden, <code>aria-disabled</code> or out of the tab order.
 	</p>
 </header>
+
+<hr />
 
 <section>
 	<h2>trapFocus</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Confines <kbd>Tab</kbd> / <kbd>Shift+Tab</kbd> to a container — the pattern required for modal
-		dialogs. Returns a release function that also restores focus to the previously focused element.
-		Activate the trap below, then press <kbd>Tab</kbd> repeatedly: focus cycles inside the outlined
-		region. Press <kbd>Esc</kbd> or Release to exit.
+		Keeps <kbd>Tab</kbd> and <kbd>Shift+Tab</kbd> inside a container, as a modal dialog needs. It
+		listens on the document, so focus that leaves by a click or a script is pulled back. It returns
+		a release function, which puts focus back where it was. Activate the trap, then press
+		<kbd>Tab</kbd>: focus cycles inside the outlined region. <kbd>Esc</kbd> or Release ends it.
 	</p>
 	<button onclick={activateTrap} disabled={releaseTrap !== null}> Activate trap </button>
 	<div
@@ -116,11 +117,11 @@ focusPrevious(toolbar, false); // no wrap: stops at first`;
 <section>
 	<h2>getFocusableElements</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Returns every element a keyboard user can reach inside a container, in document order.
-		Candidates are pre-filtered with a selector, then verified with
-		<code class="rounded-lg bg-ergo-surface-sunken px-2 text-ergo-on-surface">isFocusable()</code> — so
-		disabled controls, inert subtrees, and hidden elements are excluded. The region below contains six
-		elements; only some are focusable.
+		Returns every element a keyboard user can reach inside a container, in tab order: positive
+		<code>tabindex</code> first, ascending, then document order. Each passes
+		<code class="rounded-lg bg-ergo-surface-sunken px-2 text-ergo-on-surface">isFocusable()</code>,
+		so disabled controls, inert subtrees and hidden elements are left out. The region below holds
+		six elements; scan it to see which count.
 	</p>
 	<div
 		bind:this={scanRegion}
@@ -152,9 +153,8 @@ focusPrevious(toolbar, false); // no wrap: stops at first`;
 <section>
 	<h2>focusNext / focusPrevious</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Moves focus to the next or previous focusable element inside a container, wrapping around by
-		default. Useful for roving-focus patterns (toolbars, menus). Click inside the toolbar, then use
-		the Next/Previous buttons.
+		Moves focus to the next or previous focusable element inside a container, in tab order, wrapping
+		by default: for a toolbar or a menu. Click inside the toolbar, then use Next and Previous.
 	</p>
 	<div
 		bind:this={toolbarRegion}
@@ -181,13 +181,7 @@ focusPrevious(toolbar, false); // no wrap: stops at first`;
 
 <section>
 	<h2>API Reference</h2>
-	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-	<div
-		class="docs-table-scroll"
-		tabindex="0"
-		role="region"
-		aria-label="Focus utilities API reference"
-	>
+	<ScrollRegion label="Focus utilities API reference">
 		<table>
 			<thead>
 				<tr>
@@ -229,7 +223,7 @@ focusPrevious(toolbar, false); // no wrap: stops at first`;
 				</tr>
 			</tbody>
 		</table>
-	</div>
+	</ScrollRegion>
 	<p class="mt-8 text-ergo-on-surface-muted">
 		All functions are exported from both <code>@ergoui/ergoui</code> and
 		<code>@ergoui/ergoui/utils</code>.

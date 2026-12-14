@@ -5,16 +5,18 @@
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Miscellaneous Form Controls</h1>
 	<p class="docs-lede">
-		Color pickers, range sliders, file inputs, progress bars, meters, and output elements with their
-		specialized ergonomic defaults.
+		The colour, range and file inputs, progress, meter and output, each its own unit:
+		<code>@ergoui/ergoui/more/&lt;element&gt;</code>.
 	</p>
 </header>
+
+<hr />
 
 <section>
 	<h2>Color Picker</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		The color input gets min-width and min-height of --ergo-touch-min (48px on a phone) for adequate
-		touch targets, a visible border, border-radius, and pointer cursor.
+		At least a touch target in both directions (3.5rem, 49px on a phone), with an edge in the border
+		colour around the swatch.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<label for="demo-color">Pick a color</label>
@@ -25,9 +27,8 @@
 <section>
 	<h2>Range Slider</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Range inputs get full width, min-height for touch targets, pointer cursor, and accent-color:
-		currentColor. The focus ring uses outline instead of box-shadow because box-shadow renders
-		poorly around slider tracks.
+		Full width, for precision, at least a touch target tall, in the text colour. Its focus ring is
+		an outline in the ring's width and colour, because a box-shadow wraps the track awkwardly.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<label for="demo-range">Volume</label>
@@ -41,9 +42,8 @@
 <section>
 	<h2>File Input</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		File inputs get block display, full width, and min-height for touch targets. The
-		::file-selector-button receives button-like styling (border, border-radius, subtle background,
-		pointer cursor) with a right margin for separation from the filename.
+		A block across the full width, at least a touch target tall. Its button is drawn like the
+		library's buttons, 1.5rem before the file name.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<label for="demo-file">Upload a file</label>
@@ -57,8 +57,7 @@
 <section>
 	<h2>Progress Bar</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Progress elements get block display, full width, 1.5rem height, border-radius, overflow hidden,
-		and accent-color: currentColor. They have 2rem bottom margin for vertical rhythm.
+		Full width and 1.5rem tall, rounded, in the text colour, with one line (3rem) below it.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<label for="demo-progress-0">Empty (0%)</label>
@@ -78,8 +77,8 @@
 <section>
 	<h2>Meter</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Meter elements share the same dimensions and styling as progress bars. They display values
-		within a known range, with low/high/optimum zones for browser-native coloring.
+		The size of a progress bar. Its colours are the browser's, which mark the low, high and optimum
+		ranges.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<label for="demo-meter-low">Low value (0.2)</label>
@@ -102,8 +101,7 @@
 <section>
 	<h2>Output</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		The output element gets inline-block display and font-weight 600 to visually distinguish
-		computed/dynamic values from regular text.
+		Inline and bold (600), so a computed value stands apart from the text around it.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<p>The calculated result is: <output>42</output></p>

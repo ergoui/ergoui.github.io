@@ -1,11 +1,10 @@
 <script>
-	import { onMount } from 'svelte';
 	import { announce, isFocusable } from '@ergoui/ergoui';
+	import ScrollRegion from '../../../ScrollRegion.svelte';
 
 	let announceCount = $state(0);
 	let lastAnnounced = $state('');
 	let priority = $state('polite');
-	let probeRegion = $state();
 	let probeResults = $state([]);
 
 	function announceDemo() {
@@ -14,13 +13,13 @@
 		announce(lastAnnounced, priority);
 	}
 
-	onMount(() => {
-		// isFocusable needs getComputedStyle, so probe after mount
-		probeResults = Array.from(probeRegion.children).map((el) => ({
+	// isFocusable reads computed style, so the probe runs once the region is in the page.
+	function probe(region) {
+		probeResults = Array.from(region.children).map((el) => ({
 			label: el.dataset.label,
 			focusable: isFocusable(el)
 		}));
-	});
+	}
 
 	const announceSnippet = `import { announce } from '@ergoui/ergoui';
 
@@ -56,11 +55,13 @@ isFocusable(element); // boolean
 	<h1 class="docs-page-title">Accessibility Utilities</h1>
 
 	<p class="docs-lede">
-		Semantic ergonomics: interfaces must convey meaning through assistive technology, not just
-		pixels. These utilities cover screen reader announcements, focusability checks, and the small
-		plumbing (unique IDs, visually-hidden text) that ARIA patterns require.
+		A page has to say what changed to someone who cannot see it. These are announcements to screen
+		readers, the focusability test the focus functions share, and text only assistive technology
+		reads.
 	</p>
 </header>
+
+<hr />
 
 <section>
 	<h2>announce</h2>
@@ -70,10 +71,10 @@ isFocusable(element); // boolean
 		>
 			aria-live
 		</code>
-		region. The empty region is inserted first and the text set on the next animation frame — screen readers
-		must register a live region <em>before</em> content appears, or the announcement is missed. With a
-		screen reader running (e.g. VoiceOver), press the button below and the message is spoken without any
-		visible change.
+		region, removed 3 seconds later. The region goes in empty and the text a frame later, because a screen
+		reader misses text that arrives with its region. It hides itself with an inline style, so it works
+		without the CSS. With a screen reader on, press Announce: the message is spoken, and nothing changes
+		on screen.
 	</p>
 	<div class="mb-8 flex flex-wrap items-center gap-8">
 		<label>
@@ -101,16 +102,14 @@ isFocusable(element); // boolean
 <section>
 	<h2>isFocusable</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Checks whether an element can actually receive keyboard focus — beyond a simple selector match.
-		It accounts for <code class="rounded-lg bg-ergo-surface-sunken px-2 text-ergo-on-surface">
-			disabled
-		</code>,
+		Whether an element takes keyboard focus and is meant to, beyond a selector match. It accounts
+		for <code class="rounded-lg bg-ergo-surface-sunken px-2 text-ergo-on-surface"> disabled </code>,
 		<code class="rounded-lg bg-ergo-surface-sunken px-2 text-ergo-on-surface">aria-disabled</code>,
 		<code class="rounded-lg bg-ergo-surface-sunken px-2 text-ergo-on-surface">inert</code> subtrees, hidden
 		elements (attribute and computed style), and explicit tabindex overrides.
 	</p>
 	<div
-		bind:this={probeRegion}
+		{@attach probe}
 		role="group"
 		aria-label="Focusability probe region"
 		class="mb-8 flex flex-wrap items-center gap-4 rounded-2xl border-2 border-dashed border-current/20 p-4"
@@ -154,11 +153,11 @@ isFocusable(element); // boolean
 		instead.
 	</p>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		This is a CSS class, not a JS export. It replaces the former
-		<code class="rounded-lg bg-ergo-surface-sunken px-2 text-ergo-on-surface">srOnly</code> class
-		string, which could not work in a consuming app: a Tailwind class string only becomes CSS if the
-		consumer's scanner reads the file it appears in, and scanners do not descend into
-		<code class="rounded-lg bg-ergo-surface-sunken px-2 text-ergo-on-surface">node_modules</code>.
+		It is a CSS class from <code>@ergoui/ergoui/more/base</code>, not a JS export: a consumer's
+		Tailwind does not scan
+		<code class="rounded-lg bg-ergo-surface-sunken px-2 text-ergo-on-surface">node_modules</code>,
+		so a class string in JS would never become CSS. <code>ergo-not-sr-only-focus</code> shows it again
+		on focus, for a skip link.
 	</p>
 	<div class="mb-8 rounded-lg border border-current/10 p-4">
 		<p>
@@ -181,13 +180,7 @@ isFocusable(element); // boolean
 
 <section>
 	<h2>API Reference</h2>
-	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-	<div
-		class="docs-table-scroll"
-		tabindex="0"
-		role="region"
-		aria-label="Accessibility utilities API reference"
-	>
+	<ScrollRegion label="Accessibility utilities API reference">
 		<table>
 			<thead>
 				<tr>
@@ -209,16 +202,9 @@ isFocusable(element); // boolean
 				</tr>
 			</tbody>
 		</table>
-	</div>
+	</ScrollRegion>
 	<p class="mt-8 text-ergo-on-surface-muted">
-		All exports are available from both <code>@ergoui/ergoui</code> and
-		<code>@ergoui/ergoui/utils</code>.
-		<code>ergo-sr-only</code> is a CSS class from <code>@ergoui/ergoui/styles</code>, not a JS
-		export.
-	</p>
-	<p class="mt-4 text-ergo-on-surface-muted">
-		<code>useId</code> and <code>resetIdCounter</code> were removed in Phase 0. Their own JSDoc
-		conceded they were not hydration-safe and pointed at the framework instead — Svelte 5 ships
-		<code>$props.id()</code>, which is.
+		Both are exported from <code>@ergoui/ergoui</code> and <code>@ergoui/ergoui/utils</code>. There
+		is no id generator: Svelte's <code>$props.id()</code> is hydration-safe.
 	</p>
 </section>

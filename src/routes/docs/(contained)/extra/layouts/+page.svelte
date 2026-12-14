@@ -10,11 +10,13 @@
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Layout primitives</h1>
 	<p class="docs-lede">
-		Ten layouts without a media query: each reacts to the space it is given rather than to the size
-		of the window. All are <a href={resolve('/docs/extra')}>experimental</a>; the docs' covers use
-		the centre.
+		Ten layouts. Nine react to the space they are given, with no media query; the app shell changes
+		at the laptop tier. All are <a href={resolve('/docs/extra')}>experimental</a>; the docs' covers
+		use the centre.
 	</p>
 </header>
+
+<hr />
 
 <section>
 	<h2>Patterns</h2>

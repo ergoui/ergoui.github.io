@@ -15,8 +15,9 @@
 <section>
 	<h2>Paragraphs</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Paragraphs have a 2rem bottom margin (<code>--ergo-space-8</code>), on the grid, whatever the
-		text size.
+		A paragraph is trimmed to its x-height and baseline, with one line (3rem) below it, so every
+		baseline sits on a ruler line in any face. <code>ergo-trim-off</code> on a subtree turns the trim
+		off.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<p>
@@ -25,8 +26,8 @@
 			medium.
 		</p>
 		<p>
-			This is the second paragraph. The bottom margin between paragraphs creates a clear visual
-			separation without being too wide. The spacing should feel natural and rhythmic.
+			This is the second paragraph. The line between paragraphs separates them without breaking the
+			rhythm of the text.
 		</p>
 		<p>
 			This is the third paragraph. Notice the consistent spacing between each paragraph block,
@@ -38,8 +39,7 @@
 <section>
 	<h2>Unordered Lists</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Unordered lists use disc markers with 2rem of padding on the start side. Nested lists change
-		marker style: disc, circle, then square.
+		Disc markers in 2rem of start padding, then circle and square as lists nest.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<ul>
@@ -66,8 +66,8 @@
 <section>
 	<h2>Ordered Lists</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Ordered lists use decimal markers with 3rem of padding on the start side. Nested ordered lists
-		maintain numbering.
+		Decimal markers in 3rem of start padding, because a number is wider than a bullet. A nested list
+		counts from 1 again.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<ol>
@@ -89,8 +89,7 @@
 <section>
 	<h2>Mixed Nested Lists</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Ordered and unordered lists can be nested within each other. Nested lists have reduced top and
-		bottom margins (0.5rem).
+		A nested list has no margin of its own, so it stays in its item's lines.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<ol>
@@ -117,8 +116,8 @@
 <section>
 	<h2>Description Lists</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Description lists pair bold terms (dt) with indented descriptions (dd). Terms have 1.5rem top
-		margin for grouping; the first term has no top margin.
+		Terms are bold, with a line above each but the first; descriptions are indented 3rem. Both trim,
+		as a paragraph does.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<dl>
@@ -137,8 +136,8 @@
 <section>
 	<h2>Blockquote</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Blockquotes have a 0.5rem border with 2rem of padding on the start side, and reduced opacity
-		(0.85), to separate quoted content from body text.
+		A 0.5rem rule on the start side, 2rem of padding and 85% opacity set a quotation off from the
+		text around it.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<blockquote>
@@ -158,8 +157,8 @@
 <section>
 	<h2>Figure &amp; Figcaption</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Figures use flexbox column layout with centered alignment. Figcaptions are the size of the text
-		around them, set apart by reduced opacity (0.7).
+		A figure is a centred column, 1rem between its content and its caption. The caption is the size
+		of the text around it, set apart by 70% opacity.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<figure>
@@ -191,8 +190,8 @@
 <section>
 	<h2>Code Blocks</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Pre-formatted code blocks have a 7% background, 1rem padding, 0.75rem border-radius, horizontal
-		scrolling for overflow, 1em font size, and 3rem leading.
+		A code block has half a line of padding (1.5rem) on a 7% tint of the text colour, a 0.75rem
+		radius, and body size and leading, so its lines of code are whole lines.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
@@ -202,7 +201,7 @@
 
 		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 		<pre tabindex="0" role="region" aria-label="Design tokens code example"><code
-				>{'// ErgoUI design tokens\n:root {\n  --ergo-ring-width: 2px;\n  --ergo-ring-offset: 2px;\n  --ergo-ring-color: currentColor;\n  --ergo-ring-offset-color: Canvas;\n  --ergo-touch-min: 3.5rem;\n}'}</code
+				>{'/* ErgoUI design tokens */\n:root {\n  --ergo-ring-width: 2px;\n  --ergo-ring-offset: 2px;\n  --ergo-ring-color: currentColor;\n  --ergo-ring-offset-color: Canvas;\n  --ergo-touch-min: 3.5rem;\n}'}</code
 			></pre>
 	</div>
 </section>
@@ -210,8 +209,7 @@
 <section>
 	<h2>Long Code Lines</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Code blocks use overflow-x: auto so long lines scroll horizontally instead of breaking the
-		layout.
+		A long line scrolls inside its block instead of widening the page.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
@@ -220,22 +218,19 @@
 			></pre>
 	</div>
 	<p class="mt-8 text-ergo-on-surface-muted">
-		This block carries <code>tabindex="0"</code>, <code>role="region"</code> and an
-		<code>aria-label</code>. A scrollable region that cannot take focus cannot be scrolled by
-		keyboard, so its overflowing content is unreachable without a pointer (WCAG 2.1.1). Chrome and
-		Firefox now focus overflowing containers automatically; Safari does not, and CSS cannot add
-		<code>tabindex</code> — so the library documents this rather than fixing it. See
-		<code>more/grouping/pre.css</code>.
+		A block that scrolls needs <code>tabindex="0"</code>, <code>role="region"</code> and an
+		<code>aria-label</code> in the markup, which CSS cannot add: one that cannot take focus cannot be
+		scrolled by keyboard (WCAG 2.1.1). Chromium and Firefox focus it by themselves; Safari does not.
 	</p>
 </section>
 
 <section>
 	<h2>Horizontal Rule</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Horizontal rules are a 1px top border in the divider colour (<code>
-			--ergo-border-subtle-color
-		</code>): 3rem above, half a rem of padding (less the 1px) and 2.5rem below, so the break is
-		6rem tall, on the grid.
+		An <code>hr</code> is one line: half a line of padding above, less its thickness, then the rule,
+		then half a line of margin below. So the rule sits on the mid-line and the text after it stays
+		on the lines. A theme sets <code>--ergo-hr-color</code> and <code>--ergo-hr-thickness</code>, by
+		default the divider colour and 1px.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<p>Content above the horizontal rule. This section discusses one topic.</p>

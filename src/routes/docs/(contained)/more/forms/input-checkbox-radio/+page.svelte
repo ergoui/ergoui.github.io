@@ -1,24 +1,30 @@
+<script>
+	import { resolve } from '$app/paths';
+</script>
+
 <svelte:head>
 	<title>Checkbox &amp; Radio | ErgoUI</title>
 </svelte:head>
 
 <header class="docs-page-header">
-	<h1 class="docs-page-title">Checkbox &amp; Radio Forms</h1>
+	<h1 class="docs-page-title">Checkbox &amp; Radio</h1>
 	<p class="docs-lede">
-		Checkboxes and radio buttons preserve native appearance, sized to 2.25rem with pointer cursor
-		and <code>accent-color: currentColor</code>. A wrapping <code>&lt;label&gt;</code> carries the touch
-		target, since the control itself cannot. Focus rings appear on keyboard navigation.
+		Native checkboxes and radios, 2.25rem square, in the text colour. The label that wraps one
+		carries the touch target, since the control cannot: <code>
+			@ergoui/ergoui/more/input-checkbox-radio
+		</code>.
 	</p>
 </header>
+
+<hr />
 
 <section>
 	<h2>Checkboxes</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Native checkbox appearance is preserved (no <code>appearance: none</code>). The 2.25rem sizing
-		makes them larger than browser defaults while keeping the OS-native look. No border or
-		border-radius is declared — user agents ignore both on native-appearance checkboxes, so those
-		declarations would render nothing. Each control is wrapped in a <code>&lt;label&gt;</code>,
-		which the library sizes to <code>--ergo-touch-min</code> so the whole row is the hit area.
+		A wrapping <code>&lt;label&gt;</code> is a row at least a touch target tall (3.5rem), with 1rem
+		between the box and its text, so the text is part of the target. A label beside its control,
+		joined by <code>for</code>, keeps the label default. No border is declared: browsers ignore one
+		on a native checkbox.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<fieldset>
@@ -48,8 +54,7 @@
 <section>
 	<h2>Radio Buttons</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Radio buttons get their circular shape from the native control. They share the same 2.25rem
-		sizing, <code>accent-color</code>, and label-carried touch target as checkboxes.
+		Radios take the same size, colour and wrapping label.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<fieldset>
@@ -79,9 +84,10 @@
 <section>
 	<h2>Native Appearance</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		ErgoUI intentionally does not use appearance:none on checkboxes and radios. This preserves the
-		OS-native checked indicators (checkmark and filled circle) which users already understand. The
-		accent-color: currentColor ensures the checked state adapts to the text color.
+		The platform draws the checkmark and the dot readers already know, in the text colour (<code>
+			accent-color: currentColor
+		</code>), so they follow any theme. To draw your own, set
+		<code>appearance: none</code>.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<div class="flex flex-wrap gap-x-16 gap-y-8">
@@ -114,8 +120,11 @@
 <section>
 	<h2>Focus Ring</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Tab through the checkboxes and radios below to see the box-shadow focus ring. The ring uses
-		--ergo-ring tokens for consistent appearance across all form elements.
+		Tab through to see the focus ring, the same on every control (see <a
+			href={resolve('/docs/more/focus')}
+		>
+			Focus
+		</a>).
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<div class="flex flex-col gap-4">

@@ -1,7 +1,7 @@
 /*
  * ergo-tooltip: a short description of a button or link, shown while it is
  * hovered or focused. A popover="hint" opened by interestfor; where the browser
- * lacks that, initTooltips() from @ergoui/ergoui/utils does the same.
+ * lacks that, initTooltips() from @ergoui/ergoui does the same.
  *
  *   <button interestfor="save-tip" aria-describedby="save-tip">Save</button>
  *   <div id="save-tip" popover="hint" role="tooltip" class="ergo-tooltip">

@@ -1,21 +1,12 @@
 <script>
+	import { resolve } from '$app/paths';
 	import ScrollRegion from '../../../ScrollRegion.svelte';
 	import { onMount } from 'svelte';
 
 	const touchTargets = [
-		{ name: 'touch-min', token: '--ergo-touch-min', size: '3.5rem (49px)', testid: 'touch-min' },
-		{
-			name: 'touch-comfortable',
-			token: '--ergo-touch-comfortable',
-			size: '4rem (56px)',
-			testid: 'touch-comfortable'
-		},
-		{
-			name: 'touch-large',
-			token: '--ergo-touch-large',
-			size: '4.5rem (63px)',
-			testid: 'touch-large'
-		}
+		{ token: '--ergo-touch-min', rem: '3.5rem', mobile: '49px', testid: 'touch-min' },
+		{ token: '--ergo-touch-comfortable', rem: '4rem', mobile: '56px', testid: 'touch-comfortable' },
+		{ token: '--ergo-touch-large', rem: '4.5rem', mobile: '63px', testid: 'touch-large' }
 	];
 
 	const durations = [
@@ -39,12 +30,12 @@
 		},
 		{
 			name: 'ergo-field',
-			desc: 'The box every form control draws: the 3:1 control border, at least a touch target tall.'
+			desc: 'The box a text field draws (input, textarea, select): the control border, at least a touch target tall.'
 		},
 		{ name: 'ergo-disabled', desc: 'The disabled look: half opacity and a not-allowed cursor.' },
 		{
 			name: 'ergo-dialog-surface',
-			desc: 'A dialog on the raised surface, with a transparent border for forced colours to draw.'
+			desc: 'A modal surface: raised, with a shadow, a transparent border for forced colours to draw, and the page behind dimmed and blurred.'
 		},
 		{
 			name: 'ergo-scroll-lock',
@@ -81,8 +72,9 @@
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Base</h1>
 	<p class="docs-lede">
-		What more's units share, imported once before any of them: touch targets, the line width, the
-		shared utilities, durations, stacking and safe areas. Importing it changes no pixel.
+		What more's units share, imported once before any of them: <code>
+			@ergoui/ergoui/more/base
+		</code>. Importing it changes no pixel; the units and the classes below draw with it.
 	</p>
 </header>
 
@@ -90,15 +82,12 @@
 
 <section>
 	<h2>Touch targets</h2>
-	<p class="mb-8 text-ergo-on-surface-muted">
-		<code>--ergo-touch-min</code> is seven grid steps, 49px at mobile, over the 44px of WCAG 2.5.5
-		Target Size (Enhanced), Level <strong>AAA</strong>. The Level AA criterion is 2.5.8 Target Size
-		(Minimum), at 24&times;24.
-	</p>
 	<p class="mb-12 text-ergo-on-surface-muted">
-		Both spec figures are CSS pixels and these tokens are rem, so they grow with the device tier
-		(49px at mobile up to 70px at desktop and 4K) and stay above the spec figure at every tier.
-		<code>--ergo-touch-comfortable</code> and <code>--ergo-touch-large</code> are guidance for a page:
+		<code>--ergo-touch-min</code> is 3.5rem: 49px at mobile to 70px at desktop (computed from each
+		tier's root), over the 44 CSS px of WCAG 2.5.5 Target Size (Enhanced), Level
+		<strong>AAA</strong>, at every tier. Every control in more is a target at least this tall, a
+		checkbox through its wrapping label.
+		<code>--ergo-touch-comfortable</code> and <code>--ergo-touch-large</code> are for a page's own controls:
 		nothing in the library reads them.
 	</p>
 
@@ -110,10 +99,10 @@
 					style="width: var({target.token}); height: var({target.token})"
 					data-testid={target.testid}
 				>
-					{target.size.split(' ')[0]}
+					{target.rem}
 				</div>
 				<code class="text-ergo-on-surface-muted">{target.token}</code>
-				<span class="text-ergo-on-surface-muted">{target.size}</span>
+				<span class="text-ergo-on-surface-muted">{target.mobile} at mobile</span>
 			</div>
 		{/each}
 	</div>
@@ -124,9 +113,9 @@
 	<p class="mb-8">
 		<code>ergo-container</code> caps content at <code>--ergo-line-width</code>, 54rem:
 		19.6&ndash;21.0° of visual angle wherever it fits, at the distances the calibration gives each
-		device. A phone or a tablet in portrait is narrower, and there the line is the screen. No
-		reading study states line length in degrees, so the angle is ErgoUI's own framing, not a cited
-		optimum.
+		device. Where the screen is narrower, the line is the screen. No reading study states line
+		length in degrees, so the angle is ErgoUI's own framing, not a cited optimum. The narrower lines
+		below are computed from the line's angles.
 	</p>
 
 	<div {@attach measure} class="mx-auto mb-12 ergo-container rounded-lg bg-ergo-surface-sunken p-4">
@@ -135,8 +124,7 @@
 			<span class="font-mono">{containerWidth}px</span>
 		</p>
 		<p class="text-ergo-on-surface-muted">
-			This box uses <code>ergo-container</code>: it fills a phone or a tablet in portrait, then caps
-			at 54rem.
+			This box uses <code>ergo-container</code>: it fills a narrower screen, and caps at 54rem.
 		</p>
 	</div>
 
@@ -144,7 +132,7 @@
 	     width, so the comparison stops at it. -->
 	<div class="mb-12 space-y-8">
 		<div>
-			<p class="mb-2 font-medium text-ergo-on-surface-muted">24rem (~9°)</p>
+			<p class="mb-2 font-medium text-ergo-on-surface-muted">24rem (8.8&ndash;9.4°)</p>
 			<div class="max-w-[24rem] rounded-lg bg-ergo-surface-sunken p-6">
 				<p>
 					Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt
@@ -154,7 +142,7 @@
 			</div>
 		</div>
 		<div>
-			<p class="mb-2 font-medium text-ergo-on-surface-muted">36rem (~14°)</p>
+			<p class="mb-2 font-medium text-ergo-on-surface-muted">36rem (13.1&ndash;14.1°)</p>
 			<div class="max-w-[36rem] rounded-lg bg-current/10 p-6">
 				<p>
 					Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt
@@ -164,7 +152,9 @@
 			</div>
 		</div>
 		<div>
-			<p class="mb-2 font-medium text-ergo-on-surface-muted">54rem (ergo-line-width, ~20°)</p>
+			<p class="mb-2 font-medium text-ergo-on-surface-muted">
+				54rem, <code>--ergo-line-width</code> (19.6&ndash;21.0°)
+			</p>
 			<div class="max-w-(--ergo-line-width) rounded-lg bg-current/20 p-6">
 				<p>
 					Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt
@@ -175,6 +165,10 @@
 		</div>
 	</div>
 
+	<p>
+		The per-tier container widths are for a page's own layouts: <code>ergo-container</code> does not read
+		them.
+	</p>
 	<ScrollRegion label="Container variables">
 		<table class="w-full">
 			<thead>
@@ -188,27 +182,27 @@
 				<tr class="border-b">
 					<td class="py-4 font-mono">--ergo-line-width</td>
 					<td class="py-4 font-mono">54rem</td>
-					<td class="py-4">Reading width, ~20° where it fits</td>
+					<td class="py-4">The reading line, at every tier</td>
 				</tr>
 				<tr class="border-b">
 					<td class="py-4 font-mono">--ergo-container-tablet</td>
 					<td class="py-4 font-mono">54rem</td>
-					<td class="py-4">Tablet container max</td>
+					<td class="py-4">Tablet: the line width</td>
 				</tr>
 				<tr class="border-b">
 					<td class="py-4 font-mono">--ergo-container-laptop</td>
 					<td class="py-4 font-mono">54rem</td>
-					<td class="py-4">Laptop container max</td>
+					<td class="py-4">Laptop: the line width</td>
 				</tr>
 				<tr class="border-b">
 					<td class="py-4 font-mono">--ergo-container-desktop</td>
 					<td class="py-4 font-mono">62rem</td>
-					<td class="py-4">Desktop container max</td>
+					<td class="py-4">Desktop: wider, for more than a column of text</td>
 				</tr>
 				<tr>
 					<td class="py-4 font-mono">--ergo-container-desktop-4k</td>
 					<td class="py-4 font-mono">62rem</td>
-					<td class="py-4">4K container max</td>
+					<td class="py-4">Desktop 4K: as desktop</td>
 				</tr>
 			</tbody>
 		</table>
@@ -232,20 +226,26 @@
 		<input class="ergo-field" aria-label="A field drawn by ergo-field" placeholder="ergo-field" />
 		<button class="ergo-field ergo-disabled" disabled>ergo-disabled</button>
 	</div>
+	<p>
+		Base also holds the screen-reader utilities (<code>ergo-sr-only</code>,
+		<code>ergo-not-sr-only</code>, <code>ergo-not-sr-only-focus</code>), <code>ergo-font-*</code>
+		for a face by its family (see <a href={resolve('/docs/core/text-scale')}>Text scale</a>), and
+		the corner radii, <code>--ergo-radius-xs</code> to <code>-lg</code>, on the grid.
+	</p>
 </section>
 
 <section>
 	<h2>Durations</h2>
 	<p class="mb-12 text-ergo-on-surface-muted">
-		Timing tokens for transitions and animations, mapped to Tailwind's <code>duration-*</code>
-		utilities: <code>duration-fast</code> is <code>--ergo-duration-fast</code>. Hover over a row to
-		see its transition. Under reduced motion every one is 0ms.
+		Timing for transitions and animations, which the controls run on. Under reduced motion every one
+		is 0ms. Tailwind takes one as <code>duration-(--ergo-duration-fast)</code>. Hover over a row to
+		see its transition.
 	</p>
 
 	<div class="space-y-8">
 		{#each durations as duration (duration.name)}
 			<div
-				class="flex flex-wrap items-center gap-x-8 gap-y-4 rounded-lg border border-current/10 p-6"
+				class="group flex flex-wrap items-center gap-x-8 gap-y-4 rounded-lg border border-current/10 p-6"
 				data-testid="duration-{duration.name}"
 			>
 				<code class="w-96 max-w-full shrink-0 text-ergo-on-surface-muted">{duration.token}</code>
@@ -253,7 +253,7 @@
 				<div class="relative min-w-32 grow">
 					<div class="h-4 rounded-full bg-ergo-surface-sunken">
 						<div
-							class="h-4 w-16 rounded-full bg-current hover:translate-x-full"
+							class="h-4 w-16 rounded-full bg-current group-hover:translate-x-full"
 							style="transition: transform var({duration.token}) ease"
 						></div>
 					</div>

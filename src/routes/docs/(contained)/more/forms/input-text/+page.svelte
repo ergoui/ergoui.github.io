@@ -1,21 +1,30 @@
+<script>
+	import { resolve } from '$app/paths';
+</script>
+
 <svelte:head>
 	<title>Text Inputs | ErgoUI</title>
 </svelte:head>
 
 <header class="docs-page-header">
-	<h1 class="docs-page-title">Text Input Forms</h1>
+	<h1 class="docs-page-title">Text Inputs</h1>
 	<p class="docs-lede">
-		Text inputs and textareas with ergonomic defaults: visible boundaries, touch-target sizing,
-		vertical rhythm (label has 1.5rem top margin, 0.5rem bottom margin), and focus rings on keyboard
-		navigation.
+		Every text-like input type, an input with no type, and the textarea share one field box (<code>
+			ergo-field
+		</code>): <code>@ergoui/ergoui/more/input-text</code> and
+		<code>more/textarea</code>.
 	</p>
 </header>
+
+<hr />
 
 <section>
 	<h2>Standard Text Inputs</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Each input type gets block display, full width, min-height of --ergo-touch-min (48px on a
-		phone), visible border, and border-radius. Tab through to see the focus ring (box-shadow).
+		A field is a block across the full width, with a 1px edge in the border colour. One line tall,
+		it is 5rem: a 3rem line and 1rem of padding above and below, the border paid out of the padding,
+		so it stays on the grid (computed from the CSS). That clears the touch-target minimum, 3.5rem
+		(49px on a phone). Tab through to see the focus ring.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<label for="demo-text">Text</label>
@@ -43,10 +52,7 @@
 
 <section>
 	<h2>Date &amp; Time Inputs</h2>
-	<p class="mb-8 text-ergo-on-surface-muted">
-		Date-related inputs share the same text input styling. They receive block display, full width,
-		and the same border treatment.
-	</p>
+	<p class="mb-8 text-ergo-on-surface-muted">Date and time inputs take the same field box.</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<label for="demo-date">Date</label>
 		<input id="demo-date" type="date" />
@@ -68,8 +74,8 @@
 <section>
 	<h2>Textarea</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Textareas share the same boundary styling as text inputs. They get vertical-only resize and a
-		min-height of 2x the touch target minimum.
+		The same field box, at least two touch targets tall (7rem; 8rem at its default two rows,
+		measured), resizing only vertically so it cannot widen the page.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<label for="demo-textarea">Default textarea</label>
@@ -83,20 +89,20 @@
 <section>
 	<h2>Vertical Rhythm</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Labels have 1.5rem top margin (except first-child or after headings) and 0.5rem bottom margin.
-		Inputs have 1.5rem bottom margin. This creates consistent spacing between label-input pairs.
+		A field has one line (3rem) below it, and its label one line above (see
+		<a href={resolve('/docs/more/forms/states')}>Form States</a>).
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
-		<label for="rhythm-first">First label (no top margin)</label>
+		<label for="rhythm-first">First label (no space above)</label>
 		<input id="rhythm-first" type="text" placeholder="First input" />
 
-		<label for="rhythm-second">Second label (1.5rem top margin)</label>
+		<label for="rhythm-second">Second label (one line above)</label>
 		<input id="rhythm-second" type="text" placeholder="Second input" />
 
-		<label for="rhythm-third">Third label (1.5rem top margin)</label>
+		<label for="rhythm-third">Third label (one line above)</label>
 		<input id="rhythm-third" type="text" placeholder="Third input" />
 
-		<label for="rhythm-fourth">Fourth label (1.5rem top margin)</label>
+		<label for="rhythm-fourth">Fourth label (one line above)</label>
 		<textarea id="rhythm-fourth" placeholder="Textarea also follows rhythm..."></textarea>
 	</div>
 </section>
@@ -104,8 +110,7 @@
 <section>
 	<h2>No Type Attribute</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		An input without a type attribute receives the same text input styling via the
-		<code>input:where(:not([type]))</code> selector.
+		An input without a type is a text input, so it takes the same box.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<label for="demo-notype">Input without type</label>

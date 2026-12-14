@@ -15,30 +15,27 @@
 <section>
 	<h2 id="underlines">Four underlines, four meanings</h2>
 	<p class="text-ergo-on-surface-muted">
-		<code>--ergo-link-color</code> defaults to <code>inherit</code>, so a link is not a different
-		colour from body text. The underline is the <em>only</em> thing marking it. That makes every other
-		underline in the library a potential false affordance — text that looks clickable and is not — so
-		each one is given a distinguishable stroke rather than left at the UA default.
+		A link takes the colour of its text, so its underline is all that marks it, and any other solid
+		underline would look clickable. So each of the others has its own stroke.
 	</p>
 	<p data-testid="underline-demo">
 		A <a href="#underlines">link</a> is solid. An <ins>insertion</ins> is doubled. An
 		<abbr title="abbreviation">abbr</abbr>
-		is dotted. A <u>non-textual annotation</u> is wavy — the rendering the HTML specification itself
-		recommends for <code>u</code>, and for this exact reason.
+		is dotted. A <u>non-textual annotation</u> is wavy, as the HTML specification recommends for
+		<code>u</code>.
 	</p>
 	<p class="mt-8 text-ergo-on-surface-muted">
-		Set <code>--ergo-link-color</code> and links gain a second, redundant channel. The underlines still
-		have to differ: colour alone would fail WCAG 1.4.1.
+		Setting <code>--ergo-link-color</code> gives links a second channel. The strokes still differ, because
+		colour alone fails WCAG 1.4.1.
 	</p>
 </section>
 
 <section>
 	<h2>Struck text</h2>
 	<p class="text-ergo-on-surface-muted">
-		<code>del</code> and <code>s</code> take a thickness floor of
-		<code>max(1px, 0.0625em)</code>, the same one the link underline uses. A UA hairline strike can
-		thin to the point of being missed at the small end of the type scale, and a deletion nobody sees
-		does not merely lose emphasis — it reverses the meaning of the sentence.
+		<code>del</code> and <code>s</code> take the link underline's thickness floor,
+		<code>max(1px, 0.0625em)</code>. A hairline strike can be missed at the small end of the scale,
+		and a deletion nobody sees reverses the sentence.
 	</p>
 	<p data-testid="strike-demo">
 		The meeting is <del>cancelled</del> <ins>moved to Thursday</ins>. Prices shown are

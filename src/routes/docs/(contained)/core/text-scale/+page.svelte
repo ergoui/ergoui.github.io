@@ -14,7 +14,7 @@
 		{ name: '4xl', u: 28, cls: 'ergo-text-4xl' },
 		{ name: '5xl', u: 32, cls: 'ergo-text-5xl' }
 	];
-	// A rem subtends 0.380° at the calibrated distance of every tier (CLAUDE.md).
+	// A rem subtends 0.380° at each tier's distance, the middle of core/responsive-rem's band.
 	const angle = (u) => ((u / 12) * 0.38).toFixed(2);
 
 	const fonts = [
@@ -48,8 +48,15 @@
 <section>
 	<h2>Steps</h2>
 	<p>
-		Each step names the x-height of its text: <code>base</code> is 12u, one rem. Up to 16u a step is 2u
-		bigger, above it 4u, so every doubling holds four steps. Each sets its own leading, three of its x-heights.
+		Each step names the x-height of its text: <code>base</code> is 12u, one rem. Up to 16u a step is
+		2u bigger, above it 4u, so every doubling holds four steps. Each sets its own leading, three of
+		its x-heights. The angles are at 0.380&deg; a rem; <code>xs</code> and <code>sm</code> are under the
+		HFES draft's minimum and comfort figures, for labels and secondary text, not reading.
+	</p>
+	<p>
+		A step sets a font-size of twice its x-height and <code>font-size-adjust: 0.5</code>, which
+		inherits: a 14px font-size set by hand below it is a 7px x-height, on no step. Use a step, or
+		<code>1em</code> for the size of the context.
 	</p>
 	<ScrollRegion label="Type scale steps">
 		<table class="whitespace-nowrap">

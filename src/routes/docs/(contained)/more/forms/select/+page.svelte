@@ -1,20 +1,28 @@
+<script>
+	import { resolve } from '$app/paths';
+</script>
+
 <svelte:head>
 	<title>Select | ErgoUI</title>
 </svelte:head>
 
 <header class="docs-page-header">
-	<h1 class="docs-page-title">Select Forms</h1>
+	<h1 class="docs-page-title">Select</h1>
 	<p class="docs-lede">
-		Select elements with custom dropdown arrow (appearance:none + SVG background), visible borders,
-		touch-target sizing, and focus ring on keyboard navigation.
+		The text field's box with an arrow of its own, since <code>appearance: none</code> removes the
+		native one: <code>@ergoui/ergoui/more/select</code>.
 	</p>
 </header>
+
+<hr />
 
 <section>
 	<h2>Single Select</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Single select with appearance:none and a custom SVG chevron positioned at the right. The arrow
-		uses hardcoded hex colors from the Crameri grayC scale with light-dark() for theme adaptation.
+		The arrow is <code>--ergo-select-arrow</code>, an image per scheme, set by the colours (<code>
+			@ergoui/ergoui/extra/colors
+		</code>) and by a theme: an image in a data URI cannot follow the text colour. Without the
+		colours, a select has no arrow. 4rem of end padding keeps a long option clear of it.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<label for="demo-select">Choose an option</label>
@@ -31,8 +39,7 @@
 <section>
 	<h2>Select with Option Groups</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Selects with optgroup elements for categorized options. The custom arrow and styling apply the
-		same way.
+		Option groups take the same box. The open list is the browser's own.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<label for="demo-optgroup">Grouped options</label>
@@ -53,8 +60,8 @@
 <section>
 	<h2>Multiple Select</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Multiple selects get a taller min-height (3x touch target), no dropdown arrow (background-image:
-		none), and standard padding without the extra right padding.
+		A multiple select shows its options, so it has no arrow and is at least three touch targets tall
+		(10.5rem).
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<label for="demo-multiple">Select multiple (hold Cmd/Ctrl)</label>
@@ -72,8 +79,11 @@
 <section>
 	<h2>Focus Ring</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Tab to each select to see the box-shadow focus ring. The ring uses --ergo-ring tokens for
-		consistent width, offset, and color across all form elements.
+		Tab to each select to see the focus ring, the same on every control (see <a
+			href={resolve('/docs/more/focus')}
+		>
+			Focus
+		</a>).
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<label for="focus-single">Tab to focus this select</label>

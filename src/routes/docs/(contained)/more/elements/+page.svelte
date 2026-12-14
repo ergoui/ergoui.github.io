@@ -8,11 +8,14 @@
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Element Defaults</h1>
-	<p>
-		All elements below use <strong>zero utility classes</strong> for styling. They rely entirely on
-		ErgoUI's <code>defaults.css</code> base layer.
+	<p class="docs-lede">
+		Every element unit at once, <code>@ergoui/ergoui/more/elements</code>: the elements below take
+		no utility class. Each category is also a page and an entry point of its own, and
+		<code>data-ergo-defaults="off"</code> stops the units on a subtree.
 	</p>
 </header>
+
+<hr />
 
 <section>
 	<h2>Headings</h2>
@@ -50,9 +53,8 @@
 <section>
 	<h2 id="links">Links</h2>
 	<p>
-		Links are <a href="#links">underlined by default</a> to ensure they're identifiable without
-		relying solely on color (WCAG 1.4.1). The underline
-		<a href="#links">thickens on hover</a> for additional feedback.
+		A link is <a href="#links">underlined</a>, so it is found without its colour (WCAG 1.4.1), and
+		the underline <a href="#links">thickens on hover</a>.
 	</p>
 </section>
 
@@ -129,7 +131,7 @@
 
 <section>
 	<h2>Table</h2>
-	<ScrollRegion label="ErgoUI type scale based on Critical Print Size">
+	<ScrollRegion label="ErgoUI type scale">
 		<table>
 			<caption>ErgoUI type scale, in x-height units of 1/12 rem</caption>
 			<thead>
@@ -151,7 +153,7 @@
 					<td>sm</td>
 					<td>10u</td>
 					<td>10/12 rem</td>
-					<td>Secondary text — under 22′</td>
+					<td>Secondary text — under the draft’s 22′</td>
 				</tr>
 				<tr>
 					<td>base</td>
@@ -176,6 +178,24 @@
 					<td>20u</td>
 					<td>20/12 rem</td>
 					<td>h2</td>
+				</tr>
+				<tr>
+					<td>3xl</td>
+					<td>24u</td>
+					<td>2rem</td>
+					<td>h1</td>
+				</tr>
+				<tr>
+					<td>4xl</td>
+					<td>28u</td>
+					<td>28/12 rem</td>
+					<td></td>
+				</tr>
+				<tr>
+					<td>5xl</td>
+					<td>32u</td>
+					<td>32/12 rem</td>
+					<td></td>
 				</tr>
 			</tbody>
 		</table>
@@ -206,16 +226,17 @@
 		<summary>What is Critical Print Size?</summary>
 		<p>
 			Critical Print Size (CPS) is the smallest print size at which reading speed reaches its
-			maximum. Below CPS, reading speed decreases as text gets smaller. ErgoUI's base text size
-			targets CPS for optimal readability.
+			maximum; below it, reading slows as text gets smaller. ErgoUI treats it as a floor, not a
+			target: every step of the type scale clears it, and the base step is a reserve above it for
+			readers whose CPS is larger.
 		</p>
 	</details>
 	<details>
 		<summary>Why x-height anchoring?</summary>
 		<p>
-			Different fonts at the same font-size can appear very different in size because their
-			x-heights differ. By anchoring to x-height, we ensure consistent apparent size regardless of
-			font choice.
+			The same font-size draws a different x-height in every face: at 1rem, 0.56rem in B612 and
+			0.45rem in Times New Roman (measured). The scale sets the x-height instead, so a step is the
+			same size in any face.
 		</p>
 	</details>
 </section>
@@ -227,17 +248,12 @@
 	<p>
 		Click the button to open a native <code>&lt;dialog&gt;</code> element.
 	</p>
-	<button
-		class="rounded-lg bg-eigengrau-800 px-8 py-4 text-white"
-		onclick={() => document.getElementById('demo-dialog')?.showModal()}
-	>
-		Open Dialog
-	</button>
-	<dialog id="demo-dialog">
-		<h3>Dialog Title</h3>
-		<p>This is a native dialog with ErgoUI default styling.</p>
+	<button onclick={() => document.getElementById('demo-dialog')?.showModal()}>Open Dialog</button>
+	<dialog id="demo-dialog" aria-labelledby="demo-dialog-title">
+		<h3 id="demo-dialog-title">Dialog Title</h3>
+		<p>A native dialog with the element defaults.</p>
 		<form method="dialog">
-			<button class="rounded-lg bg-eigengrau-800 px-8 py-4 text-white">Close</button>
+			<button>Close</button>
 		</form>
 	</dialog>
 </section>

@@ -69,7 +69,7 @@
 
 	<LayoutUsage
 		code={usage}
-		note="Equal columns that switch to a vertical stack below a container-width threshold — no media queries, just a flex-basis calc() trick."
+		note="Equal columns that switch to a vertical stack below a container-width threshold, with no media query."
 		vars={[
 			{
 				name: '--ergo-switcher-threshold',

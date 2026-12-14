@@ -1,4 +1,5 @@
 <script>
+	import { resolve } from '$app/paths';
 	import LayoutUsage from '../../../../LayoutUsage.svelte';
 
 	const usage = `<!-- Long-form reading: centering + vertical rhythm in one wrapper -->
@@ -63,14 +64,16 @@
 			— gives a <em>minimum</em> of 13 characters for 80% of maximum reading speed, with no upper
 			bound. Dyson &amp; Haselgrove (2001) found 55 characters gave better comprehension than 100; a
 			century-spanning review in <em>Visible Language</em> (2005) puts the consensus at ~70 or fewer.
-			At 54rem this column runs about 60 characters in B612 and 64 in Roboto, each at the base step: above
-			Dyson's figure, inside the consensus. A docs card on a phone holds about 26, above the floor.
+			At 54rem this column runs about 60 characters in B612 and 64 in Roboto, each at the base step (measured):
+			above Dyson's figure, inside the consensus. A 390px phone is 27.9rem wide, about 28 characters in
+			B612 (measured), above the floor.
 		</p>
 		<p class="ergo-text-base">
 			The angular framing of line length is therefore ErgoUI's own extension rather than a cited
 			result. The argument for it: character count is font-dependent, and two angularly identical
 			lines can differ by ~30% in character count by typeface alone. That is a position, and it is
-			offered as one — see the tokens page for the full reasoning and the numbers to argue with.
+			offered as one: the <a href={resolve('/docs/more/base')}>line width</a> holds the reasoning and
+			the numbers to argue with.
 		</p>
 		<p class="ergo-text-base">
 			The prose layout centers this column automatically and uses content-box sizing so that
@@ -106,7 +109,7 @@
 
 	<LayoutUsage
 		code={usage}
-		note="Reading-optimized wrapper: ergonomic line width, uniform vertical rhythm, headings with tighter top spacing."
+		note="Reading wrapper: the line width, one gap between blocks, and an extra rem above each heading."
 		vars={[
 			{ name: '--ergo-line-width', default: '54rem', desc: 'Max reading column width' },
 			{ name: '--ergo-prose-gap', default: '2rem', desc: 'Vertical rhythm between blocks' }
