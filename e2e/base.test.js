@@ -60,4 +60,23 @@ test.describe('Base and focus', () => {
 		// 0px on a desktop, so the check is only that it is set.
 		expect(insetTop).toBeTruthy();
 	});
+
+	// ErgoUI's own motion runs on these, so they are how it honours the preference.
+	test('every duration token is 0ms under reduced motion, and only then', async ({ page }) => {
+		const read = () =>
+			page.evaluate(() =>
+				['instant', 'fast', 'normal', 'slow', 'slower'].map((name) => {
+					// In ms: the build writes them in seconds (`.1s`).
+					const value = getComputedStyle(document.documentElement)
+						.getPropertyValue(`--ergo-duration-${name}`)
+						.trim();
+					return value.endsWith('ms') ? parseFloat(value) : parseFloat(value) * 1000;
+				})
+			);
+		await page.emulateMedia({ reducedMotion: 'no-preference' });
+		await page.goto('/docs/more/base', { waitUntil: 'networkidle' });
+		expect(await read()).toEqual([0, 100, 200, 300, 500]);
+		await page.emulateMedia({ reducedMotion: 'reduce' });
+		expect(await read()).toEqual([0, 0, 0, 0, 0]);
+	});
 });

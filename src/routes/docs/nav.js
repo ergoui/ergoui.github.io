@@ -82,11 +82,6 @@ export const sections = [
 				desc: 'the ring, and the fallback every element gets'
 			},
 			{
-				href: '/docs/more/motion',
-				label: 'Motion',
-				desc: 'reduced motion, and the way back'
-			},
-			{
 				href: '/docs/more/elements',
 				label: 'Elements',
 				desc: 'every element default on one page'

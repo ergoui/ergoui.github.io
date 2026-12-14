@@ -22,7 +22,7 @@ layers below it.** The element units, the boundary in markup and the rules every
 
 - **more:** the defaults built on core. The element defaults in their HTML groups, and what only they
   use: the control utilities (ring, field, disabled), the dialog surface and scroll lock, the fallback
-  focus ring, the reduced-motion stop, line width, touch targets, radii, durations, font families and
+  focus ring, line width, touch targets, radii, durations, font families and
   the glyph-relative tokens.
 - **extra:** named things built on core and more: layouts, components, theme presets, and colour.
 
@@ -78,7 +78,7 @@ orientation line, and the scripts of tabs, dropdowns and tooltips with extra.
 | `@ergoui/ergoui/core/<part>`                       | One part, such as `core/text-scale`                                          |
 | `@ergoui/ergoui/more`                              | All of more                                                                  |
 | `@ergoui/ergoui/more/base`                         | What more's units share, before any                                          |
-| `@ergoui/ergoui/more/focus`, `more/motion`         | The page-wide units                                                          |
+| `@ergoui/ergoui/more/focus`                        | The fallback focus ring                                                      |
 | `@ergoui/ergoui/more/elements`                     | Every element unit                                                           |
 | `@ergoui/ergoui/more/<category>`, `more/<element>` | One HTML category, such as `more/tabular`, or one element, such as `more/hr` |
 | `@ergoui/ergoui/extra/colors`                      | Colour                                                                       |
@@ -136,6 +136,11 @@ it in the text colour needs another way, such as gradients in `currentColor`, st
   part comes to need them.
 - **Orientation in more or extra:** not that, because like the tier it is a property of the viewport,
   and it depends on nothing.
+- **A page-wide reduced-motion stop** (every element at 0.01ms, `!important`): not that, because
+  ErgoUI's own motion already honours the preference (its transitions run on the duration tokens,
+  which drop to 0ms, and its components animate only under `no-preference`), so the stop acted only
+  on motion ErgoUI did not write, and it overrode motion that carries meaning, such as a spinner.
+  Tailwind's `motion-safe:` and `motion-reduce:` give each element its own switch.
 - **One npm package per layer:** not now, because a reader installs one thing and takes subpaths. The
   layers can split into packages later without moving a file.
 - **Extra as the new name for experimental:** not that, because status is its own axis, and a part of

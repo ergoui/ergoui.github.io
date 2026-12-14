@@ -30,8 +30,8 @@ fragment:
 - An `off` inside such a region stops them again.
 - Setting nothing applies them everywhere.
 
-The element carrying the attribute is on the side the attribute names. The page-wide units, focus and
-motion, are left out by import only.
+The element carrying the attribute is on the side the attribute names. The page-wide unit, focus, is left out
+by import only.
 
 **Rules every unit keeps:**
 
@@ -78,12 +78,6 @@ entry points.
 
 **Entry points, not switches.** Every scenario is a list of imports, and a rule that is not imported
 does not exist on the page. The rejected alternatives all ship every rule and then try to stop it.
-
-**The reduced-motion stop is unlayered.** Inside `@layer base`, its `!important` beat a Tailwind
-`!important` utility, an unlayered `!important` rule and an ordinary rule (measured in Chromium and
-WebKit), so a progress spinner, whose motion carries information, had no way back. Unlayered and
-still `!important`, it stops every ordinary declaration, and any `!important` the consumer writes
-overrides it. `Contract: reduced motion` holds both halves.
 
 ## Architecture
 

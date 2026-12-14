@@ -1,5 +1,4 @@
 <script>
-	import { resolve } from '$app/paths';
 	import ScrollRegion from '../../../ScrollRegion.svelte';
 	import { onMount } from 'svelte';
 
@@ -240,8 +239,7 @@
 	<p class="mb-12 text-ergo-on-surface-muted">
 		Timing tokens for transitions and animations, mapped to Tailwind's <code>duration-*</code>
 		utilities: <code>duration-fast</code> is <code>--ergo-duration-fast</code>. Hover over a row to
-		see its transition. Under reduced motion every one is instant (see
-		<a href={resolve('/docs/more/motion')}>Motion</a>).
+		see its transition. Under reduced motion every one is 0ms.
 	</p>
 
 	<div class="space-y-8">

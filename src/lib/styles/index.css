@@ -5,8 +5,7 @@
  *   @ergoui/ergoui/core          the six parts the thesis rests on (always first)
  *   @ergoui/ergoui/extra/colors  the palettes, semantic tokens and scheme
  *   @ergoui/ergoui/more          the defaults built on core: more/base, the
- *                                focus ring, the reduced-motion stop, the
- *                                element units
+ *                                focus ring, the element units
  *
  * Colour comes before more while the element units read its tokens. Then the
  * rest of extra, experimental: viridis, the regions, every layout and every

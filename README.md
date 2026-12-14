@@ -63,8 +63,7 @@ That is the whole library, experimental parts included. Each other way in is its
 - **Colours:** `@ergoui/ergoui/extra/colors`, the palettes, the semantic tokens and the scheme (the
   page follows the OS into dark). The element defaults still read its tokens.
 - **More:** `@ergoui/ergoui/more`, or `more/base` (tokens and the utilities the element defaults
-  share, once, before any of them), `more/focus` (the fallback ring), `more/motion` (the
-  reduced-motion stop) and the element defaults, one unit per element.
+  share, once, before any of them), `more/focus` (the fallback ring) and the element defaults, one unit per element.
 
 ```css
 @import 'tailwindcss';

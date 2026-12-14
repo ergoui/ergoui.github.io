@@ -328,8 +328,8 @@ entry point**, in layers that lean only on those below
   Inert until named, `ergo-yolo` included. A part never imports another; the parts each needs are
   recorded in `e2e/entry-points.test.js`, read from the source.
 - **more** (`src/lib/styles/more/`): `more/base` (tokens, font families, line width, the control,
-  overlay and screen-reader utilities), imported once before any unit and inert; then `more/focus`,
-  `more/motion`, and one unit per element (`more/hr`), grouped in the HTML specification's content
+  overlay and screen-reader utilities), imported once before any unit and inert; then `more/focus`, and
+  one unit per element (`more/hr`), grouped in the HTML specification's content
   categories (`more/grouping`, folders of the same name); `more/elements` is every unit.
 - **extra:** colour (`@ergoui/ergoui/extra/colors`: the palettes, the semantic tokens, the regions
   and the scheme) and the experimental layouts, components and themes. Colour comes before more in
@@ -343,12 +343,12 @@ The 0.0.1 entry points `infrastructure` and `page` are gone. The `exports` map i
   without the units would inherit.
 - **A component depends on core, the colours and `more/base` only** and renders the same with no element rules
   (`e2e/experimental/entry-points.test.js`).
-- **An element rule lives in its element's unit, or in more's focus or motion unit**, never in a component or layout. A
+- **An element rule lives in its element's unit, or in more's focus unit**, never in a component or layout. A
   declaration several units share is a `more/base` utility, never a copy.
 - **A unit never imports what comes before it:** Tailwind does not deduplicate imports (measured), and a
   copy after a theme resets the theme.
 - **No `!important` inside a layer:** it reverses the layer order and beats everything a consumer
-  writes. The reduced-motion stop is unlayered, so a consumer can bring motion back.
+  writes.
 
 See [granular-opt-in-and-opt-out](./docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md).
 

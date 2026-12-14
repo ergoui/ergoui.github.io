@@ -241,8 +241,8 @@ function differences(expected, actual, exclude = []) {
 const CONTEXTUAL = [...INHERITED, ...DERIVED];
 
 /*
- * Durations are page/motion's to set, and under reduced motion it sets every
- * one on the page; nothing here is about motion.
+ * Transitions and animations are timing, not a default's look, and the duration
+ * tokens zero them under reduced motion; nothing here is about motion.
  */
 const MOTION = /^(transition|animation)/;
 
