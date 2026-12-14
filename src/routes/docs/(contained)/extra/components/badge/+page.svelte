@@ -1,4 +1,5 @@
 <script>
+	import DocsHead from '../../../../DocsHead.svelte';
 	/*
 	 * Each status says what it is in its own words; the colour repeats it.
 	 * Literal class strings, so Tailwind and the reader can both see them.
@@ -31,9 +32,10 @@
 <a href="/inbox">Inbox <span class="ergo-badge">12<span class="ergo-sr-only"> unread</span></span></a>`;
 </script>
 
-<svelte:head>
-	<title>Badge | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Badge"
+	description="A word or a number set apart inside a line of text. It is sized by that text and leaves the line's height alone. It is a label, not a control."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">ergo-badge</h1>

@@ -1,6 +1,11 @@
-<svelte:head>
-	<title>Focus | ErgoUI</title>
-</svelte:head>
+<script>
+	import DocsHead from '../../../DocsHead.svelte';
+</script>
+
+<DocsHead
+	title="Focus"
+	description="A ring on whatever the keyboard reaches, even where nothing else styles focus. Press Tab to move through the examples."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Focus</h1>

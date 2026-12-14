@@ -1,10 +1,12 @@
 <script>
+	import DocsHead from '../../../../DocsHead.svelte';
 	import { resolve } from '$app/paths';
 </script>
 
-<svelte:head>
-	<title>Buttons | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Buttons"
+	description="button, and inputs of type button, submit and reset, look alike: a line and a half tall, with a tint of the text colour behind the label. @ergoui/ergoui/more/button."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Buttons</h1>

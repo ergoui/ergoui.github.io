@@ -1,4 +1,5 @@
 <script>
+	import DocsHead from '../../../../DocsHead.svelte';
 	import ScrollRegion from '../../../../ScrollRegion.svelte';
 	import { resolve } from '$app/paths';
 	import { hex as contrastHex } from 'wcag-contrast';
@@ -95,9 +96,10 @@
 	const darkText = $derived(stopsAbove(TEXT_FLOOR, ['dark-raised']));
 </script>
 
-<svelte:head>
-	<title>Viridis Palette | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Viridis Palette"
+	description="A perceptually uniform ramp for encoding data — 11 stops from 50 (yellow) to 950 (violet). It is not for text, branding or state."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Viridis Palette</h1>

@@ -1,4 +1,5 @@
 <script>
+	import DocsHead from '../../../../DocsHead.svelte';
 	import { onMount } from 'svelte';
 	import { initTabs } from '@ergoui/ergoui';
 
@@ -14,9 +15,10 @@
 	});
 </script>
 
-<svelte:head>
-	<title>Tabs | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Tabs"
+	description="Tabbed panels following the ARIA Authoring Practices pattern. CSS for layout and state, initTabs() for the behaviour."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">ergo-tabs</h1>

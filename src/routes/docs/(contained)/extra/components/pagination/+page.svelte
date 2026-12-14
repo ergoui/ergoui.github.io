@@ -1,6 +1,11 @@
-<svelte:head>
-	<title>Pagination | ErgoUI</title>
-</svelte:head>
+<script>
+	import DocsHead from '../../../../DocsHead.svelte';
+</script>
+
+<DocsHead
+	title="Pagination"
+	description="Page navigation with touch-sized targets. Semantic &lt;nav> and &lt;ol>, no JavaScript."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">ergo-pagination</h1>

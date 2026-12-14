@@ -1,11 +1,13 @@
 <script>
+	import DocsHead from '../../../DocsHead.svelte';
 	import { resolve } from '$app/paths';
 	import SectionIndex from '../../../SectionIndex.svelte';
 </script>
 
-<svelte:head>
-	<title>Components | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Components"
+	description="Semantic markup plus a class name, with a script only where the behaviour needs one: tabs, a menu of actions and the tooltip fallback. All are experimental."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Components</h1>

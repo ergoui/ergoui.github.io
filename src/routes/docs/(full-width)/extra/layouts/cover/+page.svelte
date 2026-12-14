@@ -1,4 +1,5 @@
 <script>
+	import DocsHead from '../../../../DocsHead.svelte';
 	import LayoutUsage from '../../../../LayoutUsage.svelte';
 
 	const usage = `<!-- Needs a height (e.g. h-dvh) on the cover or its parent.
@@ -17,9 +18,10 @@
 </div>`;
 </script>
 
-<svelte:head>
-	<title>Cover Layout | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Cover Layout"
+	description="An experimental layout, ergo-lt-cover, shown edge to edge: vertical cover with header/footer."
+/>
 
 <!-- The demo runs edge to edge, so the page's title is for assistive technology only. -->
 <h1 class="ergo-sr-only">Cover Layout</h1>

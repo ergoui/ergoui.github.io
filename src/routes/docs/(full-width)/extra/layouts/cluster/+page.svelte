@@ -1,4 +1,5 @@
 <script>
+	import DocsHead from '../../../../DocsHead.svelte';
 	import LayoutUsage from '../../../../LayoutUsage.svelte';
 
 	const usage = `<!-- Tags, nav items, button groups -->
@@ -14,9 +15,10 @@
 </div>`;
 </script>
 
-<svelte:head>
-	<title>Cluster Layout | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Cluster Layout"
+	description="An experimental layout, ergo-lt-cluster, shown edge to edge: horizontal wrapping group."
+/>
 
 <!-- The demo runs edge to edge, so the page's title is for assistive technology only. -->
 <h1 class="ergo-sr-only">Cluster Layout</h1>

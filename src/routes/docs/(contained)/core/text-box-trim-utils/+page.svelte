@@ -1,6 +1,11 @@
-<svelte:head>
-	<title>text-box-trim utilities | ErgoUI</title>
-</svelte:head>
+<script>
+	import DocsHead from '../../../DocsHead.svelte';
+</script>
+
+<DocsHead
+	title="text-box-trim utilities"
+	description="Text trimmed to its x-height and baseline, with its padding on top, so a box of text is whole lines tall and its baselines sit on the lines, in any face."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">text-box-trim utilities</h1>

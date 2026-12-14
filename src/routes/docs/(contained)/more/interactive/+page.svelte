@@ -1,6 +1,11 @@
-<svelte:head>
-	<title>Interactive | ErgoUI</title>
-</svelte:head>
+<script>
+	import DocsHead from '../../../DocsHead.svelte';
+</script>
+
+<DocsHead
+	title="Interactive"
+	description="The elements that open and close: details, and the native dialog."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Interactive</h1>

@@ -1,4 +1,5 @@
 <script>
+	import DocsHead from '../../DocsHead.svelte';
 	import { resolve } from '$app/paths';
 
 	const importSnippet = `@import 'tailwindcss';
@@ -18,9 +19,10 @@
 announce('Saved'); // for screen readers`;
 </script>
 
-<svelte:head>
-	<title>Getting started | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Getting started"
+	description="Install the package, import it after Tailwind, and add one class to the root element. Plain HTML is then sized from the x-height of body text, at about the same visual angle on a phone and on a desktop display."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Getting started</h1>

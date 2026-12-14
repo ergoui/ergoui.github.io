@@ -1,4 +1,5 @@
 <script>
+	import DocsHead from '../../../../DocsHead.svelte';
 	import { onMount } from 'svelte';
 	import { initTooltips } from '@ergoui/ergoui';
 
@@ -29,9 +30,10 @@
 const release = initTooltips();`;
 </script>
 
-<svelte:head>
-	<title>Tooltip | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Tooltip"
+	description="A short description of a button or link, shown while it is hovered or focused. A popover=&quot;hint&quot; opened by interestfor on its trigger; where the browser lacks interestfor, initTooltips() does the same."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">ergo-tooltip</h1>

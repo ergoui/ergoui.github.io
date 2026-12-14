@@ -1,6 +1,11 @@
-<svelte:head>
-	<title>Headings | ErgoUI</title>
-</svelte:head>
+<script>
+	import DocsHead from '../../../DocsHead.svelte';
+</script>
+
+<DocsHead
+	title="Headings"
+	description="h1–h6, each a step of the type scale, with whole-line leading and half a line below. Each level is its own unit, @ergoui/ergoui/more/h1 to more/h6."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Headings</h1>

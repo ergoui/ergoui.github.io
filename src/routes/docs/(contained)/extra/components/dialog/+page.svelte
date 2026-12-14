@@ -1,4 +1,5 @@
 <script>
+	import DocsHead from '../../../../DocsHead.svelte';
 	/** @param {string} id */
 	function open(id) {
 		const el = /** @type {HTMLDialogElement | null} */ (document.getElementById(id));
@@ -6,9 +7,10 @@
 	}
 </script>
 
-<svelte:head>
-	<title>Dialog | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Dialog"
+	description="A modal on the native &lt;dialog>, laid out as a card. Esc or a click outside closes it, and the page behind stays still, dimmed and blurred. Name it with aria-labelledby or aria-label."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">ergo-dialog</h1>

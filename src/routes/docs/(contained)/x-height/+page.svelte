@@ -1,4 +1,5 @@
 <script>
+	import DocsHead from '../../DocsHead.svelte';
 	import { onMount } from 'svelte';
 	import ScrollRegion from '../../ScrollRegion.svelte';
 
@@ -130,9 +131,10 @@
 	}
 </script>
 
-<svelte:head>
-	<title>x-height | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="x-height"
+	description="The letter x at body size, beside a line of the same visual angle. Where the type scale holds, the top of the x and the top of the line meet."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">x-height</h1>

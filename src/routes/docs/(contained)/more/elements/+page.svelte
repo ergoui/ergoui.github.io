@@ -1,10 +1,12 @@
 <script>
+	import DocsHead from '../../../DocsHead.svelte';
 	import ScrollRegion from '../../../ScrollRegion.svelte';
 </script>
 
-<svelte:head>
-	<title>Element Defaults | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Element Defaults"
+	description="Every element unit at once, @ergoui/ergoui/more/elements: the elements below take no utility class. Each category is also a page and an entry point of its own, and data-ergo-defaults=&quot;off&quot; stops the units on a subtree."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Element Defaults</h1>

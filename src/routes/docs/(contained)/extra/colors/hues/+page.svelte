@@ -1,4 +1,5 @@
 <script>
+	import DocsHead from '../../../../DocsHead.svelte';
 	import ScrollRegion from '../../../../ScrollRegion.svelte';
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
@@ -71,9 +72,10 @@ color: var(--ergo-danger);
 background: var(--ergo-warning-surface);`;
 </script>
 
-<svelte:head>
-	<title>Hue Families | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Hue Families"
+	description="Twelve colour families on the 15° grid. Each holds one hue from 50 to 950, and every stop is as light as the same eigengrau stop, so every contrast ratio measured for eigengrau holds for every family."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Hue Families</h1>

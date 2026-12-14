@@ -1,4 +1,5 @@
 <script>
+	import DocsHead from '../../../DocsHead.svelte';
 	/* Every asset is inline, so the page needs no network, but the object's: Chrome
 	   loads no data: URL into an object, and then shows no fallback either. */
 	const svgUrl = (markup) => `data:image/svg+xml,${encodeURIComponent(markup)}`;
@@ -35,9 +36,10 @@
 	}
 </script>
 
-<svelte:head>
-	<title>Embedded | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Embedded"
+	description="Images, SVG, video, audio, canvas, frames and objects stay inside their column, with no gap beneath them."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Embedded</h1>

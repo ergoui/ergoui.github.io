@@ -1,4 +1,5 @@
 <script>
+	import DocsHead from '../../../../DocsHead.svelte';
 	import { contrastOf } from '../../../../measured-color.js';
 
 	const SURFACES = [
@@ -50,9 +51,10 @@
 <html data-ergo-theme="moleskine">`;
 </script>
 
-<svelte:head>
-	<title>Moleskine | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Moleskine"
+	description="Ivory paper, black ink and grey ruling, in the light scheme only. These docs wear it."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Moleskine</h1>

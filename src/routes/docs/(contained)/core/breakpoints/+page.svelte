@@ -1,4 +1,5 @@
 <script>
+	import DocsHead from '../../../DocsHead.svelte';
 	import { resolve } from '$app/paths';
 	import ScrollRegion from '../../../ScrollRegion.svelte';
 	import { onMount } from 'svelte';
@@ -19,9 +20,10 @@
 	});
 </script>
 
-<svelte:head>
-	<title>Breakpoints | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Breakpoints"
+	description="Five tiers, by viewing distance rather than screen size. Tablet and up need both dimensions, so a phone held sideways stays a phone."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Breakpoints</h1>

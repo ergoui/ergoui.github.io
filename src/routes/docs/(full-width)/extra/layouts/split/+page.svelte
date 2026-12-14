@@ -1,4 +1,5 @@
 <script>
+	import DocsHead from '../../../../DocsHead.svelte';
 	import LayoutUsage from '../../../../LayoutUsage.svelte';
 
 	const usage = `<!-- Default 1:1 split -->
@@ -14,9 +15,10 @@
 </div>`;
 </script>
 
-<svelte:head>
-	<title>Split Layout | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Split Layout"
+	description="An experimental layout, ergo-lt-split, shown edge to edge: fractional two-panel split, collapses on narrow."
+/>
 
 <!-- The demo runs edge to edge, so the page's title is for assistive technology only. -->
 <h1 class="ergo-sr-only">Split Layout</h1>

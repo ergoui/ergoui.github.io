@@ -1,4 +1,5 @@
 <script>
+	import DocsHead from '../../../../DocsHead.svelte';
 	const usage = `<p class="ergo-divider">or</p>
 
 <h3 class="ergo-divider">Yesterday</h3>`;
@@ -13,9 +14,10 @@
 </div>`;
 </script>
 
-<svelte:head>
-	<title>Divider | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Divider"
+	description="A short label with a rule either side of it. The class goes on the element the label already is, a paragraph or a heading. A break with no label is an &lt;hr> and needs no class."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">ergo-divider</h1>

@@ -1,4 +1,5 @@
 <script>
+	import DocsHead from '../../../../DocsHead.svelte';
 	import ScrollRegion from '../../../../ScrollRegion.svelte';
 	import { resolve } from '$app/paths';
 	import { initDropdown } from '@ergoui/ergoui';
@@ -31,9 +32,10 @@
 const release = initDropdown(document.getElementById('actions'));`;
 </script>
 
-<svelte:head>
-	<title>Dropdown | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Dropdown"
+	description="A list that opens from a button. The popover attribute does the opening and closing, and CSS anchor positioning holds it against the button. For a menu of actions, initDropdown() adds the keyboard model and the roles that go with it."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">ergo-dropdown</h1>

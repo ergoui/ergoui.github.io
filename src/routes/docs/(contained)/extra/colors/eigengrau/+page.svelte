@@ -1,4 +1,5 @@
 <script>
+	import DocsHead from '../../../../DocsHead.svelte';
 	import ScrollRegion from '../../../../ScrollRegion.svelte';
 	import { hex, score } from 'wcag-contrast';
 
@@ -27,9 +28,10 @@
 	);
 </script>
 
-<svelte:head>
-	<title>Eigengrau Palette | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Eigengrau Palette"
+	description="The library's one neutral: a near-neutral OKLCH ramp of 11 stops, from 50 to 950."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Eigengrau Palette</h1>

@@ -1,4 +1,5 @@
 <script>
+	import DocsHead from '../../../DocsHead.svelte';
 	import ScrollRegion from '../../../ScrollRegion.svelte';
 
 	// The steps core/spacing-scale.css declares; rem and u follow from 1 step = 0.25rem = 3u.
@@ -6,9 +7,10 @@
 	const name = (step) => `--ergo-space-${String(step).replace('.', '-')}`;
 </script>
 
-<svelte:head>
-	<title>Spacing scale | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Spacing scale"
+	description="One grid for type and space: 1u is a twelfth of a rem, a step is 3u, and a body line is twelve steps."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Spacing scale</h1>

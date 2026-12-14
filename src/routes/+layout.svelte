@@ -50,8 +50,9 @@
 		href="https://fonts.googleapis.com/css2?family=B612:ital,wght@0,400;0,700;1,400;1,700&family=B612+Mono:wght@400;700&family=Signika:wght@400..700&family=Signika+Negative:wght@400..700&display=swap"
 		rel="stylesheet"
 	/>
-	<!-- Link previews. A page without og:title is previewed with its <title>.
-	     The image is generated: scripts/generate-og-image.js. -->
+	<!-- Link previews: the image and URL for every page; each page sets its own title and
+	     description (docs/DocsHead.svelte). The image is generated:
+	     scripts/generate-og-image.js. -->
 	<meta property="og:site_name" content="ErgoUI" />
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content={page.url.origin + page.url.pathname} />

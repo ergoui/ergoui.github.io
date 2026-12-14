@@ -1,6 +1,11 @@
-<svelte:head>
-	<title>Text-level | ErgoUI</title>
-</svelte:head>
+<script>
+	import DocsHead from '../../../DocsHead.svelte';
+</script>
+
+<DocsHead
+	title="Text-level"
+	description="Links, emphasis, code, keys and the rest of the phrasing elements. Each says what its text is, and its style says it again."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Text-level</h1>

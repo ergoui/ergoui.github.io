@@ -1,6 +1,11 @@
-<svelte:head>
-	<title>Forms | ErgoUI</title>
-</svelte:head>
+<script>
+	import DocsHead from '../../../DocsHead.svelte';
+</script>
+
+<DocsHead
+	title="Forms"
+	description="Every form element as its default draws it, with no classes. Each element is its own unit, @ergoui/ergoui/more/&lt;element>, and more/forms is them all."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Forms</h1>

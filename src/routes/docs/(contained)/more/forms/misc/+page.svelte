@@ -1,6 +1,11 @@
-<svelte:head>
-	<title>Misc Controls | ErgoUI</title>
-</svelte:head>
+<script>
+	import DocsHead from '../../../../DocsHead.svelte';
+</script>
+
+<DocsHead
+	title="Misc Controls"
+	description="The colour, range and file inputs, progress, meter and output, each its own unit: @ergoui/ergoui/more/&lt;element>."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Miscellaneous Form Controls</h1>

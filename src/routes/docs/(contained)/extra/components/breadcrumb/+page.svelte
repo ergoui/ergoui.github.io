@@ -1,10 +1,12 @@
 <script>
+	import DocsHead from '../../../../DocsHead.svelte';
 	import { resolve } from '$app/paths';
 </script>
 
-<svelte:head>
-	<title>Breadcrumb | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Breadcrumb"
+	description="A trail showing where the current page sits in a hierarchy. Semantic &lt;nav> and &lt;ol>, no JavaScript, separators drawn by CSS."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">ergo-breadcrumb</h1>

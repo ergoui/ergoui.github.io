@@ -1,4 +1,5 @@
 <script>
+	import DocsHead from '../../../DocsHead.svelte';
 	import { onMount } from 'svelte';
 	import { initOrientationExtended } from '@ergoui/ergoui';
 
@@ -45,9 +46,10 @@ const release = initOrientationExtended();
             landscape-primary:pr-32">`;
 </script>
 
-<svelte:head>
-	<title>Orientation | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Orientation"
+	description="Variants for which way up the screen is held: portrait or landscape, primary or secondary. A media query tells only portrait from landscape, so a script reads the rest."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Orientation</h1>

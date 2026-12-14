@@ -1,6 +1,11 @@
-<svelte:head>
-	<title>Nav List | ErgoUI</title>
-</svelte:head>
+<script>
+	import DocsHead from '../../../../DocsHead.svelte';
+</script>
+
+<DocsHead
+	title="Nav List"
+	description="Vertical navigation with nesting and an active state, for sidebars. Semantic &lt;nav> and &lt;ul>, no JavaScript."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">ergo-nav-list</h1>

@@ -1,10 +1,12 @@
 <script>
+	import DocsHead from '../../../../DocsHead.svelte';
 	import { resolve } from '$app/paths';
 </script>
 
-<svelte:head>
-	<title>Select | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Select"
+	description="The text field's box with an arrow of its own, since appearance: none removes the native one: @ergoui/ergoui/more/select."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Select</h1>

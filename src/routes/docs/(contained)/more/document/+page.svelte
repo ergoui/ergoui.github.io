@@ -1,6 +1,11 @@
-<svelte:head>
-	<title>Document | ErgoUI</title>
-</svelte:head>
+<script>
+	import DocsHead from '../../../DocsHead.svelte';
+</script>
+
+<DocsHead
+	title="Document"
+	description="The body, whose text every element inherits, and the address, for contact information."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Document</h1>

@@ -1,10 +1,12 @@
 <script>
+	import DocsHead from '../../DocsHead.svelte';
 	import SectionIndex from '../../SectionIndex.svelte';
 </script>
 
-<svelte:head>
-	<title>Extra | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Extra"
+	description="Layouts, components and a theme, built on core and more. Shipped in @ergoui/ergoui and shown here, but not held to their claims, so any of them may change or go; ERGO_EXPERIMENTAL=1 runs their tests. Colour, @ergoui/ergoui/extra/colors, is extra too, and still held by its contracts."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Extra</h1>

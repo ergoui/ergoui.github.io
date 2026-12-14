@@ -1,4 +1,5 @@
 <script>
+	import DocsHead from '../../../../DocsHead.svelte';
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { initOrientationExtended } from '@ergoui/ergoui';
@@ -38,9 +39,10 @@ initOrientationExtended();
 	});
 </script>
 
-<svelte:head>
-	<title>App Shell Navbar | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="App Shell Navbar"
+	description="An experimental layout, ergo-app-shell--navbar, shown edge to edge: responsive navbar positioning."
+/>
 
 <div class="ergo-app-shell--navbar h-dvh ergo-font-B612 ergo-text-base">
 	<main class="ergo-app-shell--navbar-main p-4">

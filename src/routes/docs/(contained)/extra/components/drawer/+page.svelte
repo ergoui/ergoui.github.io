@@ -1,4 +1,5 @@
 <script>
+	import DocsHead from '../../../../DocsHead.svelte';
 	import ScrollRegion from '../../../../ScrollRegion.svelte';
 	import { resolve } from '$app/paths';
 
@@ -33,9 +34,10 @@
 	const sizeSnippet = `<dialog class="ergo-drawer" closedby="any" style="--ergo-drawer-size: 28rem">`;
 </script>
 
-<svelte:head>
-	<title>Drawer | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Drawer"
+	description="A dialog that comes in from an edge of the screen and stays against it. It is a native &lt;dialog> opened with showModal(), so the platform supplies modality, focus containment, an inert page and Esc to close. It uses the same header, body and footer as ergo-dialog."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">ergo-drawer</h1>

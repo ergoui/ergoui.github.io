@@ -1,6 +1,11 @@
-<svelte:head>
-	<title>Card | ErgoUI</title>
-</svelte:head>
+<script>
+	import DocsHead from '../../../../DocsHead.svelte';
+</script>
+
+<DocsHead
+	title="Card"
+	description="A box on the raised surface, with an edge, that spaces what is in it."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">ergo-card</h1>

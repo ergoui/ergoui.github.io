@@ -1,6 +1,11 @@
-<svelte:head>
-	<title>Grouping | ErgoUI</title>
-</svelte:head>
+<script>
+	import DocsHead from '../../../DocsHead.svelte';
+</script>
+
+<DocsHead
+	title="Grouping"
+	description="Paragraphs, lists, quotations, figures, preformatted text and the rule: the blocks text is grouped in, each with a margin of whole lines."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Grouping</h1>

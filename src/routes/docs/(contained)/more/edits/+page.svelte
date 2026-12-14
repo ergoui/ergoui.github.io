@@ -1,6 +1,11 @@
-<svelte:head>
-	<title>Edits | ErgoUI</title>
-</svelte:head>
+<script>
+	import DocsHead from '../../../DocsHead.svelte';
+</script>
+
+<DocsHead
+	title="Edits"
+	description="ins and del, the edits a document records, beside the underlines and strikes that look like them."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Edits</h1>

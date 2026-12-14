@@ -1,4 +1,5 @@
 <script>
+	import DocsHead from '../../../DocsHead.svelte';
 	import ScrollRegion from '../../../ScrollRegion.svelte';
 
 	// The steps core/text-scale.css declares, in units of 1/12 rem. Each class is
@@ -27,8 +28,12 @@
 	];
 </script>
 
+<DocsHead
+	title="Text scale"
+	description="Every text size is a step of the scale, named for its x-height, so a step is the same size in any face."
+/>
+
 <svelte:head>
-	<title>Text scale | ErgoUI</title>
 	<link
 		href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;600;700&display=swap"
 		rel="stylesheet"

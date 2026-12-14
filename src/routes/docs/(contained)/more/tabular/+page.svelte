@@ -1,10 +1,12 @@
 <script>
+	import DocsHead from '../../../DocsHead.svelte';
 	import ScrollRegion from '../../../ScrollRegion.svelte';
 </script>
 
-<svelte:head>
-	<title>Tabular | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Tabular"
+	description="Tables whose rows are whole lines, with aligned numbers and the header and totals set off from the data."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Tabular</h1>

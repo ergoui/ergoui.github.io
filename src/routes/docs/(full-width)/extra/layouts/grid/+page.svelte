@@ -1,4 +1,5 @@
 <script>
+	import DocsHead from '../../../../DocsHead.svelte';
 	import LayoutUsage from '../../../../LayoutUsage.svelte';
 
 	const usage = `<!-- Columns auto-fit: as many as fit above the minimum width -->
@@ -12,9 +13,10 @@
 <div class="ergo-lt-grid" style="--ergo-grid-min: 10rem; --ergo-grid-gap: 4rem">…</div>`;
 </script>
 
-<svelte:head>
-	<title>Grid Layout | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Grid Layout"
+	description="An experimental layout, ergo-lt-grid, shown edge to edge: auto-fit grid with minimum column width."
+/>
 
 <!-- The demo runs edge to edge, so the page's title is for assistive technology only. -->
 <h1 class="ergo-sr-only">Grid Layout</h1>

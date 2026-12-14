@@ -1,4 +1,5 @@
 <script>
+	import DocsHead from '../../../DocsHead.svelte';
 	import { resolve } from '$app/paths';
 	import { onMount } from 'svelte';
 
@@ -14,9 +15,10 @@
 	});
 </script>
 
-<svelte:head>
-	<title>Responsive rem | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Responsive rem"
+	description="The x-height of body text is held at the same visual angle on every device tier, and rem is the x-height, so every length in rem holds its angle too."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Responsive rem</h1>

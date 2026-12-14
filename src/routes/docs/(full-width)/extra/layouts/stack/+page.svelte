@@ -1,4 +1,5 @@
 <script>
+	import DocsHead from '../../../../DocsHead.svelte';
 	import LayoutUsage from '../../../../LayoutUsage.svelte';
 
 	const usage = `<div class="ergo-lt-stack">
@@ -12,9 +13,10 @@
 <div class="ergo-lt-stack gap-16">…</div>`;
 </script>
 
-<svelte:head>
-	<title>Stack Layout | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Stack Layout"
+	description="An experimental layout, ergo-lt-stack, shown edge to edge: vertical stack with gap."
+/>
 
 <!-- The demo runs edge to edge, so the page's title is for assistive technology only. -->
 <h1 class="ergo-sr-only">Stack Layout</h1>

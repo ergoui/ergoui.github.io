@@ -1,10 +1,12 @@
 <script>
+	import DocsHead from '../../../../DocsHead.svelte';
 	import { resolve } from '$app/paths';
 </script>
 
-<svelte:head>
-	<title>Checkbox &amp; Radio | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Checkbox &amp; Radio"
+	description="Native checkboxes and radios, 2.25rem square, in the text colour. The label that wraps one carries the touch target, since the control cannot: @ergoui/ergoui/more/input-checkbox-radio."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Checkbox &amp; Radio</h1>

@@ -1,10 +1,12 @@
 <script>
+	import DocsHead from '../../../../DocsHead.svelte';
 	import { resolve } from '$app/paths';
 </script>
 
-<svelte:head>
-	<title>Text Inputs | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Text Inputs"
+	description="Every text-like input type, an input with no type, and the textarea share one field box (ergo-field): @ergoui/ergoui/more/input-text and more/textarea."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Text Inputs</h1>

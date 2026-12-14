@@ -1,4 +1,5 @@
 <script>
+	import DocsHead from '../../../../DocsHead.svelte';
 	import LayoutUsage from '../../../../LayoutUsage.svelte';
 
 	const usage = `<div class="ergo-lt-sidebar">
@@ -13,9 +14,10 @@
 </div>`;
 </script>
 
-<svelte:head>
-	<title>Sidebar Layout | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Sidebar Layout"
+	description="An experimental layout, ergo-lt-sidebar, shown edge to edge: sidebar alongside content, collapses on narrow."
+/>
 
 <!-- The demo runs edge to edge, so the page's title is for assistive technology only. -->
 <h1 class="ergo-sr-only">Sidebar Layout</h1>

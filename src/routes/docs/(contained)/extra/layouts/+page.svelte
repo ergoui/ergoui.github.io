@@ -1,11 +1,13 @@
 <script>
+	import DocsHead from '../../../DocsHead.svelte';
 	import { resolve } from '$app/paths';
 	import SectionIndex from '../../../SectionIndex.svelte';
 </script>
 
-<svelte:head>
-	<title>Layouts | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Layouts"
+	description="Ten layouts. Nine react to the space they are given, with no media query; the app shell changes at the laptop tier. All are experimental; the docs' covers use the centre."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Layout primitives</h1>

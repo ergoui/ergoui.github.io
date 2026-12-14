@@ -1,4 +1,5 @@
 <script>
+	import DocsHead from '../../../../DocsHead.svelte';
 	import { resolve } from '$app/paths';
 	import LayoutUsage from '../../../../LayoutUsage.svelte';
 
@@ -13,9 +14,10 @@
 </article>`;
 </script>
 
-<svelte:head>
-	<title>Prose Layout | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Prose Layout"
+	description="An experimental layout, ergo-lt-prose, shown edge to edge: reading-optimized centering with vertical rhythm."
+/>
 
 <!-- The demo runs edge to edge, so the page's title is for assistive technology only. -->
 <h1 class="ergo-sr-only">Prose Layout</h1>

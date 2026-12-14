@@ -1,12 +1,14 @@
 <script>
+	import DocsHead from '../DocsHead.svelte';
 	import { resolve } from '$app/paths';
 	import DocLink from '../DocLink.svelte';
 	import { isExperimental, sections } from '../nav.js';
 </script>
 
-<svelte:head>
-	<title>Docs | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Docs"
+	description="Reference for ErgoUI, a Tailwind CSS library in which rem means degrees of visual angle: getting started, how it works, and every part of core, more and extra, each shown live."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Documentation</h1>

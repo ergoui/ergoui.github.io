@@ -1,4 +1,5 @@
 <script>
+	import DocsHead from '../../../DocsHead.svelte';
 	import { resolve } from '$app/paths';
 	import ScrollRegion from '../../../ScrollRegion.svelte';
 	import { onMount } from 'svelte';
@@ -65,9 +66,10 @@
 	});
 </script>
 
-<svelte:head>
-	<title>Base | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Base"
+	description="What more's units share, imported once before any of them: @ergoui/ergoui/more/base. Importing it changes no pixel; the units and the classes below draw with it."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Base</h1>

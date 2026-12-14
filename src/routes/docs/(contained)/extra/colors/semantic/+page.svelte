@@ -1,4 +1,5 @@
 <script>
+	import DocsHead from '../../../../DocsHead.svelte';
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { contrastOf } from '../../../../measured-color.js';
@@ -144,9 +145,10 @@
 </aside>`;
 </script>
 
-<svelte:head>
-	<title>Semantic Tokens | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Semantic Tokens"
+	description="Role-based colours (surfaces, text, a border, and the accent, danger, warning, success and info roles) that resolve per scheme, so a component names what a colour is for and the scheme decides which colour that is. They come with @ergoui/ergoui/extra/colors."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Semantic Tokens</h1>

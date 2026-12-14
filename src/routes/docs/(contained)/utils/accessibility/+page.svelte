@@ -1,4 +1,5 @@
 <script>
+	import DocsHead from '../../../DocsHead.svelte';
 	import { announce, isFocusable } from '@ergoui/ergoui';
 	import ScrollRegion from '../../../ScrollRegion.svelte';
 
@@ -47,9 +48,10 @@ isFocusable(element); // boolean
 </a>`;
 </script>
 
-<svelte:head>
-	<title>Accessibility Utilities | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Accessibility Utilities"
+	description="A page has to say what changed to someone who cannot see it. These are announcements to screen readers, the focusability test the focus functions share, and text only assistive technology reads."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Accessibility Utilities</h1>

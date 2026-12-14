@@ -1,4 +1,5 @@
 <script>
+	import DocsHead from '../../../../DocsHead.svelte';
 	import LayoutUsage from '../../../../LayoutUsage.svelte';
 
 	const usage = `<!-- Equal-width columns; stacks vertically below the threshold -->
@@ -12,9 +13,10 @@
 <div class="ergo-lt-switcher" style="--ergo-switcher-threshold: 50rem">…</div>`;
 </script>
 
-<svelte:head>
-	<title>Switcher Layout | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Switcher Layout"
+	description="An experimental layout, ergo-lt-switcher, shown edge to edge: equal columns that switch to stack below threshold."
+/>
 
 <!-- The demo runs edge to edge, so the page's title is for assistive technology only. -->
 <h1 class="ergo-sr-only">Switcher Layout</h1>

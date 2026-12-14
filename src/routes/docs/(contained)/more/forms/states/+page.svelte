@@ -1,6 +1,11 @@
-<svelte:head>
-	<title>Form States | ErgoUI</title>
-</svelte:head>
+<script>
+	import DocsHead from '../../../../DocsHead.svelte';
+</script>
+
+<DocsHead
+	title="Form States"
+	description="How a disabled control, a placeholder, a label and a fieldset look, the same on every control."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Form States &amp; Labels</h1>

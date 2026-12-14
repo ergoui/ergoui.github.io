@@ -1,4 +1,5 @@
 <script>
+	import DocsHead from '../../../../DocsHead.svelte';
 	import LayoutUsage from '../../../../LayoutUsage.svelte';
 
 	const usage = `<div class="ergo-lt-center">
@@ -12,9 +13,10 @@
 <div class="ergo-lt-center px-4">…</div>`;
 </script>
 
-<svelte:head>
-	<title>Center Layout | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Center Layout"
+	description="An experimental layout, ergo-lt-center, shown edge to edge: horizontal centering with max-width."
+/>
 
 <!-- The demo runs edge to edge, so the page's title is for assistive technology only. -->
 <h1 class="ergo-sr-only">Center Layout</h1>

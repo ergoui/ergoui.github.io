@@ -1,4 +1,5 @@
 <script>
+	import DocsHead from '../../../DocsHead.svelte';
 	import { trapFocus, getFocusableElements, focusNext, focusPrevious } from '@ergoui/ergoui';
 	import ScrollRegion from '../../../ScrollRegion.svelte';
 
@@ -64,9 +65,10 @@ focusPrevious(toolbar, false); // no wrap: stops at first`;
 
 <svelte:window onkeydown={handleTrapKeydown} />
 
-<svelte:head>
-	<title>Focus Utilities | ErgoUI</title>
-</svelte:head>
+<DocsHead
+	title="Focus Utilities"
+	description="Keyboard users move by focus. These functions trap it inside a modal, list what can take it, and move it, skipping what is disabled, inert, hidden, aria-disabled or out of the tab order."
+/>
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Focus Utilities</h1>
