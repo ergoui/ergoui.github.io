@@ -66,7 +66,7 @@
 	 * so three is n/4 rem: exactly n grid steps at every step of the scale (4
 	 * puts xs and lg off the grid, 3.5 all of them). A multiple of the target,
 	 * a rem length, not of font-size, so the line box is the same in every
-	 * face. See docs/decisions/2026-02-23-named-leading-tokens.md.
+	 * face. See docs/decisions/2026-08-10-leading-in-rem.md.
 	 */
 	--ergo-leading-x-heights: 3;
 }

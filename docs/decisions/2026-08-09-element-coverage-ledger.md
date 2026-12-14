@@ -126,7 +126,7 @@ to do it soon and nobody does.
 had been opted out on the grounds that `theme.css` owns the document surface, which is still true —
 what it now carries is the leading every paragraph inherits, which had been silently borrowed from
 Tailwind's preflight and was absent without it. See
-[the named-leading-tokens addendum](./2026-02-23-named-leading-tokens.md).
+[leading-in-rem](./2026-08-10-leading-in-rem.md).
 
 ### 2026-10-12: rhythm moves into each element (built the same day)
 

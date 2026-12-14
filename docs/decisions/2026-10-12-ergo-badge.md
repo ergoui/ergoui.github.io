@@ -47,12 +47,12 @@ on. A fixed sunken fill would vanish on the sunken surface.
 
 **A status badge is a role pair.** `--ergo-<role>` on `--ergo-<role>-surface` is already held to
 4.5:1 in both schemes by the role contract; the badge contract confirms each variant paints the
-pair in its own region. The word carries the status and the colour repeats it, for the same reason
-as on [ergo-alert](./2026-10-11-ergo-alert.md): every role is as light as the others, so in
-greyscale, and nearly under red-green colour blindness, they are one colour.
+pair in its own region. The word carries the status and the colour repeats it, because every role is
+as light as the others, so in greyscale, and nearly under red-green colour blindness, they are one
+colour.
 
 **No accent variant.** Accent is the colour of links and buttons; a badge in it would look like
-something to press. The alert has no accent variant either.
+something to press.
 
 **A label, not a control.** A badge is a few pixels taller than its text, far below
 `--ergo-touch-min`. A filter or a removable tag is something to press, and is a button or a link at

@@ -3,9 +3,8 @@
 ## Decision
 
 **The library is re-layered by what each part is for, into three layers, each leaning only on the
-layers below it.** This replaces the three kinds of
-[granular-opt-in-and-opt-out](./2026-10-12-granular-opt-in-and-opt-out.md) (infrastructure, the
-page, elements) and its table of entry points. Its boundary in markup and its rules 2–5 stand.
+layers below it.** The element units, the boundary in markup and the rules every unit keeps are in
+[granular-opt-in-and-opt-out](./2026-10-12-granular-opt-in-and-opt-out.md).
 
 - **core:** the apparatus the thesis rests on. Six parts, each its own line, importable alone:
   - `core/breakpoints`: the tier names and their variants;
@@ -41,12 +40,19 @@ now: layouts, components, theme presets and colour.
 **JS utilities sit beside what they serve, case by case.** The orientation script goes with core's
 orientation line, and the scripts of tabs, dropdowns and tooltips with extra.
 
-Recorded before it is built.
+**Still to build:**
+
+- more painting with the system colours. Its units still read the colour tokens, so the whole
+  library imports colour before more;
+- colour's contracts and the palette ledger out of the default run, and ErgoUI's scheme unit gone;
+- the direction ledger between layers;
+- the JS utilities beside their layers. They are still in `src/lib/utils/` and, for the
+  experimental components, `src/lib/experimental/utils/`.
 
 ## Rationale
 
-- **The kinds cut by mechanism, not by purpose,** so the thesis was mixed with opinion. Infrastructure
-  held the type scale beside the palettes, which were 375 of its 453 custom properties and 28.5 of the
+- **The earlier kinds (infrastructure, the page, elements) cut by mechanism, not by purpose,** so the
+  thesis was mixed with opinion. Infrastructure held the type scale beside the palettes, which were 375 of its 453 custom properties and 28.5 of the
   30.9 KiB it adds to Tailwind (measured with `e2e/compile.js`). The page held the calibration beside
   colour painting. A reader could not take the thesis alone.
 - **Core is what "rem means degrees" needs; the rest applies it.** Its parts are orthogonal, so a
@@ -63,19 +69,23 @@ Recorded before it is built.
 
 ## Architecture
 
-**Entry points**, proposed:
+**Entry points:**
 
-| Entry point                                  | What it brings in                       |
-| -------------------------------------------- | --------------------------------------- |
-| `@ergoui/ergoui`                             | Everything                              |
-| `@ergoui/ergoui/core`                        | All six core parts                      |
-| `@ergoui/ergoui/core/<part>`                 | One part, such as `core/text-scale`     |
-| `@ergoui/ergoui/more`                        | All of more                             |
-| `@ergoui/ergoui/more/base`                   | What more's units share, before any     |
-| `@ergoui/ergoui/more/<group>`, `more/<unit>` | One HTML group, or one element          |
-| `@ergoui/ergoui/extra/<name>`                | One layout, component, theme, or colour |
+| Entry point                                        | What it brings in                                                            |
+| -------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `@ergoui/ergoui`                                   | Everything                                                                   |
+| `@ergoui/ergoui/core`                              | All six core parts                                                           |
+| `@ergoui/ergoui/core/<part>`                       | One part, such as `core/text-scale`                                          |
+| `@ergoui/ergoui/more`                              | All of more                                                                  |
+| `@ergoui/ergoui/more/base`                         | What more's units share, before any                                          |
+| `@ergoui/ergoui/more/focus`, `more/motion`         | The page-wide units                                                          |
+| `@ergoui/ergoui/more/elements`                     | Every element unit                                                           |
+| `@ergoui/ergoui/more/<category>`, `more/<element>` | One HTML category, such as `more/tabular`, or one element, such as `more/hr` |
+| `@ergoui/ergoui/extra/colors`                      | Colour                                                                       |
+| `@ergoui/ergoui/themes/<name>`                     | A theme preset, after the library                                            |
 
-Files follow, under `src/lib/styles/`: `core/`, `more/`, `extra/`. The exports map stays the
+Layouts and components have no entry point of their own: they come with `@ergoui/ergoui`. Files
+follow the layers, under `src/lib/styles/`: `core/`, `more/`, `extra/`. The exports map is the
 interface.
 
 **Order:** core first, each part exactly once, then more, then extra. A part never imports another,
@@ -83,9 +93,11 @@ because Tailwind does not deduplicate imports, so the order is the consumer's or
 point's. So more has a part of its own, `more/base`, imported once before any of its units: the
 utilities, radii and durations they share.
 
-**A ledger holds the direction.** It reads the source and fails when a file reads a custom property,
-utility or variant owned by a layer above its own, or a core part reads one it is not recorded as
-needing.
+**Within core, a test holds the needs:** `e2e/entry-points.test.js` reads each part's needs from the
+source, fails on one not recorded, and compiles each part by its package name after the parts it
+needs. Responsive rem needs the breakpoints, and the trim utilities the spacing scale. Between layers,
+a ledger is to fail when a file reads a custom property, utility or variant owned by a layer above
+its own.
 
 **More without colour:** the page's text and ground stay the browser's; form borders take the text
 colour; the dialog's surface is `Canvas` and its text `CanvasText`. The select's arrow is the open
@@ -95,8 +107,9 @@ it in the text colour needs another way, such as gradients in `currentColor`, st
 
 ## Consequences
 
-- **The entry points published in 0.0.1 change** (`infrastructure`, `page/*`, `elements/*`), and a
-  0.0.1 page loses the calibration until it adds `ergo-yolo`, so the next release is a new version.
+- **The entry points published in 0.0.1 are gone** (`infrastructure`, `page`, `page/*`, `elements`,
+  `elements/*`), `ergo-no-trim` is `ergo-trim-off`, and a 0.0.1 page loses the calibration until it
+  adds `ergo-yolo`, so the next release is a new version.
 - **More is re-measured against system colours:** a form border in the text colour on `Canvas` clears
   3:1 because the text does.
 - **The colour contracts and the palette ledger move with colour** out of the default test run.
@@ -106,11 +119,9 @@ it in the text colour needs another way, such as gradients in `currentColor`, st
   (see [color-scheme-light](./2026-08-09-color-scheme-light.md)).
 - **The docs wear extra:** the site is built from all of ErgoUI, so it keeps the moleskine theme and
   its palette.
-- **Revised by this record:** the kinds and entry points of
-  [granular-opt-in-and-opt-out](./2026-10-12-granular-opt-in-and-opt-out.md), the status of
+- **Colour's status is recorded here,** not in
   [semantic-token-layer](./2026-10-10-semantic-token-layer.md) and
-  [hue-families](./2026-10-11-hue-families.md), and the scope of experimental in CLAUDE.md. Each gets a
-  dated addendum pointing here when this is built.
+  [hue-families](./2026-10-11-hue-families.md), which describe colour itself.
 
 ## Alternatives Considered
 

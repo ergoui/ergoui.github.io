@@ -78,7 +78,7 @@ step. After the fix all three render 8.00px.
 
 **Resolution:** added `--ergo-font-upm-*` to the metric token set and divide by it. The ascent and
 descent tokens are retained and still emitted as `--ergo-font-height`, because the leading formula in
-[2026-02-23-named-leading-tokens.md](./2026-02-23-named-leading-tokens.md) legitimately needs the
+[the gap-based leading formula](./2026-08-10-leading-in-rem.md), since withdrawn, legitimately needs the
 glyph span. That ADR's worked font-size examples (Roboto 14.79px, Inter 18.06px, EB Garamond
 21.75px) were computed with the defective formula and are superseded.
 

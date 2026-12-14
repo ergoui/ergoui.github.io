@@ -16,7 +16,7 @@
  * show it; not a leading ratio such as 1.25, a multiple of font-size and so a
  * different gap in every face, on no grid. See
  * docs/decisions/2026-08-09-spacing-scale-in-rem.md and
- * docs/decisions/2026-02-23-named-leading-tokens.md.
+ * docs/decisions/2026-08-10-leading-in-rem.md.
  *
  * The cost: a container that scales its own font-size grows its headings but
  * not their leading, and the lines can overlap. Set the leading there too.
