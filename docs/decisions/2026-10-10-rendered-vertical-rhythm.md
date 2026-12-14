@@ -196,7 +196,7 @@ Measured after, on `/sink` (Chromium): every baseline on a line at mobile, lapto
 0.03px.
 
 **Components.** A component's title or label is set inside its own padding, not on the page's lines,
-and must look the same without the element units, so `.ergo-card-title`, `.ergo-dialog-title`
+and must look the same without the element units, so `.ergo-dialog-title`
 and `.ergo-divider` reset `text-box`. `ergo-divider` is a flex container,
 which `text-box-trim` cannot reach, so it stays one whole line box off the lines, and the paragraph
 after it takes the divider's margin, as after an `hr`.

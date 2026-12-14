@@ -2470,9 +2470,9 @@ test.describe('Contract: ergo-card', () => {
 	/*
 	 * The padding is the whole inset, so the first child's top margin and the
 	 * last child's bottom margin are zero. Between them the children keep the
-	 * margins they have outside a card, and nothing is trimmed.
+	 * margins and the trim they have outside a card.
 	 */
-	test('its padding is the whole inset, and it neither trims nor spaces its children', async ({
+	test('its padding is the whole inset, and its children are spaced as outside it', async ({
 		page
 	}) => {
 		const host = await layIn(
@@ -2489,7 +2489,8 @@ test.describe('Contract: ergo-card', () => {
 				lastBottom: parseFloat(children.at(-1).marginBottom),
 				middleBottom: parseFloat(children[1].marginBottom),
 				outsideBottom: parseFloat(outside.marginBottom),
-				trims: children.map((cs) => cs.textBoxTrim)
+				outsideTrim: outside.textBoxTrim,
+				trims: children.slice(1).map((cs) => cs.textBoxTrim)
 			};
 		});
 		expect(measured.firstTop, 'the first child adds nothing above').toBe(0);
@@ -2500,15 +2501,19 @@ test.describe('Contract: ergo-card', () => {
 		expect(measured.middleBottom, 'a paragraph inside keeps its own margin').toBe(
 			measured.outsideBottom
 		);
-		expect(measured.trims, 'nothing in it is trimmed').toEqual(['none', 'none', 'none']);
+		expect(measured.trims, 'a paragraph inside keeps its own trim').toEqual([
+			measured.outsideTrim,
+			measured.outsideTrim
+		]);
 	});
 
-	test('a card of untrimmed text is whole lines tall', async ({ page, browserName }) => {
+	// Not after a heading: its half-line margin puts what follows on the mid-lines, by design.
+	test('a card of whole lines of text is whole lines tall', async ({ page, browserName }) => {
 		const host = await layIn(
 			page,
 			CARD_HTML(
 				'',
-				'<h2>A title long enough to wrap</h2><p>A paragraph long enough to wrap onto a second line in a narrow card, with <code>code</code> in it.</p><p>Two.</p>'
+				'<p>A paragraph long enough to wrap onto a second line in a narrow card, with <code>code</code> in it.</p><p class="ergo-trim-off">An untrimmed one.</p><p>Two.</p>'
 			),
 			{ width: '20rem' }
 		);

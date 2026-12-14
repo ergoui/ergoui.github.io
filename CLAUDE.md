@@ -465,12 +465,20 @@ rather than centring on it (a wide hint would overflow), has no arrow (which wou
 a flip), uses inverse colours, and is body size, because it is read. See
 [ergo-tooltip](./docs/decisions/2026-10-11-ergo-tooltip.md).
 
-**Card** is being rebuilt from scratch, one step at a time, on the rule that a container owns its
-spacing. It is a box on the raised surface with an edge: half a line of padding on every side, so an
-empty card is one line tall; one line below it; no trimming or spacing of its children. The edge is
-the divider colour, not the border token (a card in the control colour reads as a field), drawn
-over the content. Add structure only when asked. See
-[ergo-card](./docs/decisions/2026-10-12-ergo-card.md).
+**Card** is a box on the raised surface, with an edge, that spaces what is in it.
+
+- **A container owns its spacing:** half a line of padding on every side is the whole inset (the
+  first and last children lose their outer margins), so an empty card is one line tall and a card of
+  whole lines is whole lines; one line below it. Children keep the margins and trim they have
+  anywhere else.
+- **The edge is the divider colour, not the border token** (a card in the control colour reads as a
+  field), drawn over the content so it takes no space.
+- **Regions** (header, body, footer) are `ergo-region` and `ergo-action-zone`, shared with the
+  dialog so the two cannot drift. A card holding them gives up its padding and becomes a column, so
+  its footer sits at the bottom of a stretched card; a card without them stays a block, where
+  margins collapse.
+
+See [ergo-card](./docs/decisions/2026-10-12-ergo-card.md).
 
 **Badge** is a word or number set apart in a line. **One size:** 1em of its context. It keeps the
 line's height, has round ends so it does not look like a button, and is a label, not a control. No
