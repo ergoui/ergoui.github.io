@@ -359,7 +359,7 @@ component and the theme presets are extra, in `src/lib/styles/extra/`, their scr
 `src/lib/experimental/utils/`, and their pages under `/docs/extra`, so the stable scope is core and
 more. Experimental is a status, not a folder: colour is extra too, and held. **A page's status is
 `nav.js`'s, never its URL's** (`isExperimental()`): an experimental section marks all its pages, and a
-link can mark one, as the tokens and theme pages under `/docs/more/base` are.
+link can mark one.
 
 - **One build:** `@ergoui/ergoui` imports the experimental CSS and scripts after the stable parts, and no
   other entry point does but `@ergoui/ergoui/themes/*`. Not a separate entry, because a consumer would have
@@ -367,8 +367,8 @@ link can mark one, as the tokens and theme pages under `/docs/more/base` are.
 - **Out of the default test run:** their tests are in `e2e/experimental/` and beside their scripts,
   and `ERGO_EXPERIMENTAL=1` runs them; axe skips the experimental pages without it, and nothing
   snapshots them. The source ledgers read them anyway, because a ledger guards the whole library.
-- **The tokens, the semantic layer, eigengrau and the hue families stay stable CSS**, though their
-  pages are experimental: the element defaults resolve through them.
+- **The semantic layer, eigengrau and the hue families are held**, though their pages are
+  experimental: the element defaults still resolve through them.
 - **The docs draw their own breadcrumb, pager and covers with experimental classes**, so a change to
   those shows on every page.
 - **The docs index lists no experimental page:** its Extra section is a linked title, and

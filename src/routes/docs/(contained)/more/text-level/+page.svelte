@@ -1,14 +1,38 @@
 <svelte:head>
-	<title>Inline &amp; Misc Defaults | ErgoUI</title>
+	<title>Text-level | ErgoUI</title>
 </svelte:head>
 
 <header class="docs-page-header">
-	<h1 class="docs-page-title">Inline &amp; Misc Defaults</h1>
+	<h1 class="docs-page-title">Text-level</h1>
 	<p class="docs-lede">
-		Inline semantics, figure, details/summary, dialog, and address. Styles reinforce the semantic
-		meaning of each element.
+		Links, emphasis, code, keys and the rest of the phrasing elements. Each says what its text is,
+		and its style says it again.
 	</p>
 </header>
+
+<hr />
+
+<section>
+	<h2 id="links">Links</h2>
+	<p class="mb-8 text-ergo-on-surface-muted">
+		Links are underlined by default (WCAG 1.4.1) with a subtle underline offset. Hover thickens the
+		underline for additional feedback.
+	</p>
+	<div class="rounded-lg border border-current/10 p-6">
+		<p>
+			Here is a <a href="#links">standard link</a> within a paragraph. Links use the inherited text
+			color and have an underline offset of 0.15em for legibility. The underline thickness starts at
+			max(1px, 0.0625em) and
+			<a href="#links">thickens on hover</a> to max(2px, 0.25rem). The offset and resting thickness are
+			in em on purpose: they belong to the glyphs they sit under.
+		</p>
+		<p>
+			Multiple links in a row: <a href="#links">First link</a>,
+			<a href="#links">second link</a>, and <a href="#links">third link</a>. Each is identifiable
+			without relying on color alone.
+		</p>
+	</div>
+</section>
 
 <section>
 	<h2>Strong &amp; Bold</h2>
@@ -21,6 +45,25 @@
 			for visual attention. Both render at font-weight 700.
 		</p>
 	</div>
+</section>
+
+<section>
+	<h2>Italics, and italics inside italics</h2>
+	<p class="text-ergo-on-surface-muted">
+		<code>em</code>, <code>i</code>, <code>cite</code>, <code>dfn</code> and <code>var</code> are
+		declared italic rather than left to the UA, because the second rule needs a stated baseline to
+		invert. Emphasis nested inside emphasis renders identically to its surroundings, so the
+		distinction the author made disappears; toggling back to upright is the long-standing
+		typographic answer, and it is what
+		<code>grouping.css</code> already does for nested list markers.
+	</p>
+	<p data-testid="italic-nesting">
+		<em>An emphasised clause containing <em>a further emphasis</em> that stays visible.</em>
+	</p>
+	<p data-testid="italic-elements">
+		<cite>The Elements of Typographic Style</cite> defines <dfn>the measure</dfn> as the width of a
+		text block, usually written <var>l</var>.
+	</p>
 </section>
 
 <section>
@@ -92,119 +135,79 @@
 </section>
 
 <section>
-	<h2>Figure &amp; Figcaption</h2>
+	<h2>Inline Code</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Figures use flexbox column layout with centered alignment. Figcaptions are the size of the text
-		around them, set apart by reduced opacity (0.7).
-	</p>
-	<div class="rounded-lg border border-current/10 p-6">
-		<figure>
-			<div
-				role="img"
-				aria-label="Placeholder image demonstrating figure defaults"
-				class="flex h-96 w-full items-center justify-center rounded-lg bg-current/10 text-ergo-on-surface-muted"
-			>
-				Image placeholder
-			</div>
-			<figcaption>
-				Figure 1: A placeholder demonstrating the figure and figcaption defaults.
-			</figcaption>
-		</figure>
-
-		<figure>
-			<div
-				role="img"
-				aria-label="Smaller placeholder image demonstrating figure centering"
-				class="flex h-32 w-64 max-w-full items-center justify-center rounded-lg bg-current/10 text-ergo-on-surface-muted"
-			>
-				Smaller image
-			</div>
-			<figcaption>Figure 2: Figures center their content and captions.</figcaption>
-		</figure>
-	</div>
-</section>
-
-<section>
-	<h2>Details &amp; Summary</h2>
-	<p class="mb-8 text-ergo-on-surface-muted">
-		Summary elements have font-weight 600, pointer cursor, and min-height matching the touch target
-		minimum. When open, summary gets a 1rem bottom margin.
-	</p>
-	<div class="rounded-lg border border-current/10 p-6">
-		<details>
-			<summary>What is Critical Print Size?</summary>
-			<p>
-				Critical Print Size (CPS) is the smallest print size at which reading speed reaches its
-				maximum. Below CPS, reading speed decreases as text gets smaller. Every step of ErgoUI's
-				type scale clears it, and the base step is about twice it: a reserve for readers whose CPS
-				is larger.
-			</p>
-		</details>
-		<details>
-			<summary>Why x-height anchoring?</summary>
-			<p>
-				Different fonts at the same font-size can appear very different in size because their
-				x-heights differ. By anchoring to x-height, we ensure consistent apparent size regardless of
-				font choice.
-			</p>
-		</details>
-		<details open>
-			<summary>This one starts open</summary>
-			<p>
-				Details elements can start in the open state. Notice the 1rem margin below the summary when
-				open, creating space for the content.
-			</p>
-		</details>
-	</div>
-</section>
-
-<section>
-	<h2>Dialog</h2>
-	<p class="mb-8 text-ergo-on-surface-muted">
-		Dialogs are the raised surface, with a 1px transparent border (the edge forced colours draws),
-		1rem border-radius, 1.5rem padding, a heavy box-shadow, and max-width of min(90dvw,
-		var(--ergo-line-width)). The backdrop uses the theme backdrop color.
+		Inline code uses a 7% background with padding and border-radius. The font size is 1em, the size
+		of its sentence: here the monospace face has the same x-height as the text face (1100 of 2000).
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<p>
-			Click the button to open a native <code>&lt;dialog&gt;</code> element.
+			Use <code>@import '@ergoui/ergoui'</code> to include all styles. The main entry point is
+			<code>src/lib/styles/index.css</code> which imports all submodules.
 		</p>
-		<button
-			class="rounded-lg bg-eigengrau-800 px-8 py-4 text-white"
-			onclick={() => document.getElementById('demo-dialog')?.showModal()}
-		>
-			Open Dialog
-		</button>
-		<dialog id="demo-dialog">
-			<h3>Dialog Title</h3>
-			<p>
-				This is a native dialog with ErgoUI default styling. It centers on the viewport with a
-				backdrop overlay.
-			</p>
-			<p>The constrained max-width focuses attention on the dialog content.</p>
-			<form method="dialog">
-				<button class="rounded-lg bg-eigengrau-800 px-8 py-4 text-white">Close</button>
-			</form>
-		</dialog>
+		<p>
+			Variables like <code>--ergo-ring-width</code> and <code>--ergo-touch-min</code> are defined in
+			<code>tokens.css</code>. Use <code>color-mix()</code> for theme-agnostic borders.
+		</p>
+		<p>
+			Run <code>bun run dev</code> to start development, or <code>bun run build</code> for production.
+		</p>
 	</div>
 </section>
 
 <section>
-	<h2>Address</h2>
+	<h2>Keyboard Input</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		The address element uses font-style: normal instead of the browser default italic, improving
-		readability for contact information.
+		The kbd element renders with a 1px border, subtle box-shadow, and padding to resemble a physical
+		key cap. Font size is 1em.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
-		<address>
-			123 Ergonomic Way<br />
-			San Francisco, CA 94102<br />
-			United States
-		</address>
+		<p>Press <kbd>Ctrl</kbd>+<kbd>S</kbd> to save.</p>
+		<p>
+			Open the command palette with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> or
+			<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> on macOS.
+		</p>
+		<p>Use <kbd>Tab</kbd> to move focus and <kbd>Escape</kbd> to dismiss.</p>
+		<p>
+			Copy with <kbd>Ctrl</kbd>+<kbd>C</kbd>, paste with <kbd>Ctrl</kbd>+<kbd>V</kbd>, undo with
+			<kbd>Ctrl</kbd>+<kbd>Z</kbd>.
+		</p>
+	</div>
+</section>
 
-		<address>
-			Contact: support@ergoui.dev<br />
-			Phone: (555) 123-4567
-		</address>
+<section>
+	<h2>Sample Output</h2>
+	<p class="mb-8 text-ergo-on-surface-muted">
+		The samp element is the size of its sentence (1em) for sample program output. It inherits the
+		monospace font family.
+	</p>
+	<div class="rounded-lg border border-current/10 p-6">
+		<p>
+			The compiler returned: <samp>Build successful. 0 errors, 0 warnings.</samp>
+		</p>
+		<p>
+			If the build fails, you may see: <samp>Error: Cannot resolve module '@ergoui/ergoui'</samp>
+		</p>
+		<p>
+			Expected output: <samp>Server running on http://localhost:5173</samp>
+		</p>
+	</div>
+</section>
+
+<section>
+	<h2>Mixed Code Elements</h2>
+	<p class="mb-8 text-ergo-on-surface-muted">
+		Inline code, keyboard input, and sample output used together in context.
+	</p>
+	<div class="rounded-lg border border-current/10 p-6">
+		<p>
+			Type <code>npm install @ergoui/ergoui</code> and press <kbd>Enter</kbd>. You should see:
+			<samp>added 1 package in 2s</samp>
+		</p>
+		<p>
+			Then add <code>@import '@ergoui/ergoui'</code> to your CSS and run <code>bun run dev</code>.
+			Press
+			<kbd>Ctrl</kbd>+<kbd>C</kbd> to stop the server.
+		</p>
 	</div>
 </section>

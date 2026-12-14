@@ -1,14 +1,16 @@
 <svelte:head>
-	<title>Text Defaults | ErgoUI</title>
+	<title>Grouping | ErgoUI</title>
 </svelte:head>
 
 <header class="docs-page-header">
-	<h1 class="docs-page-title">Text Defaults</h1>
+	<h1 class="docs-page-title">Grouping</h1>
 	<p class="docs-lede">
-		Block spacing, links, lists, description lists, blockquote, and horizontal rule. These styles
-		provide consistent content flow and readable text structures.
+		Paragraphs, lists, quotations, figures, preformatted text and the rule: the blocks text is
+		grouped in, each with a margin of whole lines.
 	</p>
 </header>
+
+<hr />
 
 <section>
 	<h2>Paragraphs</h2>
@@ -29,28 +31,6 @@
 		<p>
 			This is the third paragraph. Notice the consistent spacing between each paragraph block,
 			providing a predictable reading experience.
-		</p>
-	</div>
-</section>
-
-<section>
-	<h2 id="links">Links</h2>
-	<p class="mb-8 text-ergo-on-surface-muted">
-		Links are underlined by default (WCAG 1.4.1) with a subtle underline offset. Hover thickens the
-		underline for additional feedback.
-	</p>
-	<div class="rounded-lg border border-current/10 p-6">
-		<p>
-			Here is a <a href="#links">standard link</a> within a paragraph. Links use the inherited text
-			color and have an underline offset of 0.15em for legibility. The underline thickness starts at
-			max(1px, 0.0625em) and
-			<a href="#links">thickens on hover</a> to max(2px, 0.25rem). The offset and resting thickness are
-			in em on purpose: they belong to the glyphs they sit under.
-		</p>
-		<p>
-			Multiple links in a row: <a href="#links">First link</a>,
-			<a href="#links">second link</a>, and <a href="#links">third link</a>. Each is identifiable
-			without relying on color alone.
 		</p>
 	</div>
 </section>
@@ -173,6 +153,80 @@
 			</p>
 		</blockquote>
 	</div>
+</section>
+
+<section>
+	<h2>Figure &amp; Figcaption</h2>
+	<p class="mb-8 text-ergo-on-surface-muted">
+		Figures use flexbox column layout with centered alignment. Figcaptions are the size of the text
+		around them, set apart by reduced opacity (0.7).
+	</p>
+	<div class="rounded-lg border border-current/10 p-6">
+		<figure>
+			<div
+				role="img"
+				aria-label="Placeholder image demonstrating figure defaults"
+				class="flex h-96 w-full items-center justify-center rounded-lg bg-current/10 text-ergo-on-surface-muted"
+			>
+				Image placeholder
+			</div>
+			<figcaption>
+				Figure 1: A placeholder demonstrating the figure and figcaption defaults.
+			</figcaption>
+		</figure>
+
+		<figure>
+			<div
+				role="img"
+				aria-label="Smaller placeholder image demonstrating figure centering"
+				class="flex h-32 w-64 max-w-full items-center justify-center rounded-lg bg-current/10 text-ergo-on-surface-muted"
+			>
+				Smaller image
+			</div>
+			<figcaption>Figure 2: Figures center their content and captions.</figcaption>
+		</figure>
+	</div>
+</section>
+
+<section>
+	<h2>Code Blocks</h2>
+	<p class="mb-8 text-ergo-on-surface-muted">
+		Pre-formatted code blocks have a 7% background, 1rem padding, 0.75rem border-radius, horizontal
+		scrolling for overflow, 1em font size, and 3rem leading.
+	</p>
+	<div class="rounded-lg border border-current/10 p-6">
+		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+		<pre tabindex="0" role="region" aria-label="Heading defaults code example"><code
+				>{'@layer base {\n  h1 { font-size: calc(24 / 12 * 1em); font-weight: 700; } /* 3xl */\n  h2 { font-size: calc(20 / 12 * 1em); font-weight: 700; } /* 2xl */\n  h3 { font-size: calc(16 / 12 * 1em); font-weight: 700; } /* xl */\n  h4 { font-size: calc(14 / 12 * 1em); font-weight: 600; } /* lg */\n  h5 { font-size: calc(12 / 12 * 1em); font-weight: 600; } /* base */\n  h6 { font-size: calc(12 / 12 * 1em); font-weight: 600; font-style: italic; }\n}'}</code
+			></pre>
+
+		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+		<pre tabindex="0" role="region" aria-label="Design tokens code example"><code
+				>{'// ErgoUI design tokens\n:root {\n  --ergo-ring-width: 2px;\n  --ergo-ring-offset: 2px;\n  --ergo-ring-color: currentColor;\n  --ergo-ring-offset-color: Canvas;\n  --ergo-touch-min: 3.5rem;\n}'}</code
+			></pre>
+	</div>
+</section>
+
+<section>
+	<h2>Long Code Lines</h2>
+	<p class="mb-8 text-ergo-on-surface-muted">
+		Code blocks use overflow-x: auto so long lines scroll horizontally instead of breaking the
+		layout.
+	</p>
+	<div class="rounded-lg border border-current/10 p-6">
+		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+		<pre tabindex="0" role="region" aria-label="Long code line example"><code
+				>{'a { color: var(--ergo-link-color, inherit); text-decoration: underline; text-underline-offset: 0.15em; text-decoration-thickness: max(1px, 0.0625em); }'}</code
+			></pre>
+	</div>
+	<p class="mt-8 text-ergo-on-surface-muted">
+		This block carries <code>tabindex="0"</code>, <code>role="region"</code> and an
+		<code>aria-label</code>. A scrollable region that cannot take focus cannot be scrolled by
+		keyboard, so its overflowing content is unreachable without a pointer (WCAG 2.1.1). Chrome and
+		Firefox now focus overflowing containers automatically; Safari does not, and CSS cannot add
+		<code>tabindex</code> — so the library documents this rather than fixing it. See
+		<code>more/grouping/pre.css</code>.
+	</p>
 </section>
 
 <section>

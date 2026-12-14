@@ -1,15 +1,16 @@
 <svelte:head>
-	<title>Edits & Annotation Defaults | ErgoUI</title>
+	<title>Edits | ErgoUI</title>
 </svelte:head>
 
 <header class="docs-page-header">
-	<h1 class="docs-page-title">Edits &amp; Annotation</h1>
-	<p>
-		<code>ins</code>, <code>del</code>, <code>s</code>, <code>u</code>. No utility classes —
-		everything here comes from <code>defaults/edits.css</code> and
-		<code>defaults/text-level.css</code>.
+	<h1 class="docs-page-title">Edits</h1>
+	<p class="docs-lede">
+		<code>ins</code> and <code>del</code>, the edits a document records, beside the underlines and
+		strikes that look like them.
 	</p>
 </header>
+
+<hr />
 
 <section>
 	<h2 id="underlines">Four underlines, four meanings</h2>
@@ -46,24 +47,5 @@
 	<!-- Below body on purpose: a specimen of the strike at the smallest step. -->
 	<p class="ergo-text-xs" data-testid="strike-demo-xs">
 		The same pair at <code>ergo-text-xs</code>: <del>cancelled</del> <ins>moved to Thursday</ins>.
-	</p>
-</section>
-
-<section>
-	<h2>Italics, and italics inside italics</h2>
-	<p class="text-ergo-on-surface-muted">
-		<code>em</code>, <code>i</code>, <code>cite</code>, <code>dfn</code> and <code>var</code> are
-		declared italic rather than left to the UA, because the second rule needs a stated baseline to
-		invert. Emphasis nested inside emphasis renders identically to its surroundings, so the
-		distinction the author made disappears; toggling back to upright is the long-standing
-		typographic answer, and it is what
-		<code>grouping.css</code> already does for nested list markers.
-	</p>
-	<p data-testid="italic-nesting">
-		<em>An emphasised clause containing <em>a further emphasis</em> that stays visible.</em>
-	</p>
-	<p data-testid="italic-elements">
-		<cite>The Elements of Typographic Style</cite> defines <dfn>the measure</dfn> as the width of a
-		text block, usually written <var>l</var>.
 	</p>
 </section>

@@ -283,3 +283,15 @@
 		</li>
 	</ul>
 </section>
+
+<section>
+	<h2>Font smoothing</h2>
+	<p>
+		The scheme sets <code>-webkit-font-smoothing: antialiased</code> and
+		<code>-moz-osx-font-smoothing: grayscale</code> on <code>html</code>, so text is drawn at the
+		face's own weight on macOS. Without them Chromium and WebKit thicken the strokes: by 18% and 13%
+		for light text on a dark ground, and by about 10% for dark text on a light one (measured at 2×).
+		Firefox draws the same either way, and other platforms ignore both. Set them back to
+		<code>auto</code> on an element to opt out.
+	</p>
+</section>

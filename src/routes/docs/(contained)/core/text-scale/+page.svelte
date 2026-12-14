@@ -1,4 +1,22 @@
 <script>
+	import ScrollRegion from '../../../ScrollRegion.svelte';
+
+	// The steps core/text-scale.css declares, in units of 1/12 rem. Each class is
+	// written out, so Tailwind finds it.
+	const steps = [
+		{ name: 'xs', u: 8, cls: 'ergo-text-xs' },
+		{ name: 'sm', u: 10, cls: 'ergo-text-sm' },
+		{ name: 'base', u: 12, cls: 'ergo-text-base' },
+		{ name: 'lg', u: 14, cls: 'ergo-text-lg' },
+		{ name: 'xl', u: 16, cls: 'ergo-text-xl' },
+		{ name: '2xl', u: 20, cls: 'ergo-text-2xl' },
+		{ name: '3xl', u: 24, cls: 'ergo-text-3xl' },
+		{ name: '4xl', u: 28, cls: 'ergo-text-4xl' },
+		{ name: '5xl', u: 32, cls: 'ergo-text-5xl' }
+	];
+	// A rem subtends 0.380° at the calibrated distance of every tier (CLAUDE.md).
+	const angle = (u) => ((u / 12) * 0.38).toFixed(2);
+
 	const fonts = [
 		{ name: 'B612', class: 'ergo-font-B612' },
 		{ name: 'B612 Mono', class: 'ergo-font-B612_Mono' },
@@ -20,24 +38,41 @@
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Text scale</h1>
 	<p class="docs-lede">
-		Every text size is a step of the type scale, the same in any face, and every line of text is
-		whole body lines.
+		Every text size is a step of the scale, named for its x-height, so a step is the same size in
+		any face.
 	</p>
 </header>
 
 <hr />
 
 <section>
-	<h2 class="mb-0">Headings</h2>
-	<p>Each level a step of the scale, with its default margins.</p>
-	<h1 role="none">Heading level 1</h1>
-	<h2 role="none">Heading level 2</h2>
-	<h3 role="none">Heading level 3</h3>
-	<h4 role="none">Heading level 4</h4>
-	<h5 role="none">Heading level 5</h5>
-	<!-- The specimens end on a mid-line; a line and a half below puts the next section
-	     back on a line. -->
-	<h6 role="none" class="mb-18">Heading level 6</h6>
+	<h2>Steps</h2>
+	<p>
+		Each step names the x-height of its text: <code>base</code> is 12u, one rem. Up to 16u a step is 2u
+		bigger, above it 4u, so every doubling holds four steps. Each sets its own leading, three of its x-heights.
+	</p>
+	<ScrollRegion label="Type scale steps">
+		<table class="whitespace-nowrap">
+			<thead>
+				<tr>
+					<th scope="col">Class</th>
+					<th scope="col">x-height</th>
+					<th scope="col">Angle</th>
+					<th scope="col">Specimen</th>
+				</tr>
+			</thead>
+			<tbody>
+				{#each steps as step (step.name)}
+					<tr>
+						<td><code>{step.cls}</code></td>
+						<td>{step.u}u</td>
+						<td>{angle(step.u)}°</td>
+						<td><span class={step.cls}>xHp</span></td>
+					</tr>
+				{/each}
+			</tbody>
+		</table>
+	</ScrollRegion>
 </section>
 
 <section>

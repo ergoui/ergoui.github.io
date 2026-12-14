@@ -46,6 +46,11 @@ export const sections = [
 				desc: 'rem as a stand-in for visual angle across devices'
 			},
 			{
+				href: '/docs/core/spacing-scale',
+				label: 'Spacing scale',
+				desc: '1u, the step, and --ergo-space-*'
+			},
+			{
 				href: '/docs/core/text-scale',
 				label: 'Text scale',
 				desc: 'ergo-text-*, its leading, and every face drawn on it'
@@ -67,28 +72,30 @@ export const sections = [
 		blurb: 'The defaults built on core: what plain HTML looks like before you write a class.',
 		links: [
 			{
-				href: '/docs/more/base/tokens',
-				label: 'Tokens',
-				desc: 'design tokens (non-color)',
-				indent: true,
-				experimental: true
+				href: '/docs/more/base',
+				label: 'Base',
+				desc: 'touch targets, line width, the shared utilities'
 			},
 			{
-				href: '/docs/more/base/theme',
-				label: 'Theme',
-				desc: 'theme variables and focus ring',
-				indent: true,
-				experimental: true
+				href: '/docs/more/focus',
+				label: 'Focus',
+				desc: 'the ring, and the fallback every element gets'
 			},
 			{
-				href: '/docs/more/base/containers',
-				label: 'Containers',
-				desc: 'ergo-container with per-tier max-width'
+				href: '/docs/more/motion',
+				label: 'Motion',
+				desc: 'reduced motion, and the way back'
 			},
 			{
 				href: '/docs/more/elements',
-				label: 'Defaults',
-				desc: 'all element defaults on one page'
+				label: 'Elements',
+				desc: 'every element default on one page'
+			},
+			{
+				href: '/docs/more/document',
+				label: 'Document',
+				desc: 'body, address',
+				indent: true
 			},
 			{
 				href: '/docs/more/headings',
@@ -98,44 +105,44 @@ export const sections = [
 			},
 			{
 				href: '/docs/more/grouping',
-				label: 'Text',
-				desc: 'paragraphs, lists, blockquotes',
+				label: 'Grouping',
+				desc: 'p, lists, dl, blockquote, figure, pre, hr',
 				indent: true
 			},
 			{
 				href: '/docs/more/text-level',
-				label: 'Inline',
-				desc: 'strong, em, mark, abbr, sub, sup',
-				indent: true
-			},
-			{
-				href: '/docs/more/text-level/code',
-				label: 'Code',
-				desc: 'code, pre, kbd, samp',
+				label: 'Text-level',
+				desc: 'a, strong, em, small, mark, abbr, sub, sup, code, kbd, samp',
 				indent: true
 			},
 			{
 				href: '/docs/more/edits',
 				label: 'Edits',
-				desc: 'ins, del, s, u, and the italics',
+				desc: 'ins and del, beside s and u',
 				indent: true
 			},
 			{
 				href: '/docs/more/embedded',
 				label: 'Embedded',
-				desc: 'img, svg, canvas, iframe, audio, object',
+				desc: 'img, svg, canvas, iframe, audio, video, object',
 				indent: true
 			},
 			{
 				href: '/docs/more/tabular',
-				label: 'Tables',
-				desc: 'table, thead, tbody, tfoot, th, td, tr',
+				label: 'Tabular',
+				desc: 'table and its parts',
+				indent: true
+			},
+			{
+				href: '/docs/more/interactive',
+				label: 'Interactive',
+				desc: 'details, dialog',
 				indent: true
 			},
 			{
 				href: '/docs/more/forms',
 				label: 'Forms',
-				desc: 'all form defaults on one page'
+				desc: 'every form default on one page'
 			},
 			{
 				href: '/docs/more/forms/input-text',

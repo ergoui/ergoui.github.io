@@ -501,7 +501,7 @@ test.describe('Contract: edits and annotation', () => {
 	});
 
 	test('emphasis nested in emphasis stays visible', async ({ page }) => {
-		await page.goto('/docs/more/edits');
+		await page.goto('/docs/more/text-level');
 		await waitForStyleSettle(page);
 
 		const styles = await page.evaluate(() => {

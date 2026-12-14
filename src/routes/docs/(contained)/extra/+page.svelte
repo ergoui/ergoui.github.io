@@ -18,10 +18,9 @@
 <section>
 	<h2>Theme and colour</h2>
 	<p>
-		Colour, <code>@ergoui/ergoui/extra/colors</code>, is still held by its contracts. The tokens and
-		theme belong to more, whose CSS is held; only their pages are experimental.
+		Colour, <code>@ergoui/ergoui/extra/colors</code>, is still held by its contracts, though its
+		pages are here.
 	</p>
-	<SectionIndex hrefs={['/docs/more/base/tokens', '/docs/more/base/theme']} />
 	<SectionIndex parent="/docs/extra/colors" />
 	<SectionIndex parent="/docs/extra/themes" />
 </section>
