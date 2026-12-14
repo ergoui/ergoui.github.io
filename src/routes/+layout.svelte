@@ -21,9 +21,9 @@
 		if (!move || !document.startViewTransition) return;
 		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-		// Only a click sounds: back and forward carry no gesture, and audio
-		// resumed without one would play late, at the next click.
-		const sound = navigation.type === 'link' ? readyCoverSound(move).catch(() => null) : null;
+		// Back and forward carry no gesture, so they sound only once a click has
+		// started the audio.
+		const sound = readyCoverSound(move, { gesture: navigation.type === 'link' }).catch(() => null);
 
 		return new Promise((resolve) => {
 			const root = document.documentElement;

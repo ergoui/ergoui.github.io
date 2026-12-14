@@ -89,14 +89,19 @@ export function preloadCoverSounds() {
 }
 
 /**
- * Readies the sounds of a cover move; call it during the click, the gesture a
- * browser lets audio start on. Resolves to a function that plays them, timed
- * from when it is called, or does nothing if the browser kept audio suspended.
+ * Readies the sounds of a cover move. With `gesture`, call it during the click,
+ * the gesture a browser lets audio start on; without, it sounds only if a click
+ * already started the audio, and resolves to null otherwise. Resolves to a
+ * function that plays them, timed from when it is called, or does nothing if
+ * the browser kept audio suspended.
  * @param {'open' | 'close'} move
+ * @param {{ gesture?: boolean }} [options]
  */
-export function readyCoverSound(move) {
+export function readyCoverSound(move, { gesture = true } = {}) {
+	// Never resume without a gesture: the browser would play it late, at the next click.
+	if (!gesture && audio?.state !== 'running') return Promise.resolve(null);
 	const context = (audio ??= new AudioContext());
-	context.resume();
+	if (gesture) context.resume();
 	const sounds = SOUNDS[move];
 	return Promise.all(
 		sounds.map(({ url, reverse = false }) => soundBuffer(context, url, reverse))

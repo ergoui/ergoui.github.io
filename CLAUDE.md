@@ -537,8 +537,8 @@ which forced colours would keep. See [ergo-divider](./docs/decisions/2026-10-12-
   - Playwright's WebKit draws 3D view-transition snapshots reversed, and Firefox's screenshots omit
     the transition layer, so the transition is checked by hand.
   - The band is a real element, not a pseudo-element, so the transition captures it alone.
-  - Sound plays only after a link click: back and forward carry no gesture, and audio resumed
-    without one plays late, at the next click.
+  - Back and forward carry no gesture, so they sound only once a click has started the audio
+    (`e2e/cover-sound.test.js`): audio resumed without a gesture plays late, at the next click.
   - `/500` is a `+page.js` only, and the route walk counts any `+page` file, so the suites that
     walk the routes find it. The 404 is no route, so `e2e/snapshots.config.js` lists it, and
     `e2e/error-pages.test.js` covers both pages.
