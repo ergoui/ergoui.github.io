@@ -9,7 +9,7 @@ test.describe('Center Layout', () => {
 	test('content is horizontally centered', async ({ page }) => {
 		const { desktop } = VIEWPORTS;
 		await page.setViewportSize({ width: desktop.width, height: desktop.height });
-		await page.goto('/docs/experimental/layouts/center');
+		await page.goto('/docs/extra/layouts/center');
 
 		const center = page.locator('.ergo-lt-center').first();
 		const box = await center.boundingBox();
@@ -23,7 +23,7 @@ test.describe('Center Layout', () => {
 	test('respects max-width constraint', async ({ page }) => {
 		const { desktop } = VIEWPORTS;
 		await page.setViewportSize({ width: desktop.width, height: desktop.height });
-		await page.goto('/docs/experimental/layouts/center');
+		await page.goto('/docs/extra/layouts/center');
 
 		const center = page.locator('.ergo-lt-center').first();
 		const box = await center.boundingBox();
@@ -34,7 +34,7 @@ test.describe('Center Layout', () => {
 	test('custom width via CSS variable works', async ({ page }) => {
 		const { desktop } = VIEWPORTS;
 		await page.setViewportSize({ width: desktop.width, height: desktop.height });
-		await page.goto('/docs/experimental/layouts/center');
+		await page.goto('/docs/extra/layouts/center');
 
 		const defaultCenter = page.locator('.ergo-lt-center').first();
 		const customCenter = page.locator('.ergo-lt-center').nth(1);

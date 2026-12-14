@@ -4,6 +4,7 @@
 
 import { readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { isExperimental } from '../src/routes/docs/nav.js';
 
 /**
  * Viewport presets for the device tiers in core/breakpoints.css. Desktop 4K
@@ -162,7 +163,7 @@ export const ROUTES = docsRoutes('src/routes').sort();
  */
 export const DOCS_PAGES = ROUTES
 	// The experimental pages only on request: ERGO_EXPERIMENTAL=1.
-	.filter((url) => process.env.ERGO_EXPERIMENTAL || !url.startsWith('/docs/experimental'))
+	.filter((url) => process.env.ERGO_EXPERIMENTAL || !isExperimental(url))
 	.map((url) => ({
 		// A docs route is named for its path under /docs, /docs itself 'index';
 		// any other route for its path.

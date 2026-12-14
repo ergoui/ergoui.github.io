@@ -356,22 +356,23 @@ See [granular-opt-in-and-opt-out](./docs/decisions/2026-10-12-granular-opt-in-an
 
 **Experimental is built, shipped and shown, but not held to its claims.** Every layout and
 component and the theme presets are extra, in `src/lib/styles/extra/`, their scripts in
-`src/lib/experimental/utils/`, and their pages, with the token, theme and colour pages, under
-`/docs/experimental`, so the stable scope is core and more. Experimental is a status, not a folder:
-colour is extra too, and held.
+`src/lib/experimental/utils/`, and their pages under `/docs/extra`, so the stable scope is core and
+more. Experimental is a status, not a folder: colour is extra too, and held. **A page's status is
+`nav.js`'s, never its URL's** (`isExperimental()`): an experimental section marks all its pages, and a
+link can mark one, as the tokens and theme pages under `/docs/more/base` are.
 
 - **One build:** `@ergoui/ergoui` imports the experimental CSS and scripts after the stable parts, and no
   other entry point does but `@ergoui/ergoui/themes/*`. Not a separate entry, because a consumer would have
   to know which import holds what.
 - **Out of the default test run:** their tests are in `e2e/experimental/` and beside their scripts,
-  and `ERGO_EXPERIMENTAL=1` runs them; axe skips `/docs/experimental` without it, and nothing
-  snapshots it. The source ledgers read them anyway, because a ledger guards the whole library.
+  and `ERGO_EXPERIMENTAL=1` runs them; axe skips the experimental pages without it, and nothing
+  snapshots them. The source ledgers read them anyway, because a ledger guards the whole library.
 - **The tokens, the semantic layer, eigengrau and the hue families stay stable CSS**, though their
   pages are experimental: the element defaults resolve through them.
 - **The docs draw their own breadcrumb, pager and covers with experimental classes**, so a change to
   those shows on every page.
-- **The docs index lists no experimental page:** its Experimental section is a linked title, and
-  `/docs/experimental` lists them all.
+- **The docs index lists no experimental page:** its Extra section is a linked title, and
+  `/docs/extra` lists them all.
 
 ## Element Defaults
 
@@ -505,8 +506,11 @@ which forced colours would keep. See [ergo-divider](./docs/decisions/2026-10-12-
 ## The Docs Site
 
 - **`src/routes/docs/nav.js` is the single source of truth for navigation**, in reading order, not
-  scanned from the filesystem; a test holds the two equal. The experimental pages are its last
-  section.
+  scanned from the filesystem; a test holds the two equal. Its sections follow the layers: Getting
+  started, How it works, Core, More, JS utilities, Extra.
+- **A page's URL is its source path** under `src/lib/styles` (`/docs/core/text-scale`,
+  `/docs/more/forms/input-text`, `/docs/extra/components/card`), so a URL names its layer and entry.
+  A page that covers more than one unit sits under the nearest one until it is split.
 - **The docs dogfood the library's navigation**: a breadcrumb above every page and a pager below.
 - **Chrome is classes in `src/routes/layout.css`**, not utility strings, and **no card wrappers**: a
   section is bare on the page surface.
@@ -540,8 +544,6 @@ which forced colours would keep. See [ergo-divider](./docs/decisions/2026-10-12-
   full-width demo, which has no title on screen, has a visually hidden `h1`.
 - **A wide table goes in `ScrollRegion.svelte`**, which gives the scrolling box its focus, role and
   name.
-- **Known drift:** the `defaults/` routes are named for CSS files that were later split; left
-  deliberately, because reconciling them means regenerating every snapshot underneath.
 - **The site is static files for GitHub Pages** (`adapter-static`, `.github/workflows/pages.yml`):
   every page is rendered at build time, and `404.html` boots the app for any other URL, so the 404
   and `/500` (which only throws, so it is not prerendered) render in the browser. A link to a

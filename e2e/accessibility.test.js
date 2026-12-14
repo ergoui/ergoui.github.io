@@ -20,7 +20,7 @@ const PAGES_TO_AUDIT = DOCS_PAGES;
  * region, not by page or by disabling a rule, so the rest of the page is audited.
  */
 const REGION_EXCLUSIONS = {
-	'/docs/experimental/colors/eigengrau': ['[data-testid="contrast-matrix"]']
+	'/docs/extra/colors/eigengrau': ['[data-testid="contrast-matrix"]']
 };
 
 /*
@@ -69,7 +69,12 @@ test.describe('Accessibility Audits', () => {
 			PAGES_TO_AUDIT.length,
 			'far fewer routes than expected — did discovery break?'
 		).toBeGreaterThanOrEqual(25);
-		for (const expected of ['/', '/docs/typography', '/docs/text-box-trim', '/docs/breakpoints']) {
+		for (const expected of [
+			'/',
+			'/docs/core/text-scale',
+			'/docs/core/text-box-trim-utils',
+			'/docs/core/breakpoints'
+		]) {
 			expect(
 				PAGES_TO_AUDIT.map((p) => p.url),
 				`discovery missed ${expected}`

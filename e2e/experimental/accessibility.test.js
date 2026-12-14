@@ -25,7 +25,7 @@ test.describe('Accessibility Audits: the dialog component', () => {
 		test(`dialog passes axe audit while open (${scheme})`, async ({ page }) => {
 			await page.emulateMedia({ colorScheme: scheme });
 			await page.setViewportSize(VIEWPORTS.desktop);
-			await page.goto('/docs/experimental/components/dialog', { waitUntil: 'networkidle' });
+			await page.goto('/docs/extra/components/dialog', { waitUntil: 'networkidle' });
 			await withoutRhythmLines(page);
 			await waitForStyleSettle(page);
 

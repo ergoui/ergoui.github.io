@@ -18,7 +18,7 @@ test.describe('Landing Page', () => {
 
 	// Read from the HTML as served, because a link scraper runs no script.
 	test('link previews name the public site and an image of the declared size', async ({ page }) => {
-		const html = await (await page.request.get('/docs/typography')).text();
+		const html = await (await page.request.get('/docs/core/text-scale')).text();
 		const meta = await page.evaluate((source) => {
 			const doc = new DOMParser().parseFromString(source, 'text/html');
 			const read = (property) =>
@@ -30,7 +30,7 @@ test.describe('Landing Page', () => {
 				height: Number(read('og:image:height'))
 			};
 		}, html);
-		expect(meta.url).toBe('https://ergoui.github.io/docs/typography');
+		expect(meta.url).toBe('https://ergoui.github.io/docs/core/text-scale');
 		expect(meta.image).toMatch(/^https:\/\/ergoui\.github\.io\//);
 
 		// A PNG's width and height are the big-endian words at bytes 16 and 20.

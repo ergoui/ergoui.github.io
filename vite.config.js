@@ -5,6 +5,7 @@ import { mdsvex } from 'mdsvex';
 import { defineConfig } from 'vitest/config';
 import { playwright } from '@vitest/browser-playwright';
 import { sveltekit } from '@sveltejs/kit/vite';
+import { isExperimental } from './src/routes/docs/nav.js';
 
 // The experimental parts' tests run only on request: ERGO_EXPERIMENTAL=1.
 const experimental = process.env.ERGO_EXPERIMENTAL ? [] : ['src/lib/experimental/**'];
@@ -26,7 +27,7 @@ export default defineConfig({
 			// experimental pages are not held to it: their demo links point nowhere.
 			prerender: {
 				handleMissingId: ({ path, message }) => {
-					if (!path.startsWith('/docs/experimental')) throw new Error(message);
+					if (!isExperimental(path)) throw new Error(message);
 				}
 			},
 			extensions: ['.svelte', '.svx']

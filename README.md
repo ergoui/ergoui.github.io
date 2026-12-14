@@ -28,7 +28,7 @@ An alpha, on npm as `@ergoui/ergoui`. The spec site is at https://ergoui.github.
   the element defaults and the JS utilities, each held to its claims by computed-value contracts in
   Chromium and WebKit.
 - **Experimental:** ten layouts, eleven components and the moleskine theme preset. They ship in
-  `@ergoui/ergoui` and are shown under `/docs/experimental`, but they may change and are not held to their
+  `@ergoui/ergoui` and are shown under `/docs/extra`, but they may change and are not held to their
   claims.
 
 ## Installation
@@ -218,7 +218,7 @@ Ships as CSS, so it needs nothing from your Tailwind scanner.
   `data-ergo-theme="moleskine"` on `<html>` or a region: ivory paper, black ink, grey ruling, light
   only.
 
-Their pages under `/docs/experimental` show the markup.
+Their pages under `/docs/extra` show the markup.
 
 ## Development
 

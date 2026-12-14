@@ -60,7 +60,7 @@ const NOT_TEXT = {
 	'lib/styles/extra/components/dialog.css — font-size: var(--ergo-dialog-close-size, 1.5rem)':
 		'.ergo-dialog-close. The × is an icon drawn with a glyph, sized to its ' +
 		'touch target, never read as text.',
-	'routes/docs/(contained)/defaults/embedded/+page.svelte — font: 16px system-ui':
+	'routes/docs/(contained)/more/embedded/+page.svelte — font: 16px system-ui':
 		'The document inside an <iframe> specimen. It loads no ErgoUI CSS, so it ' +
 		'has no root calibration and no scale to size by.'
 };

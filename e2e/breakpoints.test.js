@@ -9,7 +9,7 @@ import { waitForStyleSettle } from './fixtures.js';
 test.describe('Breakpoints', () => {
 	test('tablet breakpoint requires both dimensions >= 507px', async ({ page }) => {
 		await page.setViewportSize({ width: 800, height: 400 });
-		await page.goto('/docs/breakpoints');
+		await page.goto('/docs/core/breakpoints');
 		await waitForStyleSettle(page);
 
 		// Read from the computed weight, not the class: `tablet:font-bold` is in

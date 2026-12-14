@@ -9,7 +9,7 @@ test.describe('Cluster Layout', () => {
 	test('items are arranged horizontally', async ({ page }) => {
 		const { desktop } = VIEWPORTS;
 		await page.setViewportSize({ width: desktop.width, height: desktop.height });
-		await page.goto('/docs/experimental/layouts/cluster');
+		await page.goto('/docs/extra/layouts/cluster');
 
 		const cluster = page.locator('.ergo-lt-cluster').first();
 		const children = cluster.locator('> *');
@@ -31,7 +31,7 @@ test.describe('Cluster Layout', () => {
 	test('items wrap to next line on narrow viewport', async ({ page }) => {
 		const { mobile } = VIEWPORTS;
 		await page.setViewportSize({ width: mobile.width, height: mobile.height });
-		await page.goto('/docs/experimental/layouts/cluster');
+		await page.goto('/docs/extra/layouts/cluster');
 
 		const cluster = page.locator('.ergo-lt-cluster').first();
 		const children = cluster.locator('> *');
@@ -45,7 +45,7 @@ test.describe('Cluster Layout', () => {
 	test('custom gap via CSS variable changes spacing', async ({ page }) => {
 		const { desktop } = VIEWPORTS;
 		await page.setViewportSize({ width: desktop.width, height: desktop.height });
-		await page.goto('/docs/experimental/layouts/cluster');
+		await page.goto('/docs/extra/layouts/cluster');
 
 		// The first cluster has the default gap, the second a 1rem gap.
 		const defaultCluster = page.locator('.ergo-lt-cluster').first();
@@ -68,7 +68,7 @@ test.describe('Cluster Layout', () => {
 	test('justify-center centers items', async ({ page }) => {
 		const { desktop } = VIEWPORTS;
 		await page.setViewportSize({ width: desktop.width, height: desktop.height });
-		await page.goto('/docs/experimental/layouts/cluster');
+		await page.goto('/docs/extra/layouts/cluster');
 
 		// The third cluster is justify-center.
 		const cluster = page.locator('.ergo-lt-cluster').nth(2);

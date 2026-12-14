@@ -17,14 +17,14 @@ const ORIENTATIONS = [
 
 test.describe('Orientation Extended', () => {
 	test('page loads and shows orientation not available (in Playwright)', async ({ page }) => {
-		await page.goto('/docs/orientation-extended', { waitUntil: 'networkidle' });
+		await page.goto('/docs/core/orientation-ext', { waitUntil: 'networkidle' });
 
 		const status = page.locator('text=not available');
 		await expect(status).toBeVisible();
 	});
 
 	test('orientation indicators highlight correctly', async ({ page }) => {
-		await page.goto('/docs/orientation-extended');
+		await page.goto('/docs/core/orientation-ext');
 		const indicatorsGrid = page.locator('.grid.grid-cols-2').first();
 
 		for (const orientation of ORIENTATIONS) {
@@ -44,7 +44,7 @@ test.describe('Orientation Extended', () => {
 	});
 
 	test('conditional padding applies based on orientation', async ({ page }) => {
-		await page.goto('/docs/orientation-extended');
+		await page.goto('/docs/core/orientation-ext');
 
 		const demoBox = page.locator('.bg-eigengrau-800').first();
 

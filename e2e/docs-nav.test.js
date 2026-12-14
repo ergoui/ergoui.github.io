@@ -9,7 +9,7 @@ import { expect, test } from '@playwright/test';
 import { readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { pages, sections, crumbsFor, siblingsFor } from '../src/routes/docs/nav.js';
+import { pages, sections, crumbsFor, siblingsFor, isExperimental } from '../src/routes/docs/nav.js';
 
 const DOCS_DIR = fileURLToPath(new URL('../src/routes/docs', import.meta.url));
 
@@ -97,7 +97,7 @@ test.describe('Docs navigation ledger', () => {
 test.describe('Docs navigation, rendered', () => {
 	test('the index links to every stable page in the navigation', async ({ page }) => {
 		await page.goto('/docs', { waitUntil: 'networkidle' });
-		for (const { href, label } of pages.filter((p) => !p.href.startsWith('/docs/experimental/'))) {
+		for (const { href, label } of pages.filter((p) => !isExperimental(p.href))) {
 			await expect(
 				page.locator(`a[href="${href}"]`),
 				`the index has no link to ${label} (${href})`
@@ -108,11 +108,13 @@ test.describe('Docs navigation, rendered', () => {
 	test('the index lists no experimental page, and the experimental index lists them all', async ({
 		page
 	}) => {
-		const experimental = pages.filter((p) => p.href.startsWith('/docs/experimental/'));
+		const experimental = pages.filter((p) => isExperimental(p.href) && p.href !== '/docs/extra');
 		expect(experimental.length, 'precondition: experimental pages exist').toBeGreaterThan(0);
 		await page.goto('/docs', { waitUntil: 'networkidle' });
-		await expect(page.locator('a[href^="/docs/experimental/"]')).toHaveCount(0);
-		await page.goto('/docs/experimental', { waitUntil: 'networkidle' });
+		for (const { href } of experimental) {
+			await expect(page.locator(`a[href="${href}"]`), `the index links to ${href}`).toHaveCount(0);
+		}
+		await page.goto('/docs/extra', { waitUntil: 'networkidle' });
 		for (const { href, label } of experimental) {
 			await expect(
 				page.locator(`.docs-index-list a[href="${href}"]`),
@@ -122,14 +124,14 @@ test.describe('Docs navigation, rendered', () => {
 	});
 
 	test('a spec page is no longer a dead end', async ({ page }) => {
-		await page.goto('/docs/experimental/components/breadcrumb', { waitUntil: 'networkidle' });
+		await page.goto('/docs/extra/components/breadcrumb', { waitUntil: 'networkidle' });
 
 		const crumb = page.locator('nav.docs-breadcrumb');
 		await expect(crumb).toHaveAttribute('aria-label', 'Breadcrumb');
 		await expect(crumb.locator('[aria-current="page"]')).toHaveText('ergo-breadcrumb');
 
 		const pager = page.locator('nav.docs-pager');
-		const { prev, next } = siblingsFor('/docs/experimental/components/breadcrumb');
+		const { prev, next } = siblingsFor('/docs/extra/components/breadcrumb');
 		await expect(pager.locator('a[rel="prev"]')).toHaveAttribute('href', prev.href);
 		await expect(pager.locator('a[rel="next"]')).toHaveAttribute('href', next.href);
 	});

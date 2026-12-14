@@ -345,7 +345,7 @@ test.describe('Entry points: the experimental components', () => {
 
 	for (const name of COMPONENTS) {
 		test(`ergo-${name} looks the same without the page and element units`, async ({ page }) => {
-			const route = `/docs/experimental/components/${name}`;
+			const route = `/docs/extra/components/${name}`;
 			const own = `[class*="ergo-${name}"]`;
 			const exclude = CONTEXTUAL.filter((p) => p !== 'color');
 

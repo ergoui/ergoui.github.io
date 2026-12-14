@@ -8,7 +8,7 @@
 import { expect, test } from '@playwright/test';
 import { VIEWPORTS, clearOrientation, setOrientation, waitForStyleSettle } from '../fixtures.js';
 
-const TEST_URL = '/docs/experimental/layouts/app-shell--navbar';
+const TEST_URL = '/docs/extra/layouts/app-shell--navbar';
 
 test.describe('App Shell Navbar', () => {
 	test('portrait: navbar at bottom', async ({ page }) => {

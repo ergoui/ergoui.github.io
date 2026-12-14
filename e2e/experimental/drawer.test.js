@@ -8,7 +8,7 @@ import { VIEWPORTS } from '../fixtures.js';
 
 test.describe('Drawer', () => {
 	test('Esc closes a drawer and focus goes back to what opened it', async ({ page }) => {
-		await page.goto('/docs/experimental/components/drawer', { waitUntil: 'networkidle' });
+		await page.goto('/docs/extra/components/drawer', { waitUntil: 'networkidle' });
 		const trigger = page.getByRole('button', { name: 'Filters (end)' });
 		await trigger.click();
 		await expect(page.locator('#drawer-end')).toBeVisible();
@@ -21,7 +21,7 @@ test.describe('Drawer', () => {
 	test('with closedby="any", a click on the strip of page closes the drawer', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.mobile);
 		await page.emulateMedia({ reducedMotion: 'reduce' });
-		await page.goto('/docs/experimental/components/drawer', { waitUntil: 'networkidle' });
+		await page.goto('/docs/extra/components/drawer', { waitUntil: 'networkidle' });
 		await page.getByRole('button', { name: 'Open a drawer wider than the screen' }).click();
 		const drawer = page.locator('#drawer-wide');
 		await expect(drawer).toBeVisible();

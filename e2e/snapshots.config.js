@@ -9,6 +9,7 @@
  */
 
 import { ROUTES, VIEWPORT_SETS, setOrientation } from './fixtures.js';
+import { isExperimental } from '../src/routes/docs/nav.js';
 
 export const SNAPSHOT_VIEWPORTS = VIEWPORT_SETS.standard;
 export const SNAPSHOT_SCHEMES = ['light', 'dark'];
@@ -25,7 +26,7 @@ export const CONTENT_CSS = 'e2e/snapshot-content.css';
 /** The file a route's shot is written to. */
 export const routeFile = (scheme, viewport) => `${viewport}-${scheme}.png`;
 
-const ORIENTATION = '/docs/orientation-extended';
+const ORIENTATION = '/docs/core/orientation-ext';
 
 /**
  * A state: a page set up before its shot. An overlay is in the top layer,
@@ -37,7 +38,7 @@ const ORIENTATION = '/docs/orientation-extended';
 export const STATES = [
 	// The ruler, breadcrumb and pager, which every other shot leaves out.
 	...SNAPSHOT_VIEWPORTS.map((viewport) => ({
-		url: '/docs/text-box-trim',
+		url: '/docs/core/text-box-trim-utils',
 		file: `chrome-${viewport}-light.png`,
 		viewport,
 		fullPage: true,
@@ -57,5 +58,5 @@ export const STATES = [
 
 /** The routes snapshotted. */
 export const SNAPSHOT_URLS = [...ROUTES, ...EXTRA_URLS].filter(
-	(url) => !url.startsWith('/docs/experimental') && !(url in SKIP)
+	(url) => !isExperimental(url) && !(url in SKIP)
 );

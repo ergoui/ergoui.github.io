@@ -9,7 +9,7 @@ test.describe('Stack Layout', () => {
 	test('children are stacked vertically with gap', async ({ page }) => {
 		const { mobile } = VIEWPORTS;
 		await page.setViewportSize({ width: mobile.width, height: mobile.height });
-		await page.goto('/docs/experimental/layouts/stack');
+		await page.goto('/docs/extra/layouts/stack');
 
 		const stack = page.locator('.ergo-lt-stack').first();
 		const children = stack.locator('> *');
@@ -26,7 +26,7 @@ test.describe('Stack Layout', () => {
 	test('custom gap via CSS variable increases spacing', async ({ page }) => {
 		const { mobile } = VIEWPORTS;
 		await page.setViewportSize({ width: mobile.width, height: mobile.height });
-		await page.goto('/docs/experimental/layouts/stack');
+		await page.goto('/docs/extra/layouts/stack');
 
 		// The first stack has the default gap, the second a 4rem gap.
 		const defaultStack = page.locator('.ergo-lt-stack').first();

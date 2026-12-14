@@ -10,14 +10,14 @@ import { VIEWPORTS, waitForStyleSettle } from '../fixtures.js';
 test.describe('Viridis Colors', () => {
 	test('all 11 swatch elements exist', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.desktop);
-		await page.goto('/docs/experimental/colors/viridis', { waitUntil: 'networkidle' });
+		await page.goto('/docs/extra/colors/viridis', { waitUntil: 'networkidle' });
 		const swatches = page.locator('[data-testid^="swatch-"]');
 		await expect(swatches).toHaveCount(11);
 	});
 
 	test('viridis-500 swatch resolves to expected color', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.desktop);
-		await page.goto('/docs/experimental/colors/viridis', { waitUntil: 'networkidle' });
+		await page.goto('/docs/extra/colors/viridis', { waitUntil: 'networkidle' });
 		const el = page.locator('[data-testid="swatch-500"]');
 		const bg = await el.evaluate((el) => getComputedStyle(el).backgroundColor);
 		expect(bg).toBe('rgb(33, 145, 140)');
@@ -26,7 +26,7 @@ test.describe('Viridis Colors', () => {
 	// A heatmap label is text, and text is never viridis.
 	test('every swatch label is neutral ink or paper, at 4.5:1 or better', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.desktop);
-		await page.goto('/docs/experimental/colors/viridis', { waitUntil: 'networkidle' });
+		await page.goto('/docs/extra/colors/viridis', { waitUntil: 'networkidle' });
 		const labels = await page.locator('[data-testid^="swatch-"]').evaluateAll((swatches) => {
 			// eigengrau is declared in oklch() and computes as oklch(); the canvas
 			// converts any colour to sRGB.
@@ -65,7 +65,7 @@ test.describe('Viridis Colors', () => {
 
 	test('every ratio on the page is measured, not left pending', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.desktop);
-		await page.goto('/docs/experimental/colors/viridis', { waitUntil: 'networkidle' });
+		await page.goto('/docs/extra/colors/viridis', { waitUntil: 'networkidle' });
 		await waitForStyleSettle(page);
 		await expect(page.locator('[data-testid="surface-contrast"] td')).toHaveCount(66);
 		const pending = await page

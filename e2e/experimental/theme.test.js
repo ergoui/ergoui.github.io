@@ -8,7 +8,7 @@ import { VIEWPORTS, waitForStyleSettle } from '../fixtures.js';
 test.describe('Theme', () => {
 	test('box-sizing is border-box on div', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.desktop);
-		await page.goto('/docs/experimental/theme', { waitUntil: 'networkidle' });
+		await page.goto('/docs/more/base/theme', { waitUntil: 'networkidle' });
 		await waitForStyleSettle(page);
 		const boxSizing = await page.evaluate(() => {
 			const div = document.querySelector('[data-testid="box-sizing-demo"]');
@@ -19,7 +19,7 @@ test.describe('Theme', () => {
 
 	test('safe area inset variables resolve', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.desktop);
-		await page.goto('/docs/experimental/theme', { waitUntil: 'networkidle' });
+		await page.goto('/docs/more/base/theme', { waitUntil: 'networkidle' });
 		await waitForStyleSettle(page);
 		const insetTop = await page.evaluate(() => {
 			return getComputedStyle(document.documentElement)

@@ -315,7 +315,7 @@ test.describe('Element coverage', () => {
 	 * still catches a declaration vanishing.
 	 */
 	test('every authored element declaration survives into the built CSS', async ({ page }) => {
-		await page.goto('/docs/defaults');
+		await page.goto('/docs/more/elements');
 
 		const authored = [...STYLED].map(([element, props]) => [element, [...props]]);
 

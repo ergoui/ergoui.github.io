@@ -8,7 +8,7 @@ import { VIEWPORTS, waitForStyleSettle } from '../fixtures.js';
 test.describe('Design Tokens', () => {
 	test('touch target min is 44px', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.desktop);
-		await page.goto('/docs/experimental/tokens', { waitUntil: 'networkidle' });
+		await page.goto('/docs/more/base/tokens', { waitUntil: 'networkidle' });
 		await waitForStyleSettle(page);
 		const el = page.locator('[data-testid="touch-min"]');
 		const height = await el.evaluate((el) => parseFloat(getComputedStyle(el).height));
@@ -17,7 +17,7 @@ test.describe('Design Tokens', () => {
 
 	test('touch target comfortable is at least 48px', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.desktop);
-		await page.goto('/docs/experimental/tokens', { waitUntil: 'networkidle' });
+		await page.goto('/docs/more/base/tokens', { waitUntil: 'networkidle' });
 		await waitForStyleSettle(page);
 		const el = page.locator('[data-testid="touch-comfortable"]');
 		const height = await el.evaluate((el) => parseFloat(getComputedStyle(el).height));
@@ -26,7 +26,7 @@ test.describe('Design Tokens', () => {
 
 	test('touch target large is at least 56px', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.desktop);
-		await page.goto('/docs/experimental/tokens', { waitUntil: 'networkidle' });
+		await page.goto('/docs/more/base/tokens', { waitUntil: 'networkidle' });
 		await waitForStyleSettle(page);
 		const el = page.locator('[data-testid="touch-large"]');
 		const height = await el.evaluate((el) => parseFloat(getComputedStyle(el).height));
@@ -35,7 +35,7 @@ test.describe('Design Tokens', () => {
 
 	test('focus ring appears on Tab', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.desktop);
-		await page.goto('/docs/experimental/tokens', { waitUntil: 'networkidle' });
+		await page.goto('/docs/more/base/tokens', { waitUntil: 'networkidle' });
 		await waitForStyleSettle(page);
 		const button = page.locator('[data-testid="focus-ring-button"]');
 		await button.focus();

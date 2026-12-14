@@ -4,7 +4,8 @@
  *
  * Hand-maintained, not scanned from the filesystem: the order is a reading
  * order, which no directory listing can give. `e2e/docs-nav.test.js` asserts
- * the list and the filesystem agree in both directions.
+ * the list and the filesystem agree in both directions. A page's URL is its
+ * source path under src/lib/styles: /docs/core/text-scale, /docs/more/tabular.
  */
 
 export const sections = [
@@ -20,107 +21,154 @@ export const sections = [
 		]
 	},
 	{
-		title: 'Core',
-		blurb: 'The apparatus everything else is measured against.',
+		title: 'How it works',
+		blurb: 'Why one rem is an angle, and what it is the angle of.',
 		links: [
 			{
-				href: '/docs/breakpoints',
+				href: '/docs/x-height',
+				label: 'x-height',
+				desc: 'the letter x beside a line of the same visual angle, measured live'
+			}
+		]
+	},
+	{
+		title: 'Core',
+		blurb: 'The apparatus the thesis rests on: six parts, each importable alone.',
+		links: [
+			{
+				href: '/docs/core/breakpoints',
 				label: 'Breakpoints',
 				desc: 'mobile, tablet, laptop, desktop, desktop-4k tiers'
 			},
 			{
-				href: '/docs/text-box-trim',
+				href: '/docs/core/responsive-rem',
+				label: 'Responsive rem',
+				desc: 'rem as a stand-in for visual angle across devices'
+			},
+			{
+				href: '/docs/core/text-scale',
+				label: 'Text scale',
+				desc: 'ergo-text-*, its leading, and every face drawn on it'
+			},
+			{
+				href: '/docs/core/text-box-trim-utils',
 				label: 'text-box-trim utilities',
 				desc: 'baselines on the lines, and the utilities that set them'
+			},
+			{
+				href: '/docs/core/orientation-ext',
+				label: 'orientation-extended',
+				desc: 'Screen Orientation API with Safari/iOS fallback'
 			}
 		]
 	},
 	{
-		title: 'Typography & Containers',
-		blurb: 'Type sized from x-height; measure held to one angular width.',
+		title: 'More',
+		blurb: 'The defaults built on core: what plain HTML looks like before you write a class.',
 		links: [
-			{ href: '/docs/typography', label: 'Typography', desc: 'ergo-font-*, ergo-text-*' },
 			{
-				href: '/docs/containers',
+				href: '/docs/more/base/tokens',
+				label: 'Tokens',
+				desc: 'design tokens (non-color)',
+				indent: true,
+				experimental: true
+			},
+			{
+				href: '/docs/more/base/theme',
+				label: 'Theme',
+				desc: 'theme variables and focus ring',
+				indent: true,
+				experimental: true
+			},
+			{
+				href: '/docs/more/base/containers',
 				label: 'Containers',
 				desc: 'ergo-container with per-tier max-width'
-			}
-		]
-	},
-	{
-		title: 'Element Defaults',
-		blurb: 'What plain HTML looks like before you write a single class.',
-		links: [
-			{ href: '/docs/defaults', label: 'Defaults', desc: 'all element defaults on one page' },
-			{ href: '/docs/defaults/headings', label: 'Headings', desc: 'h1–h6', indent: true },
+			},
 			{
-				href: '/docs/defaults/text',
+				href: '/docs/more/elements',
+				label: 'Defaults',
+				desc: 'all element defaults on one page'
+			},
+			{
+				href: '/docs/more/headings',
+				label: 'Headings',
+				desc: 'h1–h6',
+				indent: true
+			},
+			{
+				href: '/docs/more/grouping',
 				label: 'Text',
 				desc: 'paragraphs, lists, blockquotes',
 				indent: true
 			},
-			{ href: '/docs/defaults/code', label: 'Code', desc: 'code, pre, kbd, samp', indent: true },
 			{
-				href: '/docs/defaults/inline',
+				href: '/docs/more/text-level',
 				label: 'Inline',
 				desc: 'strong, em, mark, abbr, sub, sup',
 				indent: true
 			},
 			{
-				href: '/docs/defaults/tables',
-				label: 'Tables',
-				desc: 'table, thead, tbody, tfoot, th, td, tr',
+				href: '/docs/more/text-level/code',
+				label: 'Code',
+				desc: 'code, pre, kbd, samp',
 				indent: true
 			},
 			{
-				href: '/docs/defaults/edits',
+				href: '/docs/more/edits',
 				label: 'Edits',
 				desc: 'ins, del, s, u, and the italics',
 				indent: true
 			},
 			{
-				href: '/docs/defaults/embedded',
+				href: '/docs/more/embedded',
 				label: 'Embedded',
 				desc: 'img, svg, canvas, iframe, audio, object',
 				indent: true
 			},
 			{
-				href: '/docs/defaults/forms',
+				href: '/docs/more/tabular',
+				label: 'Tables',
+				desc: 'table, thead, tbody, tfoot, th, td, tr',
+				indent: true
+			},
+			{
+				href: '/docs/more/forms',
 				label: 'Forms',
 				desc: 'all form defaults on one page'
 			},
 			{
-				href: '/docs/defaults/forms/text-inputs',
+				href: '/docs/more/forms/input-text',
 				label: 'Text-inputs',
 				desc: 'text, email, password, number, etc.',
 				indent: true
 			},
 			{
-				href: '/docs/defaults/forms/select',
+				href: '/docs/more/forms/select',
 				label: 'Select',
 				desc: 'single and multiple select',
 				indent: true
 			},
 			{
-				href: '/docs/defaults/forms/checkbox-radio',
+				href: '/docs/more/forms/input-checkbox-radio',
 				label: 'Checkbox-radio',
 				desc: 'native checkbox and radio inputs',
 				indent: true
 			},
 			{
-				href: '/docs/defaults/forms/buttons',
+				href: '/docs/more/forms/button',
 				label: 'Buttons',
 				desc: 'button, submit, reset types',
 				indent: true
 			},
 			{
-				href: '/docs/defaults/forms/misc',
+				href: '/docs/more/forms/misc',
 				label: 'Misc',
 				desc: 'color, range, file, progress, meter',
 				indent: true
 			},
 			{
-				href: '/docs/defaults/forms/states',
+				href: '/docs/more/forms/states',
 				label: 'States',
 				desc: 'disabled, readonly, focus states',
 				indent: true
@@ -128,7 +176,7 @@ export const sections = [
 		]
 	},
 	{
-		title: 'JS Utilities',
+		title: 'JS utilities',
 		blurb: 'The three things that genuinely cannot be done in CSS.',
 		links: [
 			{
@@ -140,235 +188,204 @@ export const sections = [
 				href: '/docs/utils/accessibility',
 				label: 'Accessibility',
 				desc: 'announce, isFocusable, ergo-sr-only'
-			},
-			{
-				href: '/docs/orientation-extended',
-				label: 'orientation-extended',
-				desc: 'Screen Orientation API with Safari/iOS fallback'
 			}
 		]
 	},
 	{
-		title: 'How it works',
-		blurb: 'The reasoning the measurements rest on.',
+		title: 'Extra',
+		blurb:
+			'Colour, a theme, layouts and components: built and shipped, not yet held to their claims.',
+		experimental: true,
 		links: [
 			{
-				href: '/docs/responsive-rem',
-				label: 'Responsive rem',
-				desc: 'rem as a stand-in for visual angle across devices'
+				href: '/docs/extra',
+				label: 'Extra',
+				desc: 'everything not yet held to its claims'
 			},
 			{
-				href: '/docs/x-height',
-				label: 'x-height',
-				desc: 'the letter x beside a line of the same visual angle, measured live'
-			}
-		]
-	},
-	{
-		title: 'Experimental',
-		blurb: 'Built and shown, outside the stable library and the default test run.',
-		links: [
-			{
-				href: '/docs/experimental',
-				label: 'Experimental',
-				desc: 'what is here, and what experimental means'
-			},
-			{
-				href: '/docs/experimental/tokens',
-				label: 'Tokens',
-				desc: 'design tokens (non-color)',
-				indent: true
-			},
-			{
-				href: '/docs/experimental/theme',
-				label: 'Theme',
-				desc: 'theme variables and focus ring',
-				indent: true
-			},
-			{
-				href: '/docs/experimental/colors/semantic',
+				href: '/docs/extra/colors/semantic',
 				label: 'Semantic',
 				desc: 'surface, text and border tokens in light, dark and system',
 				indent: true
 			},
 			{
-				href: '/docs/experimental/colors/eigengrau',
+				href: '/docs/extra/colors/eigengrau',
 				label: 'Eigengrau',
 				desc: 'eigengrau-* neutral palette',
 				indent: true
 			},
 			{
-				href: '/docs/experimental/colors/hues',
+				href: '/docs/extra/colors/hues',
 				label: 'Hues',
 				desc: 'twelve one-hue families on the 15° grid, and the roles drawn from them',
 				indent: true
 			},
 			{
-				href: '/docs/experimental/colors/viridis',
+				href: '/docs/extra/colors/viridis',
 				label: 'Viridis',
 				desc: 'viridis-* ramp for data visualisation, and only that',
 				indent: true
 			},
 			{
-				href: '/docs/experimental/themes/moleskine',
+				href: '/docs/extra/themes/moleskine',
 				label: 'Moleskine',
 				desc: 'a light-only theme: ivory paper, black ink, grey ruling',
 				indent: true
 			},
 			{
-				href: '/docs/experimental/components',
+				href: '/docs/extra/components',
 				label: 'Components',
 				desc: 'all components on one page',
 				indent: true
 			},
 			{
-				href: '/docs/experimental/components/badge',
+				href: '/docs/extra/components/badge',
 				label: 'ergo-badge',
 				desc: 'a word or a count inside a line, sized by it and leaving its height alone',
 				code: true,
 				indent: true
 			},
 			{
-				href: '/docs/experimental/components/breadcrumb',
+				href: '/docs/extra/components/breadcrumb',
 				label: 'ergo-breadcrumb',
 				desc: 'hierarchy trail with CSS-drawn separators',
 				code: true,
 				indent: true
 			},
 			{
-				href: '/docs/experimental/components/card',
+				href: '/docs/extra/components/card',
 				label: 'ergo-card',
 				desc: 'a raised surface with an edge, in regions; the whole card can be one link',
 				code: true,
 				indent: true
 			},
 			{
-				href: '/docs/experimental/components/dialog',
+				href: '/docs/extra/components/dialog',
 				label: 'ergo-dialog',
 				desc: 'modal dialog on native <dialog> with structured regions',
 				code: true,
 				indent: true
 			},
 			{
-				href: '/docs/experimental/components/divider',
+				href: '/docs/extra/components/divider',
 				label: 'ergo-divider',
 				desc: 'a label between two rules; the unlabelled breaks are plain hr',
 				code: true,
 				indent: true
 			},
 			{
-				href: '/docs/experimental/components/drawer',
+				href: '/docs/extra/components/drawer',
 				label: 'ergo-drawer',
 				desc: 'a dialog against an edge of the screen, in either writing direction',
 				code: true,
 				indent: true
 			},
 			{
-				href: '/docs/experimental/components/dropdown',
+				href: '/docs/extra/components/dropdown',
 				label: 'ergo-dropdown',
 				desc: 'a popover list against its button; a menu only when the script makes it one',
 				code: true,
 				indent: true
 			},
 			{
-				href: '/docs/experimental/components/nav-list',
+				href: '/docs/extra/components/nav-list',
 				label: 'ergo-nav-list',
 				desc: 'vertical navigation with nesting and an active state',
 				code: true,
 				indent: true
 			},
 			{
-				href: '/docs/experimental/components/pagination',
+				href: '/docs/extra/components/pagination',
 				label: 'ergo-pagination',
 				desc: 'page navigation with touch-sized targets',
 				code: true,
 				indent: true
 			},
 			{
-				href: '/docs/experimental/components/tabs',
+				href: '/docs/extra/components/tabs',
 				label: 'ergo-tabs',
 				desc: 'APG tabs, progressively enhanced from links + sections',
 				code: true,
 				indent: true
 			},
 			{
-				href: '/docs/experimental/components/tooltip',
+				href: '/docs/extra/components/tooltip',
 				label: 'ergo-tooltip',
 				desc: 'a hint on hover and focus that can be hovered, and dismissed with Esc',
 				code: true,
 				indent: true
 			},
 			{
-				href: '/docs/experimental/layouts',
+				href: '/docs/extra/layouts',
 				label: 'Layouts',
 				desc: 'the layout primitives, none with a media query',
 				indent: true
 			},
 			{
-				href: '/docs/experimental/layouts/center',
+				href: '/docs/extra/layouts/center',
 				label: 'ergo-lt-center',
 				desc: 'horizontal centering with max-width',
 				code: true,
 				indent: true
 			},
 			{
-				href: '/docs/experimental/layouts/cluster',
+				href: '/docs/extra/layouts/cluster',
 				label: 'ergo-lt-cluster',
 				desc: 'horizontal wrapping group',
 				code: true,
 				indent: true
 			},
 			{
-				href: '/docs/experimental/layouts/cover',
+				href: '/docs/extra/layouts/cover',
 				label: 'ergo-lt-cover',
 				desc: 'vertical cover with header/footer',
 				code: true,
 				indent: true
 			},
 			{
-				href: '/docs/experimental/layouts/grid',
+				href: '/docs/extra/layouts/grid',
 				label: 'ergo-lt-grid',
 				desc: 'auto-fit grid with minimum column width',
 				code: true,
 				indent: true
 			},
 			{
-				href: '/docs/experimental/layouts/prose',
+				href: '/docs/extra/layouts/prose',
 				label: 'ergo-lt-prose',
 				desc: 'reading-optimized centering with vertical rhythm',
 				code: true,
 				indent: true
 			},
 			{
-				href: '/docs/experimental/layouts/sidebar',
+				href: '/docs/extra/layouts/sidebar',
 				label: 'ergo-lt-sidebar',
 				desc: 'sidebar alongside content, collapses on narrow',
 				code: true,
 				indent: true
 			},
 			{
-				href: '/docs/experimental/layouts/split',
+				href: '/docs/extra/layouts/split',
 				label: 'ergo-lt-split',
 				desc: 'fractional two-panel split, collapses on narrow',
 				code: true,
 				indent: true
 			},
 			{
-				href: '/docs/experimental/layouts/stack',
+				href: '/docs/extra/layouts/stack',
 				label: 'ergo-lt-stack',
 				desc: 'vertical stack with gap',
 				code: true,
 				indent: true
 			},
 			{
-				href: '/docs/experimental/layouts/switcher',
+				href: '/docs/extra/layouts/switcher',
 				label: 'ergo-lt-switcher',
 				desc: 'equal columns that switch to stack below threshold',
 				code: true,
 				indent: true
 			},
 			{
-				href: '/docs/experimental/layouts/app-shell--navbar',
+				href: '/docs/extra/layouts/app-shell--navbar',
 				label: 'ergo-app-shell--navbar',
 				desc: 'responsive navbar positioning',
 				code: true,
@@ -387,6 +404,22 @@ export const pages = sections.flatMap((section) =>
 );
 
 const byHref = new Map(pages.map((page) => [page.href, page]));
+
+/**
+ * The experimental pages: every page of an experimental section, and any page
+ * marked so. Status is read here, never from a URL, because a page's URL is its
+ * layer and status is a separate axis.
+ */
+const experimental = new Set(
+	sections.flatMap((section) =>
+		section.links.filter((link) => section.experimental || link.experimental).map((l) => l.href)
+	)
+);
+
+/** Whether the page at `pathname` is experimental: skipped by axe without ERGO_EXPERIMENTAL. */
+export function isExperimental(pathname) {
+	return experimental.has(normalise(pathname));
+}
 
 /** A path for lookup, without a trailing slash. */
 function normalise(pathname) {

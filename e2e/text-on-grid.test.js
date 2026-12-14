@@ -30,7 +30,7 @@ const PAGES = [
 		atLeast: 100
 	},
 	{
-		url: '/docs/text-box-trim',
+		url: '/docs/core/text-box-trim-utils',
 		// The two untrimmed specimens are off the lines on purpose.
 		text: 'main :is(header, section) :is(h1, h2, p:not(.ergo-trim-off), dt, dd, .ergo-trim-box)',
 		trimmed: 'main :is(header, section) :is(h1, h2, p:not(.ergo-trim-off), dt, dd, .ergo-trim-box)',

@@ -9,7 +9,7 @@ test.describe('Switcher Layout', () => {
 	test('items are equal width at desktop', async ({ page }) => {
 		const { desktop } = VIEWPORTS;
 		await page.setViewportSize({ width: desktop.width, height: desktop.height });
-		await page.goto('/docs/experimental/layouts/switcher');
+		await page.goto('/docs/extra/layouts/switcher');
 
 		const children = page.locator('[data-testid="switcher-default"] > *');
 		const boxes = await Promise.all([0, 1, 2].map((i) => children.nth(i).boundingBox()));
@@ -23,7 +23,7 @@ test.describe('Switcher Layout', () => {
 	test('collapses to stack on narrow viewport', async ({ page }) => {
 		const { mobile } = VIEWPORTS;
 		await page.setViewportSize({ width: mobile.width, height: mobile.height });
-		await page.goto('/docs/experimental/layouts/switcher');
+		await page.goto('/docs/extra/layouts/switcher');
 
 		const children = page.locator('[data-testid="switcher-default"] > *');
 		const boxes = await Promise.all([0, 1, 2].map((i) => children.nth(i).boundingBox()));
@@ -38,7 +38,7 @@ test.describe('Switcher Layout', () => {
 	test('wider threshold causes earlier collapse', async ({ page }) => {
 		const { desktop } = VIEWPORTS;
 		await page.setViewportSize({ width: desktop.width, height: desktop.height });
-		await page.goto('/docs/experimental/layouts/switcher');
+		await page.goto('/docs/extra/layouts/switcher');
 
 		const defaultChildren = page.locator('[data-testid="switcher-default"] > *');
 		const defaultBoxes = await Promise.all([0, 1].map((i) => defaultChildren.nth(i).boundingBox()));
@@ -53,7 +53,7 @@ test.describe('Switcher Layout', () => {
 	test('custom gap increases spacing', async ({ page }) => {
 		const { desktop } = VIEWPORTS;
 		await page.setViewportSize({ width: desktop.width, height: desktop.height });
-		await page.goto('/docs/experimental/layouts/switcher');
+		await page.goto('/docs/extra/layouts/switcher');
 
 		const defaultChildren = page.locator('[data-testid="switcher-default"] > *');
 		const customChildren = page.locator('[data-testid="switcher-custom-gap"] > *');

@@ -9,7 +9,7 @@ test.describe('Sidebar Layout', () => {
 	test('sidebar and content are side by side at desktop', async ({ page }) => {
 		const { desktop } = VIEWPORTS;
 		await page.setViewportSize({ width: desktop.width, height: desktop.height });
-		await page.goto('/docs/experimental/layouts/sidebar');
+		await page.goto('/docs/extra/layouts/sidebar');
 
 		const sidebar = page.locator('[data-testid="sidebar-default"] > :first-child');
 		const content = page.locator('[data-testid="sidebar-default"] > :last-child');
@@ -25,7 +25,7 @@ test.describe('Sidebar Layout', () => {
 	test('collapses to vertical on narrow viewport', async ({ page }) => {
 		const { mobile } = VIEWPORTS;
 		await page.setViewportSize({ width: mobile.width, height: mobile.height });
-		await page.goto('/docs/experimental/layouts/sidebar');
+		await page.goto('/docs/extra/layouts/sidebar');
 
 		const sidebar = page.locator('[data-testid="sidebar-default"] > :first-child');
 		const content = page.locator('[data-testid="sidebar-default"] > :last-child');
@@ -39,7 +39,7 @@ test.describe('Sidebar Layout', () => {
 	test('sidebar-end places sidebar on the right', async ({ page }) => {
 		const { desktop } = VIEWPORTS;
 		await page.setViewportSize({ width: desktop.width, height: desktop.height });
-		await page.goto('/docs/experimental/layouts/sidebar');
+		await page.goto('/docs/extra/layouts/sidebar');
 
 		const content = page.locator('[data-testid="sidebar-end"] > :first-child');
 		const sidebar = page.locator('[data-testid="sidebar-end"] > :last-child');
@@ -53,7 +53,7 @@ test.describe('Sidebar Layout', () => {
 	test('custom width produces wider sidebar', async ({ page }) => {
 		const { desktop } = VIEWPORTS;
 		await page.setViewportSize({ width: desktop.width, height: desktop.height });
-		await page.goto('/docs/experimental/layouts/sidebar');
+		await page.goto('/docs/extra/layouts/sidebar');
 
 		const defaultSidebar = page.locator('[data-testid="sidebar-default"] > :first-child');
 		const customSidebar = page.locator('[data-testid="sidebar-custom-width"] > :first-child');
@@ -67,7 +67,7 @@ test.describe('Sidebar Layout', () => {
 	test('custom gap increases spacing', async ({ page }) => {
 		const { desktop } = VIEWPORTS;
 		await page.setViewportSize({ width: desktop.width, height: desktop.height });
-		await page.goto('/docs/experimental/layouts/sidebar');
+		await page.goto('/docs/extra/layouts/sidebar');
 
 		const defaultSidebar = page.locator('[data-testid="sidebar-default"] > :first-child');
 		const defaultContent = page.locator('[data-testid="sidebar-default"] > :last-child');

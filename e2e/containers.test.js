@@ -10,7 +10,7 @@ test.describe('Containers', () => {
 	test('ergo-container respects max-width on tablet+', async ({ page }) => {
 		const { laptop } = VIEWPORTS;
 		await page.setViewportSize({ width: laptop.width, height: laptop.height });
-		await page.goto('/docs/containers');
+		await page.goto('/docs/more/base/containers');
 
 		const container = page.locator('.ergo-container').first();
 		const laptopBox = await container.boundingBox();
@@ -28,7 +28,7 @@ test.describe('Containers', () => {
 		}) => {
 			const vp = VIEWPORTS[viewportName];
 			await page.setViewportSize({ width: vp.width, height: vp.height });
-			await page.goto('/docs/containers', { waitUntil: 'networkidle' });
+			await page.goto('/docs/more/base/containers', { waitUntil: 'networkidle' });
 
 			const m = await page.evaluate(() => {
 				const add = (className, style = '') => {

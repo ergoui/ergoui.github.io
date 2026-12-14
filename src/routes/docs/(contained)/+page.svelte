@@ -1,7 +1,7 @@
 <script>
 	import { resolve } from '$app/paths';
 	import DocLink from '../DocLink.svelte';
-	import { sections } from '../nav.js';
+	import { isExperimental, sections } from '../nav.js';
 </script>
 
 <svelte:head>
@@ -19,10 +19,10 @@
 	<!-- One column, in reading order: see .docs-map. -->
 	<div class="docs-map">
 		{#each sections as section (section.title)}
-			<!-- A section with no page of its own to list is its title, linked: Experimental, whose pages
-			     /docs/experimental lists, and a section whose one page has the section's name. -->
+			<!-- A section with no page of its own to list is its title, linked: Extra, whose pages
+			     /docs/extra lists, and a section whose one page has the section's name. -->
 			{@const listed = section.links.filter(
-				(l) => !l.href.startsWith('/docs/experimental') && l.label !== section.title
+				(l) => !isExperimental(l.href) && l.label !== section.title
 			)}
 			<section class="docs-map-section">
 				<h2 class="docs-map-title ergo-text-lg">
@@ -36,7 +36,7 @@
 				{#if listed.length}
 					<ul class="docs-map-list">
 						{#each listed as link (link.href)}
-							<li class:is-nested={link.indent}>
+							<li class={{ 'is-nested': link.indent }}>
 								<DocLink {...link} />
 							</li>
 						{/each}

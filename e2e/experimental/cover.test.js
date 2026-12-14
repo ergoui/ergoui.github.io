@@ -10,7 +10,7 @@ test.describe('Cover Layout', () => {
 	test('cover fills viewport height', async ({ page }) => {
 		const { mobile } = VIEWPORTS;
 		await page.setViewportSize({ width: mobile.width, height: mobile.height });
-		await page.goto('/docs/experimental/layouts/cover');
+		await page.goto('/docs/extra/layouts/cover');
 
 		const cover = page.locator('.ergo-lt-cover').first();
 		const box = await cover.boundingBox();
@@ -21,7 +21,7 @@ test.describe('Cover Layout', () => {
 	test('single child is vertically centered', async ({ page }) => {
 		const { mobile } = VIEWPORTS;
 		await page.setViewportSize({ width: mobile.width, height: mobile.height });
-		await page.goto('/docs/experimental/layouts/cover');
+		await page.goto('/docs/extra/layouts/cover');
 
 		const container = page.locator('.ergo-lt-cover').first();
 		const child = container.locator('> *').first();
@@ -38,7 +38,7 @@ test.describe('Cover Layout', () => {
 	test('two children: first at top, second centered', async ({ page }) => {
 		const { mobile } = VIEWPORTS;
 		await page.setViewportSize({ width: mobile.width, height: mobile.height });
-		await page.goto('/docs/experimental/layouts/cover');
+		await page.goto('/docs/extra/layouts/cover');
 
 		await page.evaluate(() => window.scrollTo(0, window.innerHeight));
 		await waitForStyleSettle(page);
@@ -62,7 +62,7 @@ test.describe('Cover Layout', () => {
 	test('three children: first at top, middle centered, last at bottom', async ({ page }) => {
 		const { mobile } = VIEWPORTS;
 		await page.setViewportSize({ width: mobile.width, height: mobile.height });
-		await page.goto('/docs/experimental/layouts/cover');
+		await page.goto('/docs/extra/layouts/cover');
 
 		await page.evaluate(() => window.scrollTo(0, window.innerHeight * 2));
 		await waitForStyleSettle(page);
@@ -90,7 +90,7 @@ test.describe('Cover Layout', () => {
 	test('explicit classes override implicit behavior', async ({ page }) => {
 		const { mobile } = VIEWPORTS;
 		await page.setViewportSize({ width: mobile.width, height: mobile.height });
-		await page.goto('/docs/experimental/layouts/cover');
+		await page.goto('/docs/extra/layouts/cover');
 
 		await page.evaluate(() => window.scrollTo(0, window.innerHeight * 4));
 		await waitForStyleSettle(page);

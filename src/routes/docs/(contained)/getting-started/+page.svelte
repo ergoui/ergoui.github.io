@@ -60,11 +60,11 @@ announce('Saved'); // for screen readers`;
 		<li>
 			The root font-size follows the device tier, so one rem is the x-height of body text. It
 			overrides the reader's font-size preference, which is why it is a class you add: see
-			<a href={resolve('/docs/responsive-rem')}>Responsive rem</a>.
+			<a href={resolve('/docs/core/responsive-rem')}>Responsive rem</a>.
 		</li>
 		<li>
-			Plain HTML gets its <a href={resolve('/docs/defaults')}>defaults</a>, on the type scale and on
-			whole lines.
+			Plain HTML gets its <a href={resolve('/docs/more/elements')}>defaults</a>, on the type scale
+			and on whole lines.
 		</li>
 		<li>Tailwind's spacing is on the same grid: <code>p-6</code> is half a body line.</li>
 	</ul>
@@ -73,7 +73,7 @@ announce('Saved'); // for screen readers`;
 <section>
 	<h2 class="mb-0">Size text with the scale</h2>
 	<p>
-		Text takes a step of the <a href={resolve('/docs/typography')}>type scale</a>,
+		Text takes a step of the <a href={resolve('/docs/core/text-scale')}>type scale</a>,
 		<code>ergo-text-xs</code> to <code>ergo-text-5xl</code>, not Tailwind's <code>text-sm</code> or a
 		size in rem. The scale draws every face with its x-height on the step; a size in rem is a different
 		x-height in every face.
@@ -104,7 +104,7 @@ announce('Saved'); // for screen readers`;
 	<p>
 		For what CSS cannot do: <a href={resolve('/docs/utils/focus')}>focus</a>,
 		<a href={resolve('/docs/utils/accessibility')}>announcements</a> and
-		<a href={resolve('/docs/orientation-extended')}>orientation</a>.
+		<a href={resolve('/docs/core/orientation-ext')}>orientation</a>.
 	</p>
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 	<pre tabindex="0" role="region" aria-label="JavaScript utilities"><code>{scriptSnippet}</code

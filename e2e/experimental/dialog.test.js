@@ -7,7 +7,7 @@ import { expect, test } from '@playwright/test';
 
 test.describe('Dialog Component', () => {
 	test('showModal opens a modal dialog', async ({ page }) => {
-		await page.goto('/docs/experimental/components/dialog', { waitUntil: 'networkidle' });
+		await page.goto('/docs/extra/components/dialog', { waitUntil: 'networkidle' });
 
 		const dialog = page.locator('#dialog-structured');
 		await expect(dialog).toBeHidden();
@@ -20,7 +20,7 @@ test.describe('Dialog Component', () => {
 	});
 
 	test('form method=dialog closes the dialog', async ({ page }) => {
-		await page.goto('/docs/experimental/components/dialog', { waitUntil: 'networkidle' });
+		await page.goto('/docs/extra/components/dialog', { waitUntil: 'networkidle' });
 
 		const dialog = page.locator('#dialog-structured');
 		await page.getByRole('button', { name: 'Open structured dialog' }).click();
@@ -31,7 +31,7 @@ test.describe('Dialog Component', () => {
 	});
 
 	test('Escape closes the dialog', async ({ page }) => {
-		await page.goto('/docs/experimental/components/dialog', { waitUntil: 'networkidle' });
+		await page.goto('/docs/extra/components/dialog', { waitUntil: 'networkidle' });
 
 		const dialog = page.locator('#dialog-structured');
 		await page.getByRole('button', { name: 'Open structured dialog' }).click();

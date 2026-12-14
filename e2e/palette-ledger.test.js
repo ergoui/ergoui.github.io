@@ -131,7 +131,7 @@ test.describe('Viridis is data', () => {
 	});
 
 	test('the docs use viridis only on its own spec page', () => {
-		const ownPage = join(ROUTES, 'docs', '(contained)', 'experimental', 'colors', 'viridis');
+		const ownPage = join(ROUTES, 'docs', '(contained)', 'extra', 'colors', 'viridis');
 		const files = filesEndingIn(ROUTES, ['.svelte', '.js', '.css']);
 		expect(files.length, 'the routes walk found almost nothing').toBeGreaterThanOrEqual(40);
 

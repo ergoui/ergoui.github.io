@@ -7,7 +7,7 @@
 import { expect, test } from '@playwright/test';
 import { VIEWPORTS, waitForStyleSettle } from './fixtures.js';
 
-const URL = '/docs/defaults/forms';
+const URL = '/docs/more/forms';
 
 /**
  * Focus an element by keyboard and return its computed box-shadow. Programmatic

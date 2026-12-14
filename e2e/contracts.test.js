@@ -80,7 +80,7 @@ test.describe('Contract: typography', () => {
 	test.beforeEach(async ({ page }) => {
 		await installUsedFontSize(page);
 		await page.setViewportSize(VIEWPORTS.desktop);
-		await page.goto('/docs/typography', { waitUntil: 'networkidle' });
+		await page.goto('/docs/core/text-scale', { waitUntil: 'networkidle' });
 		await page.evaluate(() => document.fonts.ready);
 		await waitForStyleSettle(page);
 	});
@@ -192,7 +192,7 @@ test.describe('Contract: select affordance', () => {
 	// replacement arrow it reads as a text input.
 	test('select renders a dropdown arrow', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.desktop);
-		await page.goto('/docs/defaults/forms/select', { waitUntil: 'networkidle' });
+		await page.goto('/docs/more/forms/select', { waitUntil: 'networkidle' });
 		await waitForStyleSettle(page);
 
 		const { backgroundImage, appearance } = await page
@@ -228,7 +228,7 @@ test.describe('Contract: form control contrast', () => {
 	for (const { label, selector } of CONTROLS) {
 		test(`${label} border meets 3:1 (WCAG 1.4.11)`, async ({ page }) => {
 			await page.setViewportSize(VIEWPORTS.desktop);
-			await page.goto('/docs/defaults/forms', { waitUntil: 'networkidle' });
+			await page.goto('/docs/more/forms', { waitUntil: 'networkidle' });
 			await waitForStyleSettle(page);
 
 			const target = page.locator(selector).first();
@@ -267,7 +267,7 @@ test.describe('Contract: touch targets', () => {
 	for (const type of ['checkbox', 'radio']) {
 		test(`${type} target meets --ergo-touch-min`, async ({ page }) => {
 			await page.setViewportSize(VIEWPORTS.mobile);
-			await page.goto('/docs/defaults/forms/checkbox-radio', { waitUntil: 'networkidle' });
+			await page.goto('/docs/more/forms/input-checkbox-radio', { waitUntil: 'networkidle' });
 			await waitForStyleSettle(page);
 
 			const { target, touchMin, controlSize } = await page
@@ -302,7 +302,7 @@ test.describe('Contract: touch targets', () => {
 	// must compute to more than zero, or not be declared (nor described in the docs).
 	test('checkbox border declaration is not inert', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.desktop);
-		await page.goto('/docs/defaults/forms/checkbox-radio', { waitUntil: 'networkidle' });
+		await page.goto('/docs/more/forms/input-checkbox-radio', { waitUntil: 'networkidle' });
 		await waitForStyleSettle(page);
 
 		const { declared, computed } = await page
@@ -388,7 +388,7 @@ test.describe('Contract: screen-reader-only content', () => {
 test.describe('Contract: embedded content', () => {
 	test('a wide image is contained by its box rather than overflowing it', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.laptop);
-		await page.goto('/docs/defaults/embedded');
+		await page.goto('/docs/more/embedded');
 		await waitForStyleSettle(page);
 
 		const measured = await page.evaluate(() => {
@@ -416,7 +416,7 @@ test.describe('Contract: embedded content', () => {
 
 	test('a constrained image keeps its aspect ratio', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.laptop);
-		await page.goto('/docs/defaults/embedded');
+		await page.goto('/docs/more/embedded');
 		await waitForStyleSettle(page);
 
 		/*
@@ -440,7 +440,7 @@ test.describe('Contract: embedded content', () => {
 	 * preflight sets it, and the library does not override the reset.
 	 */
 	test('containment covers the elements preflight leaves uncapped', async ({ page }) => {
-		await page.goto('/docs/defaults/embedded');
+		await page.goto('/docs/more/embedded');
 		await waitForStyleSettle(page);
 
 		const capped = await page.evaluate(() =>
@@ -465,7 +465,7 @@ test.describe('Contract: edits and annotation', () => {
 	 * thing marking a link, so another element wearing it is a false affordance.
 	 */
 	test('no annotated element shares the link underline style', async ({ page }) => {
-		await page.goto('/docs/defaults/edits');
+		await page.goto('/docs/more/edits');
 		await waitForStyleSettle(page);
 
 		const styles = await page.evaluate(() => {
@@ -489,7 +489,7 @@ test.describe('Contract: edits and annotation', () => {
 	});
 
 	test('strike-through survives the small end of the type scale', async ({ page }) => {
-		await page.goto('/docs/defaults/edits');
+		await page.goto('/docs/more/edits');
 		await waitForStyleSettle(page);
 
 		const thickness = await page.evaluate(() => {
@@ -501,7 +501,7 @@ test.describe('Contract: edits and annotation', () => {
 	});
 
 	test('emphasis nested in emphasis stays visible', async ({ page }) => {
-		await page.goto('/docs/defaults/edits');
+		await page.goto('/docs/more/edits');
 		await waitForStyleSettle(page);
 
 		const styles = await page.evaluate(() => {
@@ -519,7 +519,7 @@ test.describe('Contract: edits and annotation', () => {
 
 test.describe('Contract: table footers', () => {
 	test('tfoot is separated from the rows it summarises', async ({ page }) => {
-		await page.goto('/docs/defaults/tables');
+		await page.goto('/docs/more/tabular');
 		await waitForStyleSettle(page);
 
 		const widths = await page.evaluate(() => {
@@ -571,7 +571,7 @@ const SPACE_SCALE_UNITS = {
 
 test.describe('Contract: spacing scale', () => {
 	test.beforeEach(async ({ page }) => {
-		await page.goto('/docs/breakpoints');
+		await page.goto('/docs/core/breakpoints');
 		await waitForStyleSettle(page);
 	});
 
@@ -712,7 +712,7 @@ const BASE_UNITS = 12;
 test.describe('Contract: element defaults use the type scale', () => {
 	test.beforeEach(async ({ page }) => {
 		await installUsedFontSize(page);
-		await page.goto('/docs/defaults/headings');
+		await page.goto('/docs/more/headings');
 		await waitForStyleSettle(page);
 	});
 
@@ -913,7 +913,7 @@ const GRID_QUANTUM_REM = 0.25;
 test.describe('Contract: leading is on the spacing grid', () => {
 	test.beforeEach(async ({ page }) => {
 		await installUsedFontSize(page);
-		await page.goto('/docs/defaults/headings');
+		await page.goto('/docs/more/headings');
 		await waitForStyleSettle(page);
 	});
 
@@ -1176,7 +1176,7 @@ const offTheLines = (ys, line, tolerance) =>
 
 test.describe('Contract: whole lines', () => {
 	test.beforeEach(async ({ page }) => {
-		await page.goto('/docs/defaults/headings');
+		await page.goto('/docs/more/headings');
 		await waitForStyleSettle(page);
 	});
 
@@ -1437,7 +1437,7 @@ test.describe('Contract: whole lines', () => {
 
 test.describe('Contract: vertical rhythm survives rendering', () => {
 	test.beforeEach(async ({ page }) => {
-		await page.goto('/docs/defaults/headings');
+		await page.goto('/docs/more/headings');
 		await waitForStyleSettle(page);
 	});
 
@@ -1499,7 +1499,7 @@ const TEXT_STEPS = ['xs', 'sm', 'base', 'lg', 'xl', '2xl', '3xl', '4xl', '5xl'];
 test.describe('Contract: the type scale utilities carry their own leading', () => {
 	test.beforeEach(async ({ page }) => {
 		await installUsedFontSize(page);
-		await page.goto('/docs/typography');
+		await page.goto('/docs/core/text-scale');
 		await waitForStyleSettle(page);
 	});
 
@@ -1656,7 +1656,7 @@ test.describe('Contract: the root font-size belongs to the calibration', () => {
 			const client = await context.newCDPSession(page);
 			await client.send('Page.setFontSizes', { fontSizes: { standard, fixed: standard } });
 			await page.setViewportSize(VIEWPORTS.mobile);
-			await page.goto('/docs/defaults/headings');
+			await page.goto('/docs/more/headings');
 			await waitForStyleSettle(page);
 			return page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
 		};
@@ -1689,7 +1689,7 @@ test.describe('Contract: the root font-size belongs to the calibration', () => {
 			['desktop', VIEWPORTS.desktop, 20],
 			['desktop-4k', { width: 2560, height: 1440 }, 20]
 		];
-		await page.goto('/docs/defaults/headings');
+		await page.goto('/docs/more/headings');
 		for (const [name, viewport, expected] of tiers) {
 			await page.setViewportSize(viewport);
 			await waitForStyleSettle(page);
@@ -1701,7 +1701,7 @@ test.describe('Contract: the root font-size belongs to the calibration', () => {
 	});
 
 	test('the calibration unit moves every tier together', async ({ page }) => {
-		await page.goto('/docs/defaults/headings');
+		await page.goto('/docs/more/headings');
 		await page.evaluate(() =>
 			document.documentElement.style.setProperty('--ergo-responsive-rem-unit', '2.5px')
 		);
@@ -1742,7 +1742,7 @@ test.describe('Contract: 1rlh is one body line', () => {
 		});
 
 	test('at every tier, 1rlh is the body leading, three times the root', async ({ page }) => {
-		await page.goto('/docs/defaults/headings');
+		await page.goto('/docs/more/headings');
 		for (const tier of ['mobile', 'tablet', 'laptop', 'desktop']) {
 			await page.setViewportSize(VIEWPORTS[tier]);
 			await waitForStyleSettle(page);
@@ -1754,7 +1754,7 @@ test.describe('Contract: 1rlh is one body line', () => {
 
 	test("an opted-in root keeps preflight's ratio", async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.desktop);
-		await page.goto('/docs/defaults/headings');
+		await page.goto('/docs/more/headings');
 		await page.evaluate(() => document.documentElement.setAttribute('data-ergo-defaults', 'off'));
 		await waitForStyleSettle(page);
 		const m = await measure(page);
@@ -1777,7 +1777,7 @@ test.describe('Contract: rem under a <select>, on a repeat load', () => {
 
 	test('the first load of a page with a select resolves rem against the root', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.laptop);
-		await page.goto('/docs/defaults/forms/select', { waitUntil: 'networkidle' });
+		await page.goto('/docs/more/forms/select', { waitUntil: 'networkidle' });
 		await waitForStyleSettle(page);
 		const r = await leadingAgainstRoot(page);
 		expect(r.leading, 'body leading against the root').toBeCloseTo(3 * r.root, 1);
@@ -1786,8 +1786,8 @@ test.describe('Contract: rem under a <select>, on a repeat load', () => {
 	test('a repeat load of a page with a select resolves rem against the root', async ({ page }) => {
 		for (const tier of ['laptop', 'mobile']) {
 			await page.setViewportSize(VIEWPORTS[tier]);
-			await page.goto('/docs/typography', { waitUntil: 'networkidle' });
-			await page.goto('/docs/defaults/forms/select', { waitUntil: 'networkidle' });
+			await page.goto('/docs/core/text-scale', { waitUntil: 'networkidle' });
+			await page.goto('/docs/more/forms/select', { waitUntil: 'networkidle' });
 			await waitForStyleSettle(page);
 			const r = await leadingAgainstRoot(page);
 			expect(r.leading, `${tier}: body leading against the root`).toBeCloseTo(3 * r.root, 1);

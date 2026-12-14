@@ -9,7 +9,7 @@ test.describe('Prose Layout', () => {
 	test('prose is horizontally centered at desktop', async ({ page }) => {
 		const { desktop } = VIEWPORTS;
 		await page.setViewportSize({ width: desktop.width, height: desktop.height });
-		await page.goto('/docs/experimental/layouts/prose');
+		await page.goto('/docs/extra/layouts/prose');
 
 		const prose = page.locator('[data-testid="prose-default"]');
 		const box = await prose.boundingBox();
@@ -22,7 +22,7 @@ test.describe('Prose Layout', () => {
 	test('prose has max-width constraint', async ({ page }) => {
 		const { desktop } = VIEWPORTS;
 		await page.setViewportSize({ width: desktop.width, height: desktop.height });
-		await page.goto('/docs/experimental/layouts/prose');
+		await page.goto('/docs/extra/layouts/prose');
 
 		const prose = page.locator('[data-testid="prose-default"]');
 		const box = await prose.boundingBox();
@@ -33,7 +33,7 @@ test.describe('Prose Layout', () => {
 	test('children have vertical rhythm (gap)', async ({ page }) => {
 		const { desktop } = VIEWPORTS;
 		await page.setViewportSize({ width: desktop.width, height: desktop.height });
-		await page.goto('/docs/experimental/layouts/prose');
+		await page.goto('/docs/extra/layouts/prose');
 
 		const children = page.locator('[data-testid="prose-default"] > *');
 		const box0 = await children.nth(0).boundingBox();
@@ -46,7 +46,7 @@ test.describe('Prose Layout', () => {
 	test('narrower prose has smaller max-width', async ({ page }) => {
 		const { desktop } = VIEWPORTS;
 		await page.setViewportSize({ width: desktop.width, height: desktop.height });
-		await page.goto('/docs/experimental/layouts/prose');
+		await page.goto('/docs/extra/layouts/prose');
 
 		const defaultProse = page.locator('[data-testid="prose-default"]');
 		const narrowProse = page.locator('[data-testid="prose-narrow"]');
@@ -60,7 +60,7 @@ test.describe('Prose Layout', () => {
 	test('wider gap increases vertical spacing', async ({ page }) => {
 		const { desktop } = VIEWPORTS;
 		await page.setViewportSize({ width: desktop.width, height: desktop.height });
-		await page.goto('/docs/experimental/layouts/prose');
+		await page.goto('/docs/extra/layouts/prose');
 
 		const defaultChildren = page.locator('[data-testid="prose-default"] > *');
 		const wideChildren = page.locator('[data-testid="prose-wide-gap"] > *');

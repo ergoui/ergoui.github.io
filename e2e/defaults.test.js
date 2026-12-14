@@ -7,7 +7,7 @@
 import { expect, test } from '@playwright/test';
 import { VIEWPORTS, waitForStyleSettle } from './fixtures.js';
 
-const URL = '/docs/defaults';
+const URL = '/docs/more/elements';
 
 test.describe('Element Defaults', () => {
 	test('block elements have bottom margin for vertical rhythm', async ({ page }) => {

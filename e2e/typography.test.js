@@ -9,7 +9,7 @@ import { VIEWPORTS, installUsedFontSize, waitForStyleSettle } from './fixtures.j
 test.describe('Typography', () => {
 	test('ergo-font-Roboto applies Roboto font family', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.desktop);
-		await page.goto('/docs/typography', { waitUntil: 'networkidle' });
+		await page.goto('/docs/core/text-scale', { waitUntil: 'networkidle' });
 		await waitForStyleSettle(page);
 
 		const robotoElement = page.locator('.ergo-font-Roboto').first();
@@ -20,7 +20,7 @@ test.describe('Typography', () => {
 
 	test('ergo-font-Inter applies Inter font family', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.desktop);
-		await page.goto('/docs/typography', { waitUntil: 'networkidle' });
+		await page.goto('/docs/core/text-scale', { waitUntil: 'networkidle' });
 		await waitForStyleSettle(page);
 
 		const interElement = page.locator('.ergo-font-Inter').first();
@@ -32,7 +32,7 @@ test.describe('Typography', () => {
 	test('ergo-text-base draws the face in use at the base step at mobile', async ({ page }) => {
 		await installUsedFontSize(page);
 		await page.setViewportSize(VIEWPORTS.mobile);
-		await page.goto('/docs/typography', { waitUntil: 'networkidle' });
+		await page.goto('/docs/core/text-scale', { waitUntil: 'networkidle' });
 		await waitForStyleSettle(page);
 
 		const baseElement = page.locator('.ergo-text-base').first();
@@ -55,7 +55,7 @@ test.describe('Typography', () => {
 
 	test('type scale maintains proper hierarchy', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.desktop);
-		await page.goto('/docs/typography', { waitUntil: 'networkidle' });
+		await page.goto('/docs/core/text-scale', { waitUntil: 'networkidle' });
 		await waitForStyleSettle(page);
 
 		// Probes, not the page's specimens: it renders three steps.
@@ -82,7 +82,7 @@ test.describe('Typography', () => {
 	 * read once on :root would pass the unpinned regions and fail the pinned ones.
 	 */
 	test('the docs heading face follows the scheme of its region', async ({ page }) => {
-		await page.goto('/docs/typography', { waitUntil: 'networkidle' });
+		await page.goto('/docs/core/text-scale', { waitUntil: 'networkidle' });
 		const expected = {
 			light: { light: 'Signika', dark: 'Signika Negative', system: 'Signika', none: 'Signika' },
 			dark: {

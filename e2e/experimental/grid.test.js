@@ -9,7 +9,7 @@ test.describe('Grid Layout', () => {
 	test('fits multiple columns at desktop', async ({ page }) => {
 		const { desktop } = VIEWPORTS;
 		await page.setViewportSize({ width: desktop.width, height: desktop.height });
-		await page.goto('/docs/experimental/layouts/grid');
+		await page.goto('/docs/extra/layouts/grid');
 
 		const children = page.locator('[data-testid="grid-default"] > *');
 		const box0 = await children.nth(0).boundingBox();
@@ -21,7 +21,7 @@ test.describe('Grid Layout', () => {
 	test('fewer columns at mobile', async ({ page }) => {
 		const { mobile } = VIEWPORTS;
 		await page.setViewportSize({ width: mobile.width, height: mobile.height });
-		await page.goto('/docs/experimental/layouts/grid');
+		await page.goto('/docs/extra/layouts/grid');
 
 		const children = page.locator('[data-testid="grid-default"] > *');
 		const box0 = await children.nth(0).boundingBox();
@@ -34,7 +34,7 @@ test.describe('Grid Layout', () => {
 	test('narrower min produces more columns', async ({ page }) => {
 		const { desktop } = VIEWPORTS;
 		await page.setViewportSize({ width: desktop.width, height: desktop.height });
-		await page.goto('/docs/experimental/layouts/grid');
+		await page.goto('/docs/extra/layouts/grid');
 
 		const defaultChildren = page.locator('[data-testid="grid-default"] > *');
 		const narrowChildren = page.locator('[data-testid="grid-narrow-min"] > *');
@@ -48,7 +48,7 @@ test.describe('Grid Layout', () => {
 	test('single item fills full width', async ({ page }) => {
 		const { desktop } = VIEWPORTS;
 		await page.setViewportSize({ width: desktop.width, height: desktop.height });
-		await page.goto('/docs/experimental/layouts/grid');
+		await page.goto('/docs/extra/layouts/grid');
 
 		const item = page.locator('[data-testid="grid-single"] > *');
 		const parent = page.locator('[data-testid="grid-single"]');
@@ -62,7 +62,7 @@ test.describe('Grid Layout', () => {
 	test('custom gap increases spacing', async ({ page }) => {
 		const { desktop } = VIEWPORTS;
 		await page.setViewportSize({ width: desktop.width, height: desktop.height });
-		await page.goto('/docs/experimental/layouts/grid');
+		await page.goto('/docs/extra/layouts/grid');
 
 		const defaultChildren = page.locator('[data-testid="grid-default"] > *');
 		const customChildren = page.locator('[data-testid="grid-custom-gap"] > *');

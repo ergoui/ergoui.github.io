@@ -197,7 +197,7 @@ test.describe('Contract: palette', () => {
 	// with the OKLCH source in colors/eigengrau.css.
 	test('spec page hexes match the OKLCH source', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.desktop);
-		await page.goto('/docs/experimental/colors/eigengrau', { waitUntil: 'networkidle' });
+		await page.goto('/docs/extra/colors/eigengrau', { waitUntil: 'networkidle' });
 		await waitForStyleSettle(page);
 
 		const { drift, compared } = await page.evaluate(() => {
@@ -240,7 +240,7 @@ test.describe('Contract: palette', () => {
 	// light. Both must read as light surfaces, and as distinct ones.
 	test('neutral ramp has a usable light end', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.desktop);
-		await page.goto('/docs/experimental/colors/eigengrau', { waitUntil: 'networkidle' });
+		await page.goto('/docs/extra/colors/eigengrau', { waitUntil: 'networkidle' });
 		await waitForStyleSettle(page);
 
 		const stops = await page.evaluate(() => {
@@ -389,7 +389,7 @@ test.describe('Contract: hue families', () => {
 
 	test.beforeEach(async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.desktop);
-		await page.goto('/docs/experimental/colors/hues', { waitUntil: 'networkidle' });
+		await page.goto('/docs/extra/colors/hues', { waitUntil: 'networkidle' });
 		await waitForStyleSettle(page);
 		palette = paletteFrom(await declaredPalette(page));
 	});
@@ -525,7 +525,7 @@ test.describe('Contract: dialog', () => {
 	// display: none, and its subtree is skipped.
 	test('every dialog on the spec page has an accessible name', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.desktop);
-		await page.goto('/docs/experimental/components/dialog', { waitUntil: 'networkidle' });
+		await page.goto('/docs/extra/components/dialog', { waitUntil: 'networkidle' });
 		await waitForStyleSettle(page);
 
 		const unnamed = await page.evaluate(() => {
@@ -559,7 +559,7 @@ test.describe('Contract: dialog', () => {
 	// behind one freezes scrolling with no visible cause.
 	test('a non-modal dialog does not lock page scroll', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.desktop);
-		await page.goto('/docs/experimental/components/dialog', { waitUntil: 'networkidle' });
+		await page.goto('/docs/extra/components/dialog', { waitUntil: 'networkidle' });
 		await waitForStyleSettle(page);
 
 		const result = await page.evaluate(async () => {
@@ -588,7 +588,7 @@ test.describe('Contract: dialog', () => {
 
 	test('a modal dialog locks scroll and reserves the scrollbar gutter', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.desktop);
-		await page.goto('/docs/experimental/components/dialog', { waitUntil: 'networkidle' });
+		await page.goto('/docs/extra/components/dialog', { waitUntil: 'networkidle' });
 		await waitForStyleSettle(page);
 
 		await page.getByRole('button', { name: 'Open structured dialog' }).click();
@@ -612,7 +612,7 @@ test.describe('Contract: dialog', () => {
 	// cap it must escape.
 	test('--ergo-dialog-width is honoured above --ergo-line-width', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.desktop);
-		await page.goto('/docs/experimental/components/dialog', { waitUntil: 'networkidle' });
+		await page.goto('/docs/extra/components/dialog', { waitUntil: 'networkidle' });
 		await waitForStyleSettle(page);
 
 		const measured = await page.evaluate(() => {
@@ -675,7 +675,7 @@ test.describe('Contract: dialog', () => {
 			'WebKit matches the media query without forcing colours; see the focus contract'
 		);
 		await page.setViewportSize(VIEWPORTS.desktop);
-		await page.goto('/docs/experimental/components/dialog', { waitUntil: 'networkidle' });
+		await page.goto('/docs/extra/components/dialog', { waitUntil: 'networkidle' });
 		await waitForStyleSettle(page);
 
 		const edge = () =>
@@ -733,7 +733,7 @@ test.describe('Contract: ergo-nav-list', () => {
 	 */
 	test('nested items indent their label without shrinking the target', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.laptop);
-		await page.goto('/docs/experimental/components/nav-list');
+		await page.goto('/docs/extra/components/nav-list');
 		await waitForStyleSettle(page);
 
 		const measured = await page.evaluate(() => {
@@ -764,7 +764,7 @@ test.describe('Contract: ergo-nav-list', () => {
 	});
 
 	test('the current item is marked by more than colour', async ({ page }) => {
-		await page.goto('/docs/experimental/components/nav-list');
+		await page.goto('/docs/extra/components/nav-list');
 		await waitForStyleSettle(page);
 
 		const compared = await page.evaluate(() => {
@@ -791,7 +791,7 @@ test.describe('Contract: ergo-nav-list', () => {
 	});
 
 	test('links carry no resting underline but regain one on hover', async ({ page }) => {
-		await page.goto('/docs/experimental/components/nav-list');
+		await page.goto('/docs/extra/components/nav-list');
 		await waitForStyleSettle(page);
 
 		const link = page.locator('[data-testid="nav-list"] a').first();
@@ -811,7 +811,7 @@ test.describe('Contract: ergo-nav-list', () => {
  */
 test.describe('Contract: ergo-tabs', () => {
 	test.beforeEach(async ({ page }) => {
-		await page.goto('/docs/experimental/components/tabs');
+		await page.goto('/docs/extra/components/tabs');
 		await waitForStyleSettle(page);
 	});
 
@@ -1215,7 +1215,7 @@ test.describe('Contract: ergo-drawer', () => {
 	});
 
 	test('every drawer on the spec page has an accessible name', async ({ page }) => {
-		await page.goto('/docs/experimental/components/drawer', { waitUntil: 'networkidle' });
+		await page.goto('/docs/extra/components/drawer', { waitUntil: 'networkidle' });
 		await waitForStyleSettle(page);
 		const named = await page.evaluate(() =>
 			[...document.querySelectorAll('dialog.ergo-drawer')].map((d) => {
@@ -1485,7 +1485,7 @@ test.describe('Contract: ergo-dropdown on the spec page', () => {
 	test.beforeEach(async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.desktop);
 		await page.emulateMedia({ reducedMotion: 'reduce' });
-		await page.goto('/docs/experimental/components/dropdown', { waitUntil: 'networkidle' });
+		await page.goto('/docs/extra/components/dropdown', { waitUntil: 'networkidle' });
 		await waitForStyleSettle(page);
 	});
 
@@ -1813,7 +1813,7 @@ test.describe('Contract: ergo-tooltip on the spec page', () => {
 	test.beforeEach(async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.desktop);
 		await page.emulateMedia({ reducedMotion: 'reduce' });
-		await page.goto('/docs/experimental/components/tooltip', { waitUntil: 'networkidle' });
+		await page.goto('/docs/extra/components/tooltip', { waitUntil: 'networkidle' });
 		await waitForStyleSettle(page);
 	});
 
@@ -2600,7 +2600,7 @@ test.describe('Contract: ergo-breadcrumb', () => {
 	 * name. A snapshot cannot see this: both spellings render identically.
 	 */
 	test('separators are drawn without being announced', async ({ page }) => {
-		await page.goto('/docs/experimental/components/breadcrumb');
+		await page.goto('/docs/extra/components/breadcrumb');
 		await waitForStyleSettle(page);
 
 		const separators = await page.evaluate(() => {
@@ -2619,7 +2619,7 @@ test.describe('Contract: ergo-breadcrumb', () => {
 	});
 
 	test('a single-item trail draws no separator', async ({ page }) => {
-		await page.goto('/docs/experimental/components/breadcrumb');
+		await page.goto('/docs/extra/components/breadcrumb');
 		await waitForStyleSettle(page);
 
 		/*
@@ -2644,7 +2644,7 @@ test.describe('Contract: ergo-breadcrumb', () => {
 	});
 
 	test('the current page is distinguished visually, not only by aria-current', async ({ page }) => {
-		await page.goto('/docs/experimental/components/breadcrumb');
+		await page.goto('/docs/extra/components/breadcrumb');
 		await waitForStyleSettle(page);
 
 		const compared = await page.evaluate(() => {
@@ -2672,7 +2672,7 @@ test.describe('Contract: ergo-pagination', () => {
 	 * costs a page load. WCAG 2.5.5 (AAA) asks 44px.
 	 */
 	test('every page target meets --ergo-touch-min', async ({ page }) => {
-		await page.goto('/docs/experimental/components/pagination');
+		await page.goto('/docs/extra/components/pagination');
 		await waitForStyleSettle(page);
 
 		const measured = await page.evaluate(() => {
@@ -2711,7 +2711,7 @@ test.describe('Contract: ergo-pagination', () => {
 	});
 
 	test('the truncation ellipsis is neither focusable nor announced', async ({ page }) => {
-		await page.goto('/docs/experimental/components/pagination');
+		await page.goto('/docs/extra/components/pagination');
 		await waitForStyleSettle(page);
 
 		const gaps = await page.evaluate(() =>

@@ -8,14 +8,14 @@ import { VIEWPORTS } from '../fixtures.js';
 test.describe('Eigengrau Colors', () => {
 	test('all 11 swatch elements exist', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.desktop);
-		await page.goto('/docs/experimental/colors/eigengrau', { waitUntil: 'networkidle' });
+		await page.goto('/docs/extra/colors/eigengrau', { waitUntil: 'networkidle' });
 		const swatches = page.locator('[data-testid^="swatch-"]');
 		await expect(swatches).toHaveCount(11);
 	});
 
 	test('ramp renders distinct values across stops', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.desktop);
-		await page.goto('/docs/experimental/colors/eigengrau', { waitUntil: 'networkidle' });
+		await page.goto('/docs/extra/colors/eigengrau', { waitUntil: 'networkidle' });
 		const lightest = await page
 			.locator('[data-testid="swatch-50"]')
 			.evaluate((el) => getComputedStyle(el).backgroundColor);
@@ -33,7 +33,7 @@ test.describe('Eigengrau Colors', () => {
 	 */
 	test('the backdrop specimen actually darkens both bases', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.desktop);
-		await page.goto('/docs/experimental/colors/eigengrau', { waitUntil: 'networkidle' });
+		await page.goto('/docs/extra/colors/eigengrau', { waitUntil: 'networkidle' });
 		const specimen = page.getByTestId('backdrop-specimen');
 		await specimen.scrollIntoViewIfNeeded();
 		// Decoded in the browser, so the test needs no image library.

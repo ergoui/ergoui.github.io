@@ -6,8 +6,8 @@
 
 	/*
 	 * Children of `parent`, read from nav.js so a section index cannot disagree
-	 * with the site index. `depth` bounds how far down to reach, so
-	 * /docs/defaults lists its own children without every form page.
+	 * with the site index. `depth` bounds how far down to reach, so a parent lists its own children,
+	 * not theirs.
 	 * `includeParent` lists the parent's own page first. `hrefs` lists those
 	 * pages instead, for a group that shares no parent.
 	 */

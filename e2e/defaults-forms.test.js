@@ -6,7 +6,7 @@
 import { expect, test } from '@playwright/test';
 import { VIEWPORTS } from './fixtures.js';
 
-const URL = '/docs/defaults/forms';
+const URL = '/docs/more/forms';
 
 test.describe('Form Defaults', () => {
 	test('form controls have vertical rhythm (margin-bottom)', async ({ page }) => {
