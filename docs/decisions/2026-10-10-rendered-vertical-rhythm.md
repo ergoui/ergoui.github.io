@@ -318,3 +318,39 @@ demos spaced in quarter lines, which is the docs' to fix, not the trim's.
   off below it.
 - **A `data-ergo-trim` attribute,** like the defaults boundary: utilities are the library's way of
   setting a property for a subtree, and they need no rule per element.
+
+## Addendum (2026-12-15) — the trim names its edge and its padding
+
+**Decision.** The subtree utilities name both choices: the edge the text is trimmed to, `ex` or
+`cap` (the `text-box-edge` keywords), and the lines its padding rounds to, `tall` (whole) or
+`compact` (half). `ergo-trim` is `ergo-trim-ex-tall` and `ergo-trim-compact` is
+`ergo-trim-ex-compact`; `ergo-trim-cap-tall` and `ergo-trim-cap-compact` are new. `ergo-trim-off`
+and `ergo-trim-box` keep their names, and the text elements still trim to the x-height. The padding
+is the lines that hold the capitals less the edge, so `ergo-trim-box` reads the edge's keyword and
+its height from two custom properties the utilities set together.
+
+**A cap trim draws the same box as an x-height trim.** The padding takes back what the trim takes
+off, so only the content box moves: it starts 1.33–1.48 x-heights above the baseline instead of 1.
+Measured on `p` and `h1`–`h6` in B612, B612 Mono, Signika, system-ui and Times New Roman, at the
+desktop tier in Chromium and WebKit, at whole and half lines: every box height and baseline the same
+within 1/64px. So the cap trim shows only where something reads the content box, such as a consumer's
+own `padding-top` in place of the trim's, which then puts the box's top on the capitals rather than
+under them.
+
+**Accepted: the cap trim drifts further in a long flow.** Chromium and WebKit lay out in 1/64px, and
+a block whose edge is not a whole number of those can come up one short; the x-height is often a
+whole number, the cap height almost never. Over 140 one-line blocks, the drift was 0–0.94px for the
+x-height trims and 0.94–1.88px for the cap trims in Chromium, 0.31–1.56px and 1.88–2.19px in WebKit,
+and none in Firefox 161 (measured at the four tiers on the dev server).
+
+**Rejected:**
+
+- **One-letter edges (`x`, `c`):** a consumer reads the name, and CSS's keywords are `ex` and `cap`.
+- **`-greedy` for whole lines:** greedy is the name of first-fit line breaking, the opposite of the
+  pretty wrapping the trim sets, and the padding takes the fewest lines that hold the capitals, not
+  the most.
+- **`-eager`:** in code it means early, not large.
+- **`-loose` and `-relaxed`:** Tailwind's leading names, which would say the line height changes.
+- **Rounding the padding up to 1/64px** to stop the drift: over the same 140 blocks it overshot by
+  up to 2.19px in Chromium and 2.0px in Firefox, which was exact, and left the x-height trim 0.31px
+  off in WebKit.

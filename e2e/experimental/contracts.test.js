@@ -2545,7 +2545,7 @@ test.describe('Contract: ergo-card', () => {
 			.split(' ')
 			.map((word) => `${word}<i data-probe style="display: inline-block; width: 0; height: 0"></i>`)
 			.join(' ');
-		const host = await layIn(page, CARD_HTML('', `<p class="ergo-trim-compact">${probed}</p>`), {
+		const host = await layIn(page, CARD_HTML('', `<p class="ergo-trim-ex-compact">${probed}</p>`), {
 			width: '20rem'
 		});
 		const measured = await host.evaluate((root) => {

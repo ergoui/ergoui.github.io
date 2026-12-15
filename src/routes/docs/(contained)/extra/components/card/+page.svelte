@@ -29,7 +29,7 @@
 	</article>
 
 	<article class="ergo-card" data-testid="card-compact-trimmed">
-		<p class="ergo-trim-compact">A compact-trimmed paragraph, padded back to a half line.</p>
+		<p class="ergo-trim-ex-compact">A compact-trimmed paragraph, padded back to a half line.</p>
 	</article>
 
 	<p>

@@ -597,7 +597,7 @@ body::before {
 /* ergo-pagination turns the trim off for its items; the pager turns it back
    on, so its text sits on the lines. */
 .docs-pager-text {
-	@apply ergo-trim;
+	@apply ergo-trim-ex-tall;
 	display: flex;
 	min-width: 0;
 	flex-direction: column;

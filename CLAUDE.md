@@ -224,10 +224,18 @@ See [typography-scale-design](./docs/decisions/2026-02-21-typography-scale-desig
   text is trimmed to its x-height and baseline with all its padding on top, the whole lines that
   hold its capitals less its x-height. So the box is whole lines and every baseline sits on a ruler
   line, in any face, with margins left free. Without `text-box`, nothing trims.
-- **The nearest of three utilities sets it for a subtree:** `ergo-trim` (whole lines),
-  `ergo-trim-compact` (half lines, for text in a box padded by half a line) and `ergo-trim-off`.
-  `ergo-trim-box` trims any other box holding text, never one holding text elements, whose padding
-  would add to its own. Components opt their lists and titles out.
+- **The nearest of five utilities sets it for a subtree,** each naming the edge the text is trimmed
+  to (`ex` or `cap`) and the lines its padding rounds to (`tall`, whole lines, or `compact`, half
+  lines, for text in a box padded by half a line): `ergo-trim-ex-tall`, `ergo-trim-ex-compact`,
+  `ergo-trim-cap-tall`, `ergo-trim-cap-compact`, and `ergo-trim-off`. `ergo-trim-box` trims any
+  other box holding text, never one holding text elements, whose padding would add to its own.
+  Components opt their lists and titles out.
+- **A cap trim draws the same box and baselines as an x-height trim** (measured, within 1/64px), so
+  it looks like a no-op and is not one: the padding takes back what the trim takes off, and only the
+  content box starts higher, at the capitals, for anything that reads it, such as a consumer's own
+  top padding. Its cost: Chromium and WebKit can lay a block out 1/64px short where its edge is not a
+  whole layout unit, which a cap edge rarely is, so a long cap-trimmed flow drifts about twice as far
+  (measured). Not fixed by rounding the padding up, which overshoots in Chromium and Firefox.
 - **An `li` or `dd` holding a block stays untrimmed:** the trim cannot end its own text, and the
   block below would start off the lines by the face's descent, which CSS cannot compute.
 - **A container owns its spacing:** half a line of padding keeps it whole lines.

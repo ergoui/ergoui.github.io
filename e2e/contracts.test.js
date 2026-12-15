@@ -1091,7 +1091,8 @@ const RHYTHM_SPECIMENS = {
 /**
  * Text that wraps, and every inline run a line box has to absorb, in sections,
  * so a section's last paragraph meets the heading that opens the next. It
- * trims by default; the untrimmed flow is the same text under ergo-trim-off.
+ * trims to the x-height by default; the other flows are the same text under
+ * ergo-trim-cap-tall and ergo-trim-off.
  */
 const FLOW_ON_THE_LINES =
 	'<section><h1>A first-level heading long enough to wrap on a phone</h1>' +
@@ -1109,6 +1110,7 @@ const FLOW_ON_THE_LINES =
 	'<h5>Fifth level</h5><p>Text.</p>' +
 	'<h6>Sixth level</h6><p>Text.</p></section>';
 
+const CAP_TRIMMED_FLOW = `<div class="ergo-trim-cap-tall">${FLOW_ON_THE_LINES}</div>`;
 const UNTRIMMED_FLOW = `<div class="ergo-trim-off">${FLOW_ON_THE_LINES}</div>`;
 
 /**
@@ -1165,8 +1167,13 @@ const MEASURE_FLOW_FN = `
 		return out;
 	}`;
 
-/** The px a whole-line position may miss by: WebKit lays out in 1/64px, per block. */
-const lineTolerance = (browserName, blocks) => 0.125 + (browserName === 'webkit' ? blocks / 64 : 0);
+/**
+ * The px a whole-line position may miss by. A block whose trimmed edge is not a
+ * whole 1/64px layout unit can come up one unit short: in WebKit at most steps,
+ * and in Chromium at almost every cap edge, so the allowance grows per block.
+ */
+const lineTolerance = (browserName, blocks, edge = 'ex') =>
+	0.125 + (browserName === 'webkit' || edge === 'cap' ? blocks / 64 : 0);
 
 /** Each of `ys` that is not a whole number of `line`s, described for a failure. */
 const offTheLines = (ys, line, tolerance) =>
@@ -1224,7 +1231,9 @@ test.describe('Contract: whole lines', () => {
 	 * trimmed block pads itself to whole lines. Margins are whole lines but a
 	 * heading's half line below, so every block starts and ends on a line or a
 	 * mid-line, and so does every trimmed baseline. A flex column adds margins
-	 * where block flow collapses them; the same either way.
+	 * where block flow collapses them; the same either way. A cap trim draws the
+	 * same boxes and baselines as an x-height trim: its padding takes back what
+	 * the trim takes off.
 	 */
 	for (const [layout, display] of [
 		['block flow', 'display: flow-root'],
@@ -1237,21 +1246,26 @@ test.describe('Contract: whole lines', () => {
 			}) => {
 				await page.setViewportSize(VIEWPORTS[tier]);
 				await waitForStyleSettle(page);
-				const [trimmed, untrimmed] = await page.evaluate(
+				const [trimmed, capTrimmed, untrimmed] = await page.evaluate(
 					new Function(
 						'args',
 						`${MEASURE_FLOW_FN}
-						return [measureFlow(args.trimmed, args.display), measureFlow(args.untrimmed, args.display)];`
+						return args.flows.map((flow) => measureFlow(flow, args.display));`
 					),
-					{ trimmed: FLOW_ON_THE_LINES, untrimmed: UNTRIMMED_FLOW, display }
+					{ flows: [FLOW_ON_THE_LINES, CAP_TRIMMED_FLOW, UNTRIMMED_FLOW], display }
 				);
 
 				expect(trimmed.wrapped, 'precondition: some blocks wrap').toBeGreaterThan(0);
 				for (const [name, flow] of [
 					['trimmed', trimmed],
+					['cap-trimmed', capTrimmed],
 					['untrimmed', untrimmed]
 				]) {
-					const tolerance = lineTolerance(browserName, flow.blocks.length);
+					const tolerance = lineTolerance(
+						browserName,
+						flow.blocks.length,
+						flow === capTrimmed ? 'cap' : 'ex'
+					);
 					expect(
 						offTheLines(
 							flow.blocks.map(({ block, top, bottom }) => ({
@@ -1280,51 +1294,91 @@ test.describe('Contract: whole lines', () => {
 					),
 					`trimmed baselines off the ${trimmed.line}px lines and mid-lines`
 				).toEqual([]);
+
+				const tolerance = lineTolerance(browserName, trimmed.blocks.length, 'cap');
+				const moved = (a, b, describe) =>
+					a.flatMap((x, i) => {
+						const d = describe(x, b[i]);
+						return d.some(([from, to]) => Math.abs(from - to) > tolerance)
+							? [
+									`${x.block}: ${d.map(([from, to]) => `${from.toFixed(3)} → ${to.toFixed(3)}`).join(', ')}`
+								]
+							: [];
+					});
+				expect(
+					[
+						...moved(trimmed.blocks, capTrimmed.blocks, (x, c) => [
+							[x.top, c.top],
+							[x.bottom, c.bottom]
+						]),
+						...moved(trimmed.baselines, capTrimmed.baselines, (x, c) => [[x.y, c.y]])
+					],
+					'boxes and baselines that move from the x-height trim to the cap trim'
+				).toEqual([]);
 			});
 		}
 
 	/*
-	 * ergo-trim puts all its padding on top: the whole lines that hold the
-	 * capitals, less 1ex, and none below. ergo-trim-compact rounds to half lines.
-	 * 1cap is read by a probe in the element's own face.
+	 * A trim puts all its padding on top: the whole lines (tall) or half lines
+	 * (compact) that hold the capitals, less its edge, and none below, so its
+	 * content runs from its edge (1ex or 1cap) to its baseline. The utility is
+	 * on a container, as it sets a subtree; 1ex and 1cap are read by probes in
+	 * each element's own face, written in before the first layout.
 	 */
-	for (const [utility, unit] of [
-		['ergo-trim', 1],
-		['ergo-trim-compact', 0.5]
+	for (const [utility, unit, edge] of [
+		['ergo-trim-ex-tall', 1, 'ex'],
+		['ergo-trim-ex-compact', 0.5, 'ex'],
+		['ergo-trim-cap-tall', 1, 'cap'],
+		['ergo-trim-cap-compact', 0.5, 'cap']
 	])
-		test(`${utility} is the fewest ${unit === 1 ? 'whole' : 'half'} lines that hold its capitals, padded above`, async ({
+		test(`${utility} is the fewest ${unit === 1 ? 'whole' : 'half'} lines that hold its capitals, padded above its ${edge === 'ex' ? 'x-height' : 'cap line'}`, async ({
 			page
 		}) => {
 			await page.setViewportSize(VIEWPORTS.desktop);
 			await waitForStyleSettle(page);
-			const measured = await page.evaluate((utility) => {
-				const host = document.createElement('div');
-				host.style.cssText = 'display: flow-root; width: 54rem';
-				host.innerHTML = ['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6']
-					.map((tag) => `<${tag} class="${utility}">Hx</${tag}>`)
-					.join('');
-				document.body.append(host);
-				const out = [...host.children].map((el) => {
-					const probe = document.createElement('i');
-					probe.style.cssText = 'position: absolute; width: 0; height: 1cap';
-					el.append(probe);
-					const cs = getComputedStyle(el);
-					const row = {
-						tag: el.localName,
-						height: el.getBoundingClientRect().height,
-						cap: probe.getBoundingClientRect().height,
-						paddingBottom: parseFloat(cs.paddingBottom)
-					};
-					probe.remove();
-					return row;
-				});
-				host.remove();
-				return { line: parseFloat(getComputedStyle(document.body).lineHeight), out };
-			}, utility);
+			const measured = await page.evaluate(
+				({ utility, edge }) => {
+					const host = document.createElement('div');
+					host.className = utility;
+					host.style.cssText = 'display: flow-root; width: 54rem';
+					const probe = (height) =>
+						`<span style="position: absolute; width: 0; height: ${height}"></span>`;
+					host.innerHTML = ['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6']
+						.map((tag) => `<${tag}>Hx${probe('1cap')}${probe(`1${edge}`)}</${tag}>`)
+						.join('');
+					document.body.append(host);
+					const out = [...host.children].map((el) => {
+						const [cap, edgeHeight] = [...el.querySelectorAll('span')].map(
+							(p) => p.getBoundingClientRect().height
+						);
+						const cs = getComputedStyle(el);
+						return {
+							tag: el.localName,
+							height: el.getBoundingClientRect().height,
+							cap,
+							edgeHeight,
+							textBoxEdge: cs.textBoxEdge,
+							paddingTop: parseFloat(cs.paddingTop),
+							paddingBottom: parseFloat(cs.paddingBottom)
+						};
+					});
+					host.remove();
+					return { line: parseFloat(getComputedStyle(document.body).lineHeight), out };
+				},
+				{ utility, edge }
+			);
 
 			const step = measured.line * unit;
 			const wrong = [];
-			for (const { tag, height, cap, paddingBottom } of measured.out) {
+			for (const {
+				tag,
+				height,
+				cap,
+				edgeHeight,
+				textBoxEdge,
+				paddingTop,
+				paddingBottom
+			} of measured.out) {
 				const steps = height / step;
 				if (Math.abs(steps - Math.round(steps)) * step > 0.125)
 					wrong.push(`${tag}: ${height}px is ${steps.toFixed(3)} steps`);
@@ -1333,13 +1387,18 @@ test.describe('Contract: whole lines', () => {
 				if (height - step >= cap)
 					wrong.push(`${tag}: ${height}px is a step more than its ${cap}px capitals need`);
 				if (paddingBottom !== 0) wrong.push(`${tag}: ${paddingBottom}px of padding below`);
+				if (textBoxEdge !== `${edge} alphabetic`) wrong.push(`${tag}: trimmed to ${textBoxEdge}`);
+				if (Math.abs(height - paddingTop - edgeHeight) > 0.125)
+					wrong.push(
+						`${tag}: content ${height - paddingTop}px tall, not its ${edgeHeight}px 1${edge}`
+					);
 			}
 			expect(wrong, `${utility} at the ${measured.line}px line`).toEqual([]);
 		});
 
 	/*
 	 * Chromium 160 drops the start trim of a block whose content changes after
-	 * layout, unless it wraps pretty (ergo-trim sets text-wrap-style for this).
+	 * layout, unless it wraps pretty (the trim sets text-wrap-style for this).
 	 * An edited block must be as tall as the same block laid out afresh.
 	 */
 	test('a block edited after layout keeps its trim', async ({ page, browserName }) => {
@@ -1352,7 +1411,7 @@ test.describe('Contract: whole lines', () => {
 				const host = document.createElement('div');
 				host.style.cssText =
 					'display: flow-root; position: absolute; top: 0; left: 0; width: 30rem';
-				host.innerHTML = `<p class="ergo-trim">Text.</p><${tag} class="ergo-trim">A block that wraps onto a second line, with <strong>bold</strong> in it.</${tag}>`;
+				host.innerHTML = `<p>Text.</p><${tag}>A block that wraps onto a second line, with <strong>bold</strong> in it.</${tag}>`;
 				document.body.append(host);
 				const block = host.lastElementChild;
 				block.getBoundingClientRect();

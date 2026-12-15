@@ -1,11 +1,11 @@
 ---
 title: text-box-trim utilities
-lede: Text trimmed to its x-height and baseline, with its padding on top, so a box of text is whole lines tall and its baselines sit on the lines, in any face.
+lede: Text trimmed to its x-height or cap line and its baseline, with its padding on top, so a box of text is whole lines tall and its baselines sit on the lines, in any face.
 ---
 
 ## On by default
 
-With the element defaults, `p`, `h1`–`h6`, `li`, `dt`, `dd`, `figcaption` and `address` trim. An `li` or `dd` holding a block does not, because its text cannot end the box. Without `text-box` support, nothing trims.
+With the element defaults, `p`, `h1`–`h6`, `li`, `dt`, `dd`, `figcaption` and `address` trim to the x-height. An `li` or `dd` holding a block does not, because its text cannot end the box. Without `text-box` support, nothing trims.
 
 <p class="bg-current/10">Trimmed: whole lines, the baseline on a line.</p>
 
@@ -13,22 +13,34 @@ With the element defaults, `p`, `h1`–`h6`, `li`, `dt`, `dd`, `figcaption` and 
 
 ## For a subtree
 
-Three utilities set the trim for everything inside, the nearest winning. Compact is for text in a box padded by half a line, so its baselines still land on the lines.
+Five utilities set the trim for everything inside, the nearest winning. Each names the edge the text is trimmed to and the lines its padding rounds to. Compact is for text in a box padded by half a line, so its baselines still land on the lines.
 
 <dl>
-	<dt>`ergo-trim`</dt>
-	<dd>whole lines, the default</dd>
-	<dt>`ergo-trim-compact`</dt>
-	<dd>half lines</dd>
+	<dt>`ergo-trim-ex-tall`</dt>
+	<dd>x-height, whole lines, the default</dd>
+	<dt>`ergo-trim-ex-compact`</dt>
+	<dd>x-height, half lines</dd>
+	<dt>`ergo-trim-cap-tall`</dt>
+	<dd>cap line, whole lines</dd>
+	<dt>`ergo-trim-cap-compact`</dt>
+	<dd>cap line, half lines</dd>
 	<dt>`ergo-trim-off`</dt>
 	<dd>off</dd>
 </dl>
 
-<div class="ergo-card ergo-trim-compact">
+<div class="ergo-card ergo-trim-ex-compact">
 
-	In `ergo-trim-compact`, in a card padded by half a line: each baseline on a line.
+	In `ergo-trim-ex-compact`, in a card padded by half a line: each baseline on a line.
 
 </div>
+
+## To the cap line
+
+A cap trim draws the same box and baselines as an x-height trim, because the padding takes back what the trim takes off. Only the content box starts higher, at the capitals. That matters where something reads the content box, such as your own `padding-top` in place of the trim's. The cost is rounding: Chromium and WebKit can lay out a cap-trimmed block 1/64px short, so a long flow of them drifts off the lines, up to 2.2px over 140 blocks (measured). Here the content box alone is tinted.
+
+<p class="bg-current/10 bg-clip-content">Trimmed to the x-height.</p>
+
+<p class="bg-current/10 bg-clip-content ergo-trim-cap-tall">Trimmed to the cap line.</p>
 
 ## Any other box
 

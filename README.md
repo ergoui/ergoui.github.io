@@ -139,9 +139,10 @@ Baseline 2024 (Chrome 127); without it, each face falls back to its own proporti
 
 Leading is whole body lines. Text elements (`p`, `h1`–`h6`, `li`, `dt`, `dd`, `figcaption`,
 `address`) are trimmed to their x-height and baseline by default, so every baseline sits on a line,
-in any face. The nearest of `ergo-trim` (whole lines), `ergo-trim-compact` (half lines, for text in
-a box padded by half a line) and `ergo-trim-off` sets it for a subtree, and `ergo-trim-box` trims any
-other box that holds text. Without `text-box` support, nothing trims. See
+in any face. The nearest of `ergo-trim-ex-tall`, `ergo-trim-ex-compact`, `ergo-trim-cap-tall`,
+`ergo-trim-cap-compact` and `ergo-trim-off` sets it for a subtree: the text is trimmed to its x-height
+or its cap line, and padded to whole lines (tall) or half lines (compact, for text in a box padded by
+half a line). `ergo-trim-box` trims any other box that holds text. Without `text-box` support, nothing trims. See
 [rendered-vertical-rhythm](./docs/decisions/2026-10-10-rendered-vertical-rhythm.md).
 
 ### Colour

@@ -18,8 +18,9 @@ const CORE = 'docs/(contained)/core';
 const EXEMPT = [
 	{
 		page: `${CORE}/text-box-trim-utils/+page.svx`,
-		classes: ['bg-current/10'],
-		reason: 'Tints a paragraph so the box the trim sets, the specimen, can be seen.'
+		classes: ['bg-current/10', 'bg-clip-content'],
+		reason:
+			'Tints a paragraph, or its content box alone, so the box the trim sets, the specimen, can be seen.'
 	},
 	{
 		page: `${CORE}/spacing-scale/+page.svx`,
