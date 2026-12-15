@@ -35,3 +35,8 @@
 	<h2>Layouts</h2>
 	<SectionIndex parent="/docs/extra/layouts" includeParent />
 </section>
+
+<section>
+	<h2>Tuning</h2>
+	<SectionIndex hrefs={['/docs/extra/tuning-bench']} />
+</section>

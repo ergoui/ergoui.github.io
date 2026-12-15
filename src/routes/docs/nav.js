@@ -392,6 +392,12 @@ export const sections = [
 				desc: 'responsive navbar positioning',
 				code: true,
 				indent: true
+			},
+			{
+				href: '/docs/extra/tuning-bench',
+				label: 'Tuning bench',
+				desc: 'dials for the calibration, the grid and the type',
+				indent: true
 			}
 		]
 	}
