@@ -326,6 +326,14 @@ body::before {
 	);
 }
 
+/* A cover's list is taglines under its title, a step under body text. Its
+   leading stays one body line, not the step's own, so a wrapped tagline's
+   baselines stay on the lines. */
+.docs-cover ul {
+	@apply ergo-text-sm;
+	line-height: var(--ergo-space-12);
+}
+
 /* A cover's one link is filled like a button, in the paper and the cover's
    colour. Its padding is inline, so it moves no baseline, and still part of
    the target. */
