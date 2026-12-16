@@ -277,6 +277,9 @@ body::before {
 		var(--ergo-space-4),
 		calc((100% - var(--ergo-line-width)) / 2 - var(--ergo-space-12))
 	);
+	/* A formatting context, so its last paragraph's margin stays on the cover:
+	   collapsed through it, the margin left a line of ruled page below. */
+	display: flow-root;
 	position: relative;
 	background-image: url('../lib/assets/cover-grain.webp');
 }

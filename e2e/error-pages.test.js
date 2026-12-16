@@ -4,9 +4,10 @@
  *
  * axe cannot judge text over the cover's grain, a background image, so the
  * red cover's contrast is a contract here: paper text on the grain's mean.
+ * The landing is the same cover, so the cover's layout contract covers it too.
  */
 
-import { expect, test } from '@playwright/test';
+import { devices, expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { VIEWPORTS, VIEWPORT_SETS, waitForStyleSettle } from './fixtures.js';
 
@@ -133,6 +134,30 @@ test.describe('Server error: the red cover', () => {
 		await expect(page.getByTestId('error-cover')).toHaveCount(0);
 		await expect(page.locator('meta[name="theme-color"]')).toHaveCount(0);
 	});
+});
+
+test.describe('Covers: the landing and the red cover', () => {
+	// Screens the cover's text runs past: a 320px-wide phone, and a phone in landscape.
+	const SHORT = ['iPhone SE', 'iPhone 15 Pro landscape'];
+	for (const url of ['/', '/500'])
+		for (const device of SHORT)
+			test(`${url}: the cover is the whole page on ${device}`, async ({ page }) => {
+				await page.setViewportSize(devices[device].viewport);
+				await page.goto(url, { waitUntil: 'networkidle' });
+				await waitForStyleSettle(page);
+				const r = await page.evaluate(() => {
+					const cover = document.querySelector('.docs-cover').getBoundingClientRect();
+					const action = document.querySelector('.docs-cover-action').getBoundingClientRect();
+					return {
+						page: document.documentElement.scrollHeight,
+						cover: cover.bottom + scrollY,
+						action: action.bottom + scrollY
+					};
+				});
+				// Within half a pixel: scrollHeight is whole pixels, the cover's edge is not.
+				expect(r.cover, 'the cover reaches the end of the page').toBeCloseTo(r.page, 0);
+				expect(r.action, 'the link is on the cover').toBeLessThanOrEqual(r.cover);
+			});
 });
 
 test.describe('Missing page: the first page', () => {
