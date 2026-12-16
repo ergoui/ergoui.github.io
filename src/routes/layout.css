@@ -91,9 +91,8 @@
  * On a layer behind <body>'s content, not on the root: WebKit resolves rem in
  * the root element's own properties at 16px whatever the root's font-size
  * (measured), and on any other element against the root. The layer is <body>'s
- * size and takes its rounded corners, masked to the centred --ergo-line-width,
- * or the screen where that is narrower: a background cannot stop a horizontal
- * repeat.
+ * size, masked to the centred --ergo-line-width, or the screen where that is
+ * narrower: a background cannot stop a horizontal repeat.
  *
  * The mid-line is dotted across the page, a dot as thick as the line in
  * every grid step.
@@ -119,13 +118,7 @@ body {
 	   z-index -1 paints over the page's paper, not under it. */
 	position: relative;
 	isolation: isolate;
-	/* The page is the paper, its fore-edge corners rounded one line, as a
-	   notebook page's are: Moleskine's measures 0.95-1.00 of its line spacing
-	   (fitted on its product photograph of a ruled notebook). The cover's colour
-	   shows behind them. */
 	background-color: var(--ergo-surface);
-	border-start-end-radius: var(--ergo-space-12);
-	border-end-end-radius: var(--ergo-space-12);
 	--docs-rhythm-strong: color-mix(in srgb, currentColor 10%, var(--ergo-surface));
 	--docs-rhythm-thickness: 0.1rem;
 	--docs-rhythm-rule-strong: linear-gradient(
@@ -149,7 +142,6 @@ body::before {
 	inset: 0;
 	z-index: -1;
 	pointer-events: none;
-	border-radius: inherit;
 	--docs-rhythm-inset: max(0px, calc(50% - var(--ergo-line-width) / 2));
 	mask-image: linear-gradient(
 		to right,
@@ -243,8 +235,8 @@ body::before {
  * tile cut from the cover's evenly lit middle, its light falloff removed and
  * its edges blended to tile, and the band #222d41, a median. The cover's
  * colour, --docs-cover, is the grain averaged in linear light (computed): the
- * page around the cover takes it too, and the root behind the docs' rounded
- * page corners, and so does the browser's tab bar (theme-color in +page.svelte).
+ * page around the cover takes it too, and the root, and so does the browser's
+ * tab bar (theme-color in +page.svelte).
  * The band is a rem wide, a line outside the reading column, or a rem from the
  * edge where the column fills the screen; the column keeps clear of it.
  *

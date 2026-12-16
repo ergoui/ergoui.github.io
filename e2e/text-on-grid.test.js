@@ -156,9 +156,8 @@ test.describe('The ruler', () => {
 				const i = (y * image.width + x) * 4;
 				return image.data[i] + image.data[i + 1] + image.data[i + 2];
 			};
-			// Clear of the rounded corners.
-			const left = Math.ceil(geo.left) + 30;
-			const right = Math.floor(geo.right) - 30;
+			const left = Math.ceil(geo.left);
+			const right = Math.floor(geo.right);
 			const ground = lum(left, Math.round(geo.rem / 8));
 			const marked = (x, y) => Math.abs(lum(x, y) - ground) > 4;
 			// The share of the column a pixel row marks, at its best within a pixel.
