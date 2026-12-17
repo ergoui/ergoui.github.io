@@ -16,14 +16,11 @@ import { DOCS_PAGES, VIEWPORTS, waitForStyleSettle } from './fixtures.js';
 const PAGES_TO_AUDIT = DOCS_PAGES;
 
 /*
- * The eigengrau contrast matrix shows failing pairs on purpose. The tuning
- * bench's panel is dialkit's, which ErgoUI's claims do not cover: its version
- * label measured 2.04:1 (docs/decisions/2026-12-15-tuning-bench.md). Excluded by
+ * The eigengrau contrast matrix shows failing pairs on purpose. Excluded by
  * region, not by page or by disabling a rule, so the rest of the page is audited.
  */
 const REGION_EXCLUSIONS = {
-	'/docs/extra/colors/eigengrau': ['[data-testid="contrast-matrix"]'],
-	'/docs/extra/tuning-bench': ['.dialkit-root']
+	'/docs/extra/colors/eigengrau': ['[data-testid="contrast-matrix"]']
 };
 
 /*

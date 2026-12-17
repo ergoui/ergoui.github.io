@@ -39,3 +39,30 @@ record, so no tool writes there.
   the specimen and no measurement.
 - **Save into `tokens.css`:** dialkit writes only to the config it was given, and a figure moved
   without its record is what the Hard Rules forbid.
+
+## Addendum (2026-12-17) — the dials are a devtool; the bench is gone
+
+The dials are a devtool in the dev server, on every page (`src/devtools/dials/`, mounted by the root
+layout), and `/docs/extra/tuning-bench` is gone. They set the same four root values and the page's
+trim (a class on `<html>`), read out the root, and the body x-height and line width as angles at the
+viewer's distance, and outline an ID-1 card over the page to set px per cm by.
+
+- **On every page, because a value is judged by the pages it moves,** not by one bench. Not on the
+  public site: the panel was the site's one set of controls not ErgoUI's, failing axe and covering a
+  phone, for readers who do not tune the library. The cost: a reader can no longer measure the
+  angles on their own screen, the reason the bench was public.
+- **Each dial starts at the page's own value, measured on a probe,** so the tool holds no copy of the
+  library's figures, and an untouched value is never written to the root.
+- **No Save** (dialkit's Vite plugin is gone): it wrote into the declaring config, and these defaults
+  are measured, not literals. Tuned values persist in localStorage instead, and Copy remains; moving
+  a value into the tokens is still an edit with its record.
+- **No face dial:** the page picks its faces with its own classes, so a page-wide face has nothing
+  general to set. The contracts measure the scale in several faces.
+- **Outside `src/lib` and behind `import.meta.env.DEV`,** so the package never holds it and the build
+  drops the import: `e2e/devtools.test.js` reads the build for dialkit (it fails when the import is
+  unconditional, measured).
+- **Shaped for a Vite DevTools plugin:** one framework-free module whose default export mounts the
+  panel and returns its teardown, which is what a dock's `action` entry imports as its client script
+  (`toggle: true` shows and hides it). Not extracted yet, because the docs are its one consumer and
+  `@vitejs/devtools` is not yet 1.0.
+- The axe exclusion for the panel went with the page.
