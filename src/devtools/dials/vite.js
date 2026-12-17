@@ -9,9 +9,10 @@
  */
 
 // dialkit's own panel glyph (ICON_PANEL in its build, not exported), so the dock
-// shows the button it replaces. The dock draws an icon as a mask in its colour.
+// shows the button it replaces. `mask:` makes the dock paint it in its text colour:
+// a bare data: URI is an <img>, black on the dark dock.
 const ICON =
-	'data:image/svg+xml,' +
+	'mask:data:image/svg+xml,' +
 	encodeURIComponent(
 		'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M7.5953 2.75A3 3 0 0 0 7.5953 4.25H2A0.75 0.75 0 0 1 2 2.75ZM13.4047 2.75H14A0.75 0.75 0 0 1 14 4.25H13.4047A3 3 0 0 0 13.4047 2.75ZM3.0953 7.25A3 3 0 0 0 3.0953 8.75H2A0.75 0.75 0 0 1 2 7.25ZM8.9047 7.25H14A0.75 0.75 0 0 1 14 8.75H8.9047A3 3 0 0 0 8.9047 7.25ZM6.5953 11.75A3 3 0 0 0 6.5953 13.25H2A0.75 0.75 0 0 1 2 11.75ZM12.4047 11.75H14A0.75 0.75 0 0 1 14 13.25H12.4047A3 3 0 0 0 12.4047 11.75Z"/><circle cx="6" cy="8" r="1"/><circle cx="10.5" cy="3.5" r="1"/><circle cx="9.5" cy="12.5" r="1"/></svg>'
 	);
