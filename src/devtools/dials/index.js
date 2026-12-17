@@ -11,7 +11,9 @@
  * puts them on the clipboard, and carrying one into the tokens is an edit
  * with its ADR. The viewer's distance and px per cm turn the measured
  * x-height and line width into angles; the card outlines a bank card to set
- * px per cm by.
+ * px per cm by. The grid overlay draws the spacing grid over the page in thin
+ * blue: lines twelve spacing steps apart, and on request half lines and every
+ * step, so text the leading takes off the grid shows against it.
  *
  * Framework-free and outside src/lib, so the package never holds it: the root
  * layout imports it behind import.meta.env.DEV, and a Vite DevTools dock (an
@@ -34,6 +36,22 @@ const TRIMS = {
 	'cap-tall': 'ergo-trim-cap-tall',
 	'cap-compact': 'ergo-trim-cap-compact',
 	off: 'ergo-trim-off'
+};
+
+/** Each overlay's lines, coarsest first, as [spacing steps apart, opacity]. */
+/** @type {Record<string, Array<[number, number]>>} */
+const GRIDS = {
+	off: [],
+	lines: [[12, 0.6]],
+	'half lines': [
+		[12, 0.6],
+		[6, 0.35]
+	],
+	steps: [
+		[12, 0.6],
+		[6, 0.35],
+		[1, 0.15]
+	]
 };
 
 /** The angle, in degrees, that a length subtends at a distance, both in cm. */
@@ -83,6 +101,55 @@ export default function mount() {
 		'box-sizing:border-box;border:2px dashed;z-index:9997';
 	document.body.append(card);
 
+	// <body>'s size, from the top of the page, so it scrolls with the text it
+	// measures; out of flow and clipped, so it cannot change the height it follows
+	// (a line past <body>'s end grew the page, which redrew it further down).
+	// One box a body line, each placed from the top on its own, its finer lines
+	// background layers at their own offsets. Not a repeating gradient: WebKit
+	// drops a hairline's repeats at a fractional period. Not a box a line:
+	// Chromium scrolled a page of 1,300 at 4fps (both measured).
+	// Under the card, and both under dialkit's layers, 9998 and up in its styles.
+	const grid = document.createElement('div');
+	grid.setAttribute('aria-hidden', 'true');
+	grid.hidden = true;
+	grid.style.cssText =
+		'position:absolute;top:0;left:0;width:100%;overflow:hidden;pointer-events:none;' +
+		'z-index:9996';
+	document.body.append(grid);
+	let overlay = 'off';
+	const draw = () => {
+		const kinds = GRIDS[overlay];
+		const height = document.body.getBoundingClientRect().height;
+		const step = px('calc(var(--spacing) * 1200)') / 1200;
+		grid.style.height = `${height}px`;
+		grid.hidden = kinds.length === 0 || !(step > 0);
+		if (grid.hidden) return grid.replaceChildren();
+		// 1px, hanging from its grid position, so text on the grid stands on it. Not
+		// a device pixel: Chromium paints one a whole CSS pixel thick, a pixel lower
+		// (measured at 2x).
+		const finest = kinds.at(-1)?.[0] ?? 12;
+		const layers = [];
+		for (let steps = 0; steps < 12; steps += finest) {
+			const [, opacity] = kinds.find(([apart]) => steps % apart === 0) ?? [0, 0];
+			const blue = `rgb(0 102 255 / ${opacity})`;
+			layers.push(
+				`linear-gradient(${blue}, ${blue}) 0 calc(var(--spacing) * ${steps}) / 100% 1px no-repeat`
+			);
+		}
+		const background = layers.join(', ');
+		const lines = [];
+		for (let i = 0; i <= Math.ceil(height / step / 12); i++) {
+			const element = document.createElement('div');
+			element.style.cssText =
+				`position:absolute;left:0;right:0;top:calc(var(--spacing) * ${12 * i});` +
+				`height:calc(var(--spacing) * 12);background:${background}`;
+			lines.push(element);
+		}
+		grid.replaceChildren(...lines);
+	};
+	const fit = new ResizeObserver(draw);
+	fit.observe(document.body);
+
 	const panel = createDialRoot({ theme: 'light', defaultOpen: false });
 	const dial = createDialKit(
 		'ErgoUI',
@@ -90,7 +157,8 @@ export default function mount() {
 			calibration: { 'rem unit (px)': [page.unit, 1.5, 3, 0.05] },
 			grid: {
 				'spacing step (u)': [page.spacing, 2, 4, 0.5],
-				'leading (x-heights)': [page.leading, 2, 4, 0.5]
+				'leading (x-heights)': [page.leading, 2, 4, 0.5],
+				overlay: { type: 'select', options: Object.keys(GRIDS), default: 'off' }
 			},
 			type: {
 				'line width (rem)': [page.line, 36, 72, 1],
@@ -140,6 +208,8 @@ export default function mount() {
 		card.hidden = !values.viewer.card;
 		card.style.width = `${CARD_CM.width * viewer.pxPerCm}px`;
 		card.style.height = `${CARD_CM.height * viewer.pxPerCm}px`;
+		overlay = values.grid.overlay;
+		draw();
 	});
 
 	return () => {
@@ -148,6 +218,7 @@ export default function mount() {
 		panel.destroy();
 		for (const [name] of set) root.style.removeProperty(name);
 		for (const name of Object.values(TRIMS)) if (name) root.classList.remove(name);
-		for (const element of [sizer, x, line, card]) element.remove();
+		fit.disconnect();
+		for (const element of [sizer, x, line, card, grid]) element.remove();
 	};
 }

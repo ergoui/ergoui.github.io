@@ -66,3 +66,10 @@ viewer's distance, and outline an ID-1 card over the page to set px per cm by.
   (`toggle: true` shows and hides it). Not extracted yet, because the docs are its one consumer and
   `@vitejs/devtools` is not yet 1.0.
 - The axe exclusion for the panel went with the page.
+- **A grid overlay,** off until chosen, draws the spacing grid over the page in thin blue: body lines,
+  half lines too, or every spacing step, so text the leading takes off the grid shows against it.
+  The docs' ruled lines stay: they are the page's design; the overlay is the tool. One box a body
+  line, placed from the top on its own, with its finer lines as background layers: not a repeating
+  gradient, because WebKit dropped a hairline's repeats at a fractional period (33 of 70 lines at
+  2x), and not a box a line, because Chromium scrolled 1,300 of them at 253ms a frame (both
+  measured). Each line's top edge is on its grid position, within the 0.5px of pixel rounding.

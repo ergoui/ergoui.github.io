@@ -565,12 +565,12 @@ which forced colours would keep. See [ergo-divider](./docs/decisions/2026-10-12-
   opened and closed on one line (pngwn/MDsveX#1345, open), so a block goes on lines of its own.
 - **The dials are a devtool, in the dev server only** (`src/devtools/dials/`, mounted by the root
   layout): dialkit's panel on every page sets the root's rem unit, spacing step, leading and line
-  width, and the page's trim, from the page's own measured values, and reads the x-height and line
-  out as angles at a viewer's distance. Outside `src/lib` and behind `import.meta.env.DEV`, so
-  neither the package nor the build holds dialkit (`e2e/devtools.test.js`), and one framework-free
-  `mount()` returning its teardown, so a Vite DevTools dock can take it over. No Save: a moved
-  figure goes into the tokens by hand, with its record. See
-  [tuning-bench](./docs/decisions/2026-12-15-tuning-bench.md).
+  width, and the page's trim, from the page's own measured values, reads the x-height and line out
+  as angles at a viewer's distance, and overlays the spacing grid in thin blue. Outside `src/lib`
+  and behind `import.meta.env.DEV`, so neither the package nor the build holds dialkit
+  (`e2e/devtools.test.js`), and one framework-free `mount()` returning its teardown, so a Vite
+  DevTools dock can take it over. No Save: a moved figure goes into the tokens by hand, with its
+  record. See [tuning-bench](./docs/decisions/2026-12-15-tuning-bench.md).
 - **A specimen heading is `role="none"`**, so a page's outline is its own title and sections, and a
   full-width demo, which has no title on screen, has a visually hidden `h1`.
 - **A wide table goes in `ScrollRegion.svelte`**, which gives the scrolling box its focus, role and
