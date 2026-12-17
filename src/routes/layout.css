@@ -94,9 +94,8 @@
  * size, masked to the centred --ergo-line-width, or the screen where that is
  * narrower: a background cannot stop a horizontal repeat.
  *
- * The mid-line is dotted across the page, a dot as thick as the line in
- * every grid step.
- * Lines and dots are centred on their grid positions, as an hr is.
+ * No mid-line: text below a heading's half-line margin sits between two lines.
+ * The lines are centred on their grid positions, as an hr is.
  *
  * One colour, the text's mixed into the surface at 10%, opaque so crossing
  * marks do not darken. 10% is the ceiling, because the lines run behind
@@ -128,12 +127,6 @@ body {
 	);
 	/* The page's own colour over the first line: a repeat cannot skip its first tile. */
 	--docs-rhythm-first: linear-gradient(var(--ergo-surface), var(--ergo-surface));
-	/* One dot in the top-left corner of a tile one grid step wide and a line tall. */
-	--docs-rhythm-dot: conic-gradient(
-		at var(--docs-rhythm-thickness) var(--docs-rhythm-thickness),
-		transparent 75%,
-		var(--docs-rhythm-strong) 0
-	);
 }
 
 body::before {
@@ -153,17 +146,14 @@ body::before {
 	/* Top layer first: the cover over the first line, a grid step tall, not the
 	   line's thickness: at 1.6px the line's edge showed a row below a cover as
 	   thick (measured at the tablet tier). */
-	background-image:
-		var(--docs-rhythm-first), var(--docs-rhythm-rule-strong), var(--docs-rhythm-dot);
-	background-repeat: no-repeat, repeat-y, repeat;
+	background-image: var(--docs-rhythm-first), var(--docs-rhythm-rule-strong);
+	background-repeat: no-repeat, repeat-y;
 	background-size:
 		100% var(--ergo-space-1),
-		100% var(--ergo-space-12),
-		var(--ergo-space-1) var(--ergo-space-12);
+		100% var(--ergo-space-12);
 	background-position:
 		0 0,
-		0 calc(var(--docs-rhythm-thickness) / -2),
-		0 calc(var(--ergo-space-6) - var(--docs-rhythm-thickness) / 2);
+		0 calc(var(--docs-rhythm-thickness) / -2);
 }
 
 /*

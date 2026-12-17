@@ -532,13 +532,13 @@ which forced colours would keep. See [ergo-divider](./docs/decisions/2026-10-12-
 - **Chrome is classes in `src/routes/layout.css`**, not utility strings, and **no card wrappers**: a
   section is bare on the page surface.
 - **The page is `<body>`:** the paper, over the cover's colour on the root. It draws its rhythm on
-  `body::before`, masked to the centred line width: a solid line at each body line and a dotted
-  mid-line, `0.1rem` thick (3.3% of a line; Moleskine's ruling measured 3.2–3.5%), the first line
-  skipped. The moleskine ruling is darker than the tint budget, 1.32:1 on the paper, and every text
-  colour still clears 4.5:1 where a line crosses it (computed). The chrome is whole lines, and the
-  pager's text is trimmed, but the pager sits a line below the page body, so it is on the lines
-  only where the body ends on one: CSS cannot round a height to whole lines, and a script that pads
-  the body was declined.
+  `body::before`, masked to the centred line width: a solid line at each body line, `0.1rem` thick
+  (3.3% of a line; Moleskine's ruling measured 3.2–3.5%), the first line skipped. The moleskine
+  ruling is darker than the tint budget, 1.32:1 on the paper, and every text colour still clears
+  4.5:1 where a line crosses it (computed). The chrome is whole lines, and the pager's text is
+  trimmed, but the pager sits a line below the page body, so it is on the lines only where the body
+  ends on one: CSS cannot round a height to whole lines, and a script that pads the body was
+  declined.
 - **The landing and the 500 page are a notebook's cover** (`.docs-cover`), the 404 its first page
   (`.docs-lost`). Leaving the landing opens the cover in a view transition, with sound
   (`cover-sound.js`). Its traps:

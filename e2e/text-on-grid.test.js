@@ -116,13 +116,13 @@ for (const { url, text, trimmed, atLeast, pitch = 1 } of PAGES)
 /*
  * The ruler, measured in pixels: its lines are fainter than Playwright's
  * per-pixel snapshot threshold, so no snapshot sees them (CLAUDE.md, Snapshot
- * Tolerance). A solid line on every body line but the first, a dotted one on
- * every mid-line, and nothing outside the centred line width.
+ * Tolerance). A solid line on every body line but the first, nothing on the
+ * mid-lines, and nothing outside the centred line width.
  */
 test.describe('The ruler', () => {
 	// Not the phone: its 0.1rem line is 1.4px, which a 1x pixel read cannot sample.
 	for (const viewportName of ['tablet', 'desktop']) {
-		test(`solid lines from the second, dotted mid-lines, none outside the column, at ${viewportName}`, async ({
+		test(`solid lines from the second, no mid-lines, none outside the column, at ${viewportName}`, async ({
 			page
 		}) => {
 			await page.setViewportSize(VIEWPORTS[viewportName]);
@@ -172,13 +172,14 @@ test.describe('The ruler', () => {
 					})
 				);
 
-			// Measured: the line rows mark 1.00 of the column, the dots 0.40-0.50.
+			// Measured: the line rows mark 1.00 of the column.
 			expect(share(0), 'no line at the top of the page').toBeLessThan(0.05);
 			for (const k of [1, 2, 3]) {
 				expect(share(k * line), `the line ${k} leadings down is solid`).toBeGreaterThan(0.95);
-				const dots = share((k - 0.5) * line);
-				expect(dots, `the mid-line ${k - 0.5} leadings down is dotted`).toBeGreaterThan(0.25);
-				expect(dots, `the mid-line ${k - 0.5} leadings down is dotted`).toBeLessThan(0.75);
+				expect(
+					share((k - 0.5) * line),
+					`nothing on the mid-line ${k - 0.5} leadings down`
+				).toBeLessThan(0.05);
 			}
 			if (geo.left > 12) {
 				expect(
