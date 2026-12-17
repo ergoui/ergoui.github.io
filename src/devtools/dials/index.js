@@ -2,7 +2,7 @@
  * The dials: dialkit's panel as a devtool, in the dev server, on every page.
  *
  *   import mount from './devtools/dials/index.js';
- *   const destroy = mount();
+ *   const dials = mount();
  *
  * They set the root's rem unit, spacing step, leading and line width, and the
  * page's trim, live. Each starts at the page's own value, measured on a probe,
@@ -16,9 +16,9 @@
  * step, so text the leading takes off the grid shows against it.
  *
  * Framework-free and outside src/lib, so the package never holds it: the root
- * layout imports it behind import.meta.env.DEV, and a Vite DevTools dock (an
- * action entry's client script) can take it over unchanged. See
- * docs/decisions/2026-12-15-tuning-bench.md.
+ * layout mounts it behind import.meta.env.DEV, with dialkit's own button, and
+ * the Vite DevTools dock takes that button's place once it trusts the browser
+ * (dock.js, registered by vite.js). See docs/decisions/2026-12-15-tuning-bench.md.
  */
 
 import { createDialKit, createDialRoot } from 'dialkit/vanilla';
@@ -61,10 +61,27 @@ const subtense = (/** @type {number} */ size, /** @type {number} */ distance) =>
 const round = (/** @type {number} */ value) => Math.round(value * 100) / 100;
 
 /**
- * Mounts the panel and its probes.
- * @returns {() => void} the teardown, which gives the page back its own values
+ * @typedef {object} Dials
+ * @property {(changed: (open: boolean) => void) => (open: boolean) => void} dock
+ *   hands the panel to a dock: dialkit's button goes, the panel shows only while
+ *   open, and `changed` hears it open and close; returns what opens and closes it
+ * @property {() => void} destroy gives the page back its own values
+ */
+
+/** @type {Dials | undefined} */
+let mounted;
+
+/**
+ * Mounts the panel and its probes, once a page: the layout and the dock share them.
+ * @returns {Dials}
  */
 export default function mount() {
+	mounted ??= create();
+	return mounted;
+}
+
+/** @returns {Dials} */
+function create() {
 	const root = document.documentElement;
 	const rootPx = () => parseFloat(getComputedStyle(root).fontSize);
 
@@ -150,7 +167,19 @@ export default function mount() {
 	const fit = new ResizeObserver(draw);
 	fit.observe(document.body);
 
-	const panel = createDialRoot({ theme: 'light', defaultOpen: false });
+	/** @type {((open: boolean) => void) | undefined} */
+	let docked;
+	// Docked, the closed panel is no bubble: the dock's entry is its button.
+	const show = (/** @type {boolean} */ open) =>
+		(panel.element.style.display = docked && !open ? 'none' : '');
+	const panel = createDialRoot({
+		theme: 'light',
+		defaultOpen: false,
+		onOpenChange: (open) => {
+			show(open);
+			docked?.(open);
+		}
+	});
 	const dial = createDialKit(
 		'ErgoUI',
 		{
@@ -212,13 +241,26 @@ export default function mount() {
 		draw();
 	});
 
-	return () => {
-		unsubscribe();
-		dial.destroy();
-		panel.destroy();
-		for (const [name] of set) root.style.removeProperty(name);
-		for (const name of Object.values(TRIMS)) if (name) root.classList.remove(name);
-		fit.disconnect();
-		for (const element of [sizer, x, line, card, grid]) element.remove();
+	return {
+		dock(changed) {
+			docked = changed;
+			const open = dial.getOpen() ?? false;
+			show(open);
+			if (open) changed(true);
+			return (open) => {
+				if (open) show(true);
+				dial.setOpen(open);
+			};
+		},
+		destroy() {
+			unsubscribe();
+			dial.destroy();
+			panel.destroy();
+			for (const [name] of set) root.style.removeProperty(name);
+			for (const name of Object.values(TRIMS)) if (name) root.classList.remove(name);
+			fit.disconnect();
+			for (const element of [sizer, x, line, card, grid]) element.remove();
+			mounted = undefined;
+		}
 	};
 }

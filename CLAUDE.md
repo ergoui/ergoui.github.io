@@ -568,9 +568,10 @@ which forced colours would keep. See [ergo-divider](./docs/decisions/2026-10-12-
   width, and the page's trim, from the page's own measured values, reads the x-height and line out
   as angles at a viewer's distance, and overlays the spacing grid in thin blue. Outside `src/lib`
   and behind `import.meta.env.DEV`, so neither the package nor the build holds dialkit
-  (`e2e/devtools.test.js`), and one framework-free `mount()` returning its teardown, so a Vite
-  DevTools dock can take it over. No Save: a moved figure goes into the tokens by hand, with its
-  record. See [tuning-bench](./docs/decisions/2026-12-15-tuning-bench.md).
+  (`e2e/devtools.test.js`). The Vite DevTools dock's Dials entry opens it in a browser the dock
+  trusts; one it does not trust keeps dialkit's own button, which is why the layout still mounts it.
+  No Save: a moved figure goes into the tokens by hand, with its record. See
+  [tuning-bench](./docs/decisions/2026-12-15-tuning-bench.md).
 - **A specimen heading is `role="none"`**, so a page's outline is its own title and sections, and a
   full-width demo, which has no title on screen, has a visually hidden `h1`.
 - **A wide table goes in `ScrollRegion.svelte`**, which gives the scrolling box its focus, role and

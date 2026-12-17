@@ -61,10 +61,16 @@ viewer's distance, and outline an ID-1 card over the page to set px per cm by.
 - **Outside `src/lib` and behind `import.meta.env.DEV`,** so the package never holds it and the build
   drops the import: `e2e/devtools.test.js` reads the build for dialkit (it fails when the import is
   unconditional, measured).
-- **Shaped for a Vite DevTools plugin:** one framework-free module whose default export mounts the
-  panel and returns its teardown, which is what a dock's `action` entry imports as its client script
-  (`toggle: true` shows and hides it). Not extracted yet, because the docs are its one consumer and
-  `@vitejs/devtools` is not yet 1.0.
+- **In the Vite DevTools dock,** as an on/off entry with dialkit's own glyph: a plugin in
+  `src/devtools/dials/` registers it, and its client script takes over the panel the root layout
+  mounted, hiding dialkit's button; closing the panel turns the entry off. The layout keeps the mount
+  because the dock runs a script only in a browser it trusts (`clientAuth`, a one-time code from the
+  dev server), so an untrusted one, such as Playwright's, keeps dialkit's button.
+- **Kept here, to be offered to dialkit's own Vite plugin (`dialkit/vite`),** where every dialkit
+  user would get the dock entry, for panels from any of its adapters. Not a package of ErgoUI's:
+  the docs are its one consumer, and `@vitejs/devtools` is not yet 1.0. Unchecked before offering
+  it: whether a script the dock loads by its own URL shares dialkit's store with the app's
+  pre-bundled copy; here both import the same source file.
 - The axe exclusion for the panel went with the page.
 - **A grid overlay,** off until chosen, draws the spacing grid over the page in thin blue: body lines,
   half lines too, or every spacing step, so text the leading takes off the grid shows against it.
