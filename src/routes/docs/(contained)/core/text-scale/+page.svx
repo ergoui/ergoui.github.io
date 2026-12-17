@@ -92,5 +92,5 @@ Single spacing, the default. Each line sits one body line below the last, so eve
 
 <p class="leading-18">
 	One and a half, with `leading-18`. Each line sits a line and a half below the last, so the
-	baselines fall on the ruler lines and the dotted mid-lines in turn.
+	baselines fall on the ruler lines and halfway between them in turn.
 </p>

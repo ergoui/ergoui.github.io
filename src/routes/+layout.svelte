@@ -10,6 +10,12 @@
 
 	onMount(preloadCoverSounds);
 
+	// The dials, a devtool (src/devtools/dials): in the dev server only, so the
+	// build drops the import and holds no dialkit.
+	onMount(() => {
+		if (import.meta.env.DEV) import('../devtools/dials/index.js').then((dials) => dials.default());
+	});
+
 	// Leaving the landing opens the notebook's cover; coming back closes it
 	// (:root[data-cover] in layout.css), each with its sounds (cover-sound.js).
 	// Instant and silent under reduced motion, and where the browser has no view

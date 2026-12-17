@@ -532,13 +532,13 @@ which forced colours would keep. See [ergo-divider](./docs/decisions/2026-10-12-
 - **Chrome is classes in `src/routes/layout.css`**, not utility strings, and **no card wrappers**: a
   section is bare on the page surface.
 - **The page is `<body>`:** the paper, over the cover's colour on the root. It draws its rhythm on
-  `body::before`, masked to the centred line width: a solid line at each body line and a dotted
-  mid-line, `0.1rem` thick (3.3% of a line; Moleskine's ruling measured 3.2–3.5%), the first line
-  skipped. The moleskine ruling is darker than the tint budget, 1.32:1 on the paper, and every text
-  colour still clears 4.5:1 where a line crosses it (computed). The chrome is whole lines, and the
-  pager's text is trimmed, but the pager sits a line below the page body, so it is on the lines
-  only where the body ends on one: CSS cannot round a height to whole lines, and a script that pads
-  the body was declined.
+  `body::before`, masked to the centred line width: a solid line at each body line, `0.1rem` thick
+  (3.3% of a line; Moleskine's ruling measured 3.2–3.5%), the first line skipped. The moleskine
+  ruling is darker than the tint budget, 1.32:1 on the paper, and every text colour still clears
+  4.5:1 where a line crosses it (computed). The chrome is whole lines, and the pager's text is
+  trimmed, but the pager sits a line below the page body, so it is on the lines only where the body
+  ends on one: CSS cannot round a height to whole lines, and a script that pads the body was
+  declined.
 - **The landing and the 500 page are a notebook's cover** (`.docs-cover`), the 404 its first page
   (`.docs-lost`). Leaving the landing opens the cover in a view transition, with sound
   (`cover-sound.js`). Its traps:
@@ -563,11 +563,15 @@ which forced colours would keep. See [ergo-divider](./docs/decisions/2026-10-12-
   is `ergo-*` or a specimen's, named with its reason in `e2e/docs-markdown.test.js`. Every fence
   needs `label="…"`, its region's name. mdsvex 1.2.0 writes the closing tag twice for a Svelte block
   opened and closed on one line (pngwn/MDsveX#1345, open), so a block goes on lines of its own.
-- **`/docs/extra/tuning-bench` is the one page whose controls are another kit's:** dialkit's dials (a
-  dev dependency, its panel on in production by `productionEnabled`) set the root's rem unit,
-  spacing step, leading and line width live, and a reader computes the angles on their own screen.
-  Save, in the dev server only, writes to the page's own config, never the library, because a moved
-  figure needs its record. axe leaves the panel out: ErgoUI's claims do not cover it. See [tuning-bench](./docs/decisions/2026-12-15-tuning-bench.md).
+- **The dials are a devtool, in the dev server only** (`src/devtools/dials/`, mounted by the root
+  layout): dialkit's panel on every page sets the root's rem unit, spacing step, leading and line
+  width, and the page's trim, from the page's own measured values, reads the x-height and line out
+  as angles at a viewer's distance, and overlays the spacing grid in thin blue. Outside `src/lib`
+  and behind `import.meta.env.DEV`, so neither the package nor the build holds dialkit
+  (`e2e/devtools.test.js`). The Vite DevTools dock's Dials entry opens it in a browser the dock
+  trusts; one it does not trust keeps dialkit's own button, which is why the layout still mounts it.
+  No Save: a moved figure goes into the tokens by hand, with its record. See
+  [tuning-bench](./docs/decisions/2026-12-15-tuning-bench.md).
 - **A specimen heading is `role="none"`**, so a page's outline is its own title and sections, and a
   full-width demo, which has no title on screen, has a visually hidden `h1`.
 - **A wide table goes in `ScrollRegion.svelte`**, which gives the scrolling box its focus, role and

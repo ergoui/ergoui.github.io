@@ -1,12 +1,12 @@
 import { svelteDevtools } from '@sveltejs/vite-devtools-svelte';
 import adapter from '@sveltejs/adapter-static';
-import { dialkit } from 'dialkit/vite';
 import tailwindcss from '@tailwindcss/vite';
 import { mdsvex } from 'mdsvex';
 import { defineConfig } from 'vitest/config';
 import { playwright } from '@vitest/browser-playwright';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { isExperimental } from './src/routes/docs/nav.js';
+import { dialsDock } from './src/devtools/dials/vite.js';
 
 // The experimental parts' tests run only on request: ERGO_EXPERIMENTAL=1.
 const experimental = process.env.ERGO_EXPERIMENTAL ? [] : ['src/lib/experimental/**'];
@@ -14,9 +14,7 @@ const experimental = process.env.ERGO_EXPERIMENTAL ? [] : ['src/lib/experimental
 export default defineConfig({
 	plugins: [
 		svelteDevtools(),
-		// Save on the tuning bench writes its dials back to the page's source; dev
-		// server only, and an empty module in the build.
-		dialkit(),
+		dialsDock(),
 		tailwindcss(),
 		// The docs written in markdown: bare elements, so the element defaults have to
 		// carry them (DocsTemplate.svelte, e2e/docs-markdown.test.js).
