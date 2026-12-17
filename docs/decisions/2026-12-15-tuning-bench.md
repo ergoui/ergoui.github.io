@@ -73,7 +73,8 @@ viewer's distance, and outline an ID-1 card over the page to set px per cm by.
   pre-bundled copy; here both import the same source file.
 - The axe exclusion for the panel went with the page.
 - **A grid overlay,** off until chosen, draws the spacing grid over the page in thin blue: body lines,
-  half lines too, or every spacing step, so text the leading takes off the grid shows against it.
+  divided into 0 to 12 ticks, so text the leading takes off the grid shows against it. A count that
+  divides 12 puts every tick on a spacing step; 3 ticks a line are the x-heights.
   The docs' ruled lines stay: they are the page's design; the overlay is the tool. One box a body
   line, placed from the top on its own, with its finer lines as background layers: not a repeating
   gradient, because WebKit dropped a hairline's repeats at a fractional period (33 of 70 lines at

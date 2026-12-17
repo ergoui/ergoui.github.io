@@ -12,8 +12,8 @@
  * with its ADR. The viewer's distance and px per cm turn the measured
  * x-height and line width into angles; the card outlines a bank card to set
  * px per cm by. The grid overlay draws the spacing grid over the page in thin
- * blue: lines twelve spacing steps apart, and on request half lines and every
- * step, so text the leading takes off the grid shows against it.
+ * blue: a body line every twelve spacing steps, divided into a chosen number of
+ * ticks, so text the leading takes off the grid shows against it.
  *
  * Framework-free and outside src/lib, so the package never holds it: the root
  * layout mounts it behind import.meta.env.DEV, with dialkit's own button, and
@@ -36,22 +36,6 @@ const TRIMS = {
 	'cap-tall': 'ergo-trim-cap-tall',
 	'cap-compact': 'ergo-trim-cap-compact',
 	off: 'ergo-trim-off'
-};
-
-/** Each overlay's lines, coarsest first, as [spacing steps apart, opacity]. */
-/** @type {Record<string, Array<[number, number]>>} */
-const GRIDS = {
-	off: [],
-	lines: [[12, 0.6]],
-	'half lines': [
-		[12, 0.6],
-		[6, 0.35]
-	],
-	steps: [
-		[12, 0.6],
-		[6, 0.35],
-		[1, 0.15]
-	]
 };
 
 /** The angle, in degrees, that a length subtends at a distance, both in cm. */
@@ -133,24 +117,23 @@ function create() {
 		'position:absolute;top:0;left:0;width:100%;overflow:hidden;pointer-events:none;' +
 		'z-index:9996';
 	document.body.append(grid);
-	let overlay = 'off';
+	let ticks = 0;
 	const draw = () => {
-		const kinds = GRIDS[overlay];
 		const height = document.body.getBoundingClientRect().height;
 		const step = px('calc(var(--spacing) * 1200)') / 1200;
 		grid.style.height = `${height}px`;
-		grid.hidden = kinds.length === 0 || !(step > 0);
+		grid.hidden = ticks === 0 || !(step > 0);
 		if (grid.hidden) return grid.replaceChildren();
 		// 1px, hanging from its grid position, so text on the grid stands on it. Not
 		// a device pixel: Chromium paints one a whole CSS pixel thick, a pixel lower
 		// (measured at 2x).
-		const finest = kinds.at(-1)?.[0] ?? 12;
 		const layers = [];
-		for (let steps = 0; steps < 12; steps += finest) {
-			const [, opacity] = kinds.find(([apart]) => steps % apart === 0) ?? [0, 0];
+		for (let tick = 0; tick < ticks; tick++) {
+			// The body line strongest, then the half line, then the other ticks.
+			const opacity = tick === 0 ? 0.6 : 2 * tick === ticks ? 0.35 : 0.15;
 			const blue = `rgb(0 102 255 / ${opacity})`;
 			layers.push(
-				`linear-gradient(${blue}, ${blue}) 0 calc(var(--spacing) * ${steps}) / 100% 1px no-repeat`
+				`linear-gradient(${blue}, ${blue}) 0 calc(var(--spacing) * ${(12 * tick) / ticks}) / 100% 1px no-repeat`
 			);
 		}
 		const background = layers.join(', ');
@@ -187,7 +170,8 @@ function create() {
 			grid: {
 				'spacing step (u)': [page.spacing, 2, 4, 0.5],
 				'leading (x-heights)': [page.leading, 2, 4, 0.5],
-				overlay: { type: 'select', options: Object.keys(GRIDS), default: 'off' }
+				// Only a count that divides 12 puts every tick on a spacing step.
+				'ticks per line': [0, 0, 12, 1]
 			},
 			type: {
 				'line width (rem)': [page.line, 36, 72, 1],
@@ -237,7 +221,7 @@ function create() {
 		card.hidden = !values.viewer.card;
 		card.style.width = `${CARD_CM.width * viewer.pxPerCm}px`;
 		card.style.height = `${CARD_CM.height * viewer.pxPerCm}px`;
-		overlay = values.grid.overlay;
+		ticks = values.grid['ticks per line'];
 		draw();
 	});
 
