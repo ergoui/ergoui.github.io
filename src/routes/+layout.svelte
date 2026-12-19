@@ -2,7 +2,7 @@
 	import './layout.css';
 	import favicon from '#lib/assets/favicon.svg';
 	import { onMount } from 'svelte';
-	import { onNavigate } from '$app/navigation';
+	import { afterNavigate, onNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import { InteractionSounds, navigationCue } from 'cuelume-svelte';
 	import { preloadCoverSounds, readyCoverSound } from './cover-sound.js';
@@ -15,6 +15,13 @@
 	// build drops the import and holds no dialkit.
 	onMount(() => {
 		if (import.meta.env.DEV) import('../devtools/dials/index.js').then((dials) => dials.default());
+	});
+
+	// GoatCounter's script (src/app.html) counts only a page load, so a move to
+	// another page is counted here, with the page it came from as its referrer.
+	afterNavigate(({ from, to }) => {
+		if (!from || from.url.pathname === to?.url.pathname) return;
+		window.goatcounter?.count?.({ referrer: from.url.href });
 	});
 
 	/**
