@@ -550,6 +550,9 @@ which forced colours would keep. See [ergo-divider](./docs/decisions/2026-10-12-
   - `/500` is a `+page.js` only, and the route walk counts any `+page` file, so the suites that
     walk the routes find it. The 404 is no route, so `e2e/snapshots.config.js` lists it, and
     `e2e/error-pages.test.js` covers both pages.
+- **Every other move between pages plays cuelume-svelte's `navigate` sound**, falling on Back, from
+  `InteractionSounds` in the root layout. The cover is left out, because it has its own sounds. A dev
+  dependency, so the library ships no sound.
 - **Spec pages open alike:** a title with no margins, the lede on the next line, then an `hr`, so
   the lede sits on a ruler line. Below any other heading's half-line margin, text sits on the
   mid-lines. The index has no lede.

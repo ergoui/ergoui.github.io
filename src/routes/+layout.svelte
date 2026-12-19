@@ -4,6 +4,7 @@
 	import { onMount } from 'svelte';
 	import { onNavigate } from '$app/navigation';
 	import { page } from '$app/state';
+	import { InteractionSounds, navigationCue } from 'cuelume-svelte';
 	import { preloadCoverSounds, readyCoverSound } from './cover-sound.js';
 
 	let { children } = $props();
@@ -16,14 +17,29 @@
 		if (import.meta.env.DEV) import('../devtools/dials/index.js').then((dials) => dials.default());
 	});
 
+	/**
+	 * The notebook's cover opens on leaving the landing and closes on coming back.
+	 * @param {import('$app/navigation').Navigation} navigation
+	 * @returns {'open' | 'close' | null}
+	 */
+	function coverMove({ from, to }) {
+		const leaving = from?.route.id === '/';
+		const arriving = to?.route.id === '/';
+		return leaving === arriving ? null : leaving ? 'open' : 'close';
+	}
+
+	/**
+	 * Every other move between pages has cuelume's sound: the cover has its own.
+	 * @type {import('cuelume-svelte').Navigate}
+	 */
+	const pageCue = (navigation) => (coverMove(navigation) ? null : navigationCue(navigation));
+
 	// Leaving the landing opens the notebook's cover; coming back closes it
 	// (:root[data-cover] in layout.css), each with its sounds (cover-sound.js).
 	// Instant and silent under reduced motion, and where the browser has no view
 	// transitions.
 	onNavigate((navigation) => {
-		const from = navigation.from?.route.id;
-		const to = navigation.to?.route.id;
-		const move = from === '/' && to !== '/' ? 'open' : to === '/' && from !== '/' ? 'close' : null;
+		const move = coverMove(navigation);
 		if (!move || !document.startViewTransition) return;
 		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -68,6 +84,7 @@
 	<meta property="og:image:alt" content="ErgoUI: Ergonomic UI for the Real World" />
 	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
+<InteractionSounds navigate={pageCue} />
 <a href="#main-content" class="ergo-skip-link">Skip to content</a>
 <!-- A <main> landmark, not a div, so the skip link lands on a region a screen
      reader names. -->
