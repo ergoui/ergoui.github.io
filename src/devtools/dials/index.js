@@ -9,9 +9,7 @@
  * so the tool holds no copy of the library's figures, and a value is set on
  * the root only while it differs. Tuned values persist in localStorage; Copy
  * puts them on the clipboard, and carrying one into the tokens is an edit
- * with its ADR. The viewer's distance and px per cm turn the measured
- * x-height and line width into angles; the card outlines a bank card to set
- * px per cm by. The grid overlay draws the spacing grid over the page in thin
+ * with its ADR. The grid overlay draws the spacing grid over the page in thin
  * blue: a body line every twelve spacing steps, divided into a chosen number of
  * ticks, so text the leading takes off the grid shows against it.
  *
@@ -24,9 +22,6 @@
 import { createDialKit, createDialRoot } from 'dialkit/vanilla';
 import 'dialkit/vanilla/styles.css';
 
-/** ISO/IEC 7810 ID-1, a bank card: 85.60 by 53.98mm. */
-const CARD_CM = { width: 8.56, height: 5.398 };
-
 // Whole class names, so Tailwind finds each one in the source. The page's own
 // trim, ex-tall, is no class.
 /** @type {Record<string, string | null>} */
@@ -37,10 +32,6 @@ const TRIMS = {
 	'cap-compact': 'ergo-trim-cap-compact',
 	off: 'ergo-trim-off'
 };
-
-/** The angle, in degrees, that a length subtends at a distance, both in cm. */
-const subtense = (/** @type {number} */ size, /** @type {number} */ distance) =>
-	(2 * Math.atan(size / (2 * distance)) * 180) / Math.PI;
 
 const round = (/** @type {number} */ value) => Math.round(value * 100) / 100;
 
@@ -89,18 +80,6 @@ function create() {
 		leading: round(px('calc(var(--ergo-leading-x-heights) * 1px)')),
 		line: round(px('var(--ergo-line-width)') / rootPx())
 	};
-	const x = probe('width:0;height:1ex');
-	const line = probe('height:0;width:var(--ergo-line-width)');
-
-	let viewer = { distance: 54, pxPerCm: 37.8 };
-	// Its outer edge is the card's, so a card held over it covers the dashes.
-	const card = document.createElement('div');
-	card.setAttribute('aria-hidden', 'true');
-	card.hidden = true;
-	card.style.cssText =
-		'position:fixed;inset:50% auto auto 50%;translate:-50% -50%;pointer-events:none;' +
-		'box-sizing:border-box;border:2px dashed;z-index:9997';
-	document.body.append(card);
 
 	// <body>'s size, from the top of the page, so it scrolls with the text it
 	// measures; out of flow and clipped, so it cannot change the height it follows
@@ -109,7 +88,7 @@ function create() {
 	// background layers at their own offsets. Not a repeating gradient: WebKit
 	// drops a hairline's repeats at a fractional period. Not a box a line:
 	// Chromium scrolled a page of 1,300 at 4fps (both measured).
-	// Under the card, and both under dialkit's layers, 9998 and up in its styles.
+	// Under dialkit's layers, 9998 and up in its styles.
 	const grid = document.createElement('div');
 	grid.setAttribute('aria-hidden', 'true');
 	grid.hidden = true;
@@ -171,32 +150,13 @@ function create() {
 				'spacing step (u)': [page.spacing, 2, 4, 0.5],
 				'leading (x-heights)': [page.leading, 2, 4, 0.5],
 				// Only a count that divides 12 puts every tick on a spacing step.
-				'ticks per line': [0, 0, 12, 1]
+				'ticks per line': [0, 0, 16, 1]
 			},
 			type: {
 				'line width (rem)': [page.line, 36, 72, 1],
 				trim: { type: 'select', options: Object.keys(TRIMS), default: 'ex-tall' }
 			},
-			// A 13–14" laptop's typical distance (root-font-scaling ADR), and CSS's
-			// nominal 96px an inch: a guess at anyone's screen until the card sets it.
-			viewer: { 'distance (cm)': [54, 25, 120, 1], 'px per cm': [37.8, 20, 80, 0.1], card: false },
-			readout: {
-				root: { type: 'monitor', read: rootPx, unit: 'px', decimals: 2 },
-				'x-height': {
-					type: 'monitor',
-					read: () =>
-						subtense(x.getBoundingClientRect().height / viewer.pxPerCm, viewer.distance) * 60,
-					unit: '′',
-					decimals: 1
-				},
-				line: {
-					type: 'monitor',
-					read: () =>
-						subtense(line.getBoundingClientRect().width / viewer.pxPerCm, viewer.distance),
-					unit: '°',
-					decimals: 1
-				}
-			}
+			readout: { root: { type: 'monitor', read: rootPx, unit: 'px', decimals: 2 } }
 		},
 		{ id: 'ergoui-dials', persist: true }
 	);
@@ -217,10 +177,6 @@ function create() {
 		});
 		for (const name of Object.values(TRIMS))
 			if (name) root.classList.toggle(name, name === TRIMS[values.type.trim]);
-		viewer = { distance: values.viewer['distance (cm)'], pxPerCm: values.viewer['px per cm'] };
-		card.hidden = !values.viewer.card;
-		card.style.width = `${CARD_CM.width * viewer.pxPerCm}px`;
-		card.style.height = `${CARD_CM.height * viewer.pxPerCm}px`;
 		ticks = values.grid['ticks per line'];
 		draw();
 	});
@@ -243,7 +199,7 @@ function create() {
 			for (const [name] of set) root.style.removeProperty(name);
 			for (const name of Object.values(TRIMS)) if (name) root.classList.remove(name);
 			fit.disconnect();
-			for (const element of [sizer, x, line, card, grid]) element.remove();
+			for (const element of [sizer, grid]) element.remove();
 			mounted = undefined;
 		}
 	};

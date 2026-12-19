@@ -77,5 +77,7 @@ export default defineConfig({
 			}
 		]
 	},
-	devtools: { apply: 'serve', clientAuth: true }
+	// The Svelte tools and the dials only: without this the dock offers to install
+	// the Rolldown, Vite and Vitest panels.
+	devtools: { apply: 'serve', clientAuth: true, builtinDevTools: { integrations: false } }
 });

@@ -27,10 +27,13 @@ export function dialsDock() {
 				context.docks.register({
 					id: 'ergoui:dials',
 					title: 'Dials',
-					description: 'The calibration, the grid, the type and the viewer',
+					description: 'The calibration, the grid and the type',
 					icon: ICON,
 					type: 'action',
 					toggle: true,
+					// In the Svelte DevTools' group (its id, not a documented one); without
+					// them the id resolves to nothing and the entry stands on its own.
+					groupId: 'svelte',
 					// A URL the dev server serves, the same module the root layout imports,
 					// so the two share one panel.
 					action: { importFrom: '/src/devtools/dials/dock.js', eager: true }
