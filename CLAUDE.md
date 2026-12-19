@@ -540,13 +540,14 @@ which forced colours would keep. See [ergo-divider](./docs/decisions/2026-10-12-
   ends on one: CSS cannot round a height to whole lines, and a script that pads the body was
   declined.
 - **The landing and the 500 page are a notebook's cover** (`.docs-cover`), the 404 its first page
-  (`.docs-lost`). Leaving the landing opens the cover in a view transition, with sound
-  (`cover-sound.js`). Its traps:
+  (`.docs-lost`). Leaving the landing opens the cover in a view transition, with
+  cuelume-svelte's `navigate` sound, falling as the cover closes. Only the cover sounds, not every
+  navigation, and the package is a dev dependency, so the library ships no sound. Its traps:
   - Playwright's WebKit draws 3D view-transition snapshots reversed, and Firefox's screenshots omit
     the transition layer, so the transition is checked by hand.
   - The band is a real element, not a pseudo-element, so the transition captures it alone.
   - Back and forward carry no gesture, so they sound only once a click has started the audio
-    (`e2e/cover-sound.test.js`): audio resumed without a gesture plays late, at the next click.
+    (`e2e/cover-sound.test.js`).
   - `/500` is a `+page.js` only, and the route walk counts any `+page` file, so the suites that
     walk the routes find it. The 404 is no route, so `e2e/snapshots.config.js` lists it, and
     `e2e/error-pages.test.js` covers both pages.

@@ -4,11 +4,9 @@
 	import { onMount } from 'svelte';
 	import { onNavigate } from '$app/navigation';
 	import { page } from '$app/state';
-	import { preloadCoverSounds, readyCoverSound } from './cover-sound.js';
+	import { InteractionSounds, navigationCue } from 'cuelume-svelte';
 
 	let { children } = $props();
-
-	onMount(preloadCoverSounds);
 
 	// The dials, a devtool (src/devtools/dials): in the dev server only, so the
 	// build drops the import and holds no dialkit.
@@ -16,20 +14,36 @@
 		if (import.meta.env.DEV) import('../devtools/dials/index.js').then((dials) => dials.default());
 	});
 
-	// Leaving the landing opens the notebook's cover; coming back closes it
-	// (:root[data-cover] in layout.css), each with its sounds (cover-sound.js).
-	// Instant and silent under reduced motion, and where the browser has no view
-	// transitions.
-	onNavigate((navigation) => {
-		const from = navigation.from?.route.id;
-		const to = navigation.to?.route.id;
-		const move = from === '/' && to !== '/' ? 'open' : to === '/' && from !== '/' ? 'close' : null;
-		if (!move || !document.startViewTransition) return;
-		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+	/**
+	 * The notebook's cover opens on leaving the landing and closes on coming back.
+	 * Null for any other move, under reduced motion, and where the browser has no
+	 * view transitions: those are instant and silent.
+	 * @param {import('$app/navigation').Navigation} navigation
+	 * @returns {'open' | 'close' | null}
+	 */
+	function coverMove({ from, to }) {
+		const leaving = from?.route.id === '/';
+		const arriving = to?.route.id === '/';
+		if (leaving === arriving || !document.startViewTransition) return null;
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
+		return leaving ? 'open' : 'close';
+	}
 
-		// Back and forward carry no gesture, so they sound only once a click has
-		// started the audio.
-		const sound = readyCoverSound(move, { gesture: navigation.type === 'link' }).catch(() => null);
+	/**
+	 * Only the cover sounds. The direction is the cover's, not the browser's: a
+	 * link home closes it as Back does.
+	 * @type {import('cuelume-svelte').Navigate}
+	 */
+	function coverCue(navigation) {
+		const move = coverMove(navigation);
+		const cue = navigationCue(navigation);
+		return move && cue && { ...cue, direction: move === 'close' ? 'back' : 'forward' };
+	}
+
+	// The cover's transition: :root[data-cover] in layout.css.
+	onNavigate((navigation) => {
+		const move = coverMove(navigation);
+		if (!move) return;
 
 		return new Promise((resolve) => {
 			const root = document.documentElement;
@@ -38,11 +52,8 @@
 				resolve();
 				await navigation.complete;
 			});
-			// Timed from when the animations start.
-			transition.ready
-				.then(() => sound)
-				.then((play) => play?.())
-				.catch(() => {});
+			// Rejects when the browser skips the transition, as in a hidden tab.
+			transition.ready.catch(() => {});
 			transition.finished.finally(() => delete root.dataset.cover);
 		});
 	});
@@ -68,6 +79,7 @@
 	<meta property="og:image:alt" content="ErgoUI: Ergonomic UI for the Real World" />
 	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
+<InteractionSounds navigate={coverCue} />
 <a href="#main-content" class="ergo-skip-link">Skip to content</a>
 <!-- A <main> landmark, not a div, so the skip link lands on a region a screen
      reader names. -->
