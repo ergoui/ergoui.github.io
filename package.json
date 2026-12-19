@@ -1,6 +1,6 @@
 {
 	"name": "@ergoui/ergoui",
-	"version": "0.0.2",
+	"version": "0.0.3",
 	"description": "An ergonomic Tailwind 4 CSS library and JS utilities in which rem means degrees of visual angle",
 	"license": "MIT",
 	"homepage": "https://ergoui.github.io/",
