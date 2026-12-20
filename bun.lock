@@ -26,7 +26,7 @@
         "eslint-plugin-better-tailwindcss": "^4.12.0",
         "eslint-plugin-svelte": "^3.24.1",
         "globals": "^17.15.0",
-        "glowing-ice": "github:glowing-ice/glowing-ice.github.io#b9237614f10e16b94c6f35b16968de55f60e0b5b",
+        "glowing-ice": "^0.3.0",
         "jsdom": "^31.3.0",
         "mdsvex": "^1.2.0",
         "playwright": "^1.66.0",
@@ -471,7 +471,7 @@
 
     "globals": ["globals@17.15.0", "", {}, "sha512-OyBOdPnzu9B2lFpums9/4wcyNHx4haAxY2X5PgO9LqCvXJgKYMMr/1y4TU7om/vTy4eYqRsVes1ZTJEJYKap8Q=="],
 
-    "glowing-ice": ["glowing-ice@github:glowing-ice/glowing-ice.github.io#b923761", { "peerDependencies": { "@sveltejs/kit": "^3.0.0", "svelte": "^5.57.1" } }, "glowing-ice-glowing-ice.github.io-b923761", "sha512-mqfLqEC824ZDiul/e00aykJBXSq6cHnt90NqM1wmOAr4MksioT0gPoI71I1hHD9m4jchi3WNqM+c6zCIQugzYQ=="],
+    "glowing-ice": ["glowing-ice@0.3.0", "", { "peerDependencies": { "@sveltejs/kit": "^3.0.0", "svelte": "^5.57.1" } }, "sha512-yIfijg9YYzT0h8fJh07X8oKwV7FrgessHWi5Tfjc4YYiXVAX/BxN/D+SiCd3LUdaKYPY/j9kPf571U30aofxbA=="],
 
     "graceful-fs": ["graceful-fs@4.2.12", "", {}, "sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw=="],
 

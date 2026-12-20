@@ -549,8 +549,6 @@ which forced colours would keep. See [ergo-divider](./docs/decisions/2026-10-12-
     cover closes underneath the docs.
   - The move is named on each page's element, not on the root, where a move that ends late would
     cut the next one short.
-  - glowing-ice is pinned to a commit of its `package` branch, because its `main` holds no build and
-    no release has the fix yet.
   - Back and forward carry no gesture, so they sound only once a click has started the audio
     (`e2e/cover-sound.test.js`): audio resumed without a gesture plays late, at the next click.
   - `/500` is a `+page.js` only, and the route walk counts any `+page` file, so the suites that
