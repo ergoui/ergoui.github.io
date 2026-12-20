@@ -5,7 +5,9 @@
 	import { afterNavigate, onNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import { InteractionSounds, navigationCue } from 'cuelume-svelte';
+	import { PageTransitions } from 'glowing-ice';
 	import { preloadCoverSounds, readyCoverSound } from './cover-sound.js';
+	import transitionRules from './transition-rules.js';
 
 	let { children } = $props();
 
@@ -41,33 +43,23 @@
 	 */
 	const pageCue = (navigation) => (coverMove(navigation) ? null : navigationCue(navigation));
 
-	// Leaving the landing opens the notebook's cover; coming back closes it
-	// (:root[data-cover] in layout.css), each with its sounds (cover-sound.js).
-	// Instant and silent under reduced motion, and where the browser has no view
-	// transitions.
+	// The cover's sounds (cover-sound.js), beside its move (transition-rules.js).
+	// Silent where glowing-ice swaps the pages at once: under reduced motion, and
+	// after a swipe the browser animated itself.
 	onNavigate((navigation) => {
 		const move = coverMove(navigation);
-		if (!move || !document.startViewTransition) return;
-		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		if (!move || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		if (navigation.type === 'popstate' && navigation.event.hasUAVisualTransition) return;
 
 		// Back and forward carry no gesture, so they sound only once a click has
 		// started the audio.
 		const sound = readyCoverSound(move, { gesture: navigation.type === 'link' }).catch(() => null);
 
-		return new Promise((resolve) => {
-			const root = document.documentElement;
-			root.dataset.cover = move;
-			const transition = document.startViewTransition(async () => {
-				resolve();
-				await navigation.complete;
-			});
-			// Timed from when the animations start.
-			transition.ready
-				.then(() => sound)
-				.then((play) => play?.())
-				.catch(() => {});
-			transition.finished.finally(() => delete root.dataset.cover);
-		});
+		// Timed from when the animations start.
+		navigation.complete
+			.then(() => sound)
+			.then((play) => play?.())
+			.catch(() => {});
 	});
 </script>
 
@@ -96,5 +88,9 @@
 <!-- A <main> landmark, not a div, so the skip link lands on a region a screen
      reader names. -->
 <main id="main-content">
-	{@render children()}
+	<!-- The paper is inside, so each page brings its own, and one covers the other
+	     while they pass. -->
+	<PageTransitions rules={transitionRules}>
+		<div class="docs-paper">{@render children()}</div>
+	</PageTransitions>
 </main>

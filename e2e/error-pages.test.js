@@ -95,12 +95,12 @@ test.describe('Server error: the red cover', () => {
 				cover,
 				themeColor,
 				html: getComputedStyle(document.documentElement).backgroundColor,
-				body: getComputedStyle(document.body).backgroundColor
+				paper: getComputedStyle(document.querySelector('.docs-paper')).backgroundColor
 			};
 		});
 		expect(r.cover, 'the red cover colour').toBe('rgb(187, 12, 29)');
 		expect(r.html).toBe(r.cover);
-		expect(r.body).toBe(r.cover);
+		expect(r.paper).toBe(r.cover);
 		expect(r.themeColor, 'theme-color, which reads no CSS').toBe(r.cover);
 	});
 
@@ -183,7 +183,7 @@ test.describe('Missing page: the first page', () => {
 		await page.setViewportSize(VIEWPORTS.laptop);
 		await page.goto('/404', { waitUntil: 'networkidle' });
 		const r = await page.evaluate(() => ({
-			ruler: getComputedStyle(document.body, '::before').display,
+			ruler: getComputedStyle(document.querySelector('.docs-paper'), '::before').display,
 			width: document.querySelector('[data-testid="lost"]').getBoundingClientRect().width,
 			rem: parseFloat(getComputedStyle(document.documentElement).fontSize)
 		}));

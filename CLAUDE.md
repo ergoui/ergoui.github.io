@@ -531,20 +531,26 @@ which forced colours would keep. See [ergo-divider](./docs/decisions/2026-10-12-
 - **The docs dogfood the library's navigation**: a breadcrumb above every page and a pager below.
 - **Chrome is classes in `src/routes/layout.css`**, not utility strings, and **no card wrappers**: a
   section is bare on the page surface.
-- **The page is `<body>`:** the paper, over the cover's colour on the root. It draws its rhythm on
-  `body::before`, masked to the centred line width: a solid line at each body line, `0.1rem` thick
-  (3.3% of a line; Moleskine's ruling measured 3.2–3.5%), the first line skipped. The moleskine
-  ruling is darker than the tint budget, 1.32:1 on the paper, and every text colour still clears
+- **The page is `.docs-paper`,** over the cover's colour on the root, inside glowing-ice's
+  `PageTransitions`, so each page brings its own paper while two pass; on `<body>` they would show
+  through each other. It draws its rhythm on `.docs-paper::before`, masked to the centred line
+  width: a solid line at each body line, `0.1rem` thick (3.3% of a line; Moleskine's ruling measured
+  3.2–3.5%), the first line skipped. The moleskine ruling is darker than the tint budget, 1.32:1 on the paper, and every text colour still clears
   4.5:1 where a line crosses it (computed). The chrome is whole lines, and the pager's text is
   trimmed, but the pager sits a line below the page body, so it is on the lines only where the body
   ends on one: CSS cannot round a height to whole lines, and a script that pads the body was
   declined.
 - **The landing and the 500 page are a notebook's cover** (`.docs-cover`), the 404 its first page
-  (`.docs-lost`). Leaving the landing opens the cover in a view transition, with sound
-  (`cover-sound.js`). Its traps:
-  - Playwright's WebKit draws 3D view-transition snapshots reversed, and Firefox's screenshots omit
-    the transition layer, so the transition is checked by hand.
-  - The band is a real element, not a pseudo-element, so the transition captures it alone.
+  (`.docs-lost`). Leaving the landing opens the cover, with sound (`cover-sound.js`): glowing-ice
+  keeps both pages on screen (`transition-rules.js`), and `layout.css` moves them. Its traps:
+  - Playwright's WebKit draws the cover's 3D turn unlike Chromium, so how it looks in Safari is
+    checked by hand; `e2e/cover-transition.test.js` holds the rest.
+  - Nothing may make `.glowing-ice-page` a stacking context at rest (`z-index`, `isolation`), or the
+    cover closes underneath the docs.
+  - The move is named on each page's element, not on the root, where a move that ends late would
+    cut the next one short.
+  - glowing-ice is pinned to a commit of its `package` branch, because its `main` holds no build and
+    no release has the fix yet.
   - Back and forward carry no gesture, so they sound only once a click has started the audio
     (`e2e/cover-sound.test.js`): audio resumed without a gesture plays late, at the next click.
   - `/500` is a `+page.js` only, and the route walk counts any `+page` file, so the suites that

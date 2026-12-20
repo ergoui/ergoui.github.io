@@ -88,9 +88,9 @@
  * photograph of a ruled notebook). In rem, not px, so the ratio holds at every
  * tier: 1.4px on a phone, 2px on a desktop.
  *
- * On a layer behind <body>'s content, not on the root: WebKit resolves rem in
+ * On a layer behind the paper's content, not on the root: WebKit resolves rem in
  * the root element's own properties at 16px whatever the root's font-size
- * (measured), and on any other element against the root. The layer is <body>'s
+ * (measured), and on any other element against the root. The layer is the paper's
  * size, masked to the centred --ergo-line-width, or the screen where that is
  * narrower: a background cannot stop a horizontal repeat.
  *
@@ -107,10 +107,12 @@
 	--docs-shell-width: var(--ergo-line-width);
 }
 
-/* A formatting context, so a first heading's margin stays inside <body> and the
-   ruler starts where the lines do: collapsed through it, the margin moved
-   <body> and the ruler down by a length that is not a line. */
-body {
+/* Each page's paper, inside PageTransitions (+layout.svelte). Not on <body>:
+   there is one of it, so two pages passing would show through each other.
+   A formatting context, so a first heading's margin stays inside it and the
+   ruler starts where the lines do: collapsed through it, the margin moved the
+   paper and the ruler down by a length that is not a line. */
+.docs-paper {
 	display: flow-root;
 	min-height: 100dvh;
 	/* The ruler's containing block, and its stacking context, so the ruler at
@@ -129,7 +131,7 @@ body {
 	--docs-rhythm-first: linear-gradient(var(--ergo-surface), var(--ergo-surface));
 }
 
-body::before {
+.docs-paper::before {
 	content: '';
 	position: absolute;
 	inset: 0;
@@ -162,7 +164,7 @@ body::before {
  * still clears 4.5:1 on the pixel row a line crosses: role text 4.57:1, muted
  * 5.65:1 (computed).
  */
-:root[data-ergo-theme='moleskine'] body {
+:root[data-ergo-theme='moleskine'] .docs-paper {
 	--docs-rhythm-strong: var(--ergo-border-subtle-color);
 }
 
@@ -247,7 +249,7 @@ body::before {
 }
 
 :root,
-:root:has(.docs-cover) body {
+.docs-paper:has(.docs-cover) {
 	background-color: var(--docs-cover);
 }
 
@@ -290,8 +292,8 @@ body::before {
 	pointer-events: none;
 }
 
-/* The band is an element, not a pseudo-element, so the cover transition can
-   capture it on its own and slide it off before the cover opens. */
+/* The band is an element, not a pseudo-element, so it can have the groove
+   under it, and slide off before the cover opens. */
 .docs-cover-band {
 	position: absolute;
 	inset-block: 0;
@@ -348,7 +350,7 @@ body::before {
  * docs' ruler is, its text on the rules; the rest of that page is unruled, so
  * the docs' ruler is hidden.
  */
-:root:has(.docs-lost) body::before {
+.docs-paper:has(.docs-lost)::before {
 	display: none;
 }
 
@@ -413,72 +415,72 @@ body::before {
  * swings open about its inline-start edge, the spine, and out of sight past
  * edge-on, over the docs, which lighten as it lifts. Coming back closes it,
  * faster, and puts the band back the same way in reverse. The band's move
- * overlaps the cover's, so opening takes 900ms and closing 600ms: the page
- * cannot be used while either runs.
- * Set by onNavigate in +layout.svelte. Not mix-blend-mode plus-lighter, the
- * browser's cross-fade, which would add the two pages' light together.
+ * overlaps the cover's, so opening takes 900ms and closing 600ms: the docs can
+ * be used while the cover opens.
+ *
+ * data-cover names the move on each page's own element (transition-rules.js):
+ * on .glowing-ice-page the page that leaves, on .glowing-ice-stage the one that
+ * arrives. Longhands, because the build turns an `animation` shorthand with no
+ * name into `none`.
  */
-:root[data-cover] .docs-cover-band {
-	view-transition-name: docs-band;
-}
-
-:root[data-cover]::view-transition-old(root),
-:root[data-cover]::view-transition-new(root) {
-	mix-blend-mode: normal;
+:is(.glowing-ice-page, .glowing-ice-stage)[data-cover] {
 	animation-duration: 675ms;
 	animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
 	animation-fill-mode: both;
-	transform-origin: left center;
+	/* The middle of what is on screen of the page, from glowing-ice. */
+	transform-origin: left var(--gi-middle);
 	backface-visibility: hidden;
 }
 
-/* Off past the screen's edge, never faded: its inset and width from the edge,
-   in the screen's width, not the cover's, which the pseudo-element cannot see. */
-:root[data-cover]::view-transition-old(docs-band),
-:root[data-cover]::view-transition-new(docs-band) {
+/* Over the docs: glowing-ice puts the page that leaves below, in its style
+   attribute. */
+.glowing-ice-page[data-cover='open'] {
+	z-index: 2 !important;
+	animation-name: docs-cover-open;
+	animation-delay: 225ms;
+}
+
+.glowing-ice-stage[data-cover='open'] {
+	animation-name: docs-pages-lighten;
+	animation-delay: 225ms;
+}
+
+.glowing-ice-stage[data-cover='close'] {
+	animation-duration: 500ms;
+	animation-name: docs-cover-open;
+	animation-direction: reverse;
+}
+
+.glowing-ice-page[data-cover='close'] {
+	animation-duration: 500ms;
+	animation-name: docs-pages-lighten;
+	animation-direction: reverse;
+}
+
+/* Off past the screen's edge, never faded: its inset and width from the edge.
+   Lifted as it is pulled, so it casts a shadow. */
+[data-cover] .docs-cover-band {
 	--docs-band-travel: calc(
 		max(var(--ergo-space-4), (100vw - var(--ergo-line-width)) / 2 - var(--ergo-space-12)) +
 			var(--ergo-space-4)
 	);
 	transform-origin: bottom;
-	animation: docs-band-off 300ms both;
+	animation:
+		docs-band-off 300ms both,
+		docs-band-lift 300ms ease-out both;
 }
 
-:root[data-cover='open']::view-transition-old(root) {
-	z-index: 1;
-	animation-name: docs-cover-open;
-	animation-delay: 225ms;
-}
-
-:root[data-cover='open']::view-transition-new(root) {
-	animation-name: docs-pages-lighten;
-	animation-delay: 225ms;
-}
-
-/* Lifted as it is pulled, so it casts a shadow: on the group, not the band, so
-   the shadow falls the same way while the band turns. */
-:root[data-cover]::view-transition-group(docs-band) {
-	animation: docs-band-lift 300ms ease-out both;
-}
-
-:root[data-cover='close']::view-transition-new(docs-band),
-:root[data-cover='close']::view-transition-group(docs-band) {
+[data-cover='close'] .docs-cover-band {
 	animation-direction: reverse;
 	animation-duration: 250ms;
 	animation-delay: 350ms;
 }
 
-:root[data-cover='close']::view-transition-new(root) {
-	animation-duration: 500ms;
-	z-index: 1;
-	animation-name: docs-cover-open;
-	animation-direction: reverse;
-}
-
-:root[data-cover='close']::view-transition-old(root) {
-	animation-duration: 500ms;
-	animation-name: docs-pages-lighten;
-	animation-direction: reverse;
+/* While it moves, neither the swinging cover nor the band past its edge widens
+   the document, and a long page that leaves does not keep it long. Not at rest:
+   a page wider than a phone has to scroll sideways. */
+.glowing-ice:has([data-cover]) {
+	overflow: clip;
 }
 
 @keyframes docs-cover-open {
@@ -506,7 +508,9 @@ body::before {
 			scaleY(3) translateY(50%);
 		animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0);
 	}
+	/* Gone, or the opening cover would carry it back into sight. */
 	to {
+		visibility: hidden;
 		transform: translateX(var(--docs-band-travel))
 			rotate(atan2(var(--docs-band-travel) / 4, 100dvh)) translateY(-50%) scaleY(3) translateY(50%);
 	}
