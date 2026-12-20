@@ -26,7 +26,7 @@ test.describe('Cover sounds', () => {
 	const startsReach = (page, count) =>
 		page.waitForFunction((n) => window.soundStarts >= n, count, { timeout: 5000 });
 	const coverIsStill = (page) =>
-		page.waitForFunction(() => !document.documentElement.dataset.cover);
+		page.waitForFunction(() => !document.querySelector('[data-cover]'));
 
 	const openCover = async (page) => {
 		await page.goto('/', { waitUntil: 'networkidle' });

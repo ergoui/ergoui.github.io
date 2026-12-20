@@ -48,12 +48,12 @@ function gradientHiddenText(results) {
 }
 
 /*
- * The rhythm lines are drawn on body::before (src/routes/layout.css), so the
+ * The rhythm lines are drawn on .docs-paper::before (src/routes/layout.css), so the
  * audit measures text against the surface under them; every text colour clears
  * 4.5:1 where a line crosses it too (computed, CLAUDE.md).
  */
 function withoutRhythmLines(page) {
-	return page.addStyleTag({ content: 'body::before { display: none !important; }' });
+	return page.addStyleTag({ content: '.docs-paper::before { display: none !important; }' });
 }
 
 function build(page, url) {

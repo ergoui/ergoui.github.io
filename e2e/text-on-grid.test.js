@@ -141,8 +141,8 @@ test.describe('The ruler', () => {
 					right: body.left + (body.width + column) / 2
 				};
 			});
-			// Only the ground: every child of <body> hidden, its box kept.
-			await page.addStyleTag({ content: 'body > * { visibility: hidden !important; }' });
+			// Only the ground: every child of the paper hidden, its box kept.
+			await page.addStyleTag({ content: '.docs-paper > * { visibility: hidden !important; }' });
 			const line = geo.rem * 3;
 			// One image pixel per CSS pixel: the WebKit project is Desktop Safari, a
 			// 2x device, whose device pixels would double every position.

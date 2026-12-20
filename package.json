@@ -133,6 +133,7 @@
 		"eslint-config-prettier": "^10.2.0",
 		"eslint-plugin-better-tailwindcss": "^4.12.0",
 		"eslint-plugin-svelte": "^3.24.1",
+		"glowing-ice": "github:glowing-ice/glowing-ice.github.io#b9237614f10e16b94c6f35b16968de55f60e0b5b",
 		"globals": "^17.15.0",
 		"jsdom": "^31.3.0",
 		"mdsvex": "^1.2.0",
