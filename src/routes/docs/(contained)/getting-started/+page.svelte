@@ -86,7 +86,8 @@ announce('Saved'); // for screen readers`;
 	<h2 class="mb-0">Take only part</h2>
 	<p>
 		Core comes first, exactly once, and changes nothing until you name a class, even
-		<code>ergo-yolo</code>. Then the colours, which the element defaults read, then
+		<code>ergo-responsive-rem</code>, the calibration <code>ergo-yolo</code> brings in with the
+		whole library. Then the colours, which the element defaults read, then
 		<code>more/base</code>, once, which they share. The element defaults come one per element or one
 		per HTML category.
 	</p>

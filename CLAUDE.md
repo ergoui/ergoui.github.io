@@ -136,7 +136,7 @@ is ±3.4%, as wide as whole-pixel rounding.
   calibration travels on, and the preference corrects for sites that do not calibrate, so applying
   it on top double-counts. Not percentages, because that removes the calibration. The reader's lever
   is zoom, which scales type, spacing, targets and line width together.
-- **The calibration is opt-in, on `<html class="ergo-yolo">`** (`core/responsive-rem`): overriding
+- **The calibration is opt-in, on `<html class="ergo-responsive-rem">`** (`core/responsive-rem`), which `ergo-yolo`, the whole library's umbrella in `index.css`, brings in: overriding
   the reader's preference is the page's decision, so the page says it out loud. Without the class,
   rem is the browser's. The docs put it in `src/app.html`.
 - **Anything not in rem opts out of the calibration**, invisibly at the default tier, so spacing and
@@ -334,7 +334,7 @@ entry point**, in layers that lean only on those below
 ([core-more-extra](./docs/decisions/2026-12-14-core-more-extra.md)):
 
 - **core** (`src/lib/styles/core/`): six parts, each its own entry point, `@ergoui/ergoui/core/<part>`.
-  Inert until named, `ergo-yolo` included. A part never imports another; the parts each needs are
+  Inert until named, `ergo-responsive-rem` included. A part never imports another; the parts each needs are
   recorded in `e2e/entry-points.test.js`, read from the source.
 - **more** (`src/lib/styles/more/`): `more/base` (tokens, font families, line width, the control,
   overlay and screen-reader utilities), imported once before any unit and inert; then `more/focus`, and

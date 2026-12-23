@@ -20,3 +20,11 @@
 @import './extra/regions.css';
 @import './extra/layouts.css';
 @import './extra/components.css';
+
+/*
+ * The umbrella, on <html>: the granular utilities, composed. It is the whole
+ * library's, so a project importing only some layers names the utilities itself.
+ */
+@utility ergo-yolo {
+	@apply ergo-responsive-rem;
+}

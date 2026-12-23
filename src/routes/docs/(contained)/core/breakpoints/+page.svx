@@ -73,7 +73,7 @@ This window: {windowWidth} × {windowHeight}px, root {rootFontSize}px.
 
 ## Tokens
 
-The widths are Tailwind breakpoints, so `laptop:`, `desktop:` and `desktop-4k:` are width variants. `tablet:` takes both axes, so its 507px is written into the variant, and overriding `--breakpoint-tablet` does not move it. Each tier's root comes from [Responsive rem](/docs/core/responsive-rem), under `ergo-yolo`.
+The widths are Tailwind breakpoints, so `laptop:`, `desktop:` and `desktop-4k:` are width variants. `tablet:` takes both axes, so its 507px is written into the variant, and overriding `--breakpoint-tablet` does not move it. Each tier's root comes from [Responsive rem](/docs/core/responsive-rem), under `ergo-responsive-rem`.
 
 <ScrollRegion label="Breakpoint tokens">
 

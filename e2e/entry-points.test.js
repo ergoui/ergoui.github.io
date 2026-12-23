@@ -393,7 +393,7 @@ test.describe('Entry points', () => {
 		expect(units().length).toBeGreaterThanOrEqual(50);
 	});
 
-	// Core is inert too: responsive rem waits for ergo-yolo, which SPECIMEN does not write.
+	// Core is inert too: responsive rem waits for its utility, which SPECIMEN does not write.
 	for (const files of [['core.css'], ['core.css', 'more/base.css']]) {
 		test(`${files.join(' + ')} renders exactly what Tailwind alone renders`, async ({ page }) => {
 			const all = ['html', 'body', 'body *'].join(', ');
@@ -501,10 +501,10 @@ function topLevelRules(file) {
 test.describe('Entry points: the data-ergo-defaults boundary', () => {
 	const WITHOUT = [...BASE, 'extra/colors/scheme.css', 'more/focus.css'];
 	const WITH = [...WITHOUT, 'more/elements.css'];
-	// Calibrated, as a page using the defaults is: responsive rem waits for ergo-yolo.
+	// Calibrated, as a page using the defaults is: responsive rem waits for its utility.
 	const compile = (files, options = {}) =>
-		compileEntries(files, { ...options, candidates: ['ergo-yolo'] });
-	const YOLO = 'class="ergo-yolo"';
+		compileEntries(files, { ...options, candidates: ['ergo-responsive-rem'] });
+	const CALIBRATED = 'class="ergo-responsive-rem"';
 
 	test.beforeEach(async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.mobile);
@@ -537,9 +537,9 @@ test.describe('Entry points: the data-ergo-defaults boundary', () => {
 	}) => {
 		const markup = `<div data-ergo-defaults="off">${SPECIMEN}</div>`;
 		const inside = '[data-ergo-defaults="off"], [data-ergo-defaults="off"] *';
-		await render(page, await compile(WITHOUT), markup, YOLO);
+		await render(page, await compile(WITHOUT), markup, CALIBRATED);
 		const [noneBoundary, ...none] = await styles(page, inside);
-		await render(page, await compile(WITH), markup, YOLO);
+		await render(page, await compile(WITH), markup, CALIBRATED);
 		const [offBoundary, ...off] = await styles(page, inside);
 
 		expect(
@@ -559,11 +559,11 @@ test.describe('Entry points: the data-ergo-defaults boundary', () => {
 		const bare = '#bare, #bare *';
 		const region = '[data-ergo-defaults="on"] *';
 
-		await render(page, await compile(WITHOUT), markup, YOLO);
+		await render(page, await compile(WITHOUT), markup, CALIBRATED);
 		const none = await styles(page, bare);
-		await render(page, await compile(WITH), markup, YOLO);
+		await render(page, await compile(WITH), markup, CALIBRATED);
 		const everywhere = await styles(page, region);
-		await render(page, await compile(WITH), markup, `${YOLO} data-ergo-defaults="off"`);
+		await render(page, await compile(WITH), markup, `${CALIBRATED} data-ergo-defaults="off"`);
 		const optInBare = await styles(page, bare);
 		const optInRegion = await styles(page, region);
 
@@ -581,9 +581,9 @@ test.describe('Entry points: the data-ergo-defaults boundary', () => {
 		const markup = `<section data-ergo-defaults="on"><div data-ergo-defaults="off">${SPECIMEN}</div></section>`;
 		// div: on this page <html> carries data-ergo-defaults="off" as well.
 		const inside = 'div[data-ergo-defaults="off"] *';
-		await render(page, await compile(WITHOUT), markup, YOLO);
+		await render(page, await compile(WITHOUT), markup, CALIBRATED);
 		const none = await styles(page, inside);
-		await render(page, await compile(WITH), markup, `${YOLO} data-ergo-defaults="off"`);
+		await render(page, await compile(WITH), markup, `${CALIBRATED} data-ergo-defaults="off"`);
 		const hole = await styles(page, inside);
 
 		expect(differences(none, hole, DERIVED)).toEqual([]);
@@ -593,7 +593,7 @@ test.describe('Entry points: the data-ergo-defaults boundary', () => {
 		page
 	}) => {
 		const consumer = `@layer base { h2 { margin-top: 7px; } hr { padding-top: 3px; } }`;
-		await render(page, await compile(WITH, { append: consumer }), SPECIMEN, YOLO);
+		await render(page, await compile(WITH, { append: consumer }), SPECIMEN, CALIBRATED);
 		const result = await page.evaluate(() => ({
 			h2: getComputedStyle(document.querySelector('h2')).marginTop,
 			hr: getComputedStyle(document.querySelector('hr')).paddingTop

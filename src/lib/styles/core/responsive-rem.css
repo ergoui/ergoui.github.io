@@ -8,7 +8,7 @@
  * Opt-in, on the root element, because it overrides the reader's font-size
  * preference (below) and the page should say so out loud:
  *
- *   <html class="ergo-yolo">
+ *   <html class="ergo-responsive-rem">
  *
  * Importing it changes nothing until then. It reaches every rem on the page,
  * the consumer's Tailwind spacing included, and needs core/breakpoints before
@@ -79,7 +79,7 @@
  * The tiers are the variants in core/breakpoints. A wider tier comes
  * later and wins; desktop-4k has no rule and keeps ×10.
  */
-@utility ergo-yolo {
+@utility ergo-responsive-rem {
 	--ergo-responsive-rem-unit: 2px;
 
 	/* rem = the x-height: the unit times the tier's multiplier */
