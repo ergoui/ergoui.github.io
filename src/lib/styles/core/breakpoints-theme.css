@@ -1,0 +1,17 @@
+/*
+ * @ergoui/ergoui/core/breakpoints-theme: the width of each device tier, which
+ * makes the laptop, desktop and desktop-4k variants. core/breakpoints-variants adds
+ * tablet.
+ */
+
+@theme static {
+	/*
+	 * Breakpoints. Mobile is everything below tablet. Tablet takes both axes
+	 * (the variant in core/breakpoints-variants); laptop (standard laptops), desktop
+	 * (external monitors) and desktop-4k (4K and ultrawide) are widths.
+	 */
+	--breakpoint-tablet: 507px;
+	--breakpoint-laptop: 1200px;
+	--breakpoint-desktop: 1537px;
+	--breakpoint-desktop-4k: 2049px;
+}

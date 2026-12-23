@@ -2,7 +2,7 @@
  * ErgoUI, the whole library: `@import '@ergoui/ergoui'`. Each layer is its own
  * entry point too, for a project that wants less:
  *
- *   @ergoui/ergoui/core          the six parts the thesis rests on (always first)
+ *   @ergoui/ergoui/core          the parts the thesis rests on (always first)
  *   @ergoui/ergoui/extra/colors  the palettes, semantic tokens and scheme
  *   @ergoui/ergoui/more          the defaults built on core: more/base, the
  *                                focus ring, the element units

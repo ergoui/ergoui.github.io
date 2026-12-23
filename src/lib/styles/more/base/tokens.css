@@ -1,7 +1,7 @@
 /*
  * ErgoUI design tokens that are not colour, type or spacing: touch targets,
  * radius, glyph offsets, borders, motion, the focus ring, line width and
- * z-index. Custom properties only; the radii read core/spacing-scale.
+ * z-index. Custom properties only; the radii read core/spacing-scale-theme.
  */
 
 :root {
@@ -82,7 +82,7 @@
 	 * Line width: 54 x-heights, 756 / 864 / 972 / 1080 / 1080px across the
 	 * tiers. The token is an angle written in rem: 19.6-21.0° wherever the
 	 * line fits, computed from each device's panel at the distances
-	 * core/responsive-rem.css gives. A retune that changes what a rem subtends
+	 * core/responsive-rem-utilities.css gives. A retune that changes what a rem subtends
 	 * has to recompute it. A phone or a tablet in portrait is narrower than
 	 * the line, and there the line is the screen.
 	 *

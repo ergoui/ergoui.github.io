@@ -735,12 +735,15 @@ test.describe('Entry points: core', () => {
 	 * below, so a dependency added or dropped fails here until it is recorded.
 	 */
 	const NEEDS = {
-		breakpoints: [],
-		'responsive-rem': ['breakpoints'],
-		'spacing-scale': [],
-		'text-scale': [],
-		'text-box-trim-utils': ['text-scale'],
-		'orientation-ext': []
+		'breakpoints-variants': [],
+		theme: [],
+		'breakpoints-theme': [],
+		'spacing-scale-theme': [],
+		'text-scale-theme': [],
+		'responsive-rem-utilities': ['breakpoints-theme', 'breakpoints-variants'],
+		'text-scale-utilities': ['text-scale-theme'],
+		'text-box-trim-utilities': ['text-scale-theme'],
+		'orientation-variants': []
 	};
 	/** Read by core but owned by Tailwind. */
 	const TAILWIND = ['--spacing'];

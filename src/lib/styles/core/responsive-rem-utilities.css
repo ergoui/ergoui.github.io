@@ -1,5 +1,5 @@
 /*
- * @ergoui/ergoui/core/responsive-rem: the root font-size per device tier, so
+ * @ergoui/ergoui/core/responsive-rem-utilities: the root font-size per device tier, so
  * that rem means degrees. CSS cannot see viewing distance, so the tier stands
  * in for it, and rem is one x-height of 0.367-0.393° (about 22.8′: the
  * BSR/HFES 100-2026 draft, §4.9.1, asks at least 22′ for comfortable reading
@@ -11,7 +11,7 @@
  *   <html class="ergo-responsive-rem">
  *
  * Importing it changes nothing until then. It reaches every rem on the page,
- * the consumer's Tailwind spacing included, and needs core/breakpoints before
+ * the consumer's Tailwind spacing included, and needs core/breakpoints-theme and core/breakpoints-variants before
  * it. Without it rem is the reader's, and ErgoUI's sizes keep their
  * proportions but not their angles. See
  * docs/decisions/2026-12-14-core-more-extra.md.
@@ -76,7 +76,7 @@
  * would carry the font-size preference into the root. It is a CSS pixel, which a 2x display
  * draws with four device pixels.
  *
- * The tiers are the variants in core/breakpoints. A wider tier comes
+ * The tiers are the variants in core/breakpoints-variants. A wider tier comes
  * later and wins; desktop-4k has no rule and keeps ×10.
  */
 @utility ergo-responsive-rem {

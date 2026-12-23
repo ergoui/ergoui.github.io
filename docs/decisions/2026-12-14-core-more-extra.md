@@ -152,3 +152,22 @@ The body line has a token, `--ergo-line`, in `core/text-scale`: the leading in x
 The trim rounds to it. Before, the text scale took the line from the leading and the trim took it
 from `--ergo-space-12`, so with the leading at 4 a trimmed line of body text was 0.75 of a line tall
 (measured, Chromium and WebKit). At the default leading nothing moves (measured at four tiers).
+
+## Addendum (2026-12-23) — a core part's name says what it holds
+
+`-theme` is tokens, `-utilities` utilities, `-variants` variants. The first two follow Tailwind's `theme`
+and `utilities` layers; a variant has no layer. A part comes after the theme it reads.
+
+| Part                                                                             | Was                        |
+| -------------------------------------------------------------------------------- | -------------------------- |
+| `core/theme`, all the tokens                                                     | new                        |
+| `core/breakpoints-theme`, `core/breakpoints-variants`                            | `core/breakpoints`         |
+| `core/spacing-scale-theme`                                                       | `core/spacing-scale`       |
+| `core/text-scale-theme` (steps, leading, body line), `core/text-scale-utilities` | `core/text-scale`          |
+| `core/responsive-rem-utilities`                                                  | `core/responsive-rem`      |
+| `core/text-box-trim-utilities`                                                   | `core/text-box-trim-utils` |
+| `core/orientation-variants`                                                      | `core/orientation-ext`     |
+
+The tokens were in an unlayered `:root`, so an override inside any layer lost without a word (measured,
+Chromium and WebKit); in the `theme` layer it wins. `@theme static`, because plain `@theme` drops a token
+nothing in the CSS reads. The docs pages keep their URLs.

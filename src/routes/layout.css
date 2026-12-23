@@ -677,7 +677,7 @@
 
 /*
  * The docs faces. A family is all a face needs: font-size-adjust has the
- * browser measure each one (see core/text-scale.css). B612 is Regular and Bold
+ * browser measure each one (see core/text-scale-utilities.css). B612 is Regular and Bold
  * only, so 500 renders at 400 and 600 at 700. Atkinson Hyperlegible Next is
  * variable, loaded 400-700 with its italic. Roboto, Inter and EB Garamond are
  * specimens on the typography page.

@@ -6,7 +6,7 @@ lede: Every text size is a step of the scale, named for its x-height, so a step 
 <script>
 	import ScrollRegion from '../../../ScrollRegion.svelte';
 
-	// The steps core/text-scale.css declares, in units of 1/12 rem. Each class is
+	// The steps core/text-scale-theme.css declares, in units of 1/12 rem. Each class is
 	// written out, so Tailwind finds it.
 	const steps = [
 		{ name: 'xs', u: 8, cls: 'ergo-text-xs' },
@@ -19,7 +19,7 @@ lede: Every text size is a step of the scale, named for its x-height, so a step 
 		{ name: '4xl', u: 28, cls: 'ergo-text-4xl' },
 		{ name: '5xl', u: 32, cls: 'ergo-text-5xl' }
 	];
-	// A rem subtends 0.380° at each tier's distance, the middle of core/responsive-rem's band.
+	// A rem subtends 0.380° at each tier's distance, the middle of core/responsive-rem-utilities's band.
 	const angle = (u) => ((u / 12) * 0.38).toFixed(2);
 
 	const fonts = [

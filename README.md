@@ -57,9 +57,11 @@ reader's font-size preference, so it is a class you add; without it rem is the b
 
 That is the whole library, experimental parts included. Each other way in is its own import:
 
-- **Core:** `@ergoui/ergoui/core`, or one part at a time: `core/breakpoints`, `core/responsive-rem`
-  (`ergo-responsive-rem`, the calibration `ergo-yolo` brings in, after the breakpoints), `core/spacing-scale`, `core/text-scale`,
-  `core/text-box-trim-utils` (after the text scale) and `core/orientation-ext`.
+- **Core:** `@ergoui/ergoui/core`, or one part at a time. The tokens are `core/theme`, or
+  `core/breakpoints-theme`, `core/spacing-scale-theme` and `core/text-scale-theme`. What reads them comes
+  after: `core/breakpoints-variants`, `core/responsive-rem-utilities` (`ergo-responsive-rem`, the calibration
+  `ergo-yolo` brings in, after the breakpoints), `core/text-scale-utilities` and `core/text-box-trim-utilities`.
+  `core/orientation-variants` needs nothing.
 - **Colours:** `@ergoui/ergoui/extra/colors`, the palettes, the semantic tokens and the scheme (the
   page follows the OS into dark). The element defaults still read its tokens.
 - **More:** `@ergoui/ergoui/more`, or `more/base` (tokens and the utilities the element defaults

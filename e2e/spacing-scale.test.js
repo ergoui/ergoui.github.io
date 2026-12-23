@@ -23,7 +23,7 @@ const SPACING_PROPERTY =
  * Where the scales are defined, so the only files allowed raw lengths. By
  * name, not pattern, so no other file acquires the licence.
  */
-const SCALE_SOURCES = ['core/spacing-scale.css', 'more/base/tokens.css'].map((f) =>
+const SCALE_SOURCES = ['core/spacing-scale-theme.css', 'more/base/tokens.css'].map((f) =>
 	join(STYLES, f)
 );
 
@@ -108,7 +108,7 @@ test.describe('Spacing scale ledger', () => {
 	});
 
 	/*
-	 * The scales are rem because core/responsive-rem.css makes rem the angular unit;
+	 * The scales are rem because core/responsive-rem-utilities.css makes rem the angular unit;
 	 * an em token would pass the test above and defeat it. The exceptions are
 	 * glyph-relative: an underline has to clear the descenders of its own text.
 	 */

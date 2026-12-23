@@ -136,7 +136,7 @@ is ±3.4%, as wide as whole-pixel rounding.
   calibration travels on, and the preference corrects for sites that do not calibrate, so applying
   it on top double-counts. Not percentages, because that removes the calibration. The reader's lever
   is zoom, which scales type, spacing, targets and line width together.
-- **The calibration is opt-in, on `<html class="ergo-responsive-rem">`** (`core/responsive-rem`), which `ergo-yolo`, the whole library's umbrella in `index.css`, brings in: overriding
+- **The calibration is opt-in, on `<html class="ergo-responsive-rem">`** (`core/responsive-rem-utilities`), which `ergo-yolo`, the whole library's umbrella in `index.css`, brings in: overriding
   the reader's preference is the page's decision, so the page says it out loud. Without the class,
   rem is the browser's. The docs put it in `src/app.html`.
 - **Anything not in rem opts out of the calibration**, invisibly at the default tier, so spacing and
@@ -334,7 +334,9 @@ consumer who skipped it is not tested for.
 entry point**, in layers that lean only on those below
 ([core-more-extra](./docs/decisions/2026-12-14-core-more-extra.md)):
 
-- **core** (`src/lib/styles/core/`): six parts, each its own entry point, `@ergoui/ergoui/core/<part>`.
+- **core** (`src/lib/styles/core/`): its parts are each an entry point, `@ergoui/ergoui/core/<part>`.
+  The `-theme` parts hold the tokens, in Tailwind's `theme` layer so an override in any layer wins
+  (`core/theme` is all of them); the others are utilities (`-utilities`) and variants (`-variants`), each after the theme it reads.
   Inert until named, `ergo-responsive-rem` included. A part never imports another; the parts each needs are
   recorded in `e2e/entry-points.test.js`, read from the source.
 - **more** (`src/lib/styles/more/`): `more/base` (tokens, font families, line width, the control,
@@ -528,6 +530,7 @@ which forced colours would keep. See [ergo-divider](./docs/decisions/2026-10-12-
   started, How it works, Core, More, JS utilities, Extra.
 - **A page's URL is its source path** under `src/lib/styles` (`/docs/core/text-scale`,
   `/docs/more/forms/input-text`, `/docs/extra/components/card`), so a URL names its layer and entry.
+  A core page is named for its topic, without the `-theme`, `-utilities` or `-variants` of its files.
   A page that covers more than one unit sits under the nearest one until it is split.
 - **The docs dogfood the library's navigation**: a breadcrumb above every page and a pager below.
 - **Chrome is classes in `src/routes/layout.css`**, not utility strings, and **no card wrappers**: a

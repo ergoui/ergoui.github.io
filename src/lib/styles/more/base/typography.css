@@ -1,6 +1,6 @@
 /*
  * ErgoUI font families (ergo-font-*) and the two ratios that set text below
- * its context. The type scale is core/text-scale.
+ * its context. The type scale is core/text-scale-utilities.
  *
  *   @theme inline { --ergo-font-family-Roboto: 'Roboto', sans-serif; }
  *   <div class="ergo-font-Roboto ergo-text-base">...</div>

@@ -1,0 +1,10 @@
+/*
+ * @ergoui/ergoui/core/theme: core's tokens, in Tailwind's theme layer. Values
+ * only; the -utilities and -variants parts read them, so a part's theme comes before it. An override on :root in any
+ * later layer, or in none, wins. Static, so a token only your own CSS reads is
+ * kept.
+ */
+
+@import './breakpoints-theme.css';
+@import './spacing-scale-theme.css';
+@import './text-scale-theme.css';

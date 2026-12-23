@@ -1,12 +1,12 @@
 /*
- * @ergoui/ergoui/core: the six parts the thesis rests on, in the order they
+ * @ergoui/ergoui/core: the parts the thesis rests on, in the order they
  * need each other. Each is also its own entry point, @ergoui/ergoui/core/<part>.
  * See docs/decisions/2026-12-14-core-more-extra.md.
  */
 
-@import './core/breakpoints.css';
-@import './core/responsive-rem.css';
-@import './core/spacing-scale.css';
-@import './core/text-scale.css';
-@import './core/text-box-trim-utils.css';
-@import './core/orientation-ext.css';
+@import './core/theme.css';
+@import './core/breakpoints-variants.css';
+@import './core/responsive-rem-utilities.css';
+@import './core/text-scale-utilities.css';
+@import './core/text-box-trim-utilities.css';
+@import './core/orientation-variants.css';

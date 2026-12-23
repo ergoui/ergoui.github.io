@@ -547,7 +547,7 @@ test.describe('Contract: table footers', () => {
 
 /**
  * The spacing scale in x-height units (1u = 1/12 rem), written out rather than
- * read from core/spacing-scale.css. Tailwind's quantum (0.25rem) is exactly 3u, which lets
+ * read from core/spacing-scale-theme.css. Tailwind's quantum (0.25rem) is exactly 3u, which lets
  * one rem scale serve the type scale, the tiers and Tailwind at once.
  */
 const SPACE_SCALE_UNITS = {
@@ -600,7 +600,7 @@ test.describe('Contract: spacing scale', () => {
 	});
 
 	/*
-	 * Why the scale is in rem: core/responsive-rem.css scales the root per tier, and
+	 * Why the scale is in rem: core/responsive-rem-utilities.css scales the root per tier, and
 	 * spacing must ride it. An em scale would pass the test above and fail this.
 	 */
 	test('spacing scales with the device tier, like every other rem token', async ({ page }) => {
@@ -1713,7 +1713,7 @@ test.describe('Contract: the type scale utilities carry their own leading', () =
 test.describe('Contract: the root font-size belongs to the calibration', () => {
 	/*
 	 * A deliberate accessibility trade, asserted so it is not reversed as a bug.
-	 * core/responsive-rem.css sets the root in px per tier, discarding the reader's
+	 * core/responsive-rem-utilities.css sets the root in px per tier, discarding the reader's
 	 * font-size preference: rem here means degrees and the root is the channel
 	 * the calibration travels on, so deferring to the preference would remove
 	 * the calibration, not fix it. The reader's lever is zoom.
@@ -1746,7 +1746,7 @@ test.describe('Contract: the root font-size belongs to the calibration', () => {
 		expect(
 			atRaised,
 			'The root font-size must stay on the tier value. If this now tracks the ' +
-				'reader preference, someone has changed core/responsive-rem.css to a relative unit — ' +
+				'reader preference, someone has changed core/responsive-rem-utilities.css to a relative unit — ' +
 				'which removes the angular calibration rather than fixing it. Read the ' +
 				'2026-08-14 addendum on docs/decisions/2026-02-22-root-font-scaling.md ' +
 				'before changing this test.'

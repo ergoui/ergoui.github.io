@@ -1,10 +1,11 @@
 /*
- * @ergoui/ergoui/core/text-scale: the x-height type scale, ergo-text-*.
+ * @ergoui/ergoui/core/text-scale-utilities: the x-height type scale, ergo-text-*. Needs
+ * core/text-scale-theme, which holds the steps and the leading.
  *
  *   <p class="ergo-text-lg">...</p>
  *
  * Each step is an x-height, counted in u (1/12 rem). rem is one x-height, so
- * `base` (12u) is the x-height core/responsive-rem calibrates. The scale
+ * `base` (12u) is the x-height core/responsive-rem-utilities calibrates. The scale
  * moves in octaves, 2u a step up to 16u and 4u above it, so every doubling
  * holds four steps. Angles at 0.380° for `base`, the middle of the
  * calibration's band (±3.4%):
@@ -43,39 +44,6 @@
  * See docs/decisions/2026-02-21-typography-scale-design.md and
  * docs/decisions/2026-02-22-root-font-scaling.md.
  */
-
-@theme inline {
-	/*
-	 * x-height targets, not font-sizes: `font-size: var(--ergo-text-sm)` draws
-	 * at half the step under the inherited adjust. Use the utility.
-	 */
-	--ergo-text-xs: 0.6666rem; /* 8u — 0.25°, labels */
-	--ergo-text-sm: 0.8334rem; /* 10u — 0.32° */
-	--ergo-text-base: 1rem; /* 12u — body text, the calibrated x-height (0.367-0.393°) */
-	--ergo-text-lg: 1.1666rem; /* 14u */
-	--ergo-text-xl: 1.3334rem; /* 16u — the octave: from here, 4u per step */
-	--ergo-text-2xl: 1.6666rem; /* 20u */
-	--ergo-text-3xl: 2rem; /* 24u — h1 */
-	--ergo-text-4xl: 2.3334rem; /* 28u */
-	--ergo-text-5xl: 2.6666rem; /* 32u */
-}
-
-:root {
-	/*
-	 * Leading is three x-height targets of the step. A step of n u is n/12 rem,
-	 * so three is n/4 rem: exactly n grid steps at every step of the scale (4
-	 * puts xs and lg off the grid, 3.5 all of them). A multiple of the target,
-	 * a rem length, not of font-size, so the line box is the same in every
-	 * face. See docs/decisions/2026-08-10-leading-in-rem.md.
-	 */
-	--ergo-leading-x-heights: 3;
-
-	/*
-	 * The body line: the leading of the base step, whose x-height is 1rem. The
-	 * trim rounds to it, so text keeps its lines when the leading changes.
-	 */
-	--ergo-line: calc(var(--ergo-leading-x-heights) * 1rem);
-}
 
 /*
  * ergo-text-*: the step's x-height in any face, and its leading. The adjust

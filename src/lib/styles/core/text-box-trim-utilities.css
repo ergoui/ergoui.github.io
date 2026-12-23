@@ -1,6 +1,6 @@
 /*
- * @ergoui/ergoui/core/text-box-trim-utils: the trim regimes. Needs
- * core/text-scale before it, for the body line, --ergo-line.
+ * @ergoui/ergoui/core/text-box-trim-utilities: the trim regimes. Needs
+ * core/text-scale-theme before it, for the body line, --ergo-line.
  *
  * The trim: text trimmed to an edge (its x-height or its cap line) and its
  * baseline, with all its padding on top, the lines that hold its capitals less

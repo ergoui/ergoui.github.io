@@ -20,8 +20,8 @@ const UTILITY_FILES = [
 	'more/base/controls.css',
 	'more/base/overlays.css',
 	'more/base/typography.css',
-	'core/text-scale.css',
-	'core/text-box-trim-utils.css'
+	'core/text-scale-utilities.css',
+	'core/text-box-trim-utilities.css'
 ].map((f) => fileURLToPath(new URL(`../src/lib/styles/${f}`, import.meta.url)));
 
 /**

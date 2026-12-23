@@ -38,17 +38,17 @@ const ON_THE_SCALE = [
  * loudly as a missing one.
  */
 const NOT_TEXT = {
-	'lib/styles/core/text-scale.css — font-size: calc(2 * --value(--ergo-text-*))':
+	'lib/styles/core/text-scale-utilities.css — font-size: calc(2 * --value(--ergo-text-*))':
 		'The type scale itself: twice the step’s x-height target, drawn under the adjust below.',
-	'lib/styles/core/text-scale.css — font-size-adjust: 0.5':
+	'lib/styles/core/text-scale-utilities.css — font-size-adjust: 0.5':
 		'The type scale itself: every face drawn with its x-height at half its font-size.',
-	'lib/styles/core/responsive-rem.css — font-size: calc(var(--ergo-responsive-rem-unit) * 7)':
+	'lib/styles/core/responsive-rem-utilities.css — font-size: calc(var(--ergo-responsive-rem-unit) * 7)':
 		'The root at the mobile tier. It is the grid unit, one x-height, not a text size.',
-	'lib/styles/core/responsive-rem.css — font-size: calc(var(--ergo-responsive-rem-unit) * 8)':
+	'lib/styles/core/responsive-rem-utilities.css — font-size: calc(var(--ergo-responsive-rem-unit) * 8)':
 		'The root at the tablet tier: the grid unit.',
-	'lib/styles/core/responsive-rem.css — font-size: calc(var(--ergo-responsive-rem-unit) * 9)':
+	'lib/styles/core/responsive-rem-utilities.css — font-size: calc(var(--ergo-responsive-rem-unit) * 9)':
 		'The root at the laptop tier: the grid unit.',
-	'lib/styles/core/responsive-rem.css — font-size: calc(var(--ergo-responsive-rem-unit) * 10)':
+	'lib/styles/core/responsive-rem-utilities.css — font-size: calc(var(--ergo-responsive-rem-unit) * 10)':
 		'The root at the desktop tiers: the grid unit.',
 	'lib/styles/more/document/body.css — font-size: 1rem':
 		'Given back on a data-ergo-defaults="off" boundary: what markup that asked ' +

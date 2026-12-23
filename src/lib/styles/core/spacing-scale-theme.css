@@ -1,9 +1,9 @@
 /*
- * @ergoui/ergoui/core/spacing-scale: the grid. 1u is 1/12 rem, a step is 3u,
- * and a body line is 3rem (--ergo-space-12). Custom properties only.
+ * @ergoui/ergoui/core/spacing-scale-theme: the grid. 1u is 1/12 rem, a step is
+ * 3u, and a body line is 3rem.
  */
 
-:root {
+@theme static {
 	/*
 	 * Spacing is rem, never em, in every scale: gaps, padding, radius. An em
 	 * follows the nearest font-size, so one token would subtend a different

@@ -6,6 +6,7 @@
  * order, which no directory listing can give. `e2e/docs-nav.test.js` asserts
  * the list and the filesystem agree in both directions. A page's URL is its
  * source path under src/lib/styles: /docs/core/text-scale, /docs/more/tabular.
+ * A core page leaves out its files' suffix (-theme, -utilities, -variants).
  */
 
 export const sections = [
