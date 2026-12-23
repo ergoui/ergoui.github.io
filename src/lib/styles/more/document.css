@@ -8,8 +8,8 @@
  * arrives with margins is the library deciding the consumer's layout. Rhythm
  * between them belongs to the layout primitives the consumer opts into
  * (ergo-lt-stack, ergo-lt-prose). e2e/element-coverage.test.js holds the
- * opt-out list. `html` belongs to the page units, but for its line-height,
- * which the body unit sets so that 1rlh is the body line.
+ * opt-out list. `html` takes only a line-height, from the body unit, so that
+ * 1rlh is the body line.
  */
 
 @import './document/body.css';

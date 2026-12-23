@@ -432,6 +432,15 @@ test.describe('Entry points', () => {
 		['abbr', 'text-level/abbr', (c) => `<p><abbr title="Text"${c}>Text</abbr></p>`],
 		// Not the italics, sub or sup, which look the same without the unit: it
 		// restates the browser's or preflight's own style.
+		['ins', 'edits/ins', (c) => `<p><ins${c}>Text</ins></p>`],
+		['del', 'edits/del', (c) => `<p><del${c}>Text</del></p>`],
+		['address', 'document/address', (c) => `<address${c}>Text</address>`],
+		// Not img or video, which preflight caps already.
+		...['svg', 'canvas', 'iframe', 'embed', 'object', 'audio'].map((tag) => [
+			tag,
+			`embedded/${tag}`,
+			(c) => `<div><${tag}${c}></${tag}></div>`
+		]),
 		...['b', 'code', 'kbd', 'mark', 's', 'samp', 'small', 'strong', 'u'].map((tag) => [
 			tag,
 			`text-level/${tag}`,
@@ -475,6 +484,33 @@ test.describe('Entry points', () => {
 		});
 	}
 
+	test('body text waits for ergo-yolo on the root, or ergo-base on its container', async ({
+		page
+	}) => {
+		const without = await compileEntries(BASE);
+		const css = await compileEntries([...BASE, 'more/document/body.css']);
+		const text = async (sheet, attributes, container = '') => {
+			await render(page, sheet, `<div${container}><span>Text</span></div>`, attributes);
+			return page.evaluate(() => {
+				const root = getComputedStyle(document.documentElement);
+				const s = getComputedStyle(document.querySelector('span'));
+				return [root.lineHeight, s.fontSize, s.fontSizeAdjust, s.lineHeight, s.hyphens];
+			});
+		};
+		const plain = await text(without, '');
+		const yolo = await text(css, 'class="ergo-yolo"');
+		const base = await text(css, '', ' class="ergo-base"');
+
+		expect(await text(css, ''), 'imported, not named').toEqual(plain);
+		expect(yolo[1], 'ergo-yolo sets the text').not.toBe(plain[1]);
+		expect(base.slice(1), 'a container holds the same text').toEqual(yolo.slice(1));
+		expect(base[0], 'and leaves the root alone').toBe(plain[0]);
+		expect(
+			await text(css, '', ' class="ergo-base" data-ergo-defaults="off"'),
+			'off on the container stops it'
+		).toEqual(plain);
+	});
+
 	for (const unit of units()) {
 		test(`${unit} changes nothing outside its own elements`, async ({ page }) => {
 			const mine = elementsOf(unit);
@@ -512,9 +548,9 @@ const BOUNDARY =
 /* Rules a unit may state outside the boundary: they are about the boundary or the root. */
 const OUTSIDE_THE_BOUNDARY = [
 	':root:has(dialog:modal:not(.ergo-no-scroll-lock))',
-	"html:where(:not([data-ergo-defaults='off']))",
-	":where(:root[data-ergo-defaults='off'] [data-ergo-defaults='on']:not(:not(:root)[data-ergo-defaults='off'] *))",
-	":where(:not(:root)[data-ergo-defaults='off'])"
+	"html:where(.ergo-base, .ergo-yolo):where(:not([data-ergo-defaults='off']))",
+	":where(.ergo-base:not(:root, [data-ergo-defaults='off'], :not(:root)[data-ergo-defaults='off'] *))",
+	":where(:is(.ergo-base, .ergo-yolo) [data-ergo-defaults='off'])"
 ];
 
 /** A selector list split on its own commas, not those inside :is(), :where()… */

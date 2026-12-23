@@ -238,7 +238,7 @@ See [typography-scale-design](./docs/decisions/2026-02-21-typography-scale-desig
   top padding. Its cost: Chromium and WebKit can lay a block out 1/64px short where its edge is not a
   whole layout unit, which a cap edge rarely is, so a long cap-trimmed flow drifts about twice as far
   (measured). Not fixed by rounding the padding up, which overshoots in Chromium and Firefox.
-- **An `li` or `dd` holding a block stays untrimmed:** the trim cannot end its own text, and the
+- **An `li`, `dd` or `address` holding a block stays untrimmed:** the trim cannot end its own text, and the
   block below would start off the lines by the face's descent, which CSS cannot compute.
 - **A container owns its spacing:** half a line of padding keeps it whole lines.
 - **The trim wraps prettily as a repair, not a style:** Chromium drops a trimmed block's start trim
@@ -568,7 +568,7 @@ which forced colours would keep. See [ergo-divider](./docs/decisions/2026-10-12-
 - **Faces:** B612 for text, B612 Mono for code, Atkinson Hyperlegible Next for headings, one cut in
   both schemes. The adjust draws them all at the x-height of the sentence they are in.
 - **Spec pages do not override the type scale:** the element defaults size their headings.
-- **The core pages, `more/headings`, `more/grouping`, `more/tabular` and `more/text-level` are markdown** (`+page.svx`, mdsvex, opened by `DocsTemplate.svelte` from their
+- **The core pages and every `more` page but `base`, `focus`, `elements`, `interactive` and the forms are markdown** (`+page.svx`, mdsvex, opened by `DocsTemplate.svelte` from their
   frontmatter's title and lede), so their prose is bare elements and only the element defaults can
   style it: a default that looks wrong there is fixed in the library, not on the page. A class on one
   is `ergo-*` or a specimen's, named with its reason in `e2e/docs-markdown.test.js`. Every fence

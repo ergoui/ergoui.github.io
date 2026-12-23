@@ -1023,6 +1023,7 @@ const RHYTHM_SPECIMENS = {
 		'<section class="ergo-tabs-panel" id="rhythm-a"><p>Panel.</p></section></div>',
 	pre: '<pre><code>line one\nline two</code></pre>',
 	blockquote: '<blockquote><p>Quoted.</p></blockquote>',
+	'address holding a p': '<address><p>A street</p></address>',
 	'h1–h6':
 		'<div><h1>One</h1><h2>Two</h2><h3>Three</h3><h4>Four</h4><h5>Five</h5><h6>Six</h6></div>',
 	'ergo-divider': '<p class="ergo-divider">or</p>',

@@ -1,0 +1,147 @@
+---
+title: Embedded
+lede: 'Images, SVG, video, audio, canvas, frames and objects stay inside their column, with no gap beneath them.'
+---
+
+<script>
+	/* Every asset is inline, so the page needs no network, but the object's: Chrome
+	   loads no data: URL into an object, and then shows no fallback either. */
+	const svgUrl = (markup) => `data:image/svg+xml,${encodeURIComponent(markup)}`;
+
+	/* 1200px, wider than its container ever is: to show containment, the demo
+	   has to exceed its box. */
+	const wide = svgUrl(
+		`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="200" viewBox="0 0 1200 200">
+			<defs><linearGradient id="g" x1="0" x2="1">
+				<stop offset="0" stop-color="#440154"/>
+				<stop offset="0.5" stop-color="#21918c"/>
+				<stop offset="1" stop-color="#fde725"/>
+			</linearGradient></defs>
+			<rect width="1200" height="200" fill="url(#g)"/>
+			<text x="600" y="115" font-family="monospace" font-size="48" fill="#ffffff" text-anchor="middle">1200 x 200</text>
+		</svg>`
+	);
+
+	const dot = svgUrl(
+		`<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><circle cx="8" cy="8" r="7" fill="#21918c"/></svg>`
+	);
+
+	const frame = `<!doctype html>
+<html lang="en"><body style="margin:0;font:16px system-ui;display:grid;place-items:center;height:100%;background:#e6e6ed;color:#1f1f29">
+<p>Embedded document</p></body></html>`;
+
+	function paint(canvas) {
+		const ctx = canvas.getContext('2d');
+		const gradient = ctx.createLinearGradient(0, 0, canvas.width, 0);
+		gradient.addColorStop(0, '#440154');
+		gradient.addColorStop(1, '#fde725');
+		ctx.fillStyle = gradient;
+		ctx.fillRect(0, 0, canvas.width, canvas.height);
+	}
+</script>
+
+## Applying them
+
+A plain element is styled inside `ergo-base`, or anywhere under `ergo-yolo`. Each is a class too, named for its element, for one alone.
+
+```html label="Applying the embedded styles"
+<article class="ergo-base">
+	<iframe title="Map" src="/map" width="1200"></iframe>
+</article>
+
+<svg class="ergo-svg" width="1200">…</svg>
+```
+
+## Containment
+
+Every embedded element is at most as wide as its column. This image is 1200px wide, more than the column at every size of screen.
+
+<div class="h-48">
+	<img src={wide} alt="Gradient placeholder, 1200 by 200 pixels" data-testid="wide-image" />
+</div>
+
+`img` and `video` also take `height: auto`. Otherwise a `height` attribute keeps its value, and a narrowed picture, such as this copy with both attributes, is stretched.
+
+<div class="h-48">
+	<img
+		src={wide}
+		width="1200"
+		height="200"
+		alt="The same gradient placeholder, carrying width and height attributes"
+		data-testid="attributed-image"
+	/>
+</div>
+
+A picture's height follows from its width, so it is rarely whole lines. Each one here is in a box that is, which keeps the text after it on the lines.
+
+## Beside preflight
+
+Tailwind's preflight caps only `img` and `video`. The cap on the other six is ErgoUI's, and without it an inline SVG or a fixed-width frame overflows. All eight are aligned to the middle of the line, with no gap for descenders.
+
+Preflight also makes them blocks, so a picture in a sentence needs Tailwind's `inline`.
+
+<p>
+	A <svg class="inline" viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="star">
+	<path
+		fill="currentColor"
+		d="M8 1l2.2 4.5 4.8.7-3.5 3.4.8 4.9L8 12.2 3.7 14.5l.8-4.9L1 6.2l4.8-.7z"
+	/>
+	</svg> drawn in the line, and an <img
+		class="inline"
+		src={dot}
+		alt=""
+		width="16"
+		height="16"
+	/> image.
+</p>
+
+## Canvas
+
+A drawing has no text of its own, so this one is named by the box around it.
+
+<div class="h-36" role="img" aria-label="Gradient swatch">
+	<canvas {@attach paint} width="400" height="80"></canvas>
+</div>
+
+## Frames
+
+CSS cannot name a frame, so its `title` goes in the markup.
+
+<div class="h-36">
+	<iframe srcdoc={frame} title="Example embedded document" height="80" width="400"></iframe>
+</div>
+
+## Audio
+
+Capped, not stretched to the column: its controls have their own width, and a scrub bar as wide as the page is no easier to use.
+
+<div class="h-36">
+	<audio controls></audio>
+</div>
+
+## Video
+
+Shown with a poster and no source.
+
+<div class="h-48">
+	<video controls poster={wide} width="1200">
+		<track kind="captions" />
+	</video>
+</div>
+
+## Objects
+
+An object's text alternative is the content inside it, in the markup: CSS cannot supply one.
+
+<div class="h-48">
+	<object
+		type="image/svg+xml"
+		data="/gradient-1200x200.svg"
+		width="1200"
+		aria-label="Gradient placeholder as an object"
+	>
+		<p>Shown if the resource does not load.</p>
+	</object>
+</div>
+
+`embed` takes the same cap and is not shown, because an empty one draws nothing. `picture`, `source`, `track`, `map` and `area` have no box of their own, so they have no style.

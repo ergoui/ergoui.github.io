@@ -47,7 +47,19 @@ const PAGES = [
 		text: 'main :is(h1, h2, p, dt, dd, figcaption, li:not(:has(ul, ol), nav li))',
 		trimmed: 'main :is(h1, h2, p, dt, dd, figcaption, li:not(:has(ul, ol), nav li))',
 		atLeast: 70
-	}
+	},
+	...[
+		['text-level', 50],
+		['document', 16],
+		['edits', 20],
+		// The object's fallback is not drawn.
+		['embedded', 36]
+	].map(([page, atLeast]) => ({
+		url: `/docs/more/${page}`,
+		text: 'main :is(h1, h2, p:not(object p))',
+		trimmed: 'main :is(h1, h2, p:not(object p))',
+		atLeast
+	}))
 ];
 
 for (const { url, text, trimmed, atLeast } of PAGES)

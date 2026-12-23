@@ -8,16 +8,14 @@
  * `title` in markup, which CSS cannot supply.
  */
 
+@utility ergo-iframe {
+	@apply max-w-full align-middle;
+}
+
 @layer base {
-	/* The boundary; each rule names its subject with &. See docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md. */
-	:where(
-		:root:not([data-ergo-defaults='off']) *,
-		[data-ergo-defaults='on'],
-		[data-ergo-defaults='on'] *
-	):not(:where(:not(:root)[data-ergo-defaults='off'], :not(:root)[data-ergo-defaults='off'] *)) {
-		iframe& {
-			max-width: 100%;
-			vertical-align: middle;
+	iframe {
+		@variant ergo-base {
+			@apply ergo-iframe;
 		}
 	}
 }
