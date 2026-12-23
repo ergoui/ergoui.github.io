@@ -11,7 +11,7 @@
 />
 
 <header class="docs-page-header">
-	<h1 class="docs-page-title">Documentation</h1>
+	<h1 class="docs-page-title">Docs</h1>
 </header>
 
 <hr />

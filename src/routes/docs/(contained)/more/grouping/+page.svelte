@@ -232,10 +232,10 @@
 <section>
 	<h2>Horizontal Rule</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		An <code>hr</code> is one line: half a line of padding above, less its thickness, then the rule,
-		then half a line of margin below. So the rule sits on the mid-line and the text after it stays
-		on the lines. A theme sets <code>--ergo-hr-color</code> and <code>--ergo-hr-thickness</code>, by
-		default the divider colour and 1px.
+		An <code>hr</code> is one line, with the rule at the top of it. The space above is the margin of
+		the block before, so in a page on the lines the rule sits on a line, and so does the text after
+		it. A theme sets <code>--ergo-hr-color</code> and <code>--ergo-hr-thickness</code>, by default
+		the divider colour and 1px.
 	</p>
 	<div class="rounded-lg border border-current/10 p-6">
 		<p>Content above the horizontal rule. This section discusses one topic.</p>

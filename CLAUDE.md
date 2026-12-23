@@ -212,8 +212,8 @@ See [typography-scale-design](./docs/decisions/2026-02-21-typography-scale-desig
   half-leading outward.
 - **A hairline is paid out of the padding beside it**, inside the box, because margins collapse and
   utilities replace them. Not a shadow, which forced colours removes. An `hr` is one line, the
-  rule centred on its mid-line and its thickness paid out of its own top padding; a theme sets its
-  colour and thickness (`--ergo-hr-color`, `--ergo-hr-thickness`).
+  rule centred on the ruler line it starts at and its thickness paid out of its own padding; a theme
+  sets its colour and thickness (`--ergo-hr-color`, `--ergo-hr-thickness`).
 
 **Vertical rhythm is whole lines** (the user's model):
 
