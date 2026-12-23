@@ -435,6 +435,8 @@ test.describe('Entry points', () => {
 		['ins', 'edits/ins', (c) => `<p><ins${c}>Text</ins></p>`],
 		['del', 'edits/del', (c) => `<p><del${c}>Text</del></p>`],
 		['address', 'document/address', (c) => `<address${c}>Text</address>`],
+		['details', 'interactive/details', (c) => `<details${c}><summary>Text</summary></details>`],
+		['summary', 'interactive/details', (c) => `<details><summary${c}>Text</summary></details>`],
 		// Not img or video, which preflight caps already.
 		...['svg', 'canvas', 'iframe', 'embed', 'object', 'audio'].map((tag) => [
 			tag,
@@ -511,6 +513,31 @@ test.describe('Entry points', () => {
 		).toEqual(plain);
 	});
 
+	test('dialog waits for ergo-yolo or ergo-base, and so does its scroll lock', async ({ page }) => {
+		const without = await compileEntries(BASE);
+		const css = await compileEntries([...BASE, 'more/interactive/dialog.css']);
+		const open = async (sheet, attributes, container = '') => {
+			await render(page, sheet, `<div${container}><dialog>Text</dialog></div>`, attributes);
+			return page.evaluate(() => {
+				const dialog = document.querySelector('dialog');
+				dialog.showModal();
+				const s = getComputedStyle(dialog);
+				return [getComputedStyle(document.documentElement).overflowY, s.padding, s.borderRadius];
+			});
+		};
+		const plain = await open(without, '');
+		const yolo = await open(css, 'class="ergo-yolo"');
+
+		expect(await open(css, ''), 'imported, not named').toEqual(plain);
+		expect(yolo[0], 'the page behind stops scrolling').toBe('hidden');
+		expect(yolo[1], 'and the dialog is styled').not.toBe(plain[1]);
+		expect(await open(css, '', ' class="ergo-base"'), 'in a container').toEqual(yolo);
+		expect(
+			await open(css, 'class="ergo-yolo"', ' data-ergo-defaults="off"'),
+			'off around it stops both'
+		).toEqual(plain);
+	});
+
 	for (const unit of units()) {
 		test(`${unit} changes nothing outside its own elements`, async ({ page }) => {
 			const mine = elementsOf(unit);
@@ -547,7 +574,7 @@ const BOUNDARY =
 
 /* Rules a unit may state outside the boundary: they are about the boundary or the root. */
 const OUTSIDE_THE_BOUNDARY = [
-	':root:has(dialog:modal:not(.ergo-no-scroll-lock))',
+	":root:has(dialog:modal:not(.ergo-no-scroll-lock):is(:is(.ergo-base, .ergo-yolo):not([data-ergo-defaults='off']) *):not(:not(:root)[data-ergo-defaults='off'], :not(:root)[data-ergo-defaults='off'] *))",
 	"html:where(.ergo-base, .ergo-yolo):where(:not([data-ergo-defaults='off']))",
 	":where(.ergo-base:not(:root, [data-ergo-defaults='off'], :not(:root)[data-ergo-defaults='off'] *))",
 	":where(:is(.ergo-base, .ergo-yolo) [data-ergo-defaults='off'])"

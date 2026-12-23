@@ -52,12 +52,13 @@ const PAGES = [
 		['text-level', 50],
 		['document', 16],
 		['edits', 20],
+		['interactive', 12],
 		// The object's fallback is not drawn.
 		['embedded', 36]
 	].map(([page, atLeast]) => ({
 		url: `/docs/more/${page}`,
-		text: 'main :is(h1, h2, p:not(object p))',
-		trimmed: 'main :is(h1, h2, p:not(object p))',
+		text: 'main :is(h1, h2, p:not(object p, dialog p, details:not([open]) p), summary)',
+		trimmed: 'main :is(h1, h2, p:not(object p, dialog p, details:not([open]) p), summary)',
 		atLeast
 	}))
 ];

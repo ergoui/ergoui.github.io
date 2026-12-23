@@ -1,31 +1,37 @@
 /**
  * Disclosure: details, summary — @ergoui/ergoui/more/details
  *
- * One unit, because a summary exists only inside a details. The summary is a
- * whole touch target. Needs @ergoui/ergoui/more/base.
+ * ergo-details and ergo-summary, for the plain tags in ergo-base. One unit,
+ * because a summary exists only inside a details. Needs
+ * @ergoui/ergoui/more/base.
  */
 
+@utility ergo-details {
+	@apply mb-(--ergo-line);
+}
+
+/*
+ * A whole touch target that takes only its lines: what the target needs beyond
+ * them goes below the baseline, where the descenders are, and the margin gives
+ * it back. Otherwise all that follows is half a rem off the lines. A list item,
+ * not a flex box, which drops the browser's triangle, all that shows it opens.
+ */
+@utility ergo-summary {
+	@apply list-item cursor-pointer ergo-trim-box font-semibold;
+	padding-bottom: max(0px, var(--ergo-touch-min) - var(--ergo-line));
+	margin-bottom: min(0px, var(--ergo-line) - var(--ergo-touch-min));
+}
+
 @layer base {
-	/* The boundary; each rule names its subject with &. See docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md. */
-	:where(
-		:root:not([data-ergo-defaults='off']) *,
-		[data-ergo-defaults='on'],
-		[data-ergo-defaults='on'] *
-	):not(:where(:not(:root)[data-ergo-defaults='off'], :not(:root)[data-ergo-defaults='off'] *)) {
-		details& {
-			margin-bottom: var(--ergo-line);
+	details {
+		@variant ergo-base {
+			@apply ergo-details;
 		}
+	}
 
-		summary& {
-			cursor: pointer;
-			font-weight: 600;
-			min-height: var(--ergo-touch-min);
-			display: flex;
-			align-items: center;
-		}
-
-		details[open] > summary& {
-			margin-bottom: 0;
+	summary {
+		@variant ergo-base {
+			@apply ergo-summary;
 		}
 	}
 }

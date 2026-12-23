@@ -1023,6 +1023,8 @@ const RHYTHM_SPECIMENS = {
 		'<section class="ergo-tabs-panel" id="rhythm-a"><p>Panel.</p></section></div>',
 	pre: '<pre><code>line one\nline two</code></pre>',
 	blockquote: '<blockquote><p>Quoted.</p></blockquote>',
+	details: '<details><summary>Closed</summary></details>',
+	'details open': '<details open><summary>Open</summary><p>Text.</p></details>',
 	'address holding a p': '<address><p>A street</p></address>',
 	'h1–h6':
 		'<div><h1>One</h1><h2>Two</h2><h3>Three</h3><h4>Four</h4><h5>Five</h5><h6>Six</h6></div>',
@@ -1389,6 +1391,38 @@ test.describe('Contract: whole lines', () => {
 		}
 	});
 
+	test('a summary keeps the triangle that shows it opens', async ({ page }) => {
+		await waitForStyleSettle(page);
+		const [closed, open] = await page.evaluate(() =>
+			['', ' open'].map((attribute) => {
+				const host = document.createElement('div');
+				host.innerHTML = `<details${attribute}><summary>S</summary></details>`;
+				document.body.append(host);
+				const { display, listStyleType } = getComputedStyle(host.querySelector('summary'));
+				host.remove();
+				return { display, listStyleType };
+			})
+		);
+		// Any other display draws no marker.
+		expect(closed).toEqual({ display: 'list-item', listStyleType: 'disclosure-closed' });
+		expect(open).toEqual({ display: 'list-item', listStyleType: 'disclosure-open' });
+	});
+
+	test('a summary is a whole touch target', async ({ page }) => {
+		await waitForStyleSettle(page);
+		const { height, target } = await page.evaluate(() => {
+			const host = document.createElement('div');
+			host.innerHTML =
+				'<details><summary>S</summary></details><div style="height: var(--ergo-touch-min)"></div>';
+			document.body.append(host);
+			const box = (el) => el.getBoundingClientRect().height;
+			const out = { height: box(host.querySelector('summary')), target: box(host.lastChild) };
+			host.remove();
+			return out;
+		});
+		expect(height).toBeGreaterThanOrEqual(target - 0.05);
+	});
+
 	/*
 	 * Every block margin the element units set is none, one line or two, so a
 	 * box keeps the lines whether margins collapse or add. The hr is whole lines with its margins, padding and pixel together.
@@ -1413,7 +1447,7 @@ test.describe('Contract: whole lines', () => {
 			document.body.append(host);
 			const line = parseFloat(getComputedStyle(document.body).lineHeight);
 			const out = [];
-			for (const el of host.querySelectorAll('*:not(option, hr)')) {
+			for (const el of host.querySelectorAll('*:not(option, hr, summary)')) {
 				const cs = getComputedStyle(el);
 				for (const side of ['Top', 'Bottom']) {
 					const px = parseFloat(cs['margin' + side]);
@@ -1430,6 +1464,14 @@ test.describe('Contract: whole lines', () => {
 					parseFloat(hr.marginTop) +
 					host.querySelector('hr').getBoundingClientRect().height +
 					parseFloat(hr.marginBottom)
+			});
+			// Its margin gives back what its touch target needs beyond its line.
+			const summary = host.querySelector('summary');
+			out.push({
+				name: 'summary, margin and box',
+				y:
+					summary.getBoundingClientRect().height +
+					parseFloat(getComputedStyle(summary).marginBottom)
 			});
 			host.remove();
 			return { line, out };
