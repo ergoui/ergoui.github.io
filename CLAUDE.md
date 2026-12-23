@@ -229,7 +229,7 @@ See [typography-scale-design](./docs/decisions/2026-02-21-typography-scale-desig
 - **The nearest of five utilities sets it for a subtree,** each naming the edge the text is trimmed
   to (`ex` or `cap`) and the lines its padding rounds to (`tall`, whole lines, or `compact`, half
   lines, for text in a box padded by half a line): `ergo-trim-ex-tall`, `ergo-trim-ex-compact`,
-  `ergo-trim-cap-tall`, `ergo-trim-cap-compact`, and `ergo-trim-off`. `ergo-trim-box` trims any
+  `ergo-trim-cap-tall`, `ergo-trim-cap-compact`, and `ergo-trim-off`. `ergo-trim-rest`, on a box padded by half a line (the card and the region apply it), has each compact block give its half line back below. `ergo-trim-box` trims any
   other box holding text, never one holding text elements, whose padding would add to its own.
   Components opt their lists and titles out.
 - **A cap trim draws the same box and baselines as an x-height trim** (measured, within 1/64px), so
@@ -568,7 +568,7 @@ which forced colours would keep. See [ergo-divider](./docs/decisions/2026-10-12-
 - **Faces:** B612 for text, B612 Mono for code, Atkinson Hyperlegible Next for headings, one cut in
   both schemes. The adjust draws them all at the x-height of the sentence they are in.
 - **Spec pages do not override the type scale:** the element defaults size their headings.
-- **The core pages and `more/headings` are markdown** (`+page.svx`, mdsvex, opened by `DocsTemplate.svelte` from their
+- **The core pages, `more/headings` and `more/grouping` are markdown** (`+page.svx`, mdsvex, opened by `DocsTemplate.svelte` from their
   frontmatter's title and lede), so their prose is bare elements and only the element defaults can
   style it: a default that looks wrong there is fixed in the library, not on the page. A class on one
   is `ergo-*` or a specimen's, named with its reason in `e2e/docs-markdown.test.js`. Every fence

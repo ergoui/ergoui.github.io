@@ -28,6 +28,10 @@
  * ergo-trim-box makes any other box, such as a div or a flex item holding
  * text, trim as the text elements do. Not on a box holding text elements,
  * whose padding would add to its own.
+ *
+ * ergo-trim-rest is for a box padded by half a line, and ergo-card and
+ * ergo-region apply it: a compact block in it gives back below what it saves
+ * above, so each block, and the box, stays whole lines.
  */
 @utility ergo-trim-ex-tall {
 	--ergo-trim: initial;
@@ -61,6 +65,10 @@
 	--ergo-trim: none;
 }
 
+@utility ergo-trim-rest {
+	--ergo-trim-rest: 1;
+}
+
 @utility ergo-trim-box {
 	@supports (text-box: trim-both ex alphabetic) {
 		/* Unset, var(--ergo-trim,) is empty. ergo-trim-off sets it to none, which
@@ -71,7 +79,13 @@
 			calc(
 				round(up, 1cap, var(--ergo-trim-step, var(--ergo-line))) - var(--ergo-trim-edge-height, 1ex)
 			)
-			0;
+			calc(
+				var(--ergo-trim-rest, 0) *
+					(
+						round(up, 1cap, var(--ergo-line)) -
+							round(up, 1cap, var(--ergo-trim-step, var(--ergo-line)))
+					)
+			);
 		/* Not a style choice: Chromium 160 drops the start trim of a block whose
 		   content changes after layout (10.5px at 20px text, measured), and not
 		   under pretty wrapping. */

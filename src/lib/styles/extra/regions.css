@@ -14,7 +14,8 @@
  */
 
 @utility ergo-region {
-	padding: var(--ergo-space-6);
+	@apply ergo-trim-rest;
+	padding: var(--ergo-half-line);
 
 	& > :first-child {
 		margin-top: 0;

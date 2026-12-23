@@ -364,3 +364,19 @@ its page's title, and the ruler and its tests need no mid-lines.
 
 **Rejected: one line below.** It keeps the lines too, but equals the space above the heading, so the
 heading belongs to neither block.
+
+## Addendum, 2026-12-23 — a box gives back the half line compact text saves
+
+A compact block is half a line short of whole lines, so a card of one was 1.5 lines tall and the
+second paragraph in a card was half a line off (measured, Chromium, laptop tier). `ergo-card` and
+`ergo-region` apply `ergo-trim-rest`, and each compact block in them pads below by what it saves
+above. The cost is a line under the last baseline against half a line over the first capitals.
+
+- **Not in every compact block:** outside such a box the half-line box is the point; the docs index
+  is laid out with it.
+- **Not a margin on the card:** it would fix a card of one block only, and none in a grid.
+- **Open:** text whose capitals pass half a line, such as an `h3`, takes a whole line in compact, so
+  in such a card its box is whole lines but its baseline is half a line off.
+
+**A figure has no gap above its caption.** The 1rem gap was a third of a line; the caption's trim
+already leaves about half a line above its capitals.

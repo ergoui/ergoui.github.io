@@ -40,6 +40,13 @@ const PAGES = [
 		text: 'main :is(h1, h2, h3, h4, h5, h6, p)',
 		trimmed: 'main :is(h1, h2, h3, h4, h5, h6, p)',
 		atLeast: 25
+	},
+	{
+		url: '/docs/more/grouping',
+		// An item holding a list is untrimmed: its text cannot end its box.
+		text: 'main :is(h1, h2, p, dt, dd, figcaption, li:not(:has(ul, ol), nav li))',
+		trimmed: 'main :is(h1, h2, p, dt, dd, figcaption, li:not(:has(ul, ol), nav li))',
+		atLeast: 70
 	}
 ];
 

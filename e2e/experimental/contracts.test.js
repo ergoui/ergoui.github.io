@@ -2564,6 +2564,44 @@ test.describe('Contract: ergo-card', () => {
 		).toEqual([]);
 	});
 
+	/* Each compact block gives back below what it saves above, or every second one is half a line off. */
+	test('a compact card is whole lines, however many blocks it holds', async ({
+		page,
+		browserName
+	}) => {
+		for (const blocks of [
+			'<p>One</p>',
+			'<p>One</p><p>Two</p>',
+			'<p>One</p><p>Two</p><p>Three</p>'
+		]) {
+			const host = await layIn(
+				page,
+				`<article class="ergo-card ergo-trim-ex-compact">${blocks}</article>`,
+				{ width: '20rem' }
+			);
+			const measured = await host.evaluate((root) => {
+				const card = root.firstElementChild.getBoundingClientRect();
+				return {
+					line: parseFloat(getComputedStyle(document.body).lineHeight),
+					out: [
+						{ name: 'card height', y: card.height },
+						...[...root.querySelectorAll('p')].map((p) => ({
+							name: `${p.textContent} baseline`,
+							y:
+								p.getBoundingClientRect().bottom -
+								parseFloat(getComputedStyle(p).paddingBottom) -
+								card.top
+						}))
+					]
+				};
+			});
+			expect(
+				offTheLines(measured.out, measured.line, lineTolerance(browserName, 4)),
+				blocks
+			).toEqual([]);
+		}
+	});
+
 	test('under forced colours the edge is still drawn', async ({ page, browserName }) => {
 		test.skip(
 			browserName !== 'chromium',

@@ -17,6 +17,11 @@ const CORE = 'docs/(contained)/core';
 /** Utility classes and style attributes a specimen needs, by page, with the reason. */
 const EXEMPT = [
 	{
+		page: 'docs/(contained)/more/grouping/+page.svx',
+		classes: ['h-48', 'h-24', 'w-full', 'w-64', 'max-w-full', 'bg-current/10'],
+		reason: 'The placeholder images the figures hold, whole lines tall.'
+	},
+	{
 		page: `${CORE}/text-box-trim-utils/+page.svx`,
 		classes: ['bg-current/10', 'bg-clip-content'],
 		reason:

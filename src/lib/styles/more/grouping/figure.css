@@ -5,7 +5,7 @@
  */
 
 @utility ergo-figure {
-	@apply mb-(--ergo-line) flex flex-col items-center gap-4;
+	@apply mb-(--ergo-line) flex flex-col items-center;
 }
 
 @utility ergo-figcaption {

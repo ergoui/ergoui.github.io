@@ -28,9 +28,10 @@
 
 @layer components {
 	.ergo-card {
+		@apply ergo-trim-rest;
 		position: relative;
-		margin-bottom: var(--ergo-space-12);
-		padding: var(--ergo-space-6);
+		margin-bottom: var(--ergo-line);
+		padding: var(--ergo-half-line);
 		border-radius: var(--ergo-radius-lg);
 		background-color: var(--ergo-surface-raised);
 		/* Stated, not inherited: contrast is held only for this token on the surface. */
