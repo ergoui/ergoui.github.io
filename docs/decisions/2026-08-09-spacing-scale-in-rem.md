@@ -164,3 +164,12 @@ rem became one x-height (see the 2026-12-05 addenda on
 
 The argument of this record is untouched: spacing is in the unit the calibration scales. The bridge
 is root-scoped as before, and `space-4` is 1rem, Tailwind's `p-4`.
+
+## Addendum, 2026-12-23 — a line is `--ergo-line`, not a spacing step
+
+The element units wrote a line as `--ergo-space-12` and half a line as `--ergo-space-6`, equal only
+while the leading is three x-heights. A page that changed `--ergo-leading-x-heights` moved its text
+and trim, and left margins and heading leading behind. They are written from `--ergo-line` and `--ergo-half-line` now, and
+at a leading of four the headings, paragraphs, lists, tables, `pre` and `hr` stay whole or half lines
+(measured in Chromium and WebKit). A distance that is not a line, such as a field's side padding or a
+list's indent, stays a spacing step.

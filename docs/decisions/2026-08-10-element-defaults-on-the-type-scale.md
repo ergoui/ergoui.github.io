@@ -375,3 +375,15 @@ times the root, half a line (21–30px), with nothing in the library saying so.
 `1rem` in place of `1em`, it fails in WebKit (48px against a 42px line at mobile) and passes in
 Chromium. `entry-points.test.js` lists the rule among those a unit may state outside the boundary,
 and `html` left the coverage ledger's opt-outs.
+
+## Addendum, 2026-12-23 — headings apply the scale's utilities, not ratios
+
+`h1`–`h6` apply `ergo-text-3xl` to `ergo-text-base`. They were ratios to the text around them because
+an absolute size once needed the face's metrics; since `font-size-adjust` a step is the same x-height
+in any face with nothing configured, so the ratio restated a utility the library already has.
+
+**What changes:** a heading inside text of another size keeps its step, where its size grew and its
+leading did not, so its lines could overlap.
+At the base step the sizes are the same to within 0.003px (measured in Chromium and WebKit).
+
+`h2`–`h4` state their leading, because their steps' own is not whole lines.

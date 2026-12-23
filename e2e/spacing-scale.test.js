@@ -28,12 +28,11 @@ const SCALE_SOURCES = ['core/spacing-scale-theme.css', 'more/base/tokens-theme.c
 );
 
 /**
- * Leading is on the grid from `--ergo-space-*`, or as `--ergo-leading-x-heights`
- * times a step. The second is an alias, not an exemption, only because the
- * constant is 3: a step's target is `n/12` rem, so three are `n/4` rem, exactly
- * `n` grid steps. contracts.test.js measures it.
+ * Leading is on the grid from `--ergo-line`, `--ergo-space-*`, or `--ergo-leading-x-heights`,
+ * which the type scale rounds to whole lines. contracts.test.js measures it.
  */
-const ON_THE_GRID = /var\(--ergo-space-|var\(--ergo-leading-x-heights\)/;
+const ON_THE_GRID =
+	/var\(--ergo-space-|var\(--ergo-(?:half-)?line\)|var\(--ergo-leading-x-heights\)/;
 
 /**
  * Leading deliberately off the scale, keyed by the exact `file — declaration`,
@@ -169,6 +168,19 @@ test.describe('Spacing scale ledger', () => {
 			'These opt-outs no longer match any declaration. A stale exemption ' +
 				'claims a decision about code that is gone.'
 		).toEqual([]);
+	});
+
+	/* An @apply is not a declaration, so the walks above miss an arbitrary value in one. */
+	test('an arbitrary value in an @apply is built on a token', () => {
+		const offenders = [];
+		for (const file of cssFiles(LIB)) {
+			const source = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+			for (const [, list] of source.matchAll(/@apply ([^;]+);/g))
+				for (const name of list.split(/\s+/))
+					if (/\[[^\]]*\d/.test(name) && !name.includes('var(--ergo-'))
+						offenders.push(`${file.replace(`${LIB}/`, '')} — ${name}`);
+		}
+		expect(offenders).toEqual([]);
 	});
 
 	// Guards the guard: a broken walk or a pattern that stops matching finds nothing and passes.

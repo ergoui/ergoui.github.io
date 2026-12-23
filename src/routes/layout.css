@@ -33,7 +33,7 @@
  * size, masked to the centred --ergo-line-width, or the screen where that is
  * narrower: a background cannot stop a horizontal repeat.
  *
- * No mid-line: text below a heading's half-line margin sits between two lines.
+ * No mid-line: text sits on the lines.
  * The lines are centred on their grid positions, as an hr is.
  *
  * One colour, the text's mixed into the surface at 10%, opaque so crossing

@@ -20,8 +20,8 @@
 	border-top: var(--ergo-hr-thickness, 1px) solid
 		var(--ergo-hr-color, var(--ergo-border-subtle-color));
 	height: 0;
-	padding: 0 0 calc(var(--ergo-space-6) - var(--ergo-hr-thickness, 1px));
-	margin: 0 0 var(--ergo-space-6);
+	padding: 0 0 calc(var(--ergo-half-line) - var(--ergo-hr-thickness, 1px));
+	@apply mx-0 mt-0 mb-(--ergo-half-line);
 	/* Half its thickness higher, to a whole pixel, so the rule is centred on the
 	   line and a 1px one stays sharp; the box still pays it from its padding. */
 	translate: 0 calc(-1 * round(down, calc(var(--ergo-hr-thickness, 1px) / 2), 1px));
@@ -30,8 +30,7 @@
 		align-self: stretch;
 		flex-shrink: 0;
 		height: auto;
-		margin: 0;
-		padding: 0;
+		@apply m-0 p-0;
 		border-block: none;
 		translate: none;
 		border-inline-start: var(--ergo-hr-thickness, 1px) solid

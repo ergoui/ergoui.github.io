@@ -6,11 +6,10 @@
 
 @theme static {
 	/*
-	 * Leading is three x-height targets of the step. A step of n u is n/12 rem,
-	 * so three is n/4 rem: exactly n grid steps at every step of the scale (4
-	 * puts xs and lg off the grid, 3.5 all of them). A multiple of the target,
-	 * a rem length, not of font-size, so the line box is the same in every
-	 * face. See docs/decisions/2026-08-10-leading-in-rem.md.
+	 * The body line, in x-heights of the base step. A step's leading is as many
+	 * of its own, to the nearest whole line, so every step keeps the lines: a
+	 * rem length, not a multiple of font-size, so the line box is the same in
+	 * every face. See docs/decisions/2026-08-10-leading-in-rem.md.
 	 */
 	--ergo-leading-x-heights: 3;
 
@@ -19,6 +18,7 @@
 	 * trim rounds to it, so text keeps its lines when the leading changes.
 	 */
 	--ergo-line: calc(var(--ergo-leading-x-heights) * 1rem);
+	--ergo-half-line: calc(var(--ergo-line) / 2);
 }
 
 @theme inline {

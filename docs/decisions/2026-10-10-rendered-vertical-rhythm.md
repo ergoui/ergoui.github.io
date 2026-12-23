@@ -354,3 +354,13 @@ and none in Firefox 161 (measured at the four tiers on the dev server).
 - **Rounding the padding up to 1/64px** to stop the drift: over the same 140 blocks it overshot by
   up to 2.19px in Chromium and 2.0px in Firefox, which was exact, and left the x-height trim 0.31px
   off in WebKit.
+
+## Addendum, 2026-12-23 — a heading has no margin
+
+Half a line below a heading put everything after it between the lines, until another heading added
+the second half: 10 of the 22 headings and paragraphs on the headings page, and 6 of 12 on the text
+scale's (measured, Chromium, laptop tier). The text now starts on the next line, as a lede does under
+its page's title, and the ruler and its tests need no mid-lines.
+
+**Rejected: one line below.** It keeps the lines too, but equals the space above the heading, so the
+heading belongs to neither block.

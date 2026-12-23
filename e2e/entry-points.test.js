@@ -411,19 +411,20 @@ test.describe('Entry points', () => {
 
 	/* The units that are opt-in so far; the rest still apply on import. */
 	const OPT_IN = [
-		['hr', 'hr', (c) => `<hr${c}>`],
-		['p', 'p', (c) => `<p${c}>Text</p>`],
-		['ul', 'lists', (c) => `<ul${c}><li>Item</li></ul>`],
-		['ol', 'lists', (c) => `<ol${c}><li>Item</li></ol>`],
-		['li', 'lists', (c) => `<ul><li${c}>Item</li></ul>`],
-		['dl', 'dl', (c) => `<dl${c}><dt>Term</dt><dd>Text</dd></dl>`],
-		['dt', 'dl', (c) => `<dl><dt${c}>Term</dt><dd>Text</dd></dl>`],
-		['dd', 'dl', (c) => `<dl><dt>Term</dt><dd${c}>Text</dd></dl>`],
-		['blockquote', 'blockquote', (c) => `<blockquote${c}>Text</blockquote>`],
-		['figure', 'figure', (c) => `<figure${c}>Text</figure>`],
-		['figcaption', 'figure', (c) => `<figure><figcaption${c}>Text</figcaption></figure>`],
-		['pre', 'pre', (c) => `<pre${c}>Text</pre>`]
-	].map(([tag, unit, markup]) => [tag, `more/grouping/${unit}.css`, markup]);
+		['hr', 'grouping/hr', (c) => `<hr${c}>`],
+		['p', 'grouping/p', (c) => `<p${c}>Text</p>`],
+		['ul', 'grouping/lists', (c) => `<ul${c}><li>Item</li></ul>`],
+		['ol', 'grouping/lists', (c) => `<ol${c}><li>Item</li></ol>`],
+		['li', 'grouping/lists', (c) => `<ul><li${c}>Item</li></ul>`],
+		['dl', 'grouping/dl', (c) => `<dl${c}><dt>Term</dt><dd>Text</dd></dl>`],
+		['dt', 'grouping/dl', (c) => `<dl><dt${c}>Term</dt><dd>Text</dd></dl>`],
+		['dd', 'grouping/dl', (c) => `<dl><dt>Term</dt><dd${c}>Text</dd></dl>`],
+		['blockquote', 'grouping/blockquote', (c) => `<blockquote${c}>Text</blockquote>`],
+		['figure', 'grouping/figure', (c) => `<figure${c}>Text</figure>`],
+		['figcaption', 'grouping/figure', (c) => `<figure><figcaption${c}>Text</figcaption></figure>`],
+		['pre', 'grouping/pre', (c) => `<pre${c}>Text</pre>`],
+		...[1, 2, 3, 4, 5, 6].map((n) => [`h${n}`, `headings/h${n}`, (c) => `<h${n}${c}>Text</h${n}>`])
+	].map(([tag, unit, markup]) => [tag, `more/${unit}.css`, markup]);
 
 	for (const [tag, unit, markup] of OPT_IN) {
 		test(`<${tag}> waits for ergo-base, ergo-yolo or ergo-${tag}`, async ({ page }) => {

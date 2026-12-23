@@ -6,28 +6,24 @@
  */
 
 @utility ergo-dl {
-	margin-bottom: var(--ergo-space-12);
+	@apply mb-(--ergo-line);
 }
 
 @utility ergo-dt {
-	@apply ergo-trim-box;
-	font-weight: 700;
-	margin-top: var(--ergo-space-12);
+	@apply mt-(--ergo-line) ergo-trim-box font-bold;
 
 	&:first-child {
-		margin-top: 0;
+		@apply mt-0;
 	}
 }
 
 @utility ergo-dd {
-	@apply ergo-trim-box;
-	margin-inline-start: var(--ergo-space-12);
-	margin-bottom: 0;
+	@apply ms-12 mb-0 ergo-trim-box;
 
 	/* Untrimmed when it holds a block, as an li is (lists.css). */
 	&:has(> :is(p, ul, ol, menu, dl, h1, h2, h3, h4, h5, h6)) {
 		text-box: none;
-		padding-block: 0;
+		@apply py-0;
 	}
 }
 

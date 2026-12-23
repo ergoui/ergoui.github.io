@@ -3,23 +3,13 @@
  *
  * h1–h6, one unit each: 24u / 20u / 16u / 14u / 12u / 12u.
  *
- * Each size is a ratio to the 12u base step body takes, `calc(24 / 12 * 1em)`,
- * so a heading follows the text around it: in a region set a step larger, it
- * is a step larger too. The inherited font-size-adjust puts every face's
- * x-height at half its font-size, so the ratio holds in any face. Not because
- * body is the reader's preferred size: the root is px per tier and ignores
- * that preference on purpose (docs/decisions/2026-02-22-root-font-scaling.md).
- * See docs/decisions/2026-08-10-element-defaults-on-the-type-scale.md.
+ * Each is a step of the type scale, by its utility, so a heading is the same
+ * size wherever it sits. See
+ * docs/decisions/2026-08-10-element-defaults-on-the-type-scale.md.
  *
- * Margins and leading are rem, stated per level. Not em, which makes the
- * hierarchy fall out of each level's font-size where the source does not
- * show it; not a leading ratio such as 1.25, a multiple of font-size and so a
- * different gap in every face, on no grid. See
- * docs/decisions/2026-08-09-spacing-scale-in-rem.md and
- * docs/decisions/2026-08-10-leading-in-rem.md.
- *
- * The cost: a container that scales its own font-size grows its headings but
- * not their leading, and the lines can overlap. Set the leading there too.
+ * Leading is whole lines, --ergo-line: h1, h5 and h6 take their step's, which
+ * is, and h2 to h4 state theirs, because their steps' is not. No margin, so the text under a heading
+ * starts on the next line and keeps the lines. See docs/decisions/2026-08-10-leading-in-rem.md.
  */
 
 @import './headings/h1.css';

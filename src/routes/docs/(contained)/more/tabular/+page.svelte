@@ -249,39 +249,39 @@
 					<tr>
 						<th>Element</th>
 						<th>Default Weight</th>
-						<th>Default Step (ratio to body)</th>
+						<th>Default Step</th>
 					</tr>
 				</thead>
 				<tbody>
 					<tr>
 						<td>h1</td>
 						<td>700</td>
-						<td>3xl (2&times;)</td>
+						<td>3xl</td>
 					</tr>
 					<tr>
 						<td>h2</td>
 						<td>700</td>
-						<td>2xl (10/6)</td>
+						<td>2xl</td>
 					</tr>
 					<tr>
 						<td>h3</td>
 						<td>700</td>
-						<td>xl (8/6)</td>
+						<td>xl</td>
 					</tr>
 					<tr>
 						<td>h4</td>
 						<td>600</td>
-						<td>lg (7/6)</td>
+						<td>lg</td>
 					</tr>
 					<tr>
 						<td>h5</td>
 						<td>600</td>
-						<td>base (1&times;)</td>
+						<td>base</td>
 					</tr>
 					<tr>
 						<td>h6</td>
 						<td>600</td>
-						<td>base (1&times;)</td>
+						<td>base</td>
 					</tr>
 				</tbody>
 			</table>

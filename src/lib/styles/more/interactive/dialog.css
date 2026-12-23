@@ -28,7 +28,7 @@
 		dialog& {
 			border-radius: var(--ergo-radius-lg);
 			/* As .ergo-dialog-body. */
-			padding: var(--ergo-space-6);
+			padding: var(--ergo-half-line);
 			margin: auto;
 			max-width: min(90dvw, var(--ergo-line-width));
 		}

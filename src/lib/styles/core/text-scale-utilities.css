@@ -32,9 +32,8 @@
  * per face. The computed font-size, and so `em`, stays nominal.
  *
  * No text is sized by hand: under the adjust a 14px font-size is a 7px
- * x-height, on no step. Use ergo-text-* in markup, ratios between steps in
- * element defaults (`calc(20 / 12 * 1em)`) and 1em for the size of the
- * context. e2e/type-scale-ledger.test.js reads every font-size.
+ * x-height, on no step. Use ergo-text-*, in markup and in element
+ * defaults, and 1em for the size of the context. e2e/type-scale-ledger.test.js reads every font-size.
  *
  * Without font-size-adjust (Chrome before 127) each face is drawn at its
  * nominal size, off its step by its own proportion: San Francisco +1.6%,
@@ -55,5 +54,10 @@
 @utility ergo-text-* {
 	font-size: calc(2 * --value(--ergo-text-*));
 	font-size-adjust: 0.5;
-	line-height: calc(var(--ergo-leading-x-heights) * --value(--ergo-text-*));
+	/* Three of the step's x-heights, to the nearest whole body line. */
+	line-height: round(
+		nearest,
+		calc(var(--ergo-leading-x-heights) * --value(--ergo-text-*)),
+		var(--ergo-line)
+	);
 }

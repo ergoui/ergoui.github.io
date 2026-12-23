@@ -54,3 +54,13 @@ from the spacing scale.
   engaged. The ink contract catches the defect when it is written and names the element.
 - **3.5 or 4 x-heights a line:** not that, because each leaves seven of the nine steps off the grid
   (computed).
+
+## Addendum, 2026-12-23 — a step's leading is whole body lines
+
+`ergo-text-*` rounds three of its x-heights to the nearest `--ergo-line`: one line for `xs` to `xl`,
+two for `2xl` to `4xl`, three for `5xl` (measured in Chromium and WebKit). Three exact x-heights put
+every step on the spacing grid but only `base` and `3xl` on the lines, so text at any other step
+pushed what followed it off them, and `h2` to `h4` corrected it by hand. The headings now take their
+step's leading, which is the leading they had.
+
+Three x-heights a line is no longer forced by the grid: the rounding holds the lines at any value.

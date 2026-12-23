@@ -13,7 +13,7 @@
 		[data-ergo-defaults='on'] *
 	):not(:where(:not(:root)[data-ergo-defaults='off'], :not(:root)[data-ergo-defaults='off'] *)) {
 		table& {
-			margin-bottom: var(--ergo-space-12);
+			margin-bottom: var(--ergo-line);
 			/* Separate, not collapsed: a collapsed border is shared, half in each
 			   cell, so a cell could not pay for its own. */
 			border-collapse: separate;
@@ -30,8 +30,8 @@
 		 */
 		th&,
 		td& {
-			padding: var(--ergo-space-6);
-			padding-block-end: calc(var(--ergo-space-6) - 1px);
+			padding: var(--ergo-half-line) var(--ergo-space-6);
+			padding-block-end: calc(var(--ergo-half-line) - 1px);
 			text-align: start;
 			border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent);
 		}
@@ -42,11 +42,11 @@
 
 		thead th& {
 			border-bottom-width: 2px;
-			padding-block-end: calc(var(--ergo-space-6) - 2px);
+			padding-block-end: calc(var(--ergo-half-line) - 2px);
 		}
 
 		caption& {
-			padding: var(--ergo-space-6) var(--ergo-space-4);
+			padding: var(--ergo-half-line) var(--ergo-space-4);
 			caption-side: bottom;
 			/* Set apart by colour, not size, as figcaption is. */
 			opacity: 0.7;
@@ -68,7 +68,7 @@
 		 */
 		tfoot :is(th, td)& {
 			border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent);
-			padding-block-start: calc(var(--ergo-space-6) - 1px);
+			padding-block-start: calc(var(--ergo-half-line) - 1px);
 		}
 	}
 }

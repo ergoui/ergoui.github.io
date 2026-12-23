@@ -132,9 +132,8 @@ test.describe('Type scale ledger', () => {
 		const { offenders } = ledger();
 		expect(
 			offenders,
-			'Each of these sizes text outside the type scale. Use ergo-text-* in ' +
-				'markup, a ratio between steps (calc(N / 12 * 1em)) in an element ' +
-				'default, or 1em for the size of the context; never set ' +
+			'Each of these sizes text outside the type scale. Use ergo-text-*, ' +
+				'or 1em for the size of the context; never set ' +
 				'font-size-adjust. If it is not text, add it to NOT_TEXT with the reason.'
 		).toEqual([]);
 	});

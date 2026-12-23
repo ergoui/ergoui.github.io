@@ -37,7 +37,7 @@ in every face (a 1rem font-size measured as a 0.56rem x-height in B612, 0.51rem 
 
 - markup uses `ergo-text-*`, never Tailwind's text-size classes or an inline font-size. ESLint
   rejects them with no autofix, because the nearest step is a different size;
-- an element default is a ratio between steps, or the size of its context;
+- an element default applies `ergo-text-*`, or is the size of its context;
 - body text is the base step;
 - nothing sets `font-size-adjust` but the scale and the opt-out boundary: it inherits, so one reset
   takes every face below it off the scale, and so does the `font` shorthand.
@@ -158,7 +158,7 @@ See [root-font-scaling](./docs/decisions/2026-02-22-root-font-scaling.md) and
 Print Size is a floor for normal sight, not a target, and every step clears it.
 
 **Octaves:** 2u a step up to 16u, 4u a step above it, so every doubling holds four steps and the
-ratios between neighbours repeat. Every step is whole u, so its leading is whole grid steps. Not
+ratios between neighbours repeat. Every step is whole u, and its leading is whole body lines. Not
 linear, because at +2u a step the top steps are nearly indistinguishable.
 
 | Name | Units | ~visual angle |
@@ -181,8 +181,8 @@ text, not reading.
   each face is drawn at its nominal size.
 - **A canvas ignores the adjust**, so a test measuring ink measures at the drawn size, read from
   layout.
-- **Element defaults are ratios to the base step**, so a heading follows the text around it, in any
-  face. `h1`–`h6` are 24 / 20 / 16 / 14 / 12 / 12u; `h6` matches `h5` and differs by style, because
+- **Element defaults apply the scale's own utilities**, so a heading is its step wherever it sits.
+  `h1`–`h6` are 24 / 20 / 16 / 14 / 12 / 12u; `h6` matches `h5` and differs by style, because
   smaller would drop below its paragraph. No heading is smaller than body text.
 - **Text smaller than body needs a reason beside it.** `small` (the element means smaller) and
   `sub`/`sup` (a raised full-size glyph reads as baseline text) have one. Inline code, `pre`,
@@ -202,10 +202,11 @@ See [typography-scale-design](./docs/decisions/2026-02-21-typography-scale-desig
 - **The spacing bridge is root-scoped**, a limitation: a Tailwind spacing step set lower down does
   not retune ErgoUI spacing.
 - **Leading is spacing, so it is rem, in whole body lines:** body one line, `h1` and `h2` two,
-  `h3`–`h6` one. The body line is `--ergo-line`, derived from the leading, and the trim rounds to it, so
+  `h3`–`h6` one. The body line is `--ergo-line`, derived from the leading, and `--ergo-half-line` half of it. The trim rounds to it, and every
+  margin, leading and padding that means a line or half a line is written from it, never as a spacing step, so
   the two cannot drift apart. Every absolute font-size states its own leading, because a length inherits as a
-  length (body's leading once overlapped the largest step, measured). Three x-heights a line is
-  forced: it is the only ratio that puts every step's leading on the grid.
+  length (body's leading once overlapped the largest step, measured). A step's
+  leading is three of its x-heights to the nearest whole line, so a heading needs none of its own.
 - **No runtime collision floor.** A contract measures rendered ink in three faces instead. What
   collides is cap height plus descender, not ascent plus descent, which is mostly empty.
 - **An inline run in another face or box takes half a rem less leading than its line** (`small`,
@@ -219,8 +220,8 @@ See [typography-scale-design](./docs/decisions/2026-02-21-typography-scale-desig
 **Vertical rhythm is whole lines** (the user's model):
 
 - Untrimmed text is whole lines by itself: every line box is its leading.
-- A block's margin is whole lines. A heading has none above and half a line below, so it sits
-  nearer its text than the block before it, with no first-child exception to break a section gap.
+- A block's margin is whole lines. A heading has none, so its text starts on the next line
+  and the block before it keeps a line away. Not half a line below, which put all that followed between the lines.
 - **Text elements trim by default** (`p`, `h1`–`h6`, `li`, `dt`, `dd`, `figcaption`, `address`):
   text is trimmed to its x-height and baseline with all its padding on top, the whole lines that
   hold its capitals less its x-height. So the box is whole lines and every baseline sits on a ruler
@@ -354,6 +355,8 @@ The 0.0.1 entry points `infrastructure` and `page` are gone. The `exports` map i
   without the units would inherit.
 - **A component depends on core, the colours and `more/base` only** and renders the same with no element rules
   (`e2e/experimental/entry-points.test.js`).
+- **A unit is written in utilities on core's tokens** (`@apply` of `ergo-text-*`, `font-bold`,
+  `mb-(--ergo-half-line)`), and a declaration by hand is for what no utility says.
 - **An element rule lives in its element's unit, or in more's focus unit**, never in a component or layout. A
   declaration several units share is a `more/base` utility, never a copy.
 - **A unit never imports what comes before it:** Tailwind does not deduplicate imports (measured), and a
@@ -561,12 +564,11 @@ which forced colours would keep. See [ergo-divider](./docs/decisions/2026-10-12-
   `InteractionSounds` in the root layout. The cover is left out, because it has its own sounds. A dev
   dependency, so the library ships no sound.
 - **Spec pages open alike:** a title with no margins, the lede on the next line, then an `hr`, so
-  the lede sits on a ruler line. Below any other heading's half-line margin, text sits on the
-  mid-lines. The index has no lede.
+  the lede sits on a ruler line. The index has no lede.
 - **Faces:** B612 for text, B612 Mono for code, Atkinson Hyperlegible Next for headings, one cut in
   both schemes. The adjust draws them all at the x-height of the sentence they are in.
 - **Spec pages do not override the type scale:** the element defaults size their headings.
-- **The core pages are markdown** (`+page.svx`, mdsvex, opened by `DocsTemplate.svelte` from their
+- **The core pages and `more/headings` are markdown** (`+page.svx`, mdsvex, opened by `DocsTemplate.svelte` from their
   frontmatter's title and lede), so their prose is bare elements and only the element defaults can
   style it: a default that looks wrong there is fixed in the library, not on the page. A class on one
   is `ergo-*` or a specimen's, named with its reason in `e2e/docs-markdown.test.js`. Every fence

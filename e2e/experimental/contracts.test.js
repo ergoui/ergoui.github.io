@@ -2507,7 +2507,6 @@ test.describe('Contract: ergo-card', () => {
 		]);
 	});
 
-	// Not after a heading: its half-line margin puts what follows on the mid-lines, by design.
 	test('a card of whole lines of text is whole lines tall', async ({ page, browserName }) => {
 		const host = await layIn(
 			page,

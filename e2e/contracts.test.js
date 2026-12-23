@@ -695,7 +695,7 @@ test.describe('Contract: element defaults use the type scale', () => {
 	});
 
 	/*
-	 * Headings are the scale's units, written as ratios to the base step.
+	 * Headings are steps of the scale, against the base step body takes.
 	 */
 	test('every heading is its documented unit ratio to body text', async ({ page }) => {
 		const measured = await page.evaluate((units) => {
@@ -722,10 +722,9 @@ test.describe('Contract: element defaults use the type scale', () => {
 	});
 
 	/*
-	 * A face changed without a step keeps the step. The heading ratios are em
-	 * ratios, and the inherited font-size-adjust draws each face with its
-	 * x-height at half its font-size, so the hierarchy is the same x-heights in
-	 * any face. Measured in Georgia and Times New Roman, whose x-heights are the
+	 * A face changed without a step keeps the step. The scale's
+	 * font-size-adjust draws each face with its x-height at half its font-size,
+	 * so the hierarchy is the same x-heights in any face. Measured in Georgia and Times New Roman, whose x-heights are the
 	 * furthest from half their font-size of the faces to hand.
 	 */
 	for (const face of ['Georgia', 'Times New Roman']) {
@@ -758,12 +757,11 @@ test.describe('Contract: element defaults use the type scale', () => {
 	}
 
 	/*
-	 * A heading stays proportional to the text it heads, wherever that text is
-	 * sized from: ratios do that, absolute sizes cannot. Not because body is the
-	 * reader's preference: the root is px per tier, because rem here means
-	 * degrees. See docs/decisions/2026-02-22-root-font-scaling.md.
+	 * A heading is its step of the scale wherever it sits, by ergo-text-*. A
+	 * container's own font-size reaches neither its size nor its leading, so its
+	 * lines cannot overlap there.
 	 */
-	test('headings follow the surrounding text size', async ({ page }) => {
+	test('a heading keeps its step in text of another size', async ({ page }) => {
 		const measured = await page.evaluate(() => {
 			const make = (containerFontSize) => {
 				const host = document.createElement('div');
@@ -772,14 +770,14 @@ test.describe('Contract: element defaults use the type scale', () => {
 				h.textContent = 'x';
 				host.appendChild(h);
 				document.body.appendChild(host);
-				const px = parseFloat(getComputedStyle(h).fontSize);
+				const { fontSize, lineHeight } = getComputedStyle(h);
 				host.remove();
-				return px;
+				return { fontSize, lineHeight };
 			};
 			return { normal: make('16px'), large: make('32px') };
 		});
 
-		expect(measured.large / measured.normal).toBeCloseTo(2, 1);
+		expect(measured.large).toEqual(measured.normal);
 	});
 
 	/*
@@ -994,35 +992,6 @@ test.describe('Contract: leading is on the spacing grid', () => {
 		expect(desktop.p).toBeCloseTo(mobile.p, 3);
 		expect(desktop.h2).toBeCloseTo(mobile.h2, 3);
 	});
-
-	/*
-	 * Pinned so it is not "fixed" by accident: heading font-size is em and
-	 * leading is rem, so a container that scales its font-size scales the type
-	 * and not the leading. Accepted, as for the heading margins: rem carries the
-	 * angular calibration, which arrives through the root and so moves leading
-	 * with the tier and with zoom. An author scaling a subtree sets its leading.
-	 */
-	test('leading is absolute, so a scaled container does not carry it', async ({ page }) => {
-		const measured = await page.evaluate(() => {
-			const make = (containerFontSize) => {
-				const host = document.createElement('div');
-				host.style.fontSize = containerFontSize;
-				host.innerHTML = '<h3>x</h3>';
-				document.body.appendChild(host);
-				const cs = getComputedStyle(host.querySelector('h3'));
-				const out = { size: parseFloat(cs.fontSize), leading: parseFloat(cs.lineHeight) };
-				host.remove();
-				return out;
-			};
-			return { normal: make('16px'), large: make('32px') };
-		});
-
-		expect(measured.large.size / measured.normal.size, 'type follows the container').toBeCloseTo(
-			2,
-			1
-		);
-		expect(measured.large.leading, 'leading does not').toBeCloseTo(measured.normal.leading, 1);
-	});
 });
 
 /**
@@ -1206,9 +1175,8 @@ test.describe('Contract: whole lines', () => {
 
 	/*
 	 * Leading is whole lines, so untrimmed text is whole lines tall, and a
-	 * trimmed block pads itself to whole lines. Margins are whole lines but a
-	 * heading's half line below, so every block starts and ends on a line or a
-	 * mid-line, and so does every trimmed baseline. A flex column adds margins
+	 * trimmed block pads itself to whole lines. Margins are whole lines, so every
+	 * block starts and ends on a line, and so does every trimmed baseline. A flex column adds margins
 	 * where block flow collapses them; the same either way. A cap trim draws the
 	 * same boxes and baselines as an x-height trim: its padding takes back what
 	 * the trim takes off.
@@ -1218,7 +1186,7 @@ test.describe('Contract: whole lines', () => {
 		['a flex column', 'display: flex; flex-direction: column']
 	])
 		for (const tier of ['mobile', 'tablet', 'laptop', 'desktop']) {
-			test(`every block is whole lines, its edges and baselines on a line or mid-line, in ${layout} at ${tier}`, async ({
+			test(`every block is whole lines, its edges and baselines on a line, in ${layout} at ${tier}`, async ({
 				page,
 				browserName
 			}) => {
@@ -1260,17 +1228,17 @@ test.describe('Contract: whole lines', () => {
 						{ name: `${block} bottom`, y: bottom }
 					]);
 					expect(
-						offTheLines(edges, flow.line / 2, tolerance),
-						`${name} block edges off the ${flow.line}px lines and mid-lines`
+						offTheLines(edges, flow.line, tolerance),
+						`${name} block edges off the ${flow.line}px lines`
 					).toEqual([]);
 				}
 				expect(
 					offTheLines(
 						trimmed.baselines.map(({ block, y }) => ({ name: block, y })),
-						trimmed.line / 2,
+						trimmed.line,
 						lineTolerance(browserName, trimmed.blocks.length)
 					),
-					`trimmed baselines off the ${trimmed.line}px lines and mid-lines`
+					`trimmed baselines off the ${trimmed.line}px lines`
 				).toEqual([]);
 
 				const tolerance = lineTolerance(browserName, trimmed.blocks.length, 'cap');
@@ -1422,9 +1390,7 @@ test.describe('Contract: whole lines', () => {
 
 	/*
 	 * Every block margin the element units set is none, one line or two, so a
-	 * box keeps the lines whether margins collapse or add, but a heading's half
-	 * line below, which puts the text after it on the mid-lines. The hr is
-	 * whole lines with its margins, padding and pixel together.
+	 * box keeps the lines whether margins collapse or add. The hr is whole lines with its margins, padding and pixel together.
 	 */
 	test('every element margin is whole lines', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.desktop);
@@ -1450,10 +1416,9 @@ test.describe('Contract: whole lines', () => {
 				const cs = getComputedStyle(el);
 				for (const side of ['Top', 'Bottom']) {
 					const px = parseFloat(cs['margin' + side]);
-					const heading = side === 'Bottom' && /^h[1-6]$/.test(el.localName);
 					out.push({
-						name: `${el.localName} margin-${side.toLowerCase()}${heading ? ', less half a line' : ''}`,
-						y: heading ? px - line / 2 : px
+						name: `${el.localName} margin-${side.toLowerCase()}`,
+						y: px
 					});
 				}
 			}
@@ -1583,45 +1548,73 @@ test.describe('Contract: the type scale utilities carry their own leading', () =
 		}
 	});
 
-	/*
-	 * The identity --ergo-leading-x-heights: 3 rests on, measured: a step's
-	 * target is n/12 rem, so three of them is n/4 rem, exactly n grid steps. It
-	 * lets spacing-scale.test.js treat the constant as an alias for the grid
-	 * rather than an exemption from it. At 4, xs and lg leave the grid.
-	 */
-	test('leading in grid steps equals size in x-height units', async ({ page }) => {
-		const measured = await page.evaluate((units) => {
+	/* Three of the step's x-heights, to the nearest line, so text at any step keeps the lines. */
+	test('every step has whole body lines of leading', async ({ page }) => {
+		const measured = await page.evaluate((steps) => {
 			const host = document.createElement('div');
 			document.body.appendChild(host);
-			const root = parseFloat(getComputedStyle(document.documentElement).fontSize);
-			const out = {
-				body: parseFloat(getComputedStyle(document.body).lineHeight) / root,
-				steps: []
-			};
-			for (const [step, u] of Object.entries(units)) {
+			const line = parseFloat(getComputedStyle(document.body).lineHeight);
+			const out = {};
+			for (const step of steps) {
 				const el = document.createElement('p');
 				el.className = `ergo-text-${step}`;
 				host.appendChild(el);
-				out.steps.push([step, u, parseFloat(getComputedStyle(el).lineHeight) / root]);
+				out[step] = Math.round((parseFloat(getComputedStyle(el).lineHeight) / line) * 1000) / 1000;
 			}
 			host.remove();
 			return out;
-		}, TYPE_SCALE_UNITS);
+		}, TEXT_STEPS);
 
-		for (const [step, u, rem] of measured.steps) {
+		expect(measured).toEqual({
+			xs: 1,
+			sm: 1,
+			base: 1,
+			lg: 1,
+			xl: 1,
+			'2xl': 2,
+			'3xl': 2,
+			'4xl': 2,
+			'5xl': 3
+		});
+	});
+
+	/* A line written as a spacing step of the same size stays behind when the leading moves. */
+	test('the element defaults stay on the lines when the leading changes', async ({ page }) => {
+		const lines = await page.evaluate(() => {
+			document.documentElement.style.setProperty('--ergo-leading-x-heights', '4');
+			const line = 4 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+			const out = {};
+			for (const [name, html] of Object.entries({
+				h1: '<h1>x</h1>',
+				h2: '<h2>x</h2>',
+				h3: '<h3>x</h3>',
+				h4: '<h4>x</h4>',
+				h5: '<h5>x</h5>',
+				h6: '<h6>x</h6>',
+				p: '<p>x</p>',
+				ul: '<ul><li>x</li></ul>',
+				dl: '<dl><dt>x</dt><dd>x</dd></dl>',
+				pre: '<pre>x</pre>',
+				hr: '<hr>',
+				table: '<table><tbody><tr><td>x</td></tr></tbody></table>',
+				progress: '<progress></progress>'
+			})) {
+				const host = document.createElement('div');
+				host.style.display = 'flow-root';
+				host.innerHTML = html;
+				document.body.appendChild(host);
+				out[name] = host.getBoundingClientRect().height / line;
+				host.remove();
+			}
+			return out;
+		});
+
+		for (const [name, height] of Object.entries(lines)) {
 			expect(
-				rem / 0.25,
-				`ergo-text-${step} is ${u}u, so its leading should be ${u} grid steps`
-			).toBeCloseTo(u, 2);
+				Math.abs(height * 2 - Math.round(height * 2)),
+				`${name} is ${height} lines`
+			).toBeLessThan(0.02);
 		}
-
-		// The two routes to a leading agree where they meet: body is the base
-		// step, 12u, so both are 12 steps.
-		const base = measured.steps.find(([step]) => step === 'base');
-		expect(measured.body, 'body and ergo-text-base must land on the same leading').toBeCloseTo(
-			base[2],
-			3
-		);
 	});
 
 	/* The trim rounds to --ergo-line, which the leading makes, not to a spacing step of the same size. */

@@ -18,44 +18,37 @@
  * list. Deeper bullets sit inside their parent's item, which has room.
  */
 @utility ergo-ul {
-	margin-bottom: var(--ergo-space-12);
-	list-style-type: disc;
-	padding-inline-start: var(--ergo-space-8);
+	@apply mb-(--ergo-line) list-disc ps-8;
 
 	:is(ul, menu, ol) & {
-		margin-top: 0;
-		margin-bottom: 0;
+		@apply my-0;
 	}
 
 	:is(ul, menu) & {
-		list-style-type: circle;
+		@apply list-[circle];
 	}
 	:is(ul, menu) :is(ul, menu) & {
-		list-style-type: square;
+		@apply list-[square];
 	}
 }
 
 @utility ergo-ol {
-	margin-bottom: var(--ergo-space-12);
-	list-style-type: decimal;
-	padding-inline-start: var(--ergo-space-12);
+	@apply mb-(--ergo-line) list-decimal ps-12;
 
 	:is(ul, menu, ol) & {
-		margin-top: 0;
-		margin-bottom: 0;
+		@apply my-0;
 	}
 }
 
 @utility ergo-li {
-	@apply ergo-trim-box;
-	margin-bottom: 0;
+	@apply mb-0 ergo-trim-box;
 
 	/* Holding a block, an item's own text is not its last line, so the trim
 	   cannot end it: the block below would start off the lines by the
 	   face's descent. Untrimmed, its box stays whole lines; the blocks trim. */
 	&:has(> :is(p, ul, ol, menu, dl, h1, h2, h3, h4, h5, h6)) {
 		text-box: none;
-		padding-block: 0;
+		@apply py-0;
 	}
 }
 

@@ -13,17 +13,14 @@
  */
 
 @utility ergo-pre {
-	margin-bottom: var(--ergo-space-12);
-	overflow-x: auto;
 	/* Half a line, as a card's: lines of code plus this are whole lines. */
-	padding: var(--ergo-space-6);
-	border-radius: var(--ergo-radius-md);
+	@apply mb-(--ergo-line) overflow-x-auto rounded-(--ergo-radius-md) p-(--ergo-half-line);
 	background: color-mix(in srgb, currentColor 7%, transparent);
 	/* Body size, as inline code is (see code.css); a long line scrolls. */
 	font-size: 1em;
 	/* Body's leading, so a code block keeps the prose's rhythm. Not a ratio
 	   such as 1.625: a multiple of font-size is on no grid. */
-	line-height: var(--ergo-space-12); /* 3rem */
+	@apply leading-(--ergo-line);
 }
 
 @layer base {

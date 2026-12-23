@@ -6,8 +6,7 @@
  */
 
 @utility ergo-p {
-	@apply ergo-trim-box;
-	margin-bottom: var(--ergo-space-12);
+	@apply mb-(--ergo-line) ergo-trim-box;
 }
 
 @layer base {

@@ -16,7 +16,7 @@
 		   min-height, a border on each edge would put it 2px off the grid. */
 		textarea& {
 			@apply ergo-field;
-			margin-bottom: var(--ergo-space-12);
+			margin-bottom: var(--ergo-line);
 			min-height: calc(var(--ergo-touch-min) * 2);
 			resize: vertical;
 		}

@@ -10,6 +10,7 @@ import { expect, test } from '@playwright/test';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { compileEntries } from './compile.js';
 
 const MORE_DIR = fileURLToPath(new URL('../src/lib/styles/more', import.meta.url));
 /** The element units: every folder in more/ but base. */
@@ -219,14 +220,53 @@ function readUtilities(files) {
 			else if (css[i] === '}') depth--;
 		}
 		const body = css.slice(from, i - 1).replace(/[{}]/g, ';');
-		found.set(
-			match[1],
-			[...body.matchAll(/(?:^|;)\s*([-a-zA-Z]+)\s*:/g)].map((m) => m[1])
-		);
+		found.set(match[1], [
+			...[...body.matchAll(/(?:^|;)\s*([-a-zA-Z]+)\s*:/g)].map((m) => m[1]),
+			...[...body.matchAll(/@apply\s+([^;]+);/g)].flatMap((m) =>
+				m[1]
+					.trim()
+					.split(/\s+/)
+					.filter((n) => !n.startsWith('ergo-'))
+					.flatMap(tailwindProperties)
+			)
+		]);
 		rest += css.slice(end, match.index);
 		end = i;
 	}
 	return { found, rest: rest + css.slice(end) };
+}
+
+/** Tailwind's own utilities the units apply, each with the properties it sets. */
+const TAILWIND = await (async () => {
+	const names = new Set();
+	(function walk(dir) {
+		for (const entry of readdirSync(dir)) {
+			const path = join(dir, entry);
+			if (statSync(path).isDirectory()) walk(path);
+			else if (entry.endsWith('.css'))
+				for (const [, list] of readFileSync(path, 'utf8').matchAll(/@apply\s+([^;]+);/g))
+					for (const name of list.trim().split(/\s+/))
+						if (!name.startsWith('ergo-')) names.add(name);
+		}
+	})(MORE_DIR);
+	const css = await compileEntries(['core.css'], { candidates: [...names] });
+	const found = new Map();
+	for (const [, selector, body] of css.matchAll(/([^{};]+)\{([^{}]*)\}/g)) {
+		const name = selector.trim().replaceAll('\\', '').slice(1);
+		if (names.has(name))
+			found.set(
+				name,
+				[...body.matchAll(/(?:^|;)\s*([a-z][-a-z]*)\s*:/g)].map((m) => m[1])
+			);
+	}
+	return found;
+})();
+
+function tailwindProperties(name) {
+	// A variant's rule is nested in its media query, and its base utility says the property.
+	const props = TAILWIND.get(name) ?? TAILWIND.get(name.split(':').pop());
+	if (!props && !name.includes(':')) throw new Error(`@apply of an unknown utility: ${name}`);
+	return props ?? [];
 }
 
 /** Strip CSS comments, then collect every (element, property) pair authored in the element units. */
@@ -256,8 +296,7 @@ function styledElements() {
 					const key = utilities.has(name)
 						? name
 						: [...utilities.keys()].find((k) => k.endsWith('*') && name.startsWith(k.slice(0, -1)));
-					if (!key) throw new Error(`@apply of an unknown utility: ${name}`);
-					props.push(...utilities.get(key));
+					props.push(...(key ? utilities.get(key) : tailwindProperties(name)));
 				}
 			}
 			if (!props.length) continue;

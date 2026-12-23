@@ -1,0 +1,82 @@
+---
+title: Headings
+lede: 'Six levels, each a step of the type scale on whole body lines, with no margin.'
+---
+
+<script>
+	import ScrollRegion from '../../../ScrollRegion.svelte';
+
+	const levels = [
+		{ tag: 'h1', step: '3xl', units: 24, lines: 2, weight: '700' },
+		{ tag: 'h2', step: '2xl', units: 20, lines: 2, weight: '700' },
+		{ tag: 'h3', step: 'xl', units: 16, lines: 1, weight: '700' },
+		{ tag: 'h4', step: 'lg', units: 14, lines: 1, weight: '600' },
+		{ tag: 'h5', step: 'base', units: 12, lines: 1, weight: '600' },
+		{ tag: 'h6', step: 'base', units: 12, lines: 1, weight: '600, italic' }
+	];
+</script>
+
+## Applying them
+
+A plain heading is styled inside `ergo-base`, or anywhere under `ergo-yolo`. Each level is a class too, for one heading alone or for another element.
+
+```html label="Applying the heading styles"
+<article class="ergo-base">
+	<h2>Styled</h2>
+</article>
+
+<h2 class="ergo-h2">Styled</h2>
+<h2>Left alone</h2>
+```
+
+## The levels
+
+Each level applies its `ergo-text-*` step, so it is the same size in any face, wherever it sits. An `h6` is as large as an `h5` and set apart by italics, because a smaller one would drop below the paragraph it heads.
+
+<ScrollRegion label="Heading levels">
+	<table>
+		<thead>
+			<tr>
+				<th scope="col">Class</th>
+				<th scope="col">Step</th>
+				<th scope="col">x-height</th>
+				<th scope="col">Leading</th>
+				<th scope="col">Weight</th>
+			</tr>
+		</thead>
+		<tbody>
+			{#each levels as level (level.tag)}
+				<tr>
+					<td><code>ergo-{level.tag}</code></td>
+					<td>{level.step}</td>
+					<td>{level.units}u</td>
+					<td>{level.lines === 1 ? '1 line' : `${level.lines} lines`}</td>
+					<td>{level.weight}</td>
+				</tr>
+			{/each}
+		</tbody>
+	</table>
+</ScrollRegion>
+
+<h1 role="none">Heading level 1</h1>
+<h2 role="none">Heading level 2</h2>
+<h3 role="none">Heading level 3</h3>
+<h4 role="none">Heading level 4</h4>
+<h5 role="none">Heading level 5</h5>
+<h6 role="none">Heading level 6</h6>
+
+## With text
+
+A heading has no margin: the text it introduces starts on the next line, and the block before it keeps its own line below. So the heading sits with its text, and both stay on the lines.
+
+<h3 role="none">Subsection heading</h3>
+<p>This paragraph starts on the line below its heading, and ends one line above the next.</p>
+<h4 role="none">Detail heading</h4>
+<p>An h4 is one step smaller than an h3, and lighter.</p>
+
+## Wrapping
+
+Leading is whole body lines, not a multiple of the font size, so a wrapped heading keeps to the lines in any face and at every tier.
+
+<h1 role="none">A longer heading that may wrap to several lines on smaller viewports</h1>
+<h2 role="none">Another heading long enough to wrap, two body lines to each of its lines</h2>

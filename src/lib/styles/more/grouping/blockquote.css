@@ -6,10 +6,8 @@
  */
 
 @utility ergo-blockquote {
-	margin-bottom: var(--ergo-space-12);
+	@apply mb-(--ergo-line) ps-8 opacity-85;
 	border-inline-start: var(--ergo-space-2) solid currentColor;
-	padding-inline-start: var(--ergo-space-8);
-	opacity: 0.85;
 }
 
 @layer base {

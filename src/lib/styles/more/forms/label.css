@@ -16,7 +16,7 @@
 		label& {
 			display: block;
 			font-weight: 600;
-			margin-top: var(--ergo-space-12);
+			margin-top: var(--ergo-line);
 			margin-bottom: 0;
 		}
 

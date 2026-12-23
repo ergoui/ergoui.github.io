@@ -27,7 +27,7 @@
 				:not([type])
 			)& {
 			@apply ergo-field;
-			margin-bottom: var(--ergo-space-12);
+			margin-bottom: var(--ergo-line);
 		}
 
 		input:where(

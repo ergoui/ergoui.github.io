@@ -21,7 +21,7 @@
 		 * as wide as its widest unbreakable content, wider than a phone.
 		 */
 		fieldset& {
-			margin-bottom: var(--ergo-space-12);
+			margin-bottom: var(--ergo-line);
 			border: 1px solid var(--ergo-border-subtle-color);
 			border-radius: var(--ergo-radius-md);
 			padding: calc(var(--ergo-space-4) - 1px) var(--ergo-space-4);

@@ -20,9 +20,7 @@ import { VIEWPORTS, VIEWPORT_SETS } from './fixtures.js';
 
 // text: the blocks whose baselines are held; trimmed: the boxes text-box
 // trims; atLeast: fewer baselines than that means a selector stopped matching,
-// and a selector that matches nothing passes; pitch: the grid in body lines,
-// half on a spec page, where text below a heading's half-line margin sits on
-// the mid-lines.
+// and a selector that matches nothing passes.
 const PAGES = [
 	{
 		url: '/docs',
@@ -32,15 +30,20 @@ const PAGES = [
 	},
 	{
 		url: '/docs/core/text-box-trim-utils',
-		pitch: 0.5,
 		// The two untrimmed specimens are off the lines on purpose.
 		text: 'main :is(h1, h2, p:not(.ergo-trim-off), dt, dd, .ergo-trim-box)',
 		trimmed: 'main :is(h1, h2, p:not(.ergo-trim-off), dt, dd, .ergo-trim-box)',
 		atLeast: 30
+	},
+	{
+		url: '/docs/more/headings',
+		text: 'main :is(h1, h2, h3, h4, h5, h6, p)',
+		trimmed: 'main :is(h1, h2, h3, h4, h5, h6, p)',
+		atLeast: 25
 	}
 ];
 
-for (const { url, text, trimmed, atLeast, pitch = 1 } of PAGES)
+for (const { url, text, trimmed, atLeast } of PAGES)
 	test.describe(`Text on the grid (${url})`, () => {
 		for (const viewportName of VIEWPORT_SETS.standard) {
 			test(`every baseline is on a ruler line at ${viewportName}`, async ({
@@ -52,7 +55,7 @@ for (const { url, text, trimmed, atLeast, pitch = 1 } of PAGES)
 				await page.evaluate(() => document.fonts.ready);
 
 				const { line, baselines } = await page.evaluate(
-					({ text, trimmed, pitch }) => {
+					({ text, trimmed }) => {
 						const probe = () => {
 							const i = document.createElement('i');
 							i.style.cssText = 'display: inline-block; width: 0; height: 0';
@@ -62,7 +65,7 @@ for (const { url, text, trimmed, atLeast, pitch = 1 } of PAGES)
 						const ruler = document.createElement('div');
 						ruler.style.height = 'var(--ergo-space-12)';
 						document.body.append(ruler);
-						const line = ruler.getBoundingClientRect().height * pitch;
+						const line = ruler.getBoundingClientRect().height;
 						ruler.remove();
 						// The ruler is painted from <body>'s top edge.
 						const origin = document.body.getBoundingClientRect().top + scrollY;
@@ -96,7 +99,7 @@ for (const { url, text, trimmed, atLeast, pitch = 1 } of PAGES)
 						});
 						return { line, baselines };
 					},
-					{ text, trimmed, pitch }
+					{ text, trimmed }
 				);
 
 				expect(baselines.length, `far fewer baselines than ${url} holds`).toBeGreaterThanOrEqual(

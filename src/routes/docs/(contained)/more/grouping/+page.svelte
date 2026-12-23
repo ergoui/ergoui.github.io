@@ -201,7 +201,7 @@
 	<div class="rounded-lg border border-current/10 p-6">
 		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 		<pre tabindex="0" role="region" aria-label="Heading defaults code example"><code
-				>{'@layer base {\n  h1 { font-size: calc(24 / 12 * 1em); font-weight: 700; } /* 3xl */\n  h2 { font-size: calc(20 / 12 * 1em); font-weight: 700; } /* 2xl */\n  h3 { font-size: calc(16 / 12 * 1em); font-weight: 700; } /* xl */\n  h4 { font-size: calc(14 / 12 * 1em); font-weight: 600; } /* lg */\n  h5 { font-size: calc(12 / 12 * 1em); font-weight: 600; } /* base */\n  h6 { font-size: calc(12 / 12 * 1em); font-weight: 600; font-style: italic; }\n}'}</code
+				>{'@layer base {\n  h1 { @apply ergo-text-3xl; font-weight: 700; }\n  h2 { @apply ergo-text-2xl; font-weight: 700; }\n  h3 { @apply ergo-text-xl; font-weight: 700; }\n  h4 { @apply ergo-text-lg; font-weight: 600; }\n  h5 { @apply ergo-text-base; font-weight: 600; }\n  h6 { @apply ergo-text-base; font-weight: 600; font-style: italic; }\n}'}</code
 			></pre>
 
 		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->

@@ -122,7 +122,7 @@
 	<p>Inline: use <code>@import '@ergoui/ergoui'</code> in your CSS.</p>
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 	<pre tabindex="0"><code
-			>{'@layer base {\n  h1 { font-size: calc(24 / 12 * 1em); font-weight: 700; } /* 3xl */\n  h2 { font-size: calc(20 / 12 * 1em); font-weight: 700; } /* 2xl */\n  h3 { font-size: calc(16 / 12 * 1em); font-weight: 700; } /* xl */\n}'}</code
+			>{'@layer base {\n  h1 { @apply ergo-text-3xl; font-weight: 700; }\n  h2 { @apply ergo-text-2xl; font-weight: 700; }\n  h3 { @apply ergo-text-xl; font-weight: 700; }\n}'}</code
 		></pre>
 
 	<h3>Keyboard Input</h3>
