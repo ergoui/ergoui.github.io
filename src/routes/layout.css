@@ -6,34 +6,6 @@
    finds in source, and the contracts probe all nine. */
 @source inline('ergo-text-{xs,sm,base,lg,xl,2xl,3xl,4xl,5xl}');
 
-/* Skip-to-content link for keyboard navigation */
-.ergo-skip-link {
-	position: absolute;
-	left: -9999px;
-	top: auto;
-	width: 1px;
-	height: 1px;
-	overflow: hidden;
-	z-index: 9999;
-}
-
-.ergo-skip-link:focus {
-	position: fixed;
-	top: 0;
-	left: 0;
-	width: auto;
-	height: auto;
-	padding: var(--ergo-space-6) var(--ergo-space-12);
-	background: Canvas;
-	color: CanvasText;
-	font-weight: 600;
-	text-decoration: none;
-	box-shadow: var(--ergo-ring);
-	/* Transparent, not none, as in the library: forced colours keeps it. */
-	outline: var(--ergo-ring-width) solid transparent;
-	outline-offset: var(--ergo-ring-offset);
-}
-
 /*
  * Docs site only, not part of the library.
  *
@@ -640,28 +612,27 @@
 	margin-inline: calc(-1 * var(--ergo-space-4));
 }
 
-.docs-map-section {
-	margin-block-end: var(--ergo-space-16);
+.docs-map-section + .docs-map-section {
+	margin-block-start: calc(2 * var(--ergo-space-12));
 }
 
-.docs-map-section:last-child {
-	margin-block-end: 0;
-}
-
+/* No half line below, as on .docs-page-title, so the list stays on the lines. */
 .docs-map-title {
-	margin-block: 0 var(--ergo-space-2);
+	margin-block: 0;
 	padding-inline: var(--ergo-space-4);
+	line-height: var(--ergo-space-12);
 }
 
 .docs-map-blurb {
-	margin-block: 0 var(--ergo-space-6);
+	margin-block: 0;
 	padding-inline: var(--ergo-space-4);
 	color: var(--ergo-on-surface-muted);
 	text-wrap: pretty;
 }
 
+/* Down by a link's bottom padding, and back up by it: whole lines in all. */
 .docs-map-list {
-	margin: 0;
+	margin-block: var(--ergo-space-4) calc(-1 * var(--ergo-space-4));
 	padding: 0;
 	list-style: none;
 }
@@ -680,9 +651,7 @@
    the overhang that keeps the text aligned is on .docs-map. */
 .docs-map-link {
 	display: block;
-	min-height: calc(var(--ergo-touch-min) * 0.6);
-	padding-block: var(--ergo-space-2);
-	padding-inline: var(--ergo-space-4);
+	padding: var(--ergo-space-2) var(--ergo-space-4) var(--ergo-space-4);
 	border-radius: var(--ergo-radius-sm);
 	color: inherit;
 	text-decoration: none;
@@ -697,85 +666,13 @@
 }
 
 .docs-map-label {
+	display: block;
 	font-weight: 600;
 }
 
 .docs-map-desc {
 	display: block;
 	color: var(--ergo-on-surface-muted);
-}
-
-/*
- * Text on the grid, on the /docs index: every baseline of the section list
- * sits on a line of the ruler, whole or half.
- *
- * text-box: trim-both ex alphabetic makes a block run from its first line's
- * x-height to its last baseline. Those edges are font metrics elsewhere; here
- * font-size-adjust has put every face's x-height on its step, so they are the
- * same in every face (measured in seven faces, both engines).
- *
- * The next block's baseline then lands on a line when the gap above it is
- * calc(k * line - 1ex), since 1ex is the step's x-height in every face
- * (measured). k is 1 for a section heading's own text and under a blurb, 3
- * before a section; a section heading pays its 1 as padding. The title and
- * lede trim as on every page. Gaps are top margins only, because collapsing
- * keeps the larger. Leading is whole lines
- * too, so a wrapped heading stays on them. Without text-box support the trim
- * is skipped, and text sits off the lines by its half-leading.
- */
-/* Its own trims, so not the library's, whose padding would add to them. */
-.docs-on-grid {
-	@apply ergo-trim-off;
-	--docs-line: var(--ergo-space-12);
-	--docs-row-pad: var(--ergo-space-4);
-}
-
-.docs-on-grid :is(.docs-map-title, .docs-map-blurb, .docs-map-link) {
-	text-box: trim-both ex alphabetic;
-}
-
-.docs-on-grid .docs-map-section {
-	margin-block: 0;
-}
-
-.docs-on-grid .docs-map-blurb {
-	margin-block: calc(var(--docs-line) - 1ex) 0;
-}
-
-.docs-on-grid .docs-map-title {
-	/* Padding, not margin, which would merge with the rule's above it. */
-	margin-block: 0;
-	padding-block-start: calc(var(--docs-line) - 1ex);
-	line-height: var(--docs-line);
-}
-
-/* After a section, the last row's bottom padding is part of the gap. */
-.docs-on-grid .docs-map-section + .docs-map-section .docs-map-title {
-	margin-block-start: calc(2 * var(--docs-line) - var(--docs-row-pad));
-}
-
-/* After a section that is only its title and blurb, no row pays part of it. */
-.docs-on-grid .docs-map-section:not(:has(.docs-map-list)) + .docs-map-section .docs-map-title {
-	margin-block-start: calc(2 * var(--docs-line));
-}
-
-.docs-on-grid .docs-map-list {
-	margin-block-start: calc(var(--docs-line) - var(--docs-row-pad) - 1ex);
-}
-
-.docs-on-grid .docs-map-link {
-	min-height: 0;
-	padding-block: var(--docs-row-pad);
-}
-
-/* B612's Bold has its own ascent and descent, so a bold run in a Regular line
-   grows the line box, by up to a pixel a row (measured, both engines), and the
-   rows add up. So the label takes half a rem less leading than its line, the
-   library's repair for code and small. Unrounded first, for engines with lh
-   but no round(). */
-.docs-on-grid .docs-map-label {
-	line-height: calc(1lh - var(--ergo-space-2));
-	line-height: round(down, calc(1lh - var(--ergo-space-2)), 1px);
 }
 
 /*
@@ -807,7 +704,7 @@
  * spacing-scale.test.js's exemptions).
  */
 @layer base {
-	.ergo-font-B612 :where(h1, h2, h3, h4, h5, h6) {
+	.docs-headings :where(h1, h2, h3, h4, h5, h6) {
 		@apply ergo-font-Atkinson_Hyperlegible_Next;
 		letter-spacing: 0.03em;
 	}

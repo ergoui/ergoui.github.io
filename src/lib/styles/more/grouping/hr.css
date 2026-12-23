@@ -15,8 +15,8 @@
 		[data-ergo-defaults='on'] *
 	):not(:where(:not(:root)[data-ergo-defaults='off'], :not(:root)[data-ergo-defaults='off'] *)) {
 		/*
-		 * One line of flow, the rule on the ruler line it starts at: the border, half
-		 * a line of padding less its thickness, half a line of margin. So the lines
+		 * One line of flow, the rule at the top of it: the border, half a line
+		 * of padding less its thickness, half a line of margin. So the lines
 		 * after it do not shift. The space above is the margin of the block before.
 		 * A border, not a background or shadow, which forced colours removes.
 		 */

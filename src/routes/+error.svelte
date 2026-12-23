@@ -19,7 +19,7 @@
 
 {#if page.status >= 500}
 	<div
-		class="docs-cover docs-cover--red min-h-dvh ergo-font-B612"
+		class="docs-cover docs-cover--red docs-headings min-h-dvh ergo-font-B612"
 		data-theme="dark"
 		data-testid="error-cover"
 	>
@@ -36,7 +36,7 @@
 		<div class="docs-cover-band" aria-hidden="true"></div>
 	</div>
 {:else if page.status === 404}
-	<div class="docs-lost ergo-font-B612" data-testid="lost">
+	<div class="docs-lost docs-headings ergo-font-B612" data-testid="lost">
 		<h1>Error {page.status}</h1>
 		<p>Page not found.</p>
 		<div class="docs-lost-blank" aria-hidden="true"></div>

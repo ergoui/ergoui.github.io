@@ -84,7 +84,12 @@
 	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 <InteractionSounds navigate={pageCue} />
-<a href="#main-content" class="ergo-skip-link">Skip to content</a>
+<a
+	href="#main-content"
+	class="ergo-sr-only ergo-not-sr-only-focus bg-ergo-surface font-semibold text-ergo-on-surface no-underline focus:fixed focus:start-0 focus:top-0 focus:z-50 focus:px-12 focus:py-6"
+>
+	Skip to content
+</a>
 <!-- A <main> landmark, not a div, so the skip link lands on a region a screen
      reader names. -->
 <main id="main-content">

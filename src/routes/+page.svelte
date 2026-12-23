@@ -18,7 +18,11 @@
 <!-- The hero is the whole landing page, the notebook's cover, from its third
      line, on the grid: .docs-cover in layout.css. The heading's margin is a whole line,
      not its half line, so every baseline is on a solid line, none on a mid-line. -->
-<div class="docs-cover min-h-dvh ergo-font-B612" data-theme="dark" data-testid="landing">
+<div
+	class="docs-cover docs-headings min-h-dvh ergo-font-B612"
+	data-theme="dark"
+	data-testid="landing"
+>
 	<div class="ergo-lt-center px-4">
 		<h1 class="mb-12">ErgoUI</h1>
 		<ul>

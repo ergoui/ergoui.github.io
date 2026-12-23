@@ -7,7 +7,7 @@
 
 <!-- No data-theme: the chrome takes the root's theme, its ground and text
      painted by the root. -->
-<div class="docs-chrome min-h-dvh px-4 ergo-font-B612 ergo-text-base">
+<div class="docs-chrome docs-headings min-h-dvh px-4 ergo-font-B612 ergo-text-base">
 	<div class="docs-shell mx-auto">
 		<DocsBreadcrumb />
 		<div class="docs-shell-body">

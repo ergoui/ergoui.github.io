@@ -29,7 +29,7 @@ test('each page is counted once: the one that loads, then each move', async ({ p
 	await viewsReach(2);
 
 	// A jump inside the page is no view.
-	await page.locator('.ergo-skip-link').focus();
+	await page.locator('a[href="#main-content"]').focus();
 	await page.keyboard.press('Enter');
 	await page.waitForURL('**/docs#main-content');
 
