@@ -423,6 +423,11 @@ test.describe('Entry points', () => {
 		['figure', 'grouping/figure', (c) => `<figure${c}>Text</figure>`],
 		['figcaption', 'grouping/figure', (c) => `<figure><figcaption${c}>Text</figcaption></figure>`],
 		['pre', 'grouping/pre', (c) => `<pre${c}>Text</pre>`],
+		// Not tr, which has only a hover.
+		['table', 'tabular/table', (c) => `<table${c}><tr><td>Cell</td></tr></table>`],
+		['caption', 'tabular/table', (c) => `<table><caption${c}>Text</caption></table>`],
+		['th', 'tabular/table', (c) => `<table><thead><tr><th${c}>Head</th></tr></thead></table>`],
+		['td', 'tabular/table', (c) => `<table><tr><td${c}>Cell</td></tr></table>`],
 		...[1, 2, 3, 4, 5, 6].map((n) => [`h${n}`, `headings/h${n}`, (c) => `<h${n}${c}>Text</h${n}>`])
 	].map(([tag, unit, markup]) => [tag, `more/${unit}.css`, markup]);
 

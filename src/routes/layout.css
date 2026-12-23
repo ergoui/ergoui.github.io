@@ -686,7 +686,6 @@
 	--font-B612: 'B612', sans-serif;
 	/* Tailwind's mono, and through preflight code, kbd, samp and pre. */
 	--font-mono: 'B612 Mono', ui-monospace, monospace;
-	--font-system-ui: system-ui, sans-serif;
 	--font-Atkinson_Hyperlegible_Next: 'Atkinson Hyperlegible Next', sans-serif;
 	--font-Roboto: 'Roboto', sans-serif;
 	--font-Inter: 'Inter', sans-serif;

@@ -529,7 +529,7 @@ which forced colours would keep. See [ergo-divider](./docs/decisions/2026-10-12-
 
 - **`src/routes/docs/nav.js` is the single source of truth for navigation**, in reading order, not
   scanned from the filesystem; a test holds the two equal. Its sections follow the layers: Getting
-  started, How it works, Core, More, JS utilities, Extra.
+  started, Core, More, JS utilities, Extra.
 - **A page's URL is its source path** under `src/lib/styles` (`/docs/core/text-scale`,
   `/docs/more/forms/input-text`, `/docs/extra/components/card`), so a URL names its layer and entry.
   A core page is named for its topic, without the `-theme`, `-utilities` or `-variants` of its files.
@@ -568,7 +568,7 @@ which forced colours would keep. See [ergo-divider](./docs/decisions/2026-10-12-
 - **Faces:** B612 for text, B612 Mono for code, Atkinson Hyperlegible Next for headings, one cut in
   both schemes. The adjust draws them all at the x-height of the sentence they are in.
 - **Spec pages do not override the type scale:** the element defaults size their headings.
-- **The core pages, `more/headings` and `more/grouping` are markdown** (`+page.svx`, mdsvex, opened by `DocsTemplate.svelte` from their
+- **The core pages, `more/headings`, `more/grouping` and `more/tabular` are markdown** (`+page.svx`, mdsvex, opened by `DocsTemplate.svelte` from their
   frontmatter's title and lede), so their prose is bare elements and only the element defaults can
   style it: a default that looks wrong there is fixed in the library, not on the page. A class on one
   is `ergo-*` or a specimen's, named with its reason in `e2e/docs-markdown.test.js`. Every fence

@@ -22,17 +22,6 @@ export const sections = [
 		]
 	},
 	{
-		title: 'How it works',
-		blurb: 'Why one rem is an angle, and what it is the angle of.',
-		links: [
-			{
-				href: '/docs/x-height',
-				label: 'x-height',
-				desc: 'the letter x beside a line of the same visual angle, measured live'
-			}
-		]
-	},
-	{
 		title: 'Core',
 		blurb: 'The apparatus the thesis rests on: six parts, each importable alone.',
 		links: [

@@ -135,6 +135,9 @@ const ALL_ELEMENTS = Object.values(ELEMENTS).flat();
  * decision that belongs to the consumer, or have no visible effect.
  */
 const OPT_OUT = {
+	thead: 'Its cells carry its border (ergo-th).',
+	tbody: 'Its rows carry the hover tint (ergo-tr).',
+	tfoot: 'Its cells carry its border (ergo-td).',
 	// Margins on a section would be the library deciding the consumer's layout;
 	// rhythm between sections is opt-in, via ergo-lt-stack and ergo-lt-prose.
 	article: 'Pure structure — spacing between sections belongs to the layout primitives.',
