@@ -197,15 +197,19 @@ const SELECTOR_ELEMENTS = `
 const selectorElements = new Function(`${SELECTOR_ELEMENTS} return selectorElements;`)();
 
 /**
- * The properties each utility in UTILITY_FILES declares: a unit's `@apply
- * ergo-field` authors them as surely as spelling them out. A functional utility
- * is keyed with its `*` (`ergo-text-*`) and found by prefix.
+ * The properties each utility in UTILITY_FILES and the units declares: a unit's
+ * `@apply ergo-field` authors them as surely as spelling them out. A functional
+ * utility is keyed with its `*` (`ergo-text-*`) and found by prefix. `rest` is
+ * the source with the utilities cut out, which leaves the rules on elements.
  */
-function utilityProperties() {
-	const css = UTILITY_FILES.map((f) => readFileSync(f, 'utf8'))
+function readUtilities(files) {
+	const css = files
+		.map((f) => readFileSync(f, 'utf8'))
 		.join('\n')
 		.replace(/\/\*[\s\S]*?\*\//g, '');
 	const found = new Map();
+	let rest = '';
+	let end = 0;
 	for (const match of css.matchAll(/@utility\s+([-\w]+\*?)\s*\{/g)) {
 		// The body runs to the matching brace; nested rules (`&::backdrop`) count.
 		let depth = 1;
@@ -220,8 +224,10 @@ function utilityProperties() {
 			match[1],
 			[...body.matchAll(/(?:^|;)\s*([-a-zA-Z]+)\s*:/g)].map((m) => m[1])
 		);
+		rest += css.slice(end, match.index);
+		end = i;
 	}
-	return found;
+	return { found, rest: rest + css.slice(end) };
 }
 
 /** Strip CSS comments, then collect every (element, property) pair authored in the element units. */
@@ -236,11 +242,12 @@ function styledElements() {
 			}
 		})(unitDir);
 
-	const utilities = utilityProperties();
+	const utilities = readUtilities([...UTILITY_FILES, ...files]).found;
 
 	const found = new Map(); // element -> Set of properties
 	for (const file of files) {
-		const css = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+		// An opt-in unit's rule on its element is under the ergo-base variant: unwrapped.
+		const css = readUtilities([file]).rest.replace(/@variant ergo-base\s*\{([^{}]*)\}/g, '$1');
 		for (const [, selector, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
 			const sel = selector.trim();
 			if (!sel || sel.startsWith('@')) continue;

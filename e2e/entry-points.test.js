@@ -409,6 +409,40 @@ test.describe('Entry points', () => {
 		});
 	}
 
+	/* The units that are opt-in so far; the rest still apply on import. */
+	for (const [tag, unit] of [['hr', 'more/grouping/hr.css']]) {
+		test(`${unit} waits for ergo-base, ergo-yolo or its own class`, async ({ page }) => {
+			const compile = (files) => compileEntries(files, { candidates: [`ergo-${tag}`] });
+			const without = await compile(BASE);
+			const css = await compile([...BASE, unit]);
+			const first = async (sheet, markup, attributes) => {
+				await render(page, sheet, markup, attributes);
+				return styles(page, tag);
+			};
+			const plain = await first(without, `<${tag}>`);
+			const named = await first(css, `<${tag} class="ergo-${tag}">`);
+
+			expect(differences(plain, await first(css, `<${tag}>`)), 'imported, not named').toEqual([]);
+			expect(differences(plain, named), `ergo-${tag} must style the element`).not.toEqual([]);
+			for (const [markup, attributes] of [
+				[`<div class="ergo-base"><${tag}></div>`, ''],
+				[`<${tag}>`, 'class="ergo-yolo"']
+			]) {
+				expect(
+					differences(named, await first(css, markup, attributes)),
+					`${attributes || markup} must look like ergo-${tag}`
+				).toEqual([]);
+			}
+			expect(
+				differences(
+					plain,
+					await first(css, `<div data-ergo-defaults="off"><${tag}></div>`, 'class="ergo-yolo"')
+				),
+				'off inside a container stops it'
+			).toEqual([]);
+		});
+	}
+
 	for (const unit of units()) {
 		test(`${unit} changes nothing outside its own elements`, async ({ page }) => {
 			const mine = elementsOf(unit);
@@ -504,7 +538,7 @@ test.describe('Entry points: the data-ergo-defaults boundary', () => {
 	// Calibrated, as a page using the defaults is: responsive rem waits for its utility.
 	const compile = (files, options = {}) =>
 		compileEntries(files, { ...options, candidates: ['ergo-responsive-rem'] });
-	const CALIBRATED = 'class="ergo-responsive-rem"';
+	const CALIBRATED = 'class="ergo-responsive-rem ergo-base"';
 
 	test.beforeEach(async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.mobile);
@@ -516,6 +550,8 @@ test.describe('Entry points: the data-ergo-defaults boundary', () => {
 		for (const unit of units()) {
 			for (const [selector, body] of topLevelRules(unit)) {
 				if (OUTSIDE_THE_BOUNDARY.map(squash).includes(squash(selector))) continue;
+				// Opt-in: the whole rule is under the ergo-base variant.
+				if (/^\s*@variant ergo-base \{[^{}]*\}\s*$/.test(body)) continue;
 				if (squash(selector) !== squash(BOUNDARY)) {
 					strays.push(`${unit}: "${squash(selector)}" is outside the boundary`);
 					continue;
@@ -555,7 +591,7 @@ test.describe('Entry points: the data-ergo-defaults boundary', () => {
 	});
 
 	test('off on the root makes the element units opt-in, one region at a time', async ({ page }) => {
-		const markup = `<div id="bare">${SPECIMEN}</div><section data-ergo-defaults="on">${SPECIMEN}</section>`;
+		const markup = `<div id="bare">${SPECIMEN}</div><section class="ergo-base" data-ergo-defaults="on">${SPECIMEN}</section>`;
 		const bare = '#bare, #bare *';
 		const region = '[data-ergo-defaults="on"] *';
 
@@ -578,7 +614,7 @@ test.describe('Entry points: the data-ergo-defaults boundary', () => {
 	});
 
 	test('an off inside an on region stops them again', async ({ page }) => {
-		const markup = `<section data-ergo-defaults="on"><div data-ergo-defaults="off">${SPECIMEN}</div></section>`;
+		const markup = `<section class="ergo-base" data-ergo-defaults="on"><div data-ergo-defaults="off">${SPECIMEN}</div></section>`;
 		// div: on this page <html> carries data-ergo-defaults="off" as well.
 		const inside = 'div[data-ergo-defaults="off"] *';
 		await render(page, await compile(WITHOUT), markup, CALIBRATED);
