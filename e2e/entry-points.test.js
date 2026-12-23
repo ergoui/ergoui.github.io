@@ -736,7 +736,6 @@ test.describe('Entry points: core', () => {
 	 */
 	const NEEDS = {
 		'breakpoints-variants': [],
-		theme: [],
 		'breakpoints-theme': [],
 		'spacing-scale-theme': [],
 		'text-scale-theme': [],
@@ -745,6 +744,8 @@ test.describe('Entry points: core', () => {
 		'text-box-trim-utilities': ['text-scale-theme'],
 		'orientation-variants': []
 	};
+	/** One hub per suffix, importing every part that has it, and the hubs it needs before it. */
+	const HUBS = { theme: [], variants: [], utilities: ['theme', 'variants'] };
 	/** Read by core but owned by Tailwind. */
 	const TAILWIND = ['--spacing'];
 
@@ -764,7 +765,22 @@ test.describe('Entry points: core', () => {
 
 	test('every file in core is a recorded part', () => {
 		const files = readdirSync(join(STYLES, 'core')).map((f) => f.replace('.css', ''));
-		expect(files.sort()).toEqual(Object.keys(NEEDS).sort());
+		expect(files.sort()).toEqual([...Object.keys(NEEDS), ...Object.keys(HUBS)].sort());
+	});
+
+	test('each hub imports every part with its suffix, and core imports the hubs', () => {
+		const imports = (css) =>
+			[...css.matchAll(/@import '\.\/(?:core\/)?([\w-]+)\.css'/g)].map((m) => m[1]);
+		for (const hub of Object.keys(HUBS)) {
+			expect(imports(source(hub)).sort(), `core/${hub}`).toEqual(
+				Object.keys(NEEDS)
+					.filter((part) => part.endsWith(`-${hub}`))
+					.sort()
+			);
+		}
+		expect(imports(readFileSync(join(STYLES, 'core.css'), 'utf8')), 'core').toEqual(
+			Object.keys(HUBS)
+		);
 	});
 
 	test('each part needs exactly the parts recorded for it, and nothing outside core', () => {
@@ -798,7 +814,7 @@ test.describe('Entry points: core', () => {
 		const broken = [];
 		const tries = [
 			['core'],
-			...Object.entries(NEEDS).map(([part, needs]) => [
+			...Object.entries({ ...NEEDS, ...HUBS }).map(([part, needs]) => [
 				...needs.map((n) => `core/${n}`),
 				`core/${part}`
 			])

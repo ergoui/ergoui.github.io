@@ -1,0 +1,8 @@
+/*
+ * @ergoui/ergoui/core/utilities: core's utilities. Needs core/theme and
+ * core/variants before it.
+ */
+
+@import './responsive-rem-utilities.css';
+@import './text-scale-utilities.css';
+@import './text-box-trim-utilities.css';

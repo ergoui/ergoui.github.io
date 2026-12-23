@@ -335,8 +335,8 @@ entry point**, in layers that lean only on those below
 ([core-more-extra](./docs/decisions/2026-12-14-core-more-extra.md)):
 
 - **core** (`src/lib/styles/core/`): its parts are each an entry point, `@ergoui/ergoui/core/<part>`.
-  The `-theme` parts hold the tokens, in Tailwind's `theme` layer so an override in any layer wins
-  (`core/theme` is all of them); the others are utilities (`-utilities`) and variants (`-variants`), each after the theme it reads.
+  The `-theme` parts hold the tokens, in Tailwind's `theme` layer so an override in any layer wins;
+  the others are utilities (`-utilities`) and variants (`-variants`), each after the theme it reads. Each suffix has a hub, imported in this order: `core/theme`, `core/variants`, `core/utilities`.
   Inert until named, `ergo-responsive-rem` included. A part never imports another; the parts each needs are
   recorded in `e2e/entry-points.test.js`, read from the source.
 - **more** (`src/lib/styles/more/`): `more/base` (tokens, font families, line width, the control,

@@ -5,8 +5,5 @@
  */
 
 @import './core/theme.css';
-@import './core/breakpoints-variants.css';
-@import './core/responsive-rem-utilities.css';
-@import './core/text-scale-utilities.css';
-@import './core/text-box-trim-utilities.css';
-@import './core/orientation-variants.css';
+@import './core/variants.css';
+@import './core/utilities.css';

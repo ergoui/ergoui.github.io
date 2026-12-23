@@ -156,11 +156,12 @@ from `--ergo-space-12`, so with the leading at 4 a trimmed line of body text was
 ## Addendum (2026-12-23) — a core part's name says what it holds
 
 `-theme` is tokens, `-utilities` utilities, `-variants` variants. The first two follow Tailwind's `theme`
-and `utilities` layers; a variant has no layer. A part comes after the theme it reads.
+and `utilities` layers; a variant has no layer. A part comes after the theme it reads. Each suffix
+has a hub, `core/theme`, `core/variants` and `core/utilities`, and `core` is the three in that order.
 
 | Part                                                                             | Was                        |
 | -------------------------------------------------------------------------------- | -------------------------- |
-| `core/theme`, all the tokens                                                     | new                        |
+| `core/theme`, `core/variants`, `core/utilities`                                  | new                        |
 | `core/breakpoints-theme`, `core/breakpoints-variants`                            | `core/breakpoints`         |
 | `core/spacing-scale-theme`                                                       | `core/spacing-scale`       |
 | `core/text-scale-theme` (steps, leading, body line), `core/text-scale-utilities` | `core/text-scale`          |

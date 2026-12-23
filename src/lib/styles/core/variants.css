@@ -1,0 +1,7 @@
+/*
+ * @ergoui/ergoui/core/variants: core's variants, the device tiers and the
+ * orientations. The laptop, desktop and desktop-4k ones come from core/theme.
+ */
+
+@import './breakpoints-variants.css';
+@import './orientation-variants.css';

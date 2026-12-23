@@ -61,7 +61,8 @@ That is the whole library, experimental parts included. Each other way in is its
   `core/breakpoints-theme`, `core/spacing-scale-theme` and `core/text-scale-theme`. What reads them comes
   after: `core/breakpoints-variants`, `core/responsive-rem-utilities` (`ergo-responsive-rem`, the calibration
   `ergo-yolo` brings in, after the breakpoints), `core/text-scale-utilities` and `core/text-box-trim-utilities`.
-  `core/orientation-variants` needs nothing.
+  `core/orientation-variants` needs nothing. `core/variants` and `core/utilities` are all of each, in that
+  order after `core/theme`.
 - **Colours:** `@ergoui/ergoui/extra/colors`, the palettes, the semantic tokens and the scheme (the
   page follows the OS into dark). The element defaults still read its tokens.
 - **More:** `@ergoui/ergoui/more`, or `more/base` (tokens and the utilities the element defaults
