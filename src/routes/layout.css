@@ -45,39 +45,6 @@
  */
 
 /*
- * Values that differ by scheme, mapped as the library maps its tokens
- * (colors/semantic.css): a raw value per scheme, and blocks that pick one.
- * The dark block is written twice because a media query and a selector cannot
- * share a body.
- *
- *   --docs-signika  the heading face: Signika on a light ground, Signika
- *                   Negative on a dark one
- */
-@layer base {
-	:root {
-		--docs-signika--light: 'Signika', sans-serif;
-		--docs-signika--dark: 'Signika Negative', sans-serif;
-	}
-
-	:root,
-	[data-theme='light'],
-	[data-theme='system'] {
-		--docs-signika: var(--docs-signika--light);
-	}
-
-	@media (prefers-color-scheme: dark) {
-		:root:not([data-theme]),
-		[data-theme='system'] {
-			--docs-signika: var(--docs-signika--dark);
-		}
-	}
-
-	[data-theme='dark'] {
-		--docs-signika: var(--docs-signika--dark);
-	}
-}
-
-/*
  * The vertical rhythm, drawn on the site's ground: a line centred on the top
  * of every body line box but the first, one body leading (--ergo-space-12)
  * apart, from one line below the top of the page. In rem, it follows the tier
@@ -814,33 +781,26 @@
 /*
  * The docs faces. A family is all a face needs: font-size-adjust has the
  * browser measure each one (see core/text-scale.css). B612 is Regular and Bold
- * only, so 500 renders at 400 and 600 at 700. Signika is variable, loaded
- * 400-700, with no italic. Roboto, Inter and EB Garamond are specimens on the
- * typography page.
- *
- * ergo-font-Signika names --docs-signika, mapped per scheme at the top of this
- * file. `@theme inline` writes the var() on the element, so it resolves in
- * that element's region, as bg-ergo-surface does. Signika Negative is cut for
- * light text on a dark ground, where a weight looks heavier; on a light
- * ground it looks thin.
+ * only, so 500 renders at 400 and 600 at 700. Atkinson Hyperlegible Next is
+ * variable, loaded 400-700 with its italic. Roboto, Inter and EB Garamond are
+ * specimens on the typography page.
  */
 @theme inline {
 	--ergo-font-family-B612: 'B612', sans-serif;
 	--ergo-font-family-B612_Mono: 'B612 Mono', ui-monospace, monospace;
 	/* Tailwind's mono, and through preflight code, kbd, samp and pre. */
 	--font-mono: var(--ergo-font-family-B612_Mono);
-	--ergo-font-family-Signika: var(--docs-signika);
+	--ergo-font-family-Atkinson_Hyperlegible_Next: 'Atkinson Hyperlegible Next', sans-serif;
 	--ergo-font-family-Roboto: 'Roboto', sans-serif;
 	--ergo-font-family-Inter: 'Inter', sans-serif;
 	--ergo-font-family-EB_Garamond: 'EB Garamond', serif;
 }
 
 /*
- * Headings in Signika, in the grade for their region's scheme. The element
- * defaults size them as ratios and the inherited font-size-adjust puts each
- * face's x-height on the step, so nothing here sizes them. Scoped to the B612
- * regions so the library's contracts, which probe on <body>, measure the
- * library rather than the docs. h6's italic is synthesised: the face has none.
+ * Headings in Atkinson Hyperlegible Next. The element defaults size them as
+ * ratios and the inherited font-size-adjust puts each face's x-height on the
+ * step, so nothing here sizes them. Scoped to the B612 regions so the library's
+ * contracts, which probe on <body>, measure the library rather than the docs.
  *
  * Tracked open by 0.03em: in em, unlike every length in the library, because
  * tracking has to grow with the glyphs, as the underline offset does (see
@@ -848,7 +808,7 @@
  */
 @layer base {
 	.ergo-font-B612 :where(h1, h2, h3, h4, h5, h6) {
-		@apply ergo-font-Signika;
+		@apply ergo-font-Atkinson_Hyperlegible_Next;
 		letter-spacing: 0.03em;
 	}
 }

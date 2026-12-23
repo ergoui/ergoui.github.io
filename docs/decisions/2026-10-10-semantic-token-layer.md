@@ -306,3 +306,8 @@ too.
 
 **Open:** the name is Moleskine's trademark, acceptable while the library is private and to be
 reconsidered before it is published.
+
+## Addendum — 2026-12-23: the docs' heading face no longer differs by scheme
+
+The docs headings are in Atkinson Hyperlegible Next, which has one cut for both schemes, so the
+per-scheme mapping of the heading face is gone from `src/routes/layout.css`.

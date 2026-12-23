@@ -25,7 +25,7 @@ lede: Every text size is a step of the scale, named for its x-height, so a step 
 	const fonts = [
 		{ name: 'B612', class: 'ergo-font-B612' },
 		{ name: 'B612 Mono', class: 'ergo-font-B612_Mono' },
-		{ name: 'Signika', class: 'ergo-font-Signika' },
+		{ name: 'Atkinson Hyperlegible Next', class: 'ergo-font-Atkinson_Hyperlegible_Next' },
 		{ name: 'Roboto', class: 'ergo-font-Roboto' },
 		{ name: 'Inter', class: 'ergo-font-Inter' },
 		{ name: 'EB Garamond', class: 'ergo-font-EB_Garamond' }
