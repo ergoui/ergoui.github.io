@@ -1,6 +1,6 @@
 /**
  * The base step's x-height measured in ink, the scale's order, and the docs
- * heading face per region.
+ * heading face.
  */
 
 import { expect, test } from '@playwright/test';
@@ -76,44 +76,19 @@ test.describe('Typography', () => {
 		}
 	});
 
-	/*
-	 * --docs-signika (src/routes/layout.css) is Signika on a light ground and
-	 * Signika Negative on a dark one, decided by the heading's own region. A face
-	 * read once on :root would pass the unpinned regions and fail the pinned ones.
-	 */
-	test('the docs heading face follows the scheme of its region', async ({ page }) => {
+	test('docs headings are in the heading face, at every level', async ({ page }) => {
 		await page.goto('/docs/core/text-scale', { waitUntil: 'networkidle' });
-		const expected = {
-			light: { light: 'Signika', dark: 'Signika Negative', system: 'Signika', none: 'Signika' },
-			dark: {
-				light: 'Signika',
-				dark: 'Signika Negative',
-				system: 'Signika Negative',
-				none: 'Signika Negative'
-			}
-		};
-		for (const os of ['light', 'dark']) {
-			await page.emulateMedia({ colorScheme: os });
-			await waitForStyleSettle(page);
-			const faces = await page.evaluate(() => {
-				const host = document.querySelector('.docs-shell-body');
-				const out = {};
-				for (const theme of ['light', 'dark', 'system', null]) {
-					const region = document.createElement('div');
-					if (theme) region.setAttribute('data-theme', theme);
-					const heading = document.createElement('h3');
-					heading.textContent = 'x';
-					region.appendChild(heading);
-					host.appendChild(region);
-					out[theme ?? 'none'] = getComputedStyle(heading)
-						.fontFamily.split(',')[0]
-						.replace(/["']/g, '')
-						.trim();
-					region.remove();
-				}
-				return out;
+		const faces = await page.evaluate(() => {
+			const host = document.querySelector('.docs-shell-body');
+			return ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'].map((level) => {
+				const heading = document.createElement(level);
+				heading.textContent = 'x';
+				host.append(heading);
+				const face = getComputedStyle(heading).fontFamily.split(',')[0].replace(/["']/g, '').trim();
+				heading.remove();
+				return face;
 			});
-			expect(faces, `OS ${os}`).toEqual(expected[os]);
-		}
+		});
+		expect(faces).toEqual(Array(6).fill('Atkinson Hyperlegible Next'));
 	});
 });

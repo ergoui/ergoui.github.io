@@ -101,8 +101,10 @@
 		text-decoration: underline;
 	}
 
+	/* No padding, so the rule is midway between the items. */
 	.ergo-dropdown li > hr {
 		margin: var(--ergo-space-2) 0;
+		padding: 0;
 	}
 
 	/*

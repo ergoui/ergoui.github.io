@@ -2107,7 +2107,7 @@ test.describe('Contract: hr', () => {
 
 	/*
 	 * One grey for dividers: the hr draws the token itself, not a fade of
-	 * currentColor. Its rule is its bottom border.
+	 * currentColor. Its rule is its top border.
 	 */
 	test('hr draws the divider colour, at full opacity', async ({ page }) => {
 		const host = await layIn(
@@ -2122,7 +2122,7 @@ test.describe('Contract: hr', () => {
 				color: cs.getPropertyValue(`border-${side}-color`)
 			});
 			return {
-				hr: read(getComputedStyle(hr), 'bottom'),
+				hr: read(getComputedStyle(hr), 'top'),
 				opacity: getComputedStyle(hr).opacity,
 				token: read(getComputedStyle(token), 'top')
 			};

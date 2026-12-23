@@ -212,8 +212,8 @@ See [typography-scale-design](./docs/decisions/2026-02-21-typography-scale-desig
   half-leading outward.
 - **A hairline is paid out of the padding beside it**, inside the box, because margins collapse and
   utilities replace them. Not a shadow, which forced colours removes. An `hr` is one line, the
-  rule centred on its mid-line and its thickness paid out of its own top padding; a theme sets its
-  colour and thickness (`--ergo-hr-color`, `--ergo-hr-thickness`).
+  rule centred on the ruler line it starts at and its thickness paid out of its own padding; a theme
+  sets its colour and thickness (`--ergo-hr-color`, `--ergo-hr-thickness`).
 
 **Vertical rhythm is whole lines** (the user's model):
 
@@ -560,9 +560,8 @@ which forced colours would keep. See [ergo-divider](./docs/decisions/2026-10-12-
 - **Spec pages open alike:** a title with no margins, the lede on the next line, then an `hr`, so
   the lede sits on a ruler line. Below any other heading's half-line margin, text sits on the
   mid-lines. The index has no lede.
-- **Faces:** B612 for text, B612 Mono for code, Signika for headings (Signika Negative on dark, cut
-  for light text on dark ground). The adjust draws them all at the x-height of the sentence they are
-  in.
+- **Faces:** B612 for text, B612 Mono for code, Atkinson Hyperlegible Next for headings, one cut in
+  both schemes. The adjust draws them all at the x-height of the sentence they are in.
 - **Spec pages do not override the type scale:** the element defaults size their headings.
 - **The core pages are markdown** (`+page.svx`, mdsvex, opened by `DocsTemplate.svelte` from their
   frontmatter's title and lede), so their prose is bare elements and only the element defaults can

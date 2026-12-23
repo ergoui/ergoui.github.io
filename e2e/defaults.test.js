@@ -384,8 +384,8 @@ test.describe('Element Defaults', () => {
 		expect(weight).toBeGreaterThanOrEqual(700);
 	});
 
-	// One line: half above as padding less the rule, the rule, half below as margin.
-	test('hr is one line, its rule on the mid-line', async ({ page }) => {
+	// One line: the rule, half a line of padding less the rule, half a line of margin.
+	test('hr is one line, its rule at the top of it', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.mobile);
 		await page.goto(URL, { waitUntil: 'networkidle' });
 
@@ -394,9 +394,11 @@ test.describe('Element Defaults', () => {
 			const computed = getComputedStyle(hr);
 			return {
 				line: parseFloat(getComputedStyle(document.body).lineHeight),
-				rule: parseFloat(computed.borderBottomWidth),
-				ruleStyle: computed.borderBottomStyle,
+				rule: parseFloat(computed.borderTopWidth),
+				ruleStyle: computed.borderTopStyle,
+				ruleBelow: parseFloat(computed.borderBottomWidth),
 				paddingTop: parseFloat(computed.paddingTop),
+				paddingBottom: parseFloat(computed.paddingBottom),
 				marginTop: parseFloat(computed.marginTop),
 				marginBottom: parseFloat(computed.marginBottom)
 			};
@@ -405,8 +407,12 @@ test.describe('Element Defaults', () => {
 		expect(styles.rule).toBeGreaterThan(0);
 		expect(styles.ruleStyle).toBe('solid');
 		expect(styles.marginTop).toBe(0);
-		expect(styles.paddingTop + styles.rule, 'half a line above the rule').toBe(styles.line / 2);
-		expect(styles.marginBottom, 'half a line below it').toBe(styles.line / 2);
+		expect(styles.paddingTop, 'nothing above the rule').toBe(0);
+		expect(styles.ruleBelow).toBe(0);
+		expect(styles.rule + styles.paddingBottom, 'the rule is paid from the padding').toBe(
+			styles.line / 2
+		);
+		expect(styles.marginBottom, 'the other half line').toBe(styles.line / 2);
 	});
 
 	test('address has normal font-style (not italic)', async ({ page }) => {

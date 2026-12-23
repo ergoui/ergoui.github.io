@@ -1,6 +1,6 @@
 /**
  * Every baseline on the /docs index sits on a ruler line, the 3rem body
- * leading drawn on the ground (.docs-on-grid in src/routes/layout.css).
+ * leading drawn on the ground.
  * Baselines are found, not computed: a zero-size inline-block at each end of a
  * block sits on its first and last.
  *
@@ -26,9 +26,8 @@ import { VIEWPORTS, VIEWPORT_SETS } from './fixtures.js';
 const PAGES = [
 	{
 		url: '/docs',
-		text: '.docs-on-grid :is(.docs-page-title, .docs-lede, .docs-map-title, .docs-map-blurb, .docs-map-label, .docs-map-desc)',
-		trimmed:
-			'.docs-on-grid :is(.docs-page-title, .docs-lede, .docs-map-title, .docs-map-blurb, .docs-map-link)',
+		text: '.docs-map :is(.docs-map-title, .docs-map-blurb, .docs-map-label, .docs-map-desc)',
+		trimmed: '.docs-map :is(.docs-map-title, .docs-map-blurb, .docs-map-label, .docs-map-desc)',
 		atLeast: 100
 	},
 	{

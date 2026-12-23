@@ -95,3 +95,15 @@ docs' ruler line (measured).
 
 **Unchanged:** the labelled divider and the vertical `hr` keep the grouping colour at 1px unless a
 theme sets the tokens.
+
+## Addendum (2026-12-23) — the `hr`'s rule is on a ruler line, not the mid-line
+
+**Decision.** The rule is the `hr`'s top border, centred on the line its box starts at. The `hr` is
+still one line of flow: the rule, half a line of padding less its thickness, half a line of margin.
+So nothing after it moves.
+
+**Why.** The docs' ruler lost its mid-lines on 2026-12-17, and a rule halfway between two drawn lines
+read as off the grid. On a line it takes the place of one.
+
+**Cost.** The space above the rule is only the margin of the block before it, so after a block with
+no margin the rule touches it. The dropdown spaces its own, with no padding on the `hr`.
