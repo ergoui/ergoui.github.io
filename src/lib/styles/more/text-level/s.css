@@ -4,18 +4,16 @@
  * Text no longer accurate, struck through. Needs @ergoui/ergoui/more/base.
  */
 
+/* The link underline's thickness floor: a hairline strike at the small end of
+   the scale can be missed, which inverts the meaning. */
+@utility ergo-s {
+	@apply line-through decoration-(length:--ergo-rule-thickness);
+}
+
 @layer base {
-	/* The boundary; each rule names its subject with &. See docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md. */
-	:where(
-		:root:not([data-ergo-defaults='off']) *,
-		[data-ergo-defaults='on'],
-		[data-ergo-defaults='on'] *
-	):not(:where(:not(:root)[data-ergo-defaults='off'], :not(:root)[data-ergo-defaults='off'] *)) {
-		/* The link underline's thickness floor: a hairline strike at the small
-		   end of the scale can be missed, which inverts the meaning. */
-		s& {
-			text-decoration: line-through;
-			text-decoration-thickness: var(--ergo-rule-thickness);
+	s {
+		@variant ergo-base {
+			@apply ergo-s;
 		}
 	}
 }

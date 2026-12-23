@@ -20,6 +20,7 @@ const UNIT_DIRS = readdirSync(MORE_DIR)
 const UTILITY_FILES = [
 	'more/base/controls-utilities.css',
 	'more/base/overlays-utilities.css',
+	'more/base/inline-utilities.css',
 	'core/text-scale-utilities.css',
 	'core/text-box-trim-utilities.css'
 ].map((f) => fileURLToPath(new URL(`../src/lib/styles/${f}`, import.meta.url)));

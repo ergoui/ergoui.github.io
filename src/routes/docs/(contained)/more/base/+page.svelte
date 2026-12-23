@@ -34,6 +34,10 @@
 		},
 		{ name: 'ergo-disabled', desc: 'The disabled look: half opacity and a not-allowed cursor.' },
 		{
+			name: 'ergo-inline-leading',
+			desc: 'Half a rem less leading than the line, for a run in another face or box, so it does not grow the line.'
+		},
+		{
 			name: 'ergo-dialog-surface',
 			desc: 'A modal surface: raised, with a shadow, a transparent border for forced colours to draw, and the page behind dimmed and blurred.'
 		},

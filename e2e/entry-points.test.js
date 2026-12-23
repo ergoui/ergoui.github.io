@@ -428,6 +428,15 @@ test.describe('Entry points', () => {
 		['caption', 'tabular/table', (c) => `<table><caption${c}>Text</caption></table>`],
 		['th', 'tabular/table', (c) => `<table><thead><tr><th${c}>Head</th></tr></thead></table>`],
 		['td', 'tabular/table', (c) => `<table><tr><td${c}>Cell</td></tr></table>`],
+		['a', 'text-level/a', (c) => `<p><a href="#x"${c}>Text</a></p>`],
+		['abbr', 'text-level/abbr', (c) => `<p><abbr title="Text"${c}>Text</abbr></p>`],
+		// Not the italics, sub or sup, which look the same without the unit: it
+		// restates the browser's or preflight's own style.
+		...['b', 'code', 'kbd', 'mark', 's', 'samp', 'small', 'strong', 'u'].map((tag) => [
+			tag,
+			`text-level/${tag}`,
+			(c) => `<p><${tag}${c}>Text</${tag}></p>`
+		]),
 		...[1, 2, 3, 4, 5, 6].map((n) => [`h${n}`, `headings/h${n}`, (c) => `<h${n}${c}>Text</h${n}>`])
 	].map(([tag, unit, markup]) => [tag, `more/${unit}.css`, markup]);
 
@@ -445,8 +454,9 @@ test.describe('Entry points', () => {
 			const plain = await look(without, markup(''));
 			const named = await look(css, markup(` class="ergo-${tag}"`));
 
-			expect(compare(plain, await look(css, markup(''))), 'imported, not named').toEqual([]);
-			expect(compare(plain, named), `ergo-${tag} must style the element`).not.toEqual([]);
+			// The same markup, so every property counts, inherited ones too.
+			expect(differences(plain, await look(css, markup(''))), 'imported, not named').toEqual([]);
+			expect(differences(plain, named), `ergo-${tag} must style the element`).not.toEqual([]);
 			expect(
 				compare(named, await look(css, `<div class="ergo-base">${markup('')}</div>`)),
 				`in ergo-base it must look like ergo-${tag}`

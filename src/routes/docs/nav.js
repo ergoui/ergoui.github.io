@@ -97,7 +97,7 @@ export const sections = [
 			{
 				href: '/docs/more/text-level',
 				label: 'Text-level',
-				desc: 'a, strong, em, small, mark, abbr, sub, sup, code, kbd, samp',
+				desc: 'a, strong, em, small, mark, abbr, u, s, sub, sup, code, kbd, samp',
 				indent: true
 			},
 			{

@@ -1,0 +1,18 @@
+/*
+ * ergo-inline-leading (more/base): half a rem less leading than the line, for
+ * a run in another face, weight or box: small, code, kbd, samp, bold, a badge.
+ *
+ * Leading is a length and inherits as one, so such a run would carry its line's
+ * leading around a different face, sit lower and grow the line (measured
+ * +1-2px). `1lh` is the parent's leading. Rounded down, because Chromium
+ * rounds a fractional half-leading outward. Unrounded first: Chromium has had
+ * `lh` since 109 and `round()` only since 125, and an engine in between drops
+ * the rounded declaration whole. Not `line-height: 0`, as sub and sup use: that
+ * collapses the element's own lines once it is made block
+ * (`<small class="block">`). See
+ * docs/decisions/2026-10-10-rendered-vertical-rhythm.md.
+ */
+@utility ergo-inline-leading {
+	line-height: calc(1lh - var(--ergo-space-2));
+	line-height: round(down, calc(1lh - var(--ergo-space-2)), 1px);
+}
