@@ -22,7 +22,7 @@
 <h1 class="ergo-sr-only">Center Layout</h1>
 
 <div class="min-h-dvh py-16">
-	<!-- Default width (54rem, 19.6–21.0° where it fits — see tokens.css) -->
+	<!-- Default width (54rem, 19.6–21.0° where it fits — see tokens-theme.css) -->
 	<div class="ergo-lt-center rounded-lg bg-eigengrau-900 p-4 text-eigengrau-50">
 		Default 54rem ergonomic line width.
 	</div>

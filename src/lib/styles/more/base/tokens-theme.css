@@ -1,10 +1,10 @@
 /*
  * ErgoUI design tokens that are not colour, type or spacing: touch targets,
  * radius, glyph offsets, borders, motion, the focus ring, line width and
- * z-index. Custom properties only; the radii read core/spacing-scale-theme.
+ * z-index, in Tailwind's theme layer. Values only; the radii read core/spacing-scale-theme.
  */
 
-:root {
+@theme static {
 	/*
 	 * Touch targets are rem, not px: do not move them to px. A target is found
 	 * and aimed at by eye, so it scales with the tier like everything else
@@ -124,12 +124,14 @@
 	--ergo-z-fixed: 1200;
 }
 
-@media (prefers-reduced-motion: reduce) {
-	:root {
-		--ergo-duration-instant: 0ms;
-		--ergo-duration-fast: 0ms;
-		--ergo-duration-normal: 0ms;
-		--ergo-duration-slow: 0ms;
-		--ergo-duration-slower: 0ms;
+@layer theme {
+	@media (prefers-reduced-motion: reduce) {
+		:root {
+			--ergo-duration-instant: 0ms;
+			--ergo-duration-fast: 0ms;
+			--ergo-duration-normal: 0ms;
+			--ergo-duration-slow: 0ms;
+			--ergo-duration-slower: 0ms;
+		}
 	}
 }

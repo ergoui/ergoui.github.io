@@ -27,7 +27,7 @@ const ON_THE_SCALE = [
 	// The size of the context.
 	/^1em$/,
 	/^inherit$/,
-	// The relative steps, each with its reason in typography.css.
+	// The relative steps, each with its reason in typography-theme.css.
 	/^calc\(var\(--ergo-text-relative-(small|fine)\) \* 1em\)$/
 ];
 

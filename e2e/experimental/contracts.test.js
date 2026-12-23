@@ -1886,7 +1886,7 @@ test.describe('Contract: ergo-tooltip on the spec page', () => {
 /*
  * ergo-divider, and the hr whose rule it shares: the hr, an hr turned on its
  * side by aria-orientation, and a label with a rule either side. All three
- * draw one rule, in the subtle border colour tokens.css names for dividers.
+ * draw one rule, in the subtle border colour tokens-theme.css names for dividers.
  * See docs/decisions/2026-10-12-ergo-divider.md.
  */
 test.describe('Contract: ergo-divider', () => {

@@ -153,7 +153,7 @@
 		</p>
 		<p>
 			Variables like <code>--ergo-ring-width</code> and <code>--ergo-touch-min</code> are defined in
-			<code>tokens.css</code>. Use <code>color-mix()</code> for theme-agnostic borders.
+			<code>tokens-theme.css</code>. Use <code>color-mix()</code> for theme-agnostic borders.
 		</p>
 		<p>
 			Run <code>bun run dev</code> to start development, or <code>bun run build</code> for production.

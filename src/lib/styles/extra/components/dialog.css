@@ -41,7 +41,7 @@
  * <dialog> holding prose.
  *
  * The surface, edge, shadow, backdrop and scroll lock are the overlay
- * utilities (overlays.css), so it needs no element unit. See
+ * utilities (overlays-utilities.css), so it needs no element unit. See
  * docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md.
  */
 

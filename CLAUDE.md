@@ -250,7 +250,7 @@ See [spacing-scale-in-rem](./docs/decisions/2026-08-09-spacing-scale-in-rem.md) 
 ## Line Width
 
 **`--ergo-line-width` is 54rem, an angle: 19.6–21.0° wherever it fits** at the calibrated
-distances (28.0° on a 24" 1080p at 60cm), inside the ~30° oculomotor ceiling `tokens.css` states as
+distances (28.0° on a 24" 1080p at 60cm), inside the ~30° oculomotor ceiling `tokens-theme.css` states as
 a working hypothesis. A retune that changes what a rem subtends must recompute it. The laptop line
 is 972px, the whole rem nearest the ~960px the user set. Measured: 60.4 characters a line in B612
 and 64.1 in Roboto at the base step, inside the ≤70 review consensus.
@@ -258,7 +258,7 @@ and 64.1 in Roboto at the base step, inside the ≤70 review consensus.
 **The angular framing of line length is ErgoUI's own extension, not a cited result.** Reading studies
 report characters per line, and the strongest modern result (Atilgan, Xiong & Legge 2020) is a floor
 of 13 with no upper bound. The argument for degrees (character count depends on the face) is stated
-in `tokens.css` so it can be argued with.
+in `tokens-theme.css` so it can be argued with.
 
 ## Colour
 
@@ -305,9 +305,8 @@ with its colour, its text colour and its surface.
 - **`::selection` is never inside `:where()`**, where a pseudo-element is invalid and silently
   dropped.
 - **A theme preset is a file of token overrides on `[data-ergo-theme]`** (`@ergoui/ergoui/themes/moleskine`,
-  experimental), imported after the library. An override of a token `tokens.css` declares unlayered must be
-  unlayered too, or the root's declaration wins: the moleskine ruling held only inside regions
-  (measured).
+  experimental), imported after the library. Its overrides are in the
+  base layer, which beats the `theme` layer the tokens are in.
 - **The docs wear the moleskine theme, light in every OS setting,** so a `data-theme="light"` region
   inside shows the theme's paper. Colour that names a role is a token or a tint of the text; palette
   colours belong only on specimens that paint their own surface and text.

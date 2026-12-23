@@ -42,7 +42,7 @@
 
 @layer components {
 	.ergo-drawer {
-		/* The surface, edge, shadow and backdrop: see overlays.css. */
+		/* The surface, edge, shadow and backdrop: see overlays-utilities.css. */
 		@apply ergo-dialog-surface;
 		/* The deeper side inset: which side the drawer meets depends on the direction. */
 		--ergo-drawer-inset-side: max(var(--safe-area-inset-left), var(--safe-area-inset-right));

@@ -2020,7 +2020,7 @@ for (const scheme of ['light', 'dark']) {
 					ratio,
 					`--ergo-border on ${surface} is ${ratio.toFixed(2)}:1 in the ${scheme} scheme, ` +
 						`against the 3:1 of WCAG 1.4.11. This is the guarantee the currentColor mix ` +
-						`in tokens.css explicitly could not make — if it does not hold here, the ` +
+						`in tokens-theme.css explicitly could not make — if it does not hold here, the ` +
 						`token layer has not bought anything.`
 				).toBeGreaterThanOrEqual(3);
 			});
@@ -2114,7 +2114,7 @@ async function layIn(page, html, { width = '60rem', id = 'probe' } = {}) {
 
 /*
  * hr: the thematic break draws its rule in --ergo-border-subtle-color, the
- * colour tokens.css names for dividers, at full opacity.
+ * colour tokens-theme.css names for dividers, at full opacity.
  */
 test.describe('Contract: hr', () => {
 	test.beforeEach(async ({ page }) => {

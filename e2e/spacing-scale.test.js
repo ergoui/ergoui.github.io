@@ -23,7 +23,7 @@ const SPACING_PROPERTY =
  * Where the scales are defined, so the only files allowed raw lengths. By
  * name, not pattern, so no other file acquires the licence.
  */
-const SCALE_SOURCES = ['core/spacing-scale-theme.css', 'more/base/tokens.css'].map((f) =>
+const SCALE_SOURCES = ['core/spacing-scale-theme.css', 'more/base/tokens-theme.css'].map((f) =>
 	join(STYLES, f)
 );
 
@@ -103,7 +103,7 @@ test.describe('Spacing scale ledger', () => {
 			offenders,
 			'Each of these bypasses the spacing scale. Use --ergo-space-* or ' +
 				'--ergo-radius-*; if the value genuinely does not belong on the grid, ' +
-				'give it a named token in tokens.css with a stated reason.'
+				'give it a named token in tokens-theme.css with a stated reason.'
 		).toEqual([]);
 	});
 

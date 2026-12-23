@@ -54,7 +54,7 @@
  * It is a reserve, not what typical readers pick: normally sighted readers
  * choose about 0.21°, near the Critical Print Size; this sizes for ageing
  * eyes, reduced acuity, fatigue and glare as well. Sources and history:
- * docs/decisions/2026-02-22-root-font-scaling.md. Line width: tokens.css.
+ * docs/decisions/2026-02-22-root-font-scaling.md. Line width: tokens-theme.css.
  */
 
 /*

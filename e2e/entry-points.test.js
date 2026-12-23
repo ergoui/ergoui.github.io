@@ -810,6 +810,24 @@ test.describe('Entry points: core', () => {
 		expect(wrong).toEqual([]);
 	});
 
+	test("more/base's hubs import every file with their suffix, and more/base imports the hubs", () => {
+		const base = join(STYLES, 'more/base');
+		const imports = (file) =>
+			[...readFileSync(file, 'utf8').matchAll(/@import '\.\/(?:base\/)?([\w-]+)\.css'/g)].map(
+				(m) => m[1]
+			);
+		const hubs = Object.keys(HUBS);
+		const files = readdirSync(base).map((f) => f.replace('.css', ''));
+		expect(hubs.flatMap((hub) => imports(join(base, `${hub}.css`))).sort()).toEqual(
+			files.filter((f) => !hubs.includes(f)).sort()
+		);
+		for (const hub of hubs) {
+			const strays = imports(join(base, `${hub}.css`)).filter((f) => !f.endsWith(`-${hub}`));
+			expect(strays, `more/base/${hub}`).toEqual([]);
+		}
+		expect(imports(join(STYLES, 'more/base.css'))).toEqual(hubs);
+	});
+
 	test('core and each part compile by package name, after the parts they need', async () => {
 		const broken = [];
 		const tries = [

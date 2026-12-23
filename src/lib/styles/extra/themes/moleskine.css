@@ -23,12 +23,6 @@
  * (computed): a grouping line has no 3:1 floor. The hr is ink, 4px thick.
  */
 
-/* Unlayered, as tokens.css declares it: a layered declaration loses to that on the root. */
-:root[data-ergo-theme='moleskine'],
-[data-ergo-theme='moleskine'] {
-	--ergo-border-subtle-color: #cccebc;
-}
-
 @layer base {
 	/* :root[…] ties extra/colors/scheme.css's OS-dark mapping in specificity, and comes after it. */
 	:root[data-ergo-theme='moleskine'],
@@ -39,6 +33,7 @@
 		--ergo-surface-raised--light: oklch(94.83% 0.0197 103.57);
 		--ergo-surface-sunken--light: oklch(91.53% 0.0197 103.57);
 		--ergo-on-surface--light: #111111;
+		--ergo-border-subtle-color: #cccebc;
 		/* currentColor, so the hr is the ink of the text it sits in. */
 		--ergo-hr-color: currentColor;
 		--ergo-hr-thickness: 4px;

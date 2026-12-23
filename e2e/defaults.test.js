@@ -349,7 +349,7 @@ test.describe('Element Defaults', () => {
 
 		expect(styles).not.toBeNull();
 		expect(styles.padding).toBeGreaterThan(0);
-		// Transparent, for forced colours to repaint (ergo-dialog-surface, overlays.css).
+		// Transparent, for forced colours to repaint (ergo-dialog-surface, overlays-utilities.css).
 		expect(styles.borderColor).toMatch(/rgba\(0, 0, 0, 0\)|transparent/);
 	});
 

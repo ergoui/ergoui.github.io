@@ -172,3 +172,8 @@ has a hub, `core/theme`, `core/variants` and `core/utilities`, and `core` is the
 The tokens were in an unlayered `:root`, so an override inside any layer lost without a word (measured,
 Chromium and WebKit); in the `theme` layer it wins. `@theme static`, because plain `@theme` drops a token
 nothing in the CSS reads. The docs pages keep their URLs.
+
+`more/base` is built the same way, and is still one entry point: its files are not. So `--ergo-line-width`
+and the other shared tokens can be overridden in any layer too, and the moleskine theme sets its ruling
+beside its other overrides. `--ergo-text-relative-*` stays out of `@theme`, where `ergo-text-*` would make
+a class of each.

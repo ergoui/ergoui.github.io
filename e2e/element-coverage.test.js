@@ -17,9 +17,9 @@ const UNIT_DIRS = readdirSync(MORE_DIR)
 	.filter((entry) => entry !== 'base' && statSync(join(MORE_DIR, entry)).isDirectory())
 	.map((entry) => join(MORE_DIR, entry));
 const UTILITY_FILES = [
-	'more/base/controls.css',
-	'more/base/overlays.css',
-	'more/base/typography.css',
+	'more/base/controls-utilities.css',
+	'more/base/overlays-utilities.css',
+	'more/base/typography-utilities.css',
 	'core/text-scale-utilities.css',
 	'core/text-box-trim-utilities.css'
 ].map((f) => fileURLToPath(new URL(`../src/lib/styles/${f}`, import.meta.url)));
