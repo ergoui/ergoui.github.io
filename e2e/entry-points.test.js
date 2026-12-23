@@ -703,7 +703,7 @@ test.describe('Entry points: core', () => {
 		'responsive-rem': ['breakpoints'],
 		'spacing-scale': [],
 		'text-scale': [],
-		'text-box-trim-utils': ['spacing-scale'],
+		'text-box-trim-utils': ['text-scale'],
 		'orientation-ext': []
 	};
 	/** Read by core but owned by Tailwind. */

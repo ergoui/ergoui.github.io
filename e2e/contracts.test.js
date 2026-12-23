@@ -1646,6 +1646,25 @@ test.describe('Contract: the type scale utilities carry their own leading', () =
 		);
 	});
 
+	/* The trim rounds to --ergo-line, which the leading makes, not to a spacing step of the same size. */
+	test('trimmed text is one line tall at any leading', async ({ page }) => {
+		for (const xHeights of [3, 4]) {
+			const { height, line } = await page.evaluate((n) => {
+				document.documentElement.style.setProperty('--ergo-leading-x-heights', n);
+				const p = document.createElement('p');
+				p.textContent = 'Hxg';
+				document.body.appendChild(p);
+				const out = {
+					height: p.getBoundingClientRect().height,
+					line: n * parseFloat(getComputedStyle(document.documentElement).fontSize)
+				};
+				p.remove();
+				return out;
+			}, xHeights);
+			expect(height / line, `at ${xHeights} x-heights a line`).toBeCloseTo(1, 2);
+		}
+	});
+
 	/*
 	 * And in the faces drawn largest for their step: the adjust draws a face with
 	 * a small x-height for its size larger than nominal (Georgia 4%, Times New

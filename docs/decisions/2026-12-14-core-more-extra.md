@@ -145,3 +145,10 @@ it in the text colour needs another way, such as gradients in `currentColor`, st
   layers can split into packages later without moving a file.
 - **Extra as the new name for experimental:** not that, because status is its own axis, and a part of
   extra can be held to its claims once it is ready.
+
+## Addendum (2026-12-23) — the trim needs the text scale, not the spacing scale
+
+The body line has a token, `--ergo-line`, in `core/text-scale`: the leading in x-heights times 1rem.
+The trim rounds to it. Before, the text scale took the line from the leading and the trim took it
+from `--ergo-space-12`, so with the leading at 4 a trimmed line of body text was 0.75 of a line tall
+(measured, Chromium and WebKit). At the default leading nothing moves (measured at four tiers).

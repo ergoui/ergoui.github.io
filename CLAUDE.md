@@ -202,7 +202,8 @@ See [typography-scale-design](./docs/decisions/2026-02-21-typography-scale-desig
 - **The spacing bridge is root-scoped**, a limitation: a Tailwind spacing step set lower down does
   not retune ErgoUI spacing.
 - **Leading is spacing, so it is rem, in whole body lines:** body one line, `h1` and `h2` two,
-  `h3`–`h6` one. Every absolute font-size states its own leading, because a length inherits as a
+  `h3`–`h6` one. The body line is `--ergo-line`, derived from the leading, and the trim rounds to it, so
+  the two cannot drift apart. Every absolute font-size states its own leading, because a length inherits as a
   length (body's leading once overlapped the largest step, measured). Three x-heights a line is
   forced: it is the only ratio that puts every step's leading on the grid.
 - **No runtime collision floor.** A contract measures rendered ink in three faces instead. What

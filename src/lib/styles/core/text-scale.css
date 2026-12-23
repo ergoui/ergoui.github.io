@@ -69,6 +69,12 @@
 	 * face. See docs/decisions/2026-08-10-leading-in-rem.md.
 	 */
 	--ergo-leading-x-heights: 3;
+
+	/*
+	 * The body line: the leading of the base step, whose x-height is 1rem. The
+	 * trim rounds to it, so text keeps its lines when the leading changes.
+	 */
+	--ergo-line: calc(var(--ergo-leading-x-heights) * 1rem);
 }
 
 /*
