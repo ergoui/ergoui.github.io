@@ -683,14 +683,14 @@
  * specimens on the typography page.
  */
 @theme inline {
-	--ergo-font-family-B612: 'B612', sans-serif;
-	--ergo-font-family-B612_Mono: 'B612 Mono', ui-monospace, monospace;
+	--font-B612: 'B612', sans-serif;
 	/* Tailwind's mono, and through preflight code, kbd, samp and pre. */
-	--font-mono: var(--ergo-font-family-B612_Mono);
-	--ergo-font-family-Atkinson_Hyperlegible_Next: 'Atkinson Hyperlegible Next', sans-serif;
-	--ergo-font-family-Roboto: 'Roboto', sans-serif;
-	--ergo-font-family-Inter: 'Inter', sans-serif;
-	--ergo-font-family-EB_Garamond: 'EB Garamond', serif;
+	--font-mono: 'B612 Mono', ui-monospace, monospace;
+	--font-system-ui: system-ui, sans-serif;
+	--font-Atkinson_Hyperlegible_Next: 'Atkinson Hyperlegible Next', sans-serif;
+	--font-Roboto: 'Roboto', sans-serif;
+	--font-Inter: 'Inter', sans-serif;
+	--font-EB_Garamond: 'EB Garamond', serif;
 }
 
 /*
@@ -705,7 +705,7 @@
  */
 @layer base {
 	.docs-headings :where(h1, h2, h3, h4, h5, h6) {
-		@apply ergo-font-Atkinson_Hyperlegible_Next;
+		@apply font-Atkinson_Hyperlegible_Next;
 		letter-spacing: 0.03em;
 	}
 }

@@ -254,3 +254,9 @@ Three identities survive the renumbering:
 - leading is three targets;
 - a 0.25rem grid step is 3u;
 - leading in grid steps equals size in u, so the base step leads 12 steps, 3rem.
+
+## Addendum (2026-12-23) — faces are Tailwind's `--font-*`
+
+`--ergo-font-family-*` and `ergo-font-*` are gone. They carried each face's metrics until
+`font-size-adjust` had the browser measure the face; after that they set `font-family` and nothing else,
+which Tailwind's `--font-*` and `font-*` do. A page renames its tokens and classes.

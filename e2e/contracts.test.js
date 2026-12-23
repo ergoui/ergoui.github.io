@@ -37,13 +37,8 @@ const TYPE_SCALE_UNITS = {
 	'5xl': 32
 };
 
-/** Fonts declared on the typography spec page, with the family each must resolve to. */
-const FONTS = [
-	{ utility: 'ergo-font-B612', expect: /B612/i },
-	{ utility: 'ergo-font-Roboto', expect: /Roboto/i },
-	{ utility: 'ergo-font-Inter', expect: /Inter/i },
-	{ utility: 'ergo-font-EB_Garamond', expect: /EB Garamond/i }
-];
+/** The faces the text scale page shows, by their Tailwind class. */
+const FONTS = ['font-B612', 'font-Roboto', 'font-Inter', 'font-EB_Garamond'];
 
 /** Tolerance for rendered x-height vs. target. Hinting and rounding cost ~1%. */
 const X_HEIGHT_TOLERANCE = 0.02;
@@ -85,26 +80,9 @@ test.describe('Contract: typography', () => {
 		await waitForStyleSettle(page);
 	});
 
-	// CLAIM: ergo-font-* sets font-family.
-	for (const { utility, expect: expected } of FONTS) {
-		test(`${utility} applies its font-family`, async ({ page }) => {
-			const family = await page
-				.locator(`.${utility}`)
-				.first()
-				.evaluate((el) => getComputedStyle(el).fontFamily);
-
-			expect(
-				family,
-				`${utility} must resolve to ${expected}, got "${family}". ` +
-					`A bare \`*\` in a declaration value is not substituted by Tailwind — ` +
-					`\`font-family: *, sans-serif\` ships literally and is dropped as invalid.`
-			).toMatch(expected);
-		});
-	}
-
 	// CLAIM: each step's x-height is its units, in every face. One test per face:
 	// every step is measured in one load, and the failure lists every miss.
-	for (const { utility } of FONTS) {
+	for (const utility of FONTS) {
 		test(`${utility} renders every step at its target x-height`, async ({ page }) => {
 			// Probes, not the spec page: it renders only three steps, and the
 			// contract belongs to the utilities.
@@ -160,11 +138,11 @@ test.describe('Contract: typography', () => {
 	}
 
 	// CLAIM: ergo-text-* needs nothing but itself: a font-size and an adjust give
-	// the step in whatever face the page is in, with no ergo-font-* or metrics.
-	test('ergo-text-* needs no ergo-font-* and no metrics', async ({ page }) => {
+	// the step in whatever face the page is in, with no font metrics.
+	test('ergo-text-* needs no font metrics', async ({ page }) => {
 		const result = await page.evaluate(() => {
 			// Mounted on <body>, outside the wrapper the docs layout puts
-			// ergo-font-B612 on, under a size no step would produce.
+			// font-B612 on, under a size no step would produce.
 			const host = document.createElement('div');
 			host.style.fontSize = '100px';
 			document.body.appendChild(host);
@@ -750,13 +728,13 @@ test.describe('Contract: element defaults use the type scale', () => {
 	 * any face. Measured in Georgia and Times New Roman, whose x-heights are the
 	 * furthest from half their font-size of the faces to hand.
 	 */
-	for (const face of ['ergo-font-Georgia', 'ergo-font-Times_New_Roman']) {
+	for (const face of ['Georgia', 'Times New Roman']) {
 		test(`${face} without a step keeps the x-heights of the scale`, async ({ page }) => {
 			const measured = await page.evaluate((face) => {
 				const ctx = document.createElement('canvas').getContext('2d');
-				const read = (className) => {
+				const read = (family) => {
 					const host = document.createElement('div');
-					if (className) host.className = className;
+					if (family) host.style.fontFamily = family;
 					document.body.appendChild(host);
 					const xHeight = (tag) => {
 						const el = document.createElement(tag);
@@ -1671,12 +1649,12 @@ test.describe('Contract: the type scale utilities carry their own leading', () =
 	 * Roman 12%, measured), capitals and descenders with it, while the leading
 	 * does not move.
 	 */
-	for (const face of ['ergo-font-Georgia', 'ergo-font-Times_New_Roman']) {
+	for (const face of ['Georgia', 'Times New Roman']) {
 		test(`every step clears its ink in ${face}`, async ({ page }) => {
 			const measured = await page.evaluate(
 				({ steps, face }) => {
 					const host = document.createElement('div');
-					host.className = face;
+					host.style.fontFamily = face;
 					document.body.appendChild(host);
 					const ctx = document.createElement('canvas').getContext('2d');
 					const out = [];

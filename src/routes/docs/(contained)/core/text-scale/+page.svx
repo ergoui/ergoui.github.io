@@ -23,12 +23,12 @@ lede: Every text size is a step of the scale, named for its x-height, so a step 
 	const angle = (u) => ((u / 12) * 0.38).toFixed(2);
 
 	const fonts = [
-		{ name: 'B612', class: 'ergo-font-B612' },
-		{ name: 'B612 Mono', class: 'ergo-font-B612_Mono' },
-		{ name: 'Atkinson Hyperlegible Next', class: 'ergo-font-Atkinson_Hyperlegible_Next' },
-		{ name: 'Roboto', class: 'ergo-font-Roboto' },
-		{ name: 'Inter', class: 'ergo-font-Inter' },
-		{ name: 'EB Garamond', class: 'ergo-font-EB_Garamond' }
+		{ name: 'B612', class: 'font-B612' },
+		{ name: 'B612 Mono', class: 'font-mono' },
+		{ name: 'Atkinson Hyperlegible Next', class: 'font-Atkinson_Hyperlegible_Next' },
+		{ name: 'Roboto', class: 'font-Roboto' },
+		{ name: 'Inter', class: 'font-Inter' },
+		{ name: 'EB Garamond', class: 'font-EB_Garamond' }
 	];
 </script>
 

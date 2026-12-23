@@ -89,7 +89,7 @@ test.describe('Form Defaults', () => {
 		await page.goto(URL, { waitUntil: 'networkidle' });
 
 		// `font: inherit` must beat the UA's form font. Compared with the input's
-		// parent, not <body>, which is outside the docs wrapper that sets ergo-font-B612.
+		// parent, not <body>, which is outside the docs wrapper that sets font-B612.
 		const fonts = await page.evaluate(() => {
 			const input = document.querySelector('input[type="text"]');
 			return {

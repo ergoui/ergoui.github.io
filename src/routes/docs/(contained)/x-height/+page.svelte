@@ -22,13 +22,13 @@
 	const faces = [
 		{
 			name: 'system-ui',
-			utility: 'ergo-font-system-ui',
+			utility: 'font-system-ui',
 			note: 'whatever face this system has (San Francisco on a Mac)',
 			glyph: 'San Francisco’s x reaches 1040 of 2048 units, the x-height its font file gives.'
 		},
 		{
 			name: 'B612',
-			utility: 'ergo-font-B612',
+			utility: 'font-B612',
 			note: 'the face these docs are set in',
 			glyph:
 				'Its font file gives an x-height of 1100 of 2000 units, but the diagonal strokes of its x ' +
@@ -227,7 +227,7 @@
 					y={at(SQUARES / 2)}
 					text-anchor="middle"
 					fill="currentColor"
-					class="ergo-font-system-ui ergo-text-base"
+					class="font-system-ui ergo-text-base"
 				>
 					x
 				</text>

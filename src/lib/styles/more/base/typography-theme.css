@@ -1,19 +1,8 @@
 /*
- * Font families for ergo-font-*, and the two ratios that set text below its
- * context (more/base).
- *
- *   @theme inline { --ergo-font-family-Roboto: 'Roboto', sans-serif; }
+ * The two ratios that set text below its context (more/base). Not @theme:
+ * ergo-text-* takes its steps from --ergo-text-*, and would make a class of
+ * each.
  */
-
-@theme inline {
-	/* Families for ergo-font-*. A family is all a face needs. Add your own in your @theme. */
-	--ergo-font-family-system-ui: system-ui, sans-serif;
-	--ergo-font-family-Arial: Arial, Helvetica, sans-serif;
-	--ergo-font-family-Georgia: Georgia, serif;
-	--ergo-font-family-Times_New_Roman: 'Times New Roman', Times, serif;
-}
-
-/* Not @theme: ergo-text-* takes its steps from --ergo-text-*, and would make a class of each ratio. */
 @layer theme {
 	:root {
 		/*

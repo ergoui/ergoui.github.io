@@ -44,7 +44,7 @@ initOrientationExtended();
 	description="An experimental layout, ergo-app-shell--navbar, shown edge to edge: responsive navbar positioning."
 />
 
-<div class="docs-headings ergo-app-shell--navbar h-dvh ergo-font-B612 ergo-text-base">
+<div class="docs-headings ergo-app-shell--navbar h-dvh font-B612 ergo-text-base">
 	<main class="ergo-app-shell--navbar-main p-4">
 		<div class="mx-auto ergo-container">
 			<h1 class="mb-8 ergo-text-xl font-bold">ergo-app-shell--navbar</h1>

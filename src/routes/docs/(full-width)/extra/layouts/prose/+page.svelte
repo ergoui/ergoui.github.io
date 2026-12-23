@@ -22,7 +22,7 @@
 <!-- The demo runs edge to edge, so the page's title is for assistive technology only. -->
 <h1 class="ergo-sr-only">Prose Layout</h1>
 
-<div class="docs-headings min-h-dvh p-4 ergo-font-B612 ergo-text-base">
+<div class="docs-headings min-h-dvh p-4 font-B612 ergo-text-base">
 	<!-- Default prose wrapper -->
 	<article class="ergo-lt-prose" data-testid="prose-default">
 		<h1 role="none" class="ergo-text-2xl font-bold">The Art of Readable Typography</h1>

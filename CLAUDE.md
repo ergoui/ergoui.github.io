@@ -338,7 +338,7 @@ entry point**, in layers that lean only on those below
   the others are utilities (`-utilities`) and variants (`-variants`), each after the theme it reads. Each suffix has a hub, imported in this order: `core/theme`, `core/variants`, `core/utilities`.
   Inert until named, `ergo-responsive-rem` included. A part never imports another; the parts each needs are
   recorded in `e2e/entry-points.test.js`, read from the source.
-- **more** (`src/lib/styles/more/`): `more/base` (tokens, font families, line width, the control,
+- **more** (`src/lib/styles/more/`): `more/base` (tokens, line width, the control,
   overlay and screen-reader utilities), imported once before any unit and inert; then `more/focus`, and
   one unit per element (`more/hr`), grouped in the HTML specification's content
   categories (`more/grouping`, folders of the same name); `more/elements` is every unit.

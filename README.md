@@ -118,16 +118,17 @@ were designed at. See [root-font-scaling](./docs/decisions/2026-02-22-root-font-
 
 Anchored on the x-height. Each step is an x-height; `ergo-text-*` sets a font-size of twice it and
 `font-size-adjust: 0.5`, so the browser draws any face with its x-height on the step. There are no
-font metrics to configure: a face needs only its family.
+font metrics to configure: a face needs only its family, in
+Tailwind's `--font-*`.
 
 ```css
 @theme inline {
-	--ergo-font-family-Roboto: 'Roboto', sans-serif;
+	--font-Roboto: 'Roboto', sans-serif;
 }
 ```
 
 ```html
-<p class="ergo-font-Roboto ergo-text-base">Body text</p>
+<p class="font-Roboto ergo-text-base">Body text</p>
 ```
 
 Scale: `xs` (8u) · `sm` (10u) · `base` (12u) · `lg` (14u) · `xl` (16u) · `2xl` (20u) · `3xl` (24u) ·

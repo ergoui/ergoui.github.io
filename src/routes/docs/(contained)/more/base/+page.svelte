@@ -1,6 +1,5 @@
 <script>
 	import DocsHead from '../../../DocsHead.svelte';
-	import { resolve } from '$app/paths';
 	import ScrollRegion from '../../../ScrollRegion.svelte';
 	import { onMount } from 'svelte';
 
@@ -230,9 +229,9 @@
 	</div>
 	<p>
 		Base also holds the screen-reader utilities (<code>ergo-sr-only</code>,
-		<code>ergo-not-sr-only</code>, <code>ergo-not-sr-only-focus</code>), <code>ergo-font-*</code>
-		for a face by its family (see <a href={resolve('/docs/core/text-scale')}>Text scale</a>), and
-		the corner radii, <code>--ergo-radius-xs</code> to <code>-lg</code>, on the grid.
+		<code>ergo-not-sr-only</code>, <code>ergo-not-sr-only-focus</code>) and the corner radii,
+		<code>--ergo-radius-xs</code>
+		to <code>-lg</code>, on the grid.
 	</p>
 </section>
 
