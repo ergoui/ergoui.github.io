@@ -1,64 +1,81 @@
 /**
  * Lists: ul, ol, menu, li — @ergoui/ergoui/more/lists
  *
+ * ergo-ul (menu too), ergo-ol and ergo-li, for the plain tags in ergo-base.
  * One unit, because the three share `li` and the rules for nested lists.
  * Needs @ergoui/ergoui/more/base.
  */
 
+/*
+ * `menu` is a `ul` with a narrower meaning, so it goes wherever `ul` does,
+ * nesting selectors included: leave it out and a menu inside a ul is the
+ * one depth whose marker does not change.
+ *
+ * The indent holds the outside marker. Measured at the mobile tier in both
+ * engines, glyph and space, in system-ui and B612: a bullet is 18-24px, so
+ * bullets take 2rem; `9.` is 28-33px and `10.` 40-49px, so numbers take
+ * 3rem, and B612's `10.` still reaches 7px into the padding around the
+ * list. Deeper bullets sit inside their parent's item, which has room.
+ */
+@utility ergo-ul {
+	margin-bottom: var(--ergo-space-12);
+	list-style-type: disc;
+	padding-inline-start: var(--ergo-space-8);
+
+	:is(ul, menu, ol) & {
+		margin-top: 0;
+		margin-bottom: 0;
+	}
+
+	:is(ul, menu) & {
+		list-style-type: circle;
+	}
+	:is(ul, menu) :is(ul, menu) & {
+		list-style-type: square;
+	}
+}
+
+@utility ergo-ol {
+	margin-bottom: var(--ergo-space-12);
+	list-style-type: decimal;
+	padding-inline-start: var(--ergo-space-12);
+
+	:is(ul, menu, ol) & {
+		margin-top: 0;
+		margin-bottom: 0;
+	}
+}
+
+@utility ergo-li {
+	@apply ergo-trim-box;
+	margin-bottom: 0;
+
+	/* Holding a block, an item's own text is not its last line, so the trim
+	   cannot end it: the block below would start off the lines by the
+	   face's descent. Untrimmed, its box stays whole lines; the blocks trim. */
+	&:has(> :is(p, ul, ol, menu, dl, h1, h2, h3, h4, h5, h6)) {
+		text-box: none;
+		padding-block: 0;
+	}
+}
+
 @layer base {
-	/* The boundary; each rule names its subject with &. See docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md. */
-	:where(
-		:root:not([data-ergo-defaults='off']) *,
-		[data-ergo-defaults='on'],
-		[data-ergo-defaults='on'] *
-	):not(:where(:not(:root)[data-ergo-defaults='off'], :not(:root)[data-ergo-defaults='off'] *)) {
-		/*
-		 * `menu` is a `ul` with a narrower meaning, so it goes wherever `ul` does,
-		 * nesting selectors included: leave it out and a menu inside a ul is the
-		 * one depth whose marker does not change.
-		 *
-		 * The indent holds the outside marker. Measured at the mobile tier in both
-		 * engines, glyph and space, in system-ui and B612: a bullet is 18-24px, so
-		 * bullets take 2rem; `9.` is 28-33px and `10.` 40-49px, so numbers take
-		 * 3rem, and B612's `10.` still reaches 7px into the padding around the
-		 * list. Deeper bullets sit inside their parent's item, which has room.
-		 */
-		ul&,
-		menu& {
-			margin-bottom: var(--ergo-space-12);
-			list-style-type: disc;
-			padding-inline-start: var(--ergo-space-8);
+	ul,
+	menu {
+		@variant ergo-base {
+			@apply ergo-ul;
 		}
+	}
 
-		ol& {
-			margin-bottom: var(--ergo-space-12);
-			list-style-type: decimal;
-			padding-inline-start: var(--ergo-space-12);
+	ol {
+		@variant ergo-base {
+			@apply ergo-ol;
 		}
+	}
 
-		li& {
-			@apply ergo-trim-box;
-			margin-bottom: 0;
-		}
-
-		/* Holding a block, an item's own text is not its last line, so the trim
-		   cannot end it: the block below would start off the lines by the
-		   face's descent. Untrimmed, its box stays whole lines; the blocks trim. */
-		li:has(> :is(p, ul, ol, menu, dl, h1, h2, h3, h4, h5, h6))& {
-			text-box: none;
-			padding-block: 0;
-		}
-
-		:is(ul, menu, ol) :is(ul, menu, ol)& {
-			margin-top: 0;
-			margin-bottom: 0;
-		}
-
-		:is(ul, menu) :is(ul, menu)& {
-			list-style-type: circle;
-		}
-		:is(ul, menu) :is(ul, menu) :is(ul, menu)& {
-			list-style-type: square;
+	li {
+		@variant ergo-base {
+			@apply ergo-li;
 		}
 	}
 }

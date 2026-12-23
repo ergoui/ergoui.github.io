@@ -410,33 +410,49 @@ test.describe('Entry points', () => {
 	}
 
 	/* The units that are opt-in so far; the rest still apply on import. */
-	for (const [tag, unit] of [['hr', 'more/grouping/hr.css']]) {
-		test(`${unit} waits for ergo-base, ergo-yolo or its own class`, async ({ page }) => {
+	const OPT_IN = [
+		['hr', 'hr', (c) => `<hr${c}>`],
+		['p', 'p', (c) => `<p${c}>Text</p>`],
+		['ul', 'lists', (c) => `<ul${c}><li>Item</li></ul>`],
+		['ol', 'lists', (c) => `<ol${c}><li>Item</li></ol>`],
+		['li', 'lists', (c) => `<ul><li${c}>Item</li></ul>`],
+		['dl', 'dl', (c) => `<dl${c}><dt>Term</dt><dd>Text</dd></dl>`],
+		['dt', 'dl', (c) => `<dl><dt${c}>Term</dt><dd>Text</dd></dl>`],
+		['dd', 'dl', (c) => `<dl><dt>Term</dt><dd${c}>Text</dd></dl>`],
+		['blockquote', 'blockquote', (c) => `<blockquote${c}>Text</blockquote>`],
+		['figure', 'figure', (c) => `<figure${c}>Text</figure>`],
+		['figcaption', 'figure', (c) => `<figure><figcaption${c}>Text</figcaption></figure>`],
+		['pre', 'pre', (c) => `<pre${c}>Text</pre>`]
+	].map(([tag, unit, markup]) => [tag, `more/grouping/${unit}.css`, markup]);
+
+	for (const [tag, unit, markup] of OPT_IN) {
+		test(`<${tag}> waits for ergo-base, ergo-yolo or ergo-${tag}`, async ({ page }) => {
 			const compile = (files) => compileEntries(files, { candidates: [`ergo-${tag}`] });
 			const without = await compile(BASE);
 			const css = await compile([...BASE, unit]);
-			const first = async (sheet, markup, attributes) => {
-				await render(page, sheet, markup, attributes);
+			const look = async (sheet, body, attributes) => {
+				await render(page, sheet, body, attributes);
 				return styles(page, tag);
 			};
-			const plain = await first(without, `<${tag}>`);
-			const named = await first(css, `<${tag} class="ergo-${tag}">`);
+			// An li or a dd inherits from the list around it, which a container styles too.
+			const compare = (a, b) => differences(a, b, CONTEXTUAL);
+			const plain = await look(without, markup(''));
+			const named = await look(css, markup(` class="ergo-${tag}"`));
 
-			expect(differences(plain, await first(css, `<${tag}>`)), 'imported, not named').toEqual([]);
-			expect(differences(plain, named), `ergo-${tag} must style the element`).not.toEqual([]);
-			for (const [markup, attributes] of [
-				[`<div class="ergo-base"><${tag}></div>`, ''],
-				[`<${tag}>`, 'class="ergo-yolo"']
-			]) {
-				expect(
-					differences(named, await first(css, markup, attributes)),
-					`${attributes || markup} must look like ergo-${tag}`
-				).toEqual([]);
-			}
+			expect(compare(plain, await look(css, markup(''))), 'imported, not named').toEqual([]);
+			expect(compare(plain, named), `ergo-${tag} must style the element`).not.toEqual([]);
 			expect(
-				differences(
+				compare(named, await look(css, `<div class="ergo-base">${markup('')}</div>`)),
+				`in ergo-base it must look like ergo-${tag}`
+			).toEqual([]);
+			expect(
+				compare(named, await look(css, markup(''), 'class="ergo-yolo"')),
+				`under ergo-yolo it must look like ergo-${tag}`
+			).toEqual([]);
+			expect(
+				compare(
 					plain,
-					await first(css, `<div data-ergo-defaults="off"><${tag}></div>`, 'class="ergo-yolo"')
+					await look(css, `<div data-ergo-defaults="off">${markup('')}</div>`, 'class="ergo-yolo"')
 				),
 				'off inside a container stops it'
 			).toEqual([]);
