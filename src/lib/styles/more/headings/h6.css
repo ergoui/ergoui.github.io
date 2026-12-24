@@ -8,6 +8,7 @@
 /* As large as h5, set apart by style: a smaller h6 would drop below the
    paragraph it heads. */
 @utility ergo-h6 {
+	--tw-sort: container-type;
 	@apply my-0 ergo-trim-box ergo-text-base font-semibold italic;
 }
 

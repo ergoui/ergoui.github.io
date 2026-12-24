@@ -5,6 +5,7 @@
  */
 
 @utility ergo-strong {
+	--tw-sort: container-type;
 	/* A Bold with its own ascent and descent grew the line box, 1px in Chromium
 	   and 0.44px in WebKit, in the system face at the desktop tier (measured),
 	   and moved every line below it off the lines. */

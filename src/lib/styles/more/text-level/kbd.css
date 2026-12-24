@@ -5,6 +5,7 @@
  */
 
 @utility ergo-kbd {
+	--tw-sort: container-type;
 	@apply rounded-(--ergo-radius-sm) px-3 py-1 ergo-inline-leading hyphens-manual;
 	font-size: 1em; /* the text around it, not below it: see code.css */
 	border: 1px solid color-mix(in srgb, currentColor 25%, transparent);

@@ -13,6 +13,7 @@
  */
 
 @utility ergo-pre {
+	--tw-sort: container-type;
 	/* Half a line, as a card's: lines of code plus this are whole lines. */
 	@apply mb-(--ergo-line) overflow-x-auto rounded-(--ergo-radius-md) p-(--ergo-half-line);
 	background: color-mix(in srgb, currentColor 7%, transparent);

@@ -5,10 +5,12 @@
  */
 
 @utility ergo-figure {
+	--tw-sort: container-type;
 	@apply mb-(--ergo-line) flex flex-col items-center;
 }
 
 @utility ergo-figcaption {
+	--tw-sort: container-type;
 	/* Set apart by colour, not size: a caption is read, and being secondary
 	   is no reason to be harder to read. */
 	@apply ergo-trim-box text-center opacity-70;

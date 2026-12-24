@@ -7,6 +7,7 @@
 /* The link underline's thickness floor: a hairline strike at the small end of
    the scale can be missed, which inverts the meaning. */
 @utility ergo-s {
+	--tw-sort: container-type;
 	@apply line-through decoration-(length:--ergo-rule-thickness);
 }
 

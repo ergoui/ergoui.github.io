@@ -16,6 +16,7 @@
  * A border, not a background or shadow, which forced colours removes.
  */
 @utility ergo-hr {
+	--tw-sort: container-type;
 	border: none;
 	border-top: var(--ergo-hr-thickness, 1px) solid
 		var(--ergo-hr-color, var(--ergo-border-subtle-color));
@@ -26,7 +27,7 @@
 	   line and a 1px one stays sharp; the box still pays it from its padding. */
 	translate: 0 calc(-1 * round(down, calc(var(--ergo-hr-thickness, 1px) / 2), 1px));
 
-	&[aria-orientation='vertical'] {
+	&:where([aria-orientation='vertical']) {
 		align-self: stretch;
 		flex-shrink: 0;
 		height: auto;

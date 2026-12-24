@@ -5,6 +5,7 @@
  */
 
 @utility ergo-b {
+	--tw-sort: container-type;
 	@apply ergo-inline-leading font-bold;
 }
 

@@ -8,6 +8,7 @@
 /* Wavy, as the HTML spec recommends so it is not confused with a link; it also
    differs from abbr's dotted underline and ins's doubled one. */
 @utility ergo-u {
+	--tw-sort: container-type;
 	@apply underline decoration-wavy underline-offset-(--ergo-underline-offset);
 }
 

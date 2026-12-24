@@ -8,12 +8,14 @@
  */
 
 @utility ergo-table {
+	--tw-sort: container-type;
 	/* Separate, not collapsed: a collapsed border is shared, half in each
 	   cell, so a cell could not pay for its own. */
 	@apply mb-(--ergo-line) w-full border-separate border-spacing-0 tabular-nums;
 }
 
 @utility ergo-caption {
+	--tw-sort: container-type;
 	/* Set apart by colour, not size, as figcaption is. */
 	@apply caption-bottom px-4 py-(--ergo-half-line) opacity-70;
 }
@@ -24,6 +26,7 @@
  * a pixel, and what follows a table lands off the lines by one per row.
  */
 @utility ergo-td {
+	--tw-sort: container-type;
 	@apply px-6 pt-(--ergo-half-line) pb-[calc(var(--ergo-half-line)-1px)] text-start;
 	border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent);
 
@@ -39,6 +42,7 @@
 }
 
 @utility ergo-th {
+	--tw-sort: container-type;
 	@apply ergo-td font-bold;
 
 	:where(thead) & {
@@ -53,6 +57,7 @@
  * reads as selected.
  */
 @utility ergo-tr {
+	--tw-sort: container-type;
 	:where(tbody) &:hover {
 		background: color-mix(in srgb, currentColor 4%, transparent);
 	}

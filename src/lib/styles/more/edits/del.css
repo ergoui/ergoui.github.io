@@ -8,6 +8,7 @@
 /* The link underline's thickness floor: the UA's hairline strike can be missed
    at the xs end of the scale, which inverts deleted text's meaning. */
 @utility ergo-del {
+	--tw-sort: container-type;
 	@apply line-through decoration-(length:--ergo-rule-thickness);
 }
 

@@ -24,8 +24,8 @@ device with a size, an orientation and a distance from the eye. So it rejects:
 
 An alpha, on npm as `@ergoui/ergoui`. The spec site is at https://ergoui.github.io/.
 
-- **Stable:** the calibration, the type scale, vertical rhythm, the colour tokens, the page units,
-  the element defaults and the JS utilities, each held to its claims by computed-value contracts in
+- **Stable:** the calibration, the type scale, vertical rhythm, the colour tokens, the element
+  defaults and the JS utilities, each held to its claims by computed-value contracts in
   Chromium and WebKit.
 - **Experimental:** ten layouts, eleven components and the moleskine theme preset. They ship in
   `@ergoui/ergoui` and are shown under `/docs/extra`, but they may change and are not held to their
@@ -52,8 +52,9 @@ Peer dependency: `tailwindcss ^4.3.5`, with its preflight.
 <html class="ergo-yolo"></html>
 ```
 
-`ergo-yolo` makes rem mean degrees: the root font-size follows the device tier. It overrides the
-reader's font-size preference, so it is a class you add; without it rem is the browser's.
+`ergo-yolo` does two things. It makes rem mean degrees: the root font-size follows the device tier,
+which overrides the reader's font-size preference, so it is a class you add. And it styles plain
+HTML. Without it, rem is the browser's and an `<h1>` or a `<button>` is Tailwind's.
 
 That is the whole library, experimental parts included. Each other way in is its own import:
 
@@ -77,9 +78,20 @@ That is the whole library, experimental parts included. Each other way in is its
 @import '@ergoui/ergoui/more/hr'; /* one element */
 ```
 
+An import styles nothing until the page asks. Without the whole library, the two halves of
+`ergo-yolo` are two classes: `ergo-responsive-rem` on the root for the calibration, and `ergo-base`
+on any container whose plain HTML the defaults should style. Each element is also a class of its
+own, and a Tailwind utility beside it wins.
+
+```html
+<html class="ergo-responsive-rem">
+	<article class="ergo-base"><hr /></article>
+	<hr class="ergo-hr mb-0" />
+</html>
+```
+
 `@ergoui/ergoui/more/elements` brings in every element unit. `data-ergo-defaults="off"` on a
-wrapper stops the element defaults inside it, for markup you did not write; on `<html>` it makes
-them opt-in, region by region, with `data-ergo-defaults="on"`. See
+wrapper stops the element defaults inside it, for markup you did not write. See
 [granular-opt-in-and-opt-out](./docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md).
 
 ### JavaScript utilities

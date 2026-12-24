@@ -9,6 +9,7 @@
  */
 
 @utility ergo-a {
+	--tw-sort: container-type;
 	/* The shorthand by hand: it also resets the style and colour a link takes
 	   from the text around it, where preflight has it inherit both. */
 	color: var(--ergo-link-color, inherit);

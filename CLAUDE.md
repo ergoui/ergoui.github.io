@@ -347,12 +347,15 @@ entry point**, in layers that lean only on those below
   and the scheme) and the experimental layouts, components and themes. Colour comes before more in
   the whole library because the element units still read its tokens.
 
-The 0.0.1 entry points `infrastructure` and `page` are gone. The `exports` map in `package.json` is the interface; the file layout is not.
+The `exports` map in `package.json` is the interface; the file layout is not.
 
-- **`data-ergo-defaults="off"` stops the element units on a subtree**; on the root it makes them
-  opt-in, with `"on"` marking the regions that get them. Not `@scope`, because its proximity
-  outranked a consumer's later rules (measured, both engines). The boundary gives back what markup
-  without the units would inherit.
+- **Importing a unit styles nothing.** Each element has a class (`ergo-hr`), and its plain tag takes
+  that class inside `ergo-base` or under `ergo-yolo`. `data-ergo-defaults="off"` stops the units on a
+  subtree and gives back what markup without them would inherit. Not `@scope`, because its proximity
+  outranked a consumer's later rules (measured, both engines).
+- **A consumer's utility beats an element's class.** Tailwind orders utilities by property, so every
+  element class starts with its sort key, `--tw-sort`, and a nested condition is in `:where()`;
+  without either, `ergo-p m-0` keeps its margin (measured).
 - **A component depends on core, the colours and `more/base` only** and renders the same with no element rules
   (`e2e/experimental/entry-points.test.js`).
 - **A unit is written in utilities on core's tokens** (`@apply` of `ergo-text-*`, `font-bold`,
@@ -506,9 +509,11 @@ which forced colours would keep. See [ergo-divider](./docs/decisions/2026-10-12-
 ## JS Utilities
 
 - **`announce()` inserts an empty live region before its text**, because screen readers must
-  register the region first, and styles itself inline so it works without the CSS.
+  register the region first, and styles itself inline so it works without the CSS. Under a modal
+  dialog the region goes inside it, because the rest of the page is inert.
 - **`trapFocus` listens on the document**, not the container, or the trap ends the moment focus
-  leaves by a route it did not mediate.
+  leaves by a route it did not mediate. Traps stack and only the newest acts, because two that both
+  pull focus back recurse.
 - **`getFocusableElements` returns tab order, not DOM order**, or wrapping goes wrong whenever a
   positive tabindex is present.
 - **Orientation:** the Screen Orientation API with a Safari fallback that polls, because Safari fires
@@ -613,6 +618,8 @@ which forced colours would keep. See [ergo-divider](./docs/decisions/2026-10-12-
   it passes text the colour of its background, so those claims belong in contracts.
 - **A snapshot's per-pixel threshold is blind to a change of grey** under about 53 levels (computed
   from pixelmatch), so measure such changes instead.
+- **The focus trap and `announce()` are tested in a browser** (`e2e/js-utilities.test.js`), because
+  jsdom moves no focus on Tab, computes no visibility and has no modal dialogs.
 - **Chromium runs everything; WebKit re-runs the contracts**, because `:has()`, `color-mix()`,
   `:modal`, the scrollbar gutter and starting styles are load-bearing and one engine cannot vouch
   for them.

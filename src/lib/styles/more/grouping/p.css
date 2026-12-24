@@ -6,6 +6,7 @@
  */
 
 @utility ergo-p {
+	--tw-sort: container-type;
 	@apply mb-(--ergo-line) ergo-trim-box;
 }
 

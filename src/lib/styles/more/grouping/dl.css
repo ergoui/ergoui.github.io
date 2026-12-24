@@ -6,22 +6,25 @@
  */
 
 @utility ergo-dl {
+	--tw-sort: container-type;
 	@apply mb-(--ergo-line);
 }
 
 @utility ergo-dt {
+	--tw-sort: container-type;
 	@apply mt-(--ergo-line) ergo-trim-box font-bold;
 
-	&:first-child {
+	&:where(:first-child) {
 		@apply mt-0;
 	}
 }
 
 @utility ergo-dd {
+	--tw-sort: container-type;
 	@apply ms-12 mb-0 ergo-trim-box;
 
 	/* Untrimmed when it holds a block, as an li is (lists.css). */
-	&:has(> :is(p, ul, ol, menu, dl, h1, h2, h3, h4, h5, h6)) {
+	&:where(:has(> :is(p, ul, ol, menu, dl, h1, h2, h3, h4, h5, h6))) {
 		text-box: none;
 		@apply py-0;
 	}

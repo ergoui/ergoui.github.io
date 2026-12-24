@@ -6,6 +6,7 @@
  */
 
 @utility ergo-ins {
+	--tw-sort: container-type;
 	@apply underline decoration-double underline-offset-(--ergo-underline-offset);
 }
 

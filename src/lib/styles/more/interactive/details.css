@@ -7,6 +7,7 @@
  */
 
 @utility ergo-details {
+	--tw-sort: container-type;
 	@apply mb-(--ergo-line);
 }
 
@@ -17,6 +18,7 @@
  * not a flex box, which drops the browser's triangle, all that shows it opens.
  */
 @utility ergo-summary {
+	--tw-sort: container-type;
 	@apply list-item cursor-pointer ergo-trim-box font-semibold;
 	padding-bottom: max(0px, var(--ergo-touch-min) - var(--ergo-line));
 	margin-bottom: min(0px, var(--ergo-line) - var(--ergo-touch-min));

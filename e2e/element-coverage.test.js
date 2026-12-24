@@ -225,7 +225,10 @@ function readUtilities(files) {
 		}
 		const body = css.slice(from, i - 1).replace(/[{}]/g, ';');
 		found.set(match[1], [
-			...[...body.matchAll(/(?:^|;)\s*([-a-zA-Z]+)\s*:/g)].map((m) => m[1]),
+			// --tw-sort is Tailwind's sort key, read and never emitted (more/elements.css).
+			...[...body.matchAll(/(?:^|;)\s*([-a-zA-Z]+)\s*:/g)]
+				.map((m) => m[1])
+				.filter((name) => name !== '--tw-sort'),
 			...[...body.matchAll(/@apply\s+([^;]+);/g)].flatMap((m) =>
 				m[1]
 					.trim()

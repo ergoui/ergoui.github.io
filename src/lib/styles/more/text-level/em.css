@@ -6,6 +6,7 @@
  */
 
 @utility ergo-em {
+	--tw-sort: container-type;
 	@apply italic;
 
 	:where(em, i, cite, dfn, var) & {

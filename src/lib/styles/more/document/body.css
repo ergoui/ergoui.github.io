@@ -18,6 +18,7 @@
  * need a `lang` on the page; code takes none.
  */
 @utility ergo-body {
+	--tw-sort: container-type;
 	@apply ergo-text-base wrap-break-word hyphens-auto;
 }
 

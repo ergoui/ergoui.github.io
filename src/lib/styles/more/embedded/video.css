@@ -6,6 +6,7 @@
  */
 
 @utility ergo-video {
+	--tw-sort: container-type;
 	@apply h-auto max-w-full align-middle;
 }
 

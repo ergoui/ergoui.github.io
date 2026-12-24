@@ -6,6 +6,7 @@
  */
 
 @utility ergo-h1 {
+	--tw-sort: container-type;
 	@apply my-0 ergo-trim-box ergo-text-3xl font-bold;
 }
 

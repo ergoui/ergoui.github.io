@@ -14,6 +14,13 @@
 
 	const htmlSnippet = `<html class="ergo-yolo">`;
 
+	const partHtmlSnippet = `<html class="ergo-responsive-rem">
+  <article class="ergo-base">
+    <hr />
+  </article>
+  <hr class="ergo-hr" />
+</html>`;
+
 	const scriptSnippet = `import { announce } from '@ergoui/ergoui';
 
 announce('Saved'); // for screen readers`;
@@ -53,7 +60,7 @@ announce('Saved'); // for screen readers`;
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 	<pre tabindex="0" role="region" aria-label="Import the whole library"><code>{importSnippet}</code
 		></pre>
-	<p>Then switch the root to degrees:</p>
+	<p>Then switch it on, for the whole page:</p>
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 	<pre tabindex="0" role="region" aria-label="The class on the root element"><code
 			>{htmlSnippet}</code
@@ -85,14 +92,21 @@ announce('Saved'); // for screen readers`;
 <section>
 	<h2 class="mb-0">Take only part</h2>
 	<p>
-		Core comes first, exactly once, and changes nothing until you name a class, even
-		<code>ergo-responsive-rem</code>, the calibration <code>ergo-yolo</code> brings in with the
-		whole library. Then the colours, which the element defaults read, then
+		Core comes first, exactly once. Then the colours, which the element defaults read, then
 		<code>more/base</code>, once, which they share. The element defaults come one per element or one
 		per HTML category.
 	</p>
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 	<pre tabindex="0" role="region" aria-label="Import part of the library"><code>{partSnippet}</code
+		></pre>
+	<p>
+		None of it changes the page until you name a class. <code>ergo-responsive-rem</code> on the root
+		is the calibration, <code>ergo-base</code> styles the plain HTML inside it, and each element is a
+		class too, for one alone. A Tailwind utility beside it wins.
+	</p>
+	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+	<pre tabindex="0" role="region" aria-label="Switch on part of the library"><code
+			>{partHtmlSnippet}</code
 		></pre>
 	<p>
 		For markup you did not write, <code>data-ergo-defaults="off"</code> on a wrapper stops the element

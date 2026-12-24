@@ -12,6 +12,7 @@
  * still breaks, unmarked, by body's overflow-wrap.
  */
 @utility ergo-code {
+	--tw-sort: container-type;
 	@apply hyphens-manual;
 	font-size: 1em;
 

@@ -6,6 +6,7 @@
  */
 
 @utility ergo-h5 {
+	--tw-sort: container-type;
 	@apply my-0 ergo-trim-box ergo-text-base font-semibold;
 }
 

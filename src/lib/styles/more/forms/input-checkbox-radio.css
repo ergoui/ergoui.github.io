@@ -1,6 +1,8 @@
 /**
  * Checkbox and radio inputs, and the label that wraps one — @ergoui/ergoui/more/input-checkbox-radio
  *
+ * ergo-input-checkbox, ergo-input-radio and, for the label, ergo-label-wrapping;
+ * the plain tags take them in ergo-base.
  * One unit, because the two must look alike. Needs @ergoui/ergoui/more/base.
  *
  * The box is well under --ergo-touch-min, and growing it to a target would
@@ -12,42 +14,51 @@
  * checkbox. Theme it with accent-color, or set `appearance: none` and draw it.
  */
 
+@utility ergo-input-checkbox {
+	--tw-sort: container-type;
+	@apply h-(--ergo-space-9) w-(--ergo-space-9) shrink-0 cursor-pointer align-middle;
+	accent-color: currentColor;
+
+	&:focus-visible {
+		@apply ergo-ring;
+	}
+
+	&:disabled {
+		@apply ergo-disabled;
+	}
+}
+
+@utility ergo-input-radio {
+	--tw-sort: container-type;
+	@apply ergo-input-checkbox;
+}
+
+/*
+ * The wrapping label makes the whole row a target. It reads as content
+ * beside a control, so it drops the label unit's 600 weight.
+ */
+@utility ergo-label-wrapping {
+	--tw-sort: container-type;
+	@apply flex min-h-(--ergo-touch-min) cursor-pointer items-center gap-(--ergo-space-4) font-normal;
+}
+
 @layer base {
-	/* The boundary; each rule names its subject with &. See docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md. */
-	:where(
-		:root:not([data-ergo-defaults='off']) *,
-		[data-ergo-defaults='on'],
-		[data-ergo-defaults='on'] *
-	):not(:where(:not(:root)[data-ergo-defaults='off'], :not(:root)[data-ergo-defaults='off'] *)) {
-		input:is([type='checkbox'], [type='radio'])& {
-			width: var(--ergo-space-9);
-			height: var(--ergo-space-9);
-			flex-shrink: 0;
-			vertical-align: middle;
-			cursor: pointer;
-			accent-color: currentColor;
+	input[type='checkbox'] {
+		@variant ergo-base {
+			@apply ergo-input-checkbox;
 		}
+	}
 
-		input:is([type='checkbox'], [type='radio']):focus-visible& {
-			@apply ergo-ring;
+	input[type='radio'] {
+		@variant ergo-base {
+			@apply ergo-input-radio;
 		}
+	}
 
-		input:is([type='checkbox'], [type='radio']):disabled& {
-			@apply ergo-disabled;
-		}
-
-		/*
-		 * The wrapping label makes the whole row a target. It reads as content
-		 * beside a control, so it drops the label unit's 600 weight. `:has(> input)`
-		 * leaves a `<label for="...">` beside its control alone.
-		 */
-		label:has(> input:is([type='checkbox'], [type='radio']))& {
-			display: flex;
-			align-items: center;
-			gap: var(--ergo-space-4);
-			min-height: var(--ergo-touch-min);
-			font-weight: 400;
-			cursor: pointer;
+	/* `:has(> input)` leaves a `<label for="...">` beside its control alone. */
+	label:has(> input:is([type='checkbox'], [type='radio'])) {
+		@variant ergo-base {
+			@apply ergo-label-wrapping;
 		}
 	}
 }

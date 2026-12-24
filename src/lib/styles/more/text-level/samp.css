@@ -5,6 +5,7 @@
  */
 
 @utility ergo-samp {
+	--tw-sort: container-type;
 	@apply ergo-inline-leading hyphens-manual;
 	font-size: 1em; /* the text around it, not below it: see code.css */
 }

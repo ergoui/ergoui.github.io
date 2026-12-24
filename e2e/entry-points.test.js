@@ -4,7 +4,7 @@
  * recorded for it, and data-ergo-defaults bounds the units. The docs site shows
  * one configuration, so each test compiles its own (e2e/compile.js), renders it
  * and compares computed styles, minus what comes from context: inherited
- * properties and derived geometry. Both engines, since the boundary's selector
+ * properties and derived geometry. Both engines, since the variant's selector
  * matching is the engine's. See docs/decisions/2026-12-14-core-more-extra.md.
  */
 
@@ -409,7 +409,6 @@ test.describe('Entry points', () => {
 		});
 	}
 
-	/* The units that are opt-in so far; the rest still apply on import. */
 	const OPT_IN = [
 		['hr', 'grouping/hr', (c) => `<hr${c}>`],
 		['p', 'grouping/p', (c) => `<p${c}>Text</p>`],
@@ -448,12 +447,42 @@ test.describe('Entry points', () => {
 			`text-level/${tag}`,
 			(c) => `<p><${tag}${c}>Text</${tag}></p>`
 		]),
-		...[1, 2, 3, 4, 5, 6].map((n) => [`h${n}`, `headings/h${n}`, (c) => `<h${n}${c}>Text</h${n}>`])
-	].map(([tag, unit, markup]) => [tag, `more/${unit}.css`, markup]);
+		...[1, 2, 3, 4, 5, 6].map((n) => [`h${n}`, `headings/h${n}`, (c) => `<h${n}${c}>Text</h${n}>`]),
+		['form', 'forms/form', (c) => `<form${c}>Text</form>`],
+		['fieldset', 'forms/fieldset', (c) => `<fieldset${c}><legend>Text</legend></fieldset>`],
+		['legend', 'forms/fieldset', (c) => `<fieldset><legend${c}>Text</legend></fieldset>`],
+		['label', 'forms/label', (c) => `<p>Text</p><label${c}>Text</label>`],
+		['textarea', 'forms/textarea', (c) => `<textarea${c}></textarea>`],
+		['select', 'forms/select', (c) => `<select${c}><option>Text</option></select>`],
+		['button', 'forms/button', (c) => `<button type="button"${c}>Text</button>`],
+		['output', 'forms/output', (c) => `<output${c}>Text</output>`],
+		['progress', 'forms/progress', (c) => `<progress value="0.5"${c}></progress>`],
+		['meter', 'forms/meter', (c) => `<meter value="0.5"${c}></meter>`],
+		['input', 'forms/button', (c) => `<input type="submit"${c}>`, 'button'],
+		['input', 'forms/input-text', (c) => `<input type="email"${c}>`, 'input-text'],
+		...['checkbox', 'radio'].map((type) => [
+			'input',
+			'forms/input-checkbox-radio',
+			(c) => `<input type="${type}"${c}>`,
+			`input-${type}`
+		]),
+		[
+			'label',
+			'forms/input-checkbox-radio',
+			(c) => `<label${c}><input type="checkbox"> Text</label>`,
+			'label-wrapping'
+		],
+		...['color', 'range', 'file'].map((type) => [
+			'input',
+			`forms/input-${type}`,
+			(c) => `<input type="${type}"${c}>`,
+			`input-${type}`
+		])
+	].map(([tag, unit, markup, name = tag]) => [tag, `more/${unit}.css`, markup, `ergo-${name}`]);
 
-	for (const [tag, unit, markup] of OPT_IN) {
-		test(`<${tag}> waits for ergo-base, ergo-yolo or ergo-${tag}`, async ({ page }) => {
-			const compile = (files) => compileEntries(files, { candidates: [`ergo-${tag}`] });
+	for (const [tag, unit, markup, name] of OPT_IN) {
+		test(`<${tag}> waits for ergo-base, ergo-yolo or ${name} (${unit})`, async ({ page }) => {
+			const compile = (files) => compileEntries(files, { candidates: [name] });
 			const without = await compile(BASE);
 			const css = await compile([...BASE, unit]);
 			const look = async (sheet, body, attributes) => {
@@ -463,18 +492,18 @@ test.describe('Entry points', () => {
 			// An li or a dd inherits from the list around it, which a container styles too.
 			const compare = (a, b) => differences(a, b, CONTEXTUAL);
 			const plain = await look(without, markup(''));
-			const named = await look(css, markup(` class="ergo-${tag}"`));
+			const named = await look(css, markup(` class="${name}"`));
 
 			// The same markup, so every property counts, inherited ones too.
 			expect(differences(plain, await look(css, markup(''))), 'imported, not named').toEqual([]);
-			expect(differences(plain, named), `ergo-${tag} must style the element`).not.toEqual([]);
+			expect(differences(plain, named), `${name} must style the element`).not.toEqual([]);
 			expect(
 				compare(named, await look(css, `<div class="ergo-base">${markup('')}</div>`)),
-				`in ergo-base it must look like ergo-${tag}`
+				`in ergo-base it must look like ${name}`
 			).toEqual([]);
 			expect(
 				compare(named, await look(css, markup(''), 'class="ergo-yolo"')),
-				`under ergo-yolo it must look like ergo-${tag}`
+				`under ergo-yolo it must look like ${name}`
 			).toEqual([]);
 			expect(
 				compare(
@@ -485,6 +514,84 @@ test.describe('Entry points', () => {
 			).toEqual([]);
 		});
 	}
+
+	/*
+	 * Tailwind orders utilities by property, shorthands first, so a class setting
+	 * margin-bottom would beat m-1 without its sort key.
+	 */
+	test("a Tailwind utility beside an element's class wins", async ({ page }) => {
+		const files = units();
+		const classes = files.flatMap((unit) =>
+			[...readFileSync(join(STYLES, unit), 'utf8').matchAll(/@utility (ergo-[\w-]+)/g)].map(
+				(m) => m[1]
+			)
+		);
+		expect(classes.length).toBeGreaterThanOrEqual(70);
+		const UTILITIES = {
+			'm-1': ['margin-top', 'margin-bottom', 'margin-left'],
+			'my-1': ['margin-top', 'margin-bottom'],
+			'p-1': ['padding-top', 'padding-bottom', 'padding-left'],
+			'py-1': ['padding-top', 'padding-bottom'],
+			'px-1': ['padding-left', 'padding-right'],
+			'border-0': ['border-top-width', 'border-bottom-width'],
+			'rounded-none': ['border-top-left-radius'],
+			'font-normal': ['font-weight'],
+			'leading-6': ['line-height'],
+			'opacity-100': ['opacity'],
+			'max-w-none': ['max-width'],
+			'min-h-1': ['min-height'],
+			grid: ['display']
+		};
+		const css = await compileEntries([...BASE, ...files], {
+			candidates: [...classes, ...Object.keys(UTILITIES)]
+		});
+		await render(page, css, '');
+		const lost = await page.evaluate(
+			([classes, utilities]) => {
+				// Each place a class has a nested rule for: a list in a list, a first
+				// child, a cell in a section, an item or a fieldset holding a block.
+				const places = [
+					['<div>', ''],
+					['<div><p></p>', ''],
+					['<ul><li><ul><li>', '<p></p>'],
+					['<fieldset><legend></legend>', '<legend></legend>'],
+					['<table><thead><tr>', ''],
+					['<table><tfoot><tr>', '']
+				];
+				const out = [];
+				for (const [around, inside] of places) {
+					const host = document.createElement('div');
+					host.innerHTML = around;
+					document.body.append(host);
+					let parent = host;
+					while (parent.lastElementChild && !/^(p|legend)$/.test(parent.lastElementChild.localName))
+						parent = parent.lastElementChild;
+					for (const name of classes) {
+						for (const [utility, properties] of Object.entries(utilities)) {
+							const look = (className) => {
+								const el = document.createElement('div');
+								el.setAttribute('aria-orientation', 'vertical');
+								el.setAttribute('multiple', '');
+								el.className = className;
+								el.innerHTML = inside;
+								parent.append(el);
+								const cs = getComputedStyle(el);
+								const values = properties.map((p) => cs.getPropertyValue(p)).join(' ');
+								el.remove();
+								return values;
+							};
+							const [both, alone] = [look(`${name} ${utility}`), look(utility)];
+							if (both !== alone) out.push(`${around} ${name} ${utility}: ${both}, not ${alone}`);
+						}
+					}
+					host.remove();
+				}
+				return out;
+			},
+			[classes, UTILITIES]
+		);
+		expect(lost).toEqual([]);
+	});
 
 	test('body text waits for ergo-yolo on the root, or ergo-base on its container', async ({
 		page
@@ -562,36 +669,13 @@ test.describe('Entry points', () => {
 	}
 });
 
-/*
- * The condition every element unit wraps its rules in, one CSS-nesting wrapper
- * per file (`h2& { … }`). It adds no specificity, so a consumer's later element
- * rule in the same layer still wins by order. Not `@scope`: its proximity
- * outranks order (measured, both engines).
- */
-const BOUNDARY =
-	":where(:root:not([data-ergo-defaults='off']) *, [data-ergo-defaults='on'], [data-ergo-defaults='on'] *)" +
-	":not(:where(:not(:root)[data-ergo-defaults='off'], :not(:root)[data-ergo-defaults='off'] *))";
-
-/* Rules a unit may state outside the boundary: they are about the boundary or the root. */
-const OUTSIDE_THE_BOUNDARY = [
+/* Rules a unit may state outside the ergo-base variant: they are about a container or the root. */
+const OUTSIDE_THE_VARIANT = [
 	":root:has(dialog:modal:not(.ergo-no-scroll-lock):is(:is(.ergo-base, .ergo-yolo):not([data-ergo-defaults='off']) *):not(:not(:root)[data-ergo-defaults='off'], :not(:root)[data-ergo-defaults='off'] *))",
 	"html:where(.ergo-base, .ergo-yolo):where(:not([data-ergo-defaults='off']))",
 	":where(.ergo-base:not(:root, [data-ergo-defaults='off'], :not(:root)[data-ergo-defaults='off'] *))",
 	":where(:is(.ergo-base, .ergo-yolo) [data-ergo-defaults='off'])"
 ];
-
-/** A selector list split on its own commas, not those inside :is(), :where()… */
-function splitSelectorList(list) {
-	const parts = [''];
-	let depth = 0;
-	for (const ch of list) {
-		if (ch === '(') depth++;
-		if (ch === ')') depth--;
-		if (ch === ',' && depth === 0) parts.push('');
-		else parts[parts.length - 1] += ch;
-	}
-	return parts;
-}
 
 const squash = (css) =>
 	css
@@ -627,7 +711,7 @@ function topLevelRules(file) {
 	return rules;
 }
 
-test.describe('Entry points: the data-ergo-defaults boundary', () => {
+test.describe('Entry points: ergo-base and data-ergo-defaults', () => {
 	const WITHOUT = [...BASE, 'extra/colors/scheme.css', 'more/focus.css'];
 	const WITH = [...WITHOUT, 'more/elements.css'];
 	// Calibrated, as a page using the defaults is: responsive rem waits for its utility.
@@ -640,24 +724,13 @@ test.describe('Entry points: the data-ergo-defaults boundary', () => {
 		await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
 	});
 
-	test('every element unit puts each of its rules inside the boundary', () => {
+	test('every element unit puts each of its rules under the ergo-base variant', () => {
 		const strays = [];
 		for (const unit of units()) {
 			for (const [selector, body] of topLevelRules(unit)) {
-				if (OUTSIDE_THE_BOUNDARY.map(squash).includes(squash(selector))) continue;
-				// Opt-in: the whole rule is under the ergo-base variant.
+				if (OUTSIDE_THE_VARIANT.map(squash).includes(squash(selector))) continue;
 				if (/^\s*@variant ergo-base \{[^{}]*\}\s*$/.test(body)) continue;
-				if (squash(selector) !== squash(BOUNDARY)) {
-					strays.push(`${unit}: "${squash(selector)}" is outside the boundary`);
-					continue;
-				}
-				// Inside the wrapper, every selector in every list names its subject with &.
-				for (const [, inner] of body.matchAll(/([^{};]+)\{/g)) {
-					if (inner.trim().startsWith('@') || inner.trim().startsWith('&::')) continue;
-					for (const one of splitSelectorList(inner)) {
-						if (!one.includes('&')) strays.push(`${unit}: "${squash(one)}" has no &`);
-					}
-				}
+				strays.push(`${unit}: "${squash(selector)}" applies without ergo-base`);
 			}
 		}
 		expect(strays).toEqual([]);
@@ -685,10 +758,10 @@ test.describe('Entry points: the data-ergo-defaults boundary', () => {
 		).toEqual([]);
 	});
 
-	test('off on the root makes the element units opt-in, one region at a time', async ({ page }) => {
-		const markup = `<div id="bare">${SPECIMEN}</div><section class="ergo-base" data-ergo-defaults="on">${SPECIMEN}</section>`;
+	test('off on the root leaves an ergo-base region of its own styled', async ({ page }) => {
+		const markup = `<div id="bare">${SPECIMEN}</div><section class="ergo-base">${SPECIMEN}</section>`;
 		const bare = '#bare, #bare *';
-		const region = '[data-ergo-defaults="on"] *';
+		const region = 'section.ergo-base *';
 
 		await render(page, await compile(WITHOUT), markup, CALIBRATED);
 		const none = await styles(page, bare);
@@ -700,16 +773,16 @@ test.describe('Entry points: the data-ergo-defaults boundary', () => {
 
 		expect(
 			differences(none, optInBare, DERIVED),
-			'outside every "on" region of an opted-in page, an element default still applies'
+			'outside every ergo-base region of such a page, an element default still applies'
 		).toEqual([]);
 		expect(
 			differences(everywhere, optInRegion, DERIVED),
-			'inside an "on" region, the elements must look as they do on an ordinary page'
+			'inside the region, the elements must look as they do on an ordinary page'
 		).toEqual([]);
 	});
 
-	test('an off inside an on region stops them again', async ({ page }) => {
-		const markup = `<section class="ergo-base" data-ergo-defaults="on"><div data-ergo-defaults="off">${SPECIMEN}</div></section>`;
+	test('an off inside such a region stops them again', async ({ page }) => {
+		const markup = `<section class="ergo-base"><div data-ergo-defaults="off">${SPECIMEN}</div></section>`;
 		// div: on this page <html> carries data-ergo-defaults="off" as well.
 		const inside = 'div[data-ergo-defaults="off"] *';
 		await render(page, await compile(WITHOUT), markup, CALIBRATED);

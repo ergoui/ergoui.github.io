@@ -6,6 +6,7 @@
  */
 
 @utility ergo-embed {
+	--tw-sort: container-type;
 	@apply max-w-full align-middle;
 }
 

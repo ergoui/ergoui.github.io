@@ -4,14 +4,17 @@
 
 <DocsHead
 	title="Forms"
-	description="Every form element as its default draws it, with no classes. Each element is its own unit, @ergoui/ergoui/more/&lt;element>, and more/forms is them all."
+	description="Every form element as its default draws it, inside ergo-base or under ergo-yolo. Each is also a class for one alone, ergo-button or ergo-input-text, and its own unit, @ergoui/ergoui/more/&lt;element>; more/forms is them all."
 />
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Forms</h1>
 	<p class="docs-lede">
-		Every form element as its default draws it, with no classes. Each element is its own unit,
-		<code>@ergoui/ergoui/more/&lt;element&gt;</code>, and <code>more/forms</code> is them all.
+		Every form element as its default draws it, inside <code>ergo-base</code> or under
+		<code>ergo-yolo</code>. Each is also a class for one alone, <code>ergo-button</code> or
+		<code>ergo-input-text</code>, and its own unit,
+		<code>@ergoui/ergoui/more/&lt;element&gt;</code>;
+		<code>more/forms</code> is them all.
 	</p>
 </header>
 

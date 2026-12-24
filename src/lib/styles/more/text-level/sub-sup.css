@@ -11,12 +11,14 @@
  */
 
 @utility ergo-sub {
+	--tw-sort: container-type;
 	@apply relative bottom-(--ergo-sub-offset) align-baseline;
 	font-size: calc(var(--ergo-text-relative-fine) * 1em);
 	line-height: 0;
 }
 
 @utility ergo-sup {
+	--tw-sort: container-type;
 	@apply relative top-(--ergo-sup-offset) align-baseline;
 	font-size: calc(var(--ergo-text-relative-fine) * 1em);
 	line-height: 0;
