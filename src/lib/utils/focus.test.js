@@ -84,18 +84,18 @@ describe('getFocusableElements', () => {
 		expect(getFocusableElements(container)).toHaveLength(1);
 	});
 
-	it('excludes aria-disabled elements', () => {
+	it('includes aria-disabled elements, which Tab still reaches', () => {
 		const btn = makeButton();
 		btn.setAttribute('aria-disabled', 'true');
 		const container = createContainer(btn, makeButton());
-		expect(getFocusableElements(container)).toHaveLength(1);
+		expect(getFocusableElements(container)).toHaveLength(2);
 	});
 
-	it('excludes aria-hidden elements', () => {
+	it('includes aria-hidden elements, which Tab still reaches', () => {
 		const btn = makeButton();
 		btn.setAttribute('aria-hidden', 'true');
 		const container = createContainer(btn, makeButton());
-		expect(getFocusableElements(container)).toHaveLength(1);
+		expect(getFocusableElements(container)).toHaveLength(2);
 	});
 
 	it('excludes elements with hidden attribute', () => {

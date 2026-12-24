@@ -75,8 +75,9 @@ function isRendered(element) {
 }
 
 /**
- * Whether the element takes keyboard focus and is meant to: not disabled, aria-disabled,
- * aria-hidden, inert or hidden, by itself or by an ancestor. Includes iframe, object and area[href].
+ * Whether Tab can reach the element: not disabled, inert or hidden, by itself or by an ancestor.
+ * Includes iframe, object and area[href]. aria-disabled and aria-hidden do not count: they change
+ * what is announced, and Tab still stops there.
  * @param {Element} element - The element to check
  * @returns {boolean} Whether the element is focusable
  */
@@ -84,8 +85,6 @@ export function isFocusable(element) {
 	if (!(element instanceof HTMLElement)) return false;
 	// :disabled as well, for a control in a disabled fieldset.
 	if (element.hasAttribute('disabled') || element.matches(':disabled')) return false;
-	if (element.getAttribute('aria-disabled') === 'true') return false;
-	if (element.getAttribute('aria-hidden') === 'true') return false;
 	if (element.closest('[inert]')) return false;
 	if (element.hidden || element.closest('[hidden]')) return false;
 

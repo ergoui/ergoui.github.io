@@ -62,6 +62,15 @@ test.describe('trapFocus', () => {
 		});
 	}
 
+	for (const attribute of ['aria-disabled', 'aria-hidden']) {
+		test(`reaches an ${attribute} control at either end, as Tab does`, async ({ page }) => {
+			const control = (id) => `<input id="${id}" ${attribute}="true">`;
+			expect(await walk(page, `<input id="a"><input id="b">${control('c')}`)).toBe('a b c a');
+			const first = `${control('c')}<input id="a"><input id="b">`;
+			expect(await walk(page, first, { key: 'Shift+Tab' })).toBe('c b a c');
+		});
+	}
+
 	test('wraps where Tab skips a button at the end, as in Safari', async ({ page, browserName }) => {
 		const path = await walk(page, '<input id="a"><input id="b"><button id="c">C</button>');
 		expect(path).toBe(browserName === 'webkit' ? 'a b a b' : 'a b c a');

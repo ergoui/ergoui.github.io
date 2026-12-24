@@ -165,19 +165,19 @@ describe('isFocusable', () => {
 		el.remove();
 	});
 
-	it('returns false for aria-disabled elements', () => {
+	it('returns true for aria-disabled elements, which Tab still reaches', () => {
 		const el = document.createElement('button');
 		el.setAttribute('aria-disabled', 'true');
 		document.body.appendChild(el);
-		expect(isFocusable(el)).toBe(false);
+		expect(isFocusable(el)).toBe(true);
 		el.remove();
 	});
 
-	it('returns false for aria-hidden elements', () => {
+	it('returns true for aria-hidden elements, which Tab still reaches', () => {
 		const el = document.createElement('button');
 		el.setAttribute('aria-hidden', 'true');
 		document.body.appendChild(el);
-		expect(isFocusable(el)).toBe(false);
+		expect(isFocusable(el)).toBe(true);
 		el.remove();
 	});
 

@@ -33,9 +33,10 @@ announce('Session expired', 'assertive');`;
 	const isFocusableSnippet = `import { isFocusable } from '@ergoui/ergoui';
 
 isFocusable(element); // boolean
-// false for: disabled, aria-disabled, aria-hidden,
-// inert subtrees, hidden / display:none / visibility:hidden,
+// false for: disabled, inert subtrees,
+// hidden / display:none / visibility:hidden,
 // tabindex="-1", <a> without href
+// true for: aria-disabled, aria-hidden — Tab still stops there
 // true for: iframe, object, area[href] — the elements a
 // focus trap has to know about to stay closed`;
 
@@ -104,9 +105,11 @@ isFocusable(element); // boolean
 <section>
 	<h2>isFocusable</h2>
 	<p class="mb-8 text-ergo-on-surface-muted">
-		Whether an element takes keyboard focus and is meant to, beyond a selector match. It accounts
-		for <code class="rounded-lg bg-ergo-surface-sunken px-2 text-ergo-on-surface"> disabled </code>,
-		<code class="rounded-lg bg-ergo-surface-sunken px-2 text-ergo-on-surface">aria-disabled</code>,
+		Whether Tab can reach an element, beyond a selector match. It accounts for <code
+			class="rounded-lg bg-ergo-surface-sunken px-2 text-ergo-on-surface"
+		>
+			disabled
+		</code>,
 		<code class="rounded-lg bg-ergo-surface-sunken px-2 text-ergo-on-surface">inert</code> subtrees, hidden
 		elements (attribute and computed style), and explicit tabindex overrides.
 	</p>

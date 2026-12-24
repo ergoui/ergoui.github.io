@@ -67,7 +67,7 @@ focusPrevious(toolbar, false); // no wrap: stops at first`;
 
 <DocsHead
 	title="Focus Utilities"
-	description="Keyboard users move by focus. These functions trap it inside a modal, list what can take it, and move it, skipping what is disabled, inert, hidden, aria-disabled or out of the tab order."
+	description="Keyboard users move by focus. These functions trap it inside a modal, list what can take it, and move it, skipping what is disabled, inert, hidden or out of the tab order."
 />
 
 <header class="docs-page-header">
@@ -75,7 +75,7 @@ focusPrevious(toolbar, false); // no wrap: stops at first`;
 
 	<p class="docs-lede">
 		Keyboard users move by focus. These functions trap it inside a modal, list what can take it, and
-		move it, skipping what is disabled, inert, hidden, <code>aria-disabled</code> or out of the tab order.
+		move it, skipping what is disabled, inert, hidden or out of the tab order.
 	</p>
 </header>
 
