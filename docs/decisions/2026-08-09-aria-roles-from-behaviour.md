@@ -1,98 +1,38 @@
 # ARIA roles are added by the code that implements them
 
+Decided 2026-08-09.
+
 ## Decision
 
-A component whose ARIA roles describe **behaviour** does not carry those roles in its markup. The
-markup is a working, honest, unenhanced document; `initTabs()` adds `role`, `aria-selected`, roving
-`tabindex` and panel visibility at enhancement time, and removes them on release.
+A component whose ARIA roles promise behaviour does not carry them in its markup. The script that
+implements the behaviour adds the roles, and restores the original markup when released. This holds for
+every scripted component.
 
-This is the pattern for every JavaScript-backed component from here on, not a detail of `ergo-tabs`.
+## Why
 
-## Rationale
+- **A wrong role is a false statement; a missing one is only a missing affordance.** `role="tab"`
+  promises arrow keys and a single tab stop. If the script never runs, a screen reader still announces
+  them, and nothing reports the failure.
+- **Without script, the tabs markup is a table of contents:** links above the sections they point at,
+  all readable.
+- **Release restores rather than strips,** because what was there before is the fallback.
+- **The selected look comes from `aria-selected`,** not a parallel class, so what looks selected is what
+  is announced.
 
-The unenhanced markup is a `<ul>` of in-page links above the `<section>`s they point at:
+## Rejected
 
-```html
-<div class="ergo-tabs">
-	<ul class="ergo-tabs-list">
-		<li><a href="#overview">Overview</a></li>
-		<li><a href="#install">Install</a></li>
-	</ul>
-	<section class="ergo-tabs-panel" id="overview">…</section>
-	<section class="ergo-tabs-panel" id="install">…</section>
-</div>
-```
+- Not roles in the markup with "requires JS" documented, because a blocked or broken script looks
+  the same as a working one.
+- Not roles rendered on the server and hydrated, because hydration is what can fail.
+- Not plain `<div>`s with roles always added, because the in-page links are what make the fallback
+  navigable.
+- Not dropping the `<li>`s, because the fallback is a real list. They stand between `tablist` and `tab`,
+  which axe reports as two critical violations, so the script gives them `role="presentation"`.
 
-With no script, that is a table of contents: every link works, every panel is readable, nothing is
-hidden. It degrades to something useful because it _is_ something useful.
+## Costs
 
-Put `role="tab"` in that markup and the degraded state stops being honest. A screen reader announces
-a tab — which carries a specific promise: arrow keys move between tabs, the tablist is one tab stop,
-selecting one changes a panel. None of that exists until the script runs. The user is told the page
-has a keyboard model it does not implement, and the failure is silent: there is no error, just
-controls that do not respond the way they were announced.
-
-**A plain list of links is worse-looking and better-behaved.** That is the trade, and it goes to
-correctness rather than taste: a wrong role is a false statement to assistive technology, where a
-missing role is only a missing affordance.
-
-## Architecture
-
-`initTabs(container)` returns a release function. Every attribute it writes is listed in `MANAGED`
-and saved before being overwritten, so release restores the exact pre-init markup rather than
-stripping attributes.
-
-Restoring rather than stripping matters for the same reason it does in
-`initOrientationExtended()`: what was in the markup before init is the **documented no-JS fallback**.
-Deleting it leaves the page worse than it started, which turns teardown into a downgrade.
-
-Selection is styled from `aria-selected`, never from a parallel class the script also maintains. One
-source of truth means the tab that looks selected is the tab announced as selected; with two they
-drift, and the drift is invisible to anyone testing only one of the two channels.
-
-### `role="presentation"` on the `<li>`s
-
-`tablist` requires `tab` children and `tab` requires a `tablist` parent. The `<li>` wrappers sit
-between them and break both relationships at once — axe reports `aria-required-children` on the list
-and `aria-required-parent` on every tab, two **critical** violations.
-
-`initTabs()` flattens them during enhancement and restores them on release. The `<li>` stays in the
-markup because the unenhanced state is a genuine list, and that is what makes it a usable table of
-contents.
-
-This was found by the filesystem-derived accessibility audit the moment the route existed — not by
-review, and not by any snapshot. It is the clearest evidence so far for deriving `PAGES_TO_AUDIT`
-from the filesystem rather than from a hand-maintained list.
-
-## Consequences
-
-- **A consumer cannot get the tabs pattern from CSS alone.** `ergo-tabs` is the first component here
-  that needs JavaScript, and the CSS is explicitly not sufficient. `tabs.css` styles
-  `[aria-selected='true']`, which never matches until `initTabs()` runs.
-- **The spec page must keep an unenhanced instance**, or the fallback is never exercised. A contract
-  asserts it stays role-free — an assertion that would pass trivially against a page with no tabs at
-  all, so it checks the enhanced instance in the same test.
-- **`[hidden]` is declared in `tabs.css`, not left to the UA.** The UA rule sits at the lowest
-  precedence and loses to any `display` the library or a consumer sets on the panel, which would
-  leave every panel on screen at once. That reads as a broken script rather than as a specificity
-  accident, so the diagnosis would start in the wrong place.
-
-## Alternatives Considered
-
-- **Ship the roles in the markup and document that JS is required.** The common approach, and it
-  fails exactly when documentation is least available: the script 404s, is blocked, or errors before
-  init. The broken state is then indistinguishable from the working one until a user tries to operate
-  it.
-- **Render the roles server-side and hydrate.** Same defect for a different reason — the roles are
-  correct only after hydration, and hydration is precisely what can fail.
-- **A `<div>` soup with no links, roles added always.** Loses the in-page anchors, which are the
-  reason the unenhanced state is navigable at all.
-- **Drop the `<li>`s to satisfy the ARIA parent/child rule structurally.** Would remove the need for
-  `role="presentation"`, at the cost of making the unenhanced markup a bare run of links rather than
-  a list. The list semantics are load-bearing before the script runs, and free after it.
-
-## What would falsify this
-
-If a real consumer's unenhanced state is never seen by any user — an app that hard-requires JS and
-shows a blocking error without it — the fallback is dead weight and the roles could live in the
-markup. The library cannot know that, so it takes the position that costs less when wrong.
+- Tabs cannot be had from CSS alone.
+- The spec page must keep an instance without script, or the fallback is never tested.
+- **What would falsify it:** if no user of a consumer's app ever sees the markup without script, the
+  fallback is dead weight. The library cannot know that, so it takes the position that costs less when
+  wrong.
