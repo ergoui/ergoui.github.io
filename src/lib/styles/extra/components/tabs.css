@@ -1,6 +1,6 @@
 /*
  * ergo-tabs: layout and state for the APG tabs pattern. The behaviour (roles,
- * roving tabindex, arrow keys, panel switching) is initTabs() in @ergoui/ergoui/utils.
+ * roving tabindex, arrow keys, panel switching) is initTabs() in @ergoui/ergoui.
  *
  *   <div class="ergo-tabs">
  *     <ul class="ergo-tabs-list">

@@ -122,8 +122,10 @@ and a desktop display at ~70cm, with no sizing media queries.
 
 The distances follow from physical width over CSS width on a typical device of each tier: 34–36cm
 for a phone, 36–48cm for an iPad, 52–56cm for a 13–14" MacBook, 56–62cm for a 15–16" one, 68–73cm
-for a 24–32" 2× display (81–86cm for a 24" 1080p), which match measured viewing distances. The band
-is ±3.4%, as wide as whole-pixel rounding.
+for a 24–32" 2× display (81–86cm for a 24" 1080p). The band is ±3.4%, as wide as whole-pixel
+rounding: it is what those distances give, not a spread of measured readers. Measured distances match
+for phones (32–37cm) and for one desk study (67–71cm); at the other's 56–62cm a 2× display's x-height
+is 0.43–0.48°, and a 24" 1080p at 60cm is 0.53°, over the draft's 30′ (computed).
 
 - **0.380°, not 0.425°:** closer to the draft's 22′ for comfortable reading. The cost is no margin at
   the band's foot, and `xs` under the draft's 16′ minimum: it is for labels.
@@ -135,7 +137,9 @@ is ±3.4%, as wide as whole-pixel rounding.
   (measured: with the default at 24px, the mobile root stays 14px). The root is the channel the
   calibration travels on, and the preference corrects for sites that do not calibrate, so applying
   it on top double-counts. Not percentages, because that removes the calibration. The reader's lever
-  is zoom, which scales type, spacing, targets and line width together.
+  is zoom, which scales type, spacing, targets and line width together, but by less than the zoom:
+  zooming narrows the viewport, so the tier can drop. At 200% in a 1920×950 window text is 1.40×, and
+  2.10× at 300% (measured in Chromium, zoom emulated). A narrower window drops the tier the same way.
 - **The calibration is opt-in, on `<html class="ergo-responsive-rem">`** (`core/responsive-rem-utilities`), which `ergo-yolo`, the whole library's umbrella in `index.css`, brings in: overriding
   the reader's preference is the page's decision, so the page says it out loud. Without the class,
   rem is the browser's. The docs put it in `src/app.html`.
@@ -495,6 +499,8 @@ which forced colours would keep.
 - **`trapFocus` listens on the document**, not the container, or the trap ends the moment focus
   leaves by a route it did not mediate. Traps stack and only the newest acts, because two that both
   pull focus back recurse.
+- **`isFocusable` answers where Tab goes**, so `aria-disabled` and `aria-hidden` do not count: they
+  change what is announced, not what takes focus, and a trap that skips such a control hides it.
 - **`getFocusableElements` returns tab order, not DOM order**, or wrapping goes wrong whenever a
   positive tabindex is present.
 - **Orientation:** the Screen Orientation API with a Safari fallback that polls, because Safari fires

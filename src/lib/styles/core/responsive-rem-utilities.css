@@ -44,11 +44,12 @@
  *   | Desktop | 24" 1080p at 100% (1920)                  | 0.277    | 81-86cm                  |
  *   | 4K      | iMac 24, Studio Display, 27" QHD, 32" 6K  | 0.233    | 68-73cm                  |
  *
- * Measured viewing distances agree: phones are held at 32-37cm (Bababekova
- * et al. 2011; Boccardo 2020), desk monitors sit at 56-62cm (Eye, 2024) and
- * 67-71cm (Gallagher et al. 2021). The exception is a low-density screen
- * with a scaled CSS pixel: a 14" 1920x1200 Windows laptop at 150% needs
- * 62-66cm.
+ * Measured viewing distances: phones are held at 32-37cm (Bababekova et al.
+ * 2011; Boccardo 2020), which matches. Desk monitors sit at 67-71cm (Gallagher
+ * et al. 2021), which matches the 4K row, and at 56-62cm (Eye, 2024), which
+ * does not: there its x-height is 0.43-0.48°. Low-density screens are the
+ * outliers: a 24" 1080p at 60cm is 0.53°, over the draft's 30′ (computed), and
+ * a 14" 1920x1200 Windows laptop at 150% needs 62-66cm.
  *
  * It is a reserve, not what typical readers pick: normally sighted readers
  * choose about 0.21°, near the Critical Print Size; this sizes for ageing
@@ -65,7 +66,9 @@
  * 24px, the mobile-tier root stays the calibrated one.
  *
  * The reader's lever is zoom. It scales CSS px, so type, spacing, leading,
- * targets and line width grow together and keep their relationships.
+ * targets and line width grow together and keep their relationships. They
+ * grow by less than the zoom where the narrower viewport drops a tier: at 200%
+ * in a 1920x950 window, 1.40x (measured in Chromium, zoom emulated).
  * Accepted: a reader who has set a font-size preference and does not know
  * about zoom gets nothing from it here.
  *

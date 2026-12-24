@@ -27,6 +27,8 @@ What matters is how large something looks, an angle at the eye, and CSS cannot s
 
 It overrides the reader's font-size preference, so a page asks for it: put `ergo-responsive-rem` on the root element, `<html class="ergo-responsive-rem">`. It comes with `@ergoui/ergoui/core/responsive-rem-utilities`, after `core/breakpoints-theme` and `core/breakpoints-variants`. With the whole library, `ergo-yolo` brings it in. Without it rem is the browser's, and ErgoUI's sizes keep their proportions but not their angles. The reader's lever is zoom, which scales type, spacing, targets and line width together.
 
+Zoom enlarges by less than its figure, because it narrows the viewport and the tier can drop: at 200% in a 1920×950 window text is 1.40 times its size, and at 300% it is 2.10 times (measured in Chromium, zoom emulated). A narrower window drops the tier the same way.
+
 ## Scale
 
 The x-height is one unit, `--ergo-responsive-rem-unit` (2 CSS px), times the tier's multiplier, 7 through 10, on the [breakpoints](/docs/core/breakpoints)' tiers. To move every tier together, set the unit on `:root`, unlayered and in px: in rem or % it would carry the font-size preference into the root.
@@ -52,7 +54,9 @@ The x-height is one unit, `--ergo-responsive-rem-unit` (2 CSS px), times the tie
 	<dd>54rem ≈ 19.6–21.0° where it fits</dd>
 </dl>
 
-The distances are computed from physical display width ÷ CSS pixel width on a typical device of each tier, every pixel a CSS pixel. Measured distances agree: phones are held at 32–37cm (Bababekova 2011, Boccardo 2020), desk monitors sit at 56–62cm in offices (_Eye_ 2024) and 67–71cm across 24–40" screens (Gallagher 2021), and the draft prefers 75–83cm. The outlier is a low-density screen with a scaled CSS pixel: a 14" Windows laptop, 1920×1200 at 150%, needs 62–66cm. A reader at another distance sees another angle.
+The distances are computed from physical display width ÷ CSS pixel width on a typical device of each tier, every pixel a CSS pixel. They are typical, not exact: a reader at another distance sees another angle.
+
+Measured distances match on phones, held at 32–37cm (Bababekova 2011, Boccardo 2020), and for desk monitors in one study, 67–71cm across 24–40" screens (Gallagher 2021). Another puts office monitors at 56–62cm (_Eye_ 2024), where a 2× display's x-height is 0.43–0.48°, and the draft prefers 75–83cm. Low-density screens are the outliers: a 24" 1080p at 60cm is 0.53°, over the draft's 30 arcminutes (computed), and a 14" Windows laptop, 1920×1200 at 150%, needs 62–66cm.
 
 ## Live demo
 

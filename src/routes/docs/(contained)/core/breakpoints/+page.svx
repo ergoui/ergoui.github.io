@@ -1,6 +1,6 @@
 ---
 title: Breakpoints
-lede: Five tiers, by viewing distance rather than screen size. Tablet and up need both dimensions, so a phone held sideways stays a phone.
+lede: Five tiers, by viewing distance rather than screen size. Tablet needs both dimensions, so a phone held sideways stays a phone; the wider tiers need only width.
 ---
 
 <script>
