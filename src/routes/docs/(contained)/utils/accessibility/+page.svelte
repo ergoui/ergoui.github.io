@@ -164,6 +164,11 @@ isFocusable(element); // boolean
 		so a class string in JS would never become CSS. <code>ergo-not-sr-only-focus</code> shows it again
 		on focus, for a skip link.
 	</p>
+	<p class="mb-8 text-ergo-on-surface-muted">
+		Inside a box that scrolls, such as a wide table's, give that box <code>
+			position: relative
+		</code>. Otherwise the hidden text is not clipped by it, and can widen the whole page.
+	</p>
 	<div class="mb-8 rounded-lg border border-current/10 p-4">
 		<p>
 			There is a hidden word between these brackets — [<span class="ergo-sr-only">

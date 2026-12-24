@@ -328,8 +328,10 @@
 /* A table wider than the column scrolls inside it rather than running off
    its edge. The wrapper takes the table's place in the rhythm, so the table drops
    its margin. ScrollRegion.svelte adds the tabindex, role and name: Safari
-   does not focus an overflowing box, and CSS cannot add tabindex. */
+   does not focus an overflowing box, and CSS cannot add tabindex. Positioned,
+   so it clips an ergo-sr-only header, which would otherwise widen the page. */
 .docs-table-scroll {
+	position: relative;
 	overflow-x: auto;
 	margin-block-end: var(--ergo-space-12);
 }

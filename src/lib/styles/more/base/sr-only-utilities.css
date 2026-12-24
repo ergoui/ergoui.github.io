@@ -12,6 +12,9 @@
  * older assistive tech pairs with; `clip-path` is its replacement. nowrap keeps
  * the text from wrapping into a tall column some browsers expose as a
  * scrollable region.
+ *
+ * Inside a box that scrolls, give that box position: relative. The text is
+ * absolutely positioned, so any other box does not clip it, and it widens the page.
  */
 
 @utility ergo-sr-only {
