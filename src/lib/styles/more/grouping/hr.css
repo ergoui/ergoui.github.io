@@ -11,9 +11,9 @@
 /*
  * One line of flow, the rule at the foot of it, on the line after the block
  * before: a line of padding less the rule's thickness, then the border. So the
- * lines after it do not shift, and it has no margin: the space below is the
- * margin of the block after. A border, not a background or shadow, which forced
- * colours removes.
+ * lines after it do not shift, and it has no margin: a paragraph after it starts
+ * on the next line, and any other block keeps its own line above. A border, not
+ * a background or shadow, which forced colours removes.
  */
 @utility ergo-hr {
 	--tw-sort: container-type;

@@ -106,7 +106,7 @@ A block that scrolls needs `tabindex="0"`, `role="region"` and an `aria-label` i
 
 ## The rule
 
-An `hr` is one line, with the rule at the foot of it, so the rule sits on a line, and so does the text after it. It has no margin: the space below is the margin of the block after. A theme sets `--ergo-hr-color` and `--ergo-hr-thickness`.
+An `hr` is one line, with the rule at the foot of it, so the rule sits on a line, and so does the text after it. It has no margin: a paragraph after it starts on the next line, and any other block keeps its own line above. A theme sets `--ergo-hr-color` and `--ergo-hr-thickness`.
 
 ---
 
