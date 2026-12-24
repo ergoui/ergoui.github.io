@@ -1,42 +1,16 @@
 /*
- * The switch for the element defaults, and the variant that reads it (more/base).
+ * The ergo-base variant (more/base): inside an element where the defaults are
+ * on. A unit's style is a utility (ergo-hr), which the unit applies to its tag
+ * under this variant, in Tailwind's base layer. It adds no specificity, so your
+ * own element rule in that layer wins.
  *
- *   <div data-ergo-defaults="on">...</div>   on, for the element and all in it
- *   <div class="ergo-base">...</div>         the same
- *   <html class="ergo-yolo">                 on, for the page
- *   <div data-ergo-defaults="off">...</div>  off, for the element and all in it
- *
- * They nest to any depth, and the nearest one decides: the switch is a custom
- * property, so it inherits. On one element, "off" beats the classes.
- *
- * A unit's style is a utility (ergo-hr), which the unit applies to its tag
- * under the ergo-base variant, in Tailwind's base layer. The variant adds no
- * specificity, so your own element rule in that layer wins.
- *
- * Two rules, because a style query reads an element's ancestors, never the
- * element: the second is for a tag that carries the switch itself. Without
- * style queries (before Chrome 111, Safari 18, Firefox 151) only the second
- * applies.
+ * The switch is ergo-base and ergo-base-off (defaults-utilities.css). A style
+ * query reads an element's ancestors, never the element, so a switch acts on
+ * what is inside it. It needs Chrome 111, Safari 18 or Firefox 151.
  */
-
-@layer base {
-	:where(.ergo-base, .ergo-yolo, [data-ergo-defaults='on']) {
-		--ergo-defaults: on;
-	}
-
-	:where([data-ergo-defaults='off']) {
-		--ergo-defaults: off;
-	}
-}
 
 @custom-variant ergo-base {
 	@container style(--ergo-defaults: on) {
-		&:where(:not([data-ergo-defaults='off'])) {
-			@slot;
-		}
-	}
-
-	&:where(.ergo-base, [data-ergo-defaults='on']):where(:not([data-ergo-defaults='off'])) {
 		@slot;
 	}
 }

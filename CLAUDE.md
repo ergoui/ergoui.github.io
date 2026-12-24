@@ -335,15 +335,16 @@ entry point**, in layers that lean only on those below:
 The `exports` map in `package.json` is the interface; the file layout is not.
 
 - **Importing a unit styles nothing.** Each element has a class (`ergo-hr`), and its plain tag takes
-  that class where the defaults are on: `data-ergo-defaults="on"`, `ergo-base` (the same) or
-  `ergo-yolo` turns them on, `"off"` turns them off, and an element going off gets back what markup
-  without the units would inherit.
-- **The switch nests to any depth and the nearest decides**, because it is an inherited custom
-  property read by a style query. Never drop one half of it. Not selectors, which cannot say
-  "nearest"; not `@scope`, because its proximity outranked a consumer's later rules (measured, both
-  engines). The cost: the defaults need Chrome 111, Safari 18 or Firefox 151 (MDN's data). The
-  dialog's scroll lock is a rule on the root, which a style query cannot read from below, so it is
-  spelled out, exact to four nested switches.
+  that class inside `ergo-base`, or under `ergo-yolo`, which includes it. `ergo-base-off` turns the
+  defaults off, and its element gets back what markup without the units would inherit.
+- **The switch is a pair of utilities that nest to any depth, and the nearest decides**, because each
+  sets an inherited custom property that a style query reads. Never drop one half of it. Utilities, not a
+  data attribute, because they take variants and `@apply`, for markup nobody can edit. Not selectors,
+  which cannot say "nearest"; not `@scope`, because its proximity outranked a consumer's later rules
+  (measured, both engines). The costs: the defaults need Chrome 111, Safari 18 or Firefox 151 (MDN's
+  data); a style query cannot see its own element, so a switch acts on what is inside it; and the
+  dialog's scroll lock is a rule on the root, which cannot read a switch below it, so it is spelled
+  out, exact to four nested classes, and blind to a switch under a variant or `@apply`.
 - **A consumer's utility beats an element's class.** Tailwind orders utilities by property, so every
   element class starts with its sort key, `--tw-sort`, and a nested condition is in `:where()`;
   without either, `ergo-p m-0` keeps its margin (measured).

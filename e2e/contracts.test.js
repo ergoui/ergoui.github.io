@@ -1842,7 +1842,7 @@ test.describe('Contract: 1rlh is one body line', () => {
 	test("an opted-in root keeps preflight's ratio", async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.desktop);
 		await page.goto('/docs/more/headings');
-		await page.evaluate(() => document.documentElement.setAttribute('data-ergo-defaults', 'off'));
+		await page.evaluate(() => document.documentElement.classList.add('ergo-base-off'));
 		await waitForStyleSettle(page);
 		const m = await measure(page);
 		expect(m.rlh, '1rlh against 1.5 times the root').toBeCloseTo(1.5 * m.root, 1);

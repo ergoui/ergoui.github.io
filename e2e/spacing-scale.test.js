@@ -41,9 +41,12 @@ const ON_THE_GRID =
  */
 const LEADING_OPT_OUT = {
 	'styles/more/document/body.css — line-height: 1.5':
-		'Preflight\'s ratio, given back on a data-ergo-defaults="off" boundary: the ' +
+		"Preflight's ratio, given back on an ergo-base-off boundary: the " +
 		"library's leading stops there, and what is inside gets the leading it would " +
 		'have had with no element defaults.',
+	'styles/more/document/body.css — line-height: inherit':
+		'An element with both switches, where nothing around it is on: off undoes ' +
+		'the leading ergo-base set, so the text is what it was.',
 	'styles/more/text-level/sub-sup.css — line-height: 0':
 		'sub/sup. Zeroes the line box so a superscript cannot grow the line it ' +
 		'sits in. This is line-box suppression, not leading — there is no ' +

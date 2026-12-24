@@ -51,12 +51,15 @@ const NOT_TEXT = {
 	'lib/styles/core/responsive-rem-utilities.css — font-size: calc(var(--ergo-responsive-rem-unit) * 10)':
 		'The root at the desktop tiers: the grid unit.',
 	'lib/styles/more/document/body.css — font-size: 1rem':
-		'Given back on a data-ergo-defaults="off" boundary: what markup that asked ' +
+		'Given back on an ergo-base-off boundary: what markup that asked ' +
 		'for no element defaults would inherit without the body unit. Not a size ' +
 		'anyone chose.',
 	'lib/styles/more/document/body.css — font-size-adjust: none':
 		'Given back on the same boundary, with the root’s font-size: markup without ' +
 		'the element units inherits no adjust.',
+	'lib/styles/more/document/body.css — font-size-adjust: inherit':
+		'An element with both switches, where nothing around it is on: off undoes ' +
+		'the adjust ergo-base set, so the text is what it was.',
 	'lib/styles/extra/components/dialog.css — font-size: var(--ergo-dialog-close-size, 1.5rem)':
 		'.ergo-dialog-close. The × is an icon drawn with a glyph, sized to its ' +
 		'touch target, never read as text.',

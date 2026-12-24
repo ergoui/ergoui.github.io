@@ -92,10 +92,11 @@ own, and a Tailwind utility beside it wins.
 
 `@ergoui/ergoui/more/elements` brings in every element unit.
 
-`data-ergo-defaults` is the switch behind both classes: `"on"` styles the plain HTML inside it, as
-`ergo-base` does, and `"off"` leaves it alone, for markup you did not write. They nest to any depth,
-and the nearest one decides. The switch needs container style queries: Chrome 111, Safari 18 or
-Firefox 151. In an older browser plain HTML stays Tailwind's, and the element classes still work.
+`ergo-base-off` on a wrapper leaves the plain HTML inside it alone, for markup you did not write.
+`ergo-base` and `ergo-base-off` nest to any depth, and the nearest one decides. They are utilities,
+so `laptop:ergo-base` works, and so does `@apply ergo-base-off` on a class you cannot add to. They
+need container style queries: Chrome 111, Safari 18 or Firefox 151. In an older browser plain HTML
+stays Tailwind's, and the element classes still work.
 
 ### JavaScript utilities
 

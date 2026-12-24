@@ -5,7 +5,7 @@
 
 <DocsHead
 	title="Element Defaults"
-	description="Every element unit at once, @ergoui/ergoui/more/elements: plain HTML, styled where the defaults are on. Each category is also a page and an entry point of its own, and data-ergo-defaults turns the units on or off, the nearest one deciding."
+	description="Every element unit at once, @ergoui/ergoui/more/elements: plain HTML, styled where the defaults are on. Each category is also a page and an entry point of its own, and ergo-base and ergo-base-off turn the units on and off, the nearest one deciding."
 />
 
 <header class="docs-page-header">
@@ -13,7 +13,7 @@
 	<p class="docs-lede">
 		Every element unit at once, <code>@ergoui/ergoui/more/elements</code>: plain HTML, styled where
 		the defaults are on. Each category is also a page and an entry point of its own, and
-		<code>data-ergo-defaults</code> turns the units on or off, the nearest one deciding.
+		<code>ergo-base</code> and <code>ergo-base-off</code> turn the units on and off, the nearest one deciding.
 	</p>
 </header>
 

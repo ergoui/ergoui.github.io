@@ -28,40 +28,65 @@
 			@apply ergo-body;
 		}
 	}
+}
 
-	/* Where the defaults come on, that element is the body of what it holds. The
-	   root is left to <body>. */
+/*
+ * Where the defaults come on, that element is the body of what it holds; an
+ * ergo-base inside another changes nothing. The root is left to <body>, and
+ * takes the body line as its leading, so 1rlh is one line of text anywhere on
+ * the page. 1em, not 1rem: here it is the root's own font-size, and WebKit
+ * resolves rem in the root's own properties against 16px (measured).
+ *
+ * The queries read the parent, so an element carrying both switches, one of
+ * them under a variant, is named: the later one has to undo the earlier.
+ */
+@utility ergo-base {
+	--tw-sort: container-type;
+
+	&:where(:root) {
+		line-height: calc(var(--ergo-leading-x-heights) * 1em);
+	}
+
 	@container not style(--ergo-defaults: on) {
-		:where(.ergo-base, [data-ergo-defaults='on']):where(:not(:root, [data-ergo-defaults='off'])) {
+		&:where(:not(:root)) {
 			@apply ergo-body;
 		}
 	}
 
-	/*
-	 * The root's leading is the body line, so 1rlh is one line of text anywhere
-	 * on the page. 1em, not 1rem: here it is the root's own font-size, and WebKit
-	 * resolves rem in the root's own properties against 16px (measured).
-	 */
-	html:where(.ergo-base, .ergo-yolo, [data-ergo-defaults='on']):where(
-			:not([data-ergo-defaults='off'])
-		) {
-		line-height: calc(var(--ergo-leading-x-heights) * 1em);
+	&:where(.ergo-base-off:not(:root)) {
+		@apply ergo-body;
+	}
+}
+
+/*
+ * Where they go off, that element gets back what markup without the units would
+ * inherit: the root's font-size with no adjust (a give-back, not a size
+ * anyone chose; the type-scale ledger names both), preflight's leading ratio
+ * and the default wrapping. Otherwise the body's leading reaches markup that
+ * may enlarge its text without setting one.
+ */
+@utility ergo-base-off {
+	--tw-sort: pointer-events;
+
+	&:where(:root) {
+		line-height: 1.5;
 	}
 
-	/*
-	 * Where they go off, that element gets back what markup without the units would
-	 * inherit: the root's font-size with no adjust (a give-back, not a size
-	 * anyone chose; the type-scale ledger names both), preflight's leading ratio
-	 * and the default wrapping. Otherwise the body's leading reaches markup that
-	 * may enlarge its text without setting one.
-	 */
 	@container style(--ergo-defaults: on) {
-		:where([data-ergo-defaults='off']) {
-			font-size: 1rem;
-			font-size-adjust: none;
-			line-height: 1.5;
-			overflow-wrap: normal;
-			hyphens: manual;
+		font-size: 1rem;
+		font-size-adjust: none;
+		line-height: 1.5;
+		overflow-wrap: normal;
+		hyphens: manual;
+	}
+
+	@container not style(--ergo-defaults: on) {
+		&:where(.ergo-base:not(:root)) {
+			font-size: inherit;
+			font-size-adjust: inherit;
+			line-height: inherit;
+			overflow-wrap: inherit;
+			hyphens: inherit;
 		}
 	}
 }
