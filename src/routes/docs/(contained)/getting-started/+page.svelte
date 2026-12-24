@@ -109,8 +109,9 @@ announce('Saved'); // for screen readers`;
 			>{partHtmlSnippet}</code
 		></pre>
 	<p>
-		For markup you did not write, <code>data-ergo-defaults="off"</code> on a wrapper stops the element
-		defaults inside it.
+		<code>ergo-base-off</code> on a wrapper leaves the plain HTML inside it alone, for markup you did
+		not write. The two nest to any depth, and the nearest one decides. They need Chrome 111, Safari 18
+		or Firefox 151; in an older browser plain HTML stays Tailwind's.
 	</p>
 </section>
 

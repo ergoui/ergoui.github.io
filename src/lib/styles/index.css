@@ -26,5 +26,6 @@
  * library's, so a project importing only some layers names the utilities itself.
  */
 @utility ergo-yolo {
-	@apply ergo-responsive-rem;
+	--tw-sort: container-type;
+	@apply ergo-base ergo-responsive-rem;
 }

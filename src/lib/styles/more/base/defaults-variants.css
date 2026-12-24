@@ -1,17 +1,16 @@
 /*
- * ergo-base (more/base): the container that turns the element defaults on for
- * the plain tags inside it. ergo-yolo, on <html>, turns them on for the page.
+ * The ergo-base variant (more/base): inside an element where the defaults are
+ * on. A unit's style is a utility (ergo-hr), which the unit applies to its tag
+ * under this variant, in Tailwind's base layer. It adds no specificity, so your
+ * own element rule in that layer wins.
  *
- *   <div class="ergo-base">...</div>
- *
- * A unit's style is a utility (ergo-hr), which the unit applies to its tag
- * under this variant, in Tailwind's base layer. The variant adds no
- * specificity, so your own element rule in that layer wins.
- * `data-ergo-defaults="off"` stops the defaults on an element and inside it.
+ * The switch is ergo-base and ergo-base-off (defaults-utilities.css). A style
+ * query reads an element's ancestors, never the element, so a switch acts on
+ * what is inside it. It needs Chrome 111, Safari 18 or Firefox 151.
  */
+
 @custom-variant ergo-base {
-	:where(:is(.ergo-base, .ergo-yolo):not([data-ergo-defaults='off']))
-		&:not(:where(:not(:root)[data-ergo-defaults='off'], :not(:root)[data-ergo-defaults='off'] *)) {
+	@container style(--ergo-defaults: on) {
 		@slot;
 	}
 }

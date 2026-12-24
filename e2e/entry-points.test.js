@@ -1,7 +1,7 @@
 /**
  * Entry points: each layer keeps to itself. Core and more/base alone change
  * nothing, an element unit only its elements, a core part needs only the parts
- * recorded for it, and data-ergo-defaults bounds the units. The docs site shows
+ * recorded for it, and ergo-base and ergo-base-off bound the units. The docs site shows
  * one configuration, so each test compiles its own (e2e/compile.js), renders it
  * and compares computed styles, minus what comes from context: inherited
  * properties and derived geometry. Both engines, since the variant's selector
@@ -11,7 +11,7 @@
 import { expect, test } from '@playwright/test';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { compileEntries, compileImports, ROOT, STYLES } from './compile.js';
+import { compileEntries as compileFiles, compileImports, ROOT, STYLES } from './compile.js';
 import { VIEWPORTS, waitForStyleSettle } from './fixtures.js';
 
 const INHERITED = [
@@ -349,6 +349,10 @@ const SPECIMEN = `
 	<footer>Footer</footer>`;
 
 /** What an element unit is compiled after: core, the colours it still reads, and more/base. */
+/** The switch's classes are always in the markup's candidates, as a scanner would find them. */
+const compileEntries = (files, { candidates = [], ...options } = {}) =>
+	compileFiles(files, { ...options, candidates: ['ergo-base', 'ergo-base-off', ...candidates] });
+
 const BASE = ['core.css', 'extra/colors/colors.css', 'more/base.css'];
 
 /** The HTML categories: the folders in more/ but base. */
@@ -481,7 +485,7 @@ test.describe('Entry points', () => {
 	].map(([tag, unit, markup, name = tag]) => [tag, `more/${unit}.css`, markup, `ergo-${name}`]);
 
 	for (const [tag, unit, markup, name] of OPT_IN) {
-		test(`<${tag}> waits for ergo-base, ergo-yolo or ${name} (${unit})`, async ({ page }) => {
+		test(`<${tag}> waits for ergo-base or ${name} (${unit})`, async ({ page }) => {
 			const compile = (files) => compileEntries(files, { candidates: [name] });
 			const without = await compile(BASE);
 			const css = await compile([...BASE, unit]);
@@ -502,13 +506,13 @@ test.describe('Entry points', () => {
 				`in ergo-base it must look like ${name}`
 			).toEqual([]);
 			expect(
-				compare(named, await look(css, markup(''), 'class="ergo-yolo"')),
-				`under ergo-yolo it must look like ${name}`
+				compare(named, await look(css, markup(''), 'class="ergo-base"')),
+				`with ergo-base on the root it must look like ${name}`
 			).toEqual([]);
 			expect(
 				compare(
 					plain,
-					await look(css, `<div data-ergo-defaults="off">${markup('')}</div>`, 'class="ergo-yolo"')
+					await look(css, `<div class="ergo-base-off">${markup('')}</div>`, 'class="ergo-base"')
 				),
 				'off inside a container stops it'
 			).toEqual([]);
@@ -593,9 +597,7 @@ test.describe('Entry points', () => {
 		expect(lost).toEqual([]);
 	});
 
-	test('body text waits for ergo-yolo on the root, or ergo-base on its container', async ({
-		page
-	}) => {
+	test('body text waits for ergo-base, on the root or a container', async ({ page }) => {
 		const without = await compileEntries(BASE);
 		const css = await compileEntries([...BASE, 'more/document/body.css']);
 		const text = async (sheet, attributes, container = '') => {
@@ -607,20 +609,20 @@ test.describe('Entry points', () => {
 			});
 		};
 		const plain = await text(without, '');
-		const yolo = await text(css, 'class="ergo-yolo"');
+		const root = await text(css, 'class="ergo-base"');
 		const base = await text(css, '', ' class="ergo-base"');
 
 		expect(await text(css, ''), 'imported, not named').toEqual(plain);
-		expect(yolo[1], 'ergo-yolo sets the text').not.toBe(plain[1]);
-		expect(base.slice(1), 'a container holds the same text').toEqual(yolo.slice(1));
+		expect(root[1], 'on the root it sets the text').not.toBe(plain[1]);
+		expect(base.slice(1), 'a container holds the same text').toEqual(root.slice(1));
 		expect(base[0], 'and leaves the root alone').toBe(plain[0]);
 		expect(
-			await text(css, '', ' class="ergo-base" data-ergo-defaults="off"'),
+			await text(css, '', ' class="ergo-base ergo-base-off"'),
 			'off on the container stops it'
 		).toEqual(plain);
 	});
 
-	test('dialog waits for ergo-yolo or ergo-base, and so does its scroll lock', async ({ page }) => {
+	test('dialog waits for ergo-base, and so does its scroll lock', async ({ page }) => {
 		const without = await compileEntries(BASE);
 		const css = await compileEntries([...BASE, 'more/interactive/dialog.css']);
 		const open = async (sheet, attributes, container = '') => {
@@ -633,14 +635,14 @@ test.describe('Entry points', () => {
 			});
 		};
 		const plain = await open(without, '');
-		const yolo = await open(css, 'class="ergo-yolo"');
+		const root = await open(css, 'class="ergo-base"');
 
 		expect(await open(css, ''), 'imported, not named').toEqual(plain);
-		expect(yolo[0], 'the page behind stops scrolling').toBe('hidden');
-		expect(yolo[1], 'and the dialog is styled').not.toBe(plain[1]);
-		expect(await open(css, '', ' class="ergo-base"'), 'in a container').toEqual(yolo);
+		expect(root[0], 'the page behind stops scrolling').toBe('hidden');
+		expect(root[1], 'and the dialog is styled').not.toBe(plain[1]);
+		expect(await open(css, '', ' class="ergo-base"'), 'in a container').toEqual(root);
 		expect(
-			await open(css, 'class="ergo-yolo"', ' data-ergo-defaults="off"'),
+			await open(css, 'class="ergo-base"', ' class="ergo-base-off"'),
 			'off around it stops both'
 		).toEqual(plain);
 	});
@@ -669,12 +671,9 @@ test.describe('Entry points', () => {
 	}
 });
 
-/* Rules a unit may state outside the ergo-base variant: they are about a container or the root. */
+/* Rules a unit may state outside the ergo-base variant. */
 const OUTSIDE_THE_VARIANT = [
-	":root:has(dialog:modal:not(.ergo-no-scroll-lock):is(:is(.ergo-base, .ergo-yolo):not([data-ergo-defaults='off']) *):not(:not(:root)[data-ergo-defaults='off'], :not(:root)[data-ergo-defaults='off'] *))",
-	"html:where(.ergo-base, .ergo-yolo):where(:not([data-ergo-defaults='off']))",
-	":where(.ergo-base:not(:root, [data-ergo-defaults='off'], :not(:root)[data-ergo-defaults='off'] *))",
-	":where(:is(.ergo-base, .ergo-yolo) [data-ergo-defaults='off'])"
+	/^:root:has\(dialog:modal/ // the page behind a dialog
 ];
 
 const squash = (css) =>
@@ -711,13 +710,14 @@ function topLevelRules(file) {
 	return rules;
 }
 
-test.describe('Entry points: ergo-base and data-ergo-defaults', () => {
+test.describe('Entry points: ergo-base and ergo-base-off', () => {
 	const WITHOUT = [...BASE, 'extra/colors/scheme.css', 'more/focus.css'];
 	const WITH = [...WITHOUT, 'more/elements.css'];
 	// Calibrated, as a page using the defaults is: responsive rem waits for its utility.
 	const compile = (files, options = {}) =>
 		compileEntries(files, { ...options, candidates: ['ergo-responsive-rem'] });
 	const CALIBRATED = 'class="ergo-responsive-rem ergo-base"';
+	const CALIBRATED_OFF = 'class="ergo-responsive-rem ergo-base ergo-base-off"';
 
 	test.beforeEach(async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.mobile);
@@ -728,7 +728,7 @@ test.describe('Entry points: ergo-base and data-ergo-defaults', () => {
 		const strays = [];
 		for (const unit of units()) {
 			for (const [selector, body] of topLevelRules(unit)) {
-				if (OUTSIDE_THE_VARIANT.map(squash).includes(squash(selector))) continue;
+				if (OUTSIDE_THE_VARIANT.some((rule) => rule.test(squash(selector)))) continue;
 				if (/^\s*@variant ergo-base \{[^{}]*\}\s*$/.test(body)) continue;
 				strays.push(`${unit}: "${squash(selector)}" applies without ergo-base`);
 			}
@@ -739,8 +739,8 @@ test.describe('Entry points: ergo-base and data-ergo-defaults', () => {
 	test('inside off, every element computes what it would with no element units', async ({
 		page
 	}) => {
-		const markup = `<div data-ergo-defaults="off">${SPECIMEN}</div>`;
-		const inside = '[data-ergo-defaults="off"], [data-ergo-defaults="off"] *';
+		const markup = `<div class="ergo-base-off">${SPECIMEN}</div>`;
+		const inside = '.ergo-base-off, .ergo-base-off *';
 		await render(page, await compile(WITHOUT), markup, CALIBRATED);
 		const [noneBoundary, ...none] = await styles(page, inside);
 		await render(page, await compile(WITH), markup, CALIBRATED);
@@ -748,7 +748,7 @@ test.describe('Entry points: ergo-base and data-ergo-defaults', () => {
 
 		expect(
 			differences(none, off, DERIVED),
-			'an element inside data-ergo-defaults="off" still takes an element default (or the leading leaks in)'
+			'an element inside ergo-base-off still takes an element default (or the leading leaks in)'
 		).toEqual([]);
 		// The boundary's size is compared absolutely, not as a ratio to body (the
 		// base step with the units, the root's size without): it must give the root's back.
@@ -767,7 +767,7 @@ test.describe('Entry points: ergo-base and data-ergo-defaults', () => {
 		const none = await styles(page, bare);
 		await render(page, await compile(WITH), markup, CALIBRATED);
 		const everywhere = await styles(page, region);
-		await render(page, await compile(WITH), markup, `${CALIBRATED} data-ergo-defaults="off"`);
+		await render(page, await compile(WITH), markup, CALIBRATED_OFF);
 		const optInBare = await styles(page, bare);
 		const optInRegion = await styles(page, region);
 
@@ -782,15 +782,124 @@ test.describe('Entry points: ergo-base and data-ergo-defaults', () => {
 	});
 
 	test('an off inside such a region stops them again', async ({ page }) => {
-		const markup = `<section class="ergo-base"><div data-ergo-defaults="off">${SPECIMEN}</div></section>`;
-		// div: on this page <html> carries data-ergo-defaults="off" as well.
-		const inside = 'div[data-ergo-defaults="off"] *';
+		const markup = `<section class="ergo-base"><div class="ergo-base-off">${SPECIMEN}</div></section>`;
+		// div: on this page <html> carries ergo-base-off as well.
+		const inside = 'div.ergo-base-off *';
 		await render(page, await compile(WITHOUT), markup, CALIBRATED);
 		const none = await styles(page, inside);
-		await render(page, await compile(WITH), markup, `${CALIBRATED} data-ergo-defaults="off"`);
+		await render(page, await compile(WITH), markup, CALIBRATED_OFF);
 		const hole = await styles(page, inside);
 
 		expect(differences(none, hole, DERIVED)).toEqual([]);
+	});
+
+	/*
+	 * The nearest switch decides, at any depth: one wrapper per name, outermost
+	 * first. The `applied` pair is a consumer's own class with @apply; `both` is
+	 * the two classes on one wrapper, and the `laptop` rows switch at that tier.
+	 */
+	const SWITCH = {
+		on: 'ergo-base',
+		off: 'ergo-base-off',
+		both: 'ergo-base ergo-base-off',
+		'applied-on': 'applied-on',
+		'applied-off': 'applied-off',
+		'laptop-on': 'ergo-base-off laptop:ergo-base',
+		'laptop-off': 'ergo-base laptop:ergo-base-off'
+	};
+	const APPLIED = `.applied-on { @apply ergo-base; } .applied-off { @apply ergo-base-off; }`;
+	const NESTED = [
+		['on', true],
+		['off', false],
+		['both', false],
+		['on off', false],
+		['on both', false],
+		['on on off', false],
+		['on off on', true],
+		['on off off on', true],
+		['off on off', false],
+		['on off on off', false],
+		['on off on off on off', false],
+		['on off on off on off on', true],
+		['applied-on', true],
+		['applied-on applied-off', false],
+		['on applied-off on', true],
+		['laptop-on', true],
+		['on laptop-on', true],
+		['laptop-off', false],
+		['on laptop-off', false],
+		['on laptop-off on', true]
+	];
+	const nest = (row, inner) =>
+		row
+			.split(' ')
+			.filter(Boolean)
+			.reduceRight((html, name) => `<div class="${SWITCH[name]}">${html}</div>`, inner);
+
+	/** Whether a plain h1 is styled, and the text a plain span inherits. */
+	const look = async (page, css, row, root) => {
+		await render(page, css, nest(row, '<h1>Text</h1><span>Text</span>'), `class="${root}"`);
+		return page.evaluate(() => {
+			const s = getComputedStyle(document.querySelector('span'));
+			return {
+				styled: getComputedStyle(document.querySelector('h1')).fontWeight === '700',
+				text: [s.fontSize, s.fontSizeAdjust, s.lineHeight, s.hyphens, s.overflowWrap].join(' ')
+			};
+		});
+	};
+
+	for (const root of ['ergo-responsive-rem', 'ergo-yolo', 'ergo-yolo ergo-base-off']) {
+		test(`the nearest switch decides, on <html class="${root}">`, async ({ page }) => {
+			await page.setViewportSize(VIEWPORTS.laptop);
+			const css = await compileEntries(['index.css'], {
+				candidates: [
+					'ergo-yolo',
+					'ergo-responsive-rem',
+					'laptop:ergo-base',
+					'laptop:ergo-base-off'
+				],
+				append: APPLIED
+			});
+			const on = await look(page, css, '', 'ergo-yolo');
+			const off = await look(page, css, '', 'ergo-responsive-rem');
+			expect(on.styled).toBe(true);
+			expect(off.styled).toBe(false);
+			expect(on.text).not.toBe(off.text);
+
+			const wrong = [];
+			for (const [row, isOn] of [['', root === 'ergo-yolo'], ...NESTED]) {
+				const got = await look(page, css, row, root);
+				const want = isOn ? on : off;
+				if (got.styled !== want.styled || got.text !== want.text)
+					wrong.push(`${row || 'no switch'}: ${JSON.stringify(got)}, not ${JSON.stringify(want)}`);
+			}
+			expect(wrong).toEqual([]);
+		});
+	}
+
+	test('the scroll lock follows the nearest switch, to four of them', async ({ page }) => {
+		const css = await compile(WITH);
+		const wrong = [];
+		for (const [row, on] of NESTED) {
+			// It reads the markup, so not a switch under a variant or @apply.
+			if (/laptop|applied/.test(row) || row.split(' ').length > 4) continue;
+			await render(page, css, nest(row, '<dialog>Text</dialog>'));
+			const locked = await page.evaluate(() => {
+				document.querySelector('dialog').showModal();
+				return getComputedStyle(document.documentElement).overflowY === 'hidden';
+			});
+			if (locked !== on) wrong.push(`${row}: ${locked ? 'locked' : 'free'}`);
+		}
+		expect(wrong).toEqual([]);
+	});
+
+	test('an ergo-base inside another does not reset the size of its text', async ({ page }) => {
+		await render(
+			page,
+			await compile(WITH),
+			nest('on', `<div style="font-size: 10px">${nest('on', '<span>Text</span>')}</div>`)
+		);
+		expect(await page.locator('span').evaluate((el) => getComputedStyle(el).fontSize)).toBe('10px');
 	});
 
 	test("a consumer's own element rule, written after the library in the same layer, still wins", async ({

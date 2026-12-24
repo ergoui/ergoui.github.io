@@ -27,12 +27,28 @@
 		}
 	}
 
-	/* The page behind stops scrolling. The ergo-base variant's own condition, on
-	   the dialog, because the rule is the root's. */
+	/*
+	 * The page behind stops scrolling. The rule is the root's, and a style query
+	 * cannot look down to the dialog, so its switches are spelled out here: on
+	 * and not off since, then on again and not off since. Exact to four, nested,
+	 * and only for the plain classes, not a switch under a variant or @apply.
+	 */
 	:root:has(
 		dialog:modal:not(.ergo-no-scroll-lock):is(
-				:is(.ergo-base, .ergo-yolo):not([data-ergo-defaults='off']) *
-			):not(:not(:root)[data-ergo-defaults='off'], :not(:root)[data-ergo-defaults='off'] *)
+				:is(.ergo-base, .ergo-yolo):not(.ergo-base-off) *
+			):not(:is(.ergo-base, .ergo-yolo):not(.ergo-base-off) .ergo-base-off *),
+		dialog:modal:not(.ergo-no-scroll-lock):is(
+				:is(.ergo-base, .ergo-yolo):not(.ergo-base-off)
+					.ergo-base-off
+					:is(.ergo-base, .ergo-yolo):not(.ergo-base-off)
+					*
+			):not(
+				:is(.ergo-base, .ergo-yolo):not(.ergo-base-off)
+					.ergo-base-off
+					:is(.ergo-base, .ergo-yolo):not(.ergo-base-off)
+					.ergo-base-off
+					*
+			)
 	) {
 		@apply ergo-scroll-lock;
 	}

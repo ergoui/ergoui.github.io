@@ -136,6 +136,9 @@ const ALL_ELEMENTS = Object.values(ELEMENTS).flat();
  * decision that belongs to the consumer, or have no visible effect.
  */
 const OPT_OUT = {
+	html:
+		'Its one rule, the body line as its leading, is on the ergo-base utility ' +
+		'(document/body.css), because the switch on the root is that class.',
 	thead: 'Its cells carry its border (ergo-th).',
 	tbody: 'Its rows carry the hover tint (ergo-tr).',
 	tfoot: 'Its cells carry its border (ergo-td).',

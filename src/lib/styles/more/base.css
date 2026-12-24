@@ -1,7 +1,7 @@
 /*
  * @ergoui/ergoui/more/base: what more's units share, imported once, after core
  * and before any of them: the tokens, the font families, the line width, and
- * the control, overlay and screen-reader utilities, and ergo-base. Inert until named.
+ * the control, overlay and screen-reader utilities, and the switch, ergo-base and ergo-base-off. Inert until named.
  */
 
 @import './base/theme.css';

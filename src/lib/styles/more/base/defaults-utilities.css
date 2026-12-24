@@ -1,0 +1,22 @@
+/*
+ * The switch for the element defaults (more/base).
+ *
+ *   <div class="ergo-base">...</div>      plain HTML inside is styled
+ *   <div class="ergo-base-off">...</div>  plain HTML inside is left alone
+ *
+ * They nest to any depth, and the nearest one decides: the switch is a custom
+ * property, so it inherits. They act on what is inside, so put them on a
+ * wrapper; for one element there is its class (ergo-h1). They take variants
+ * (laptop:ergo-base) and @apply, for markup you cannot edit. With both on one
+ * element, off wins, by its later sort key. The body unit adds the text each
+ * one gives its element.
+ */
+@utility ergo-base {
+	--tw-sort: container-type;
+	--ergo-defaults: on;
+}
+
+@utility ergo-base-off {
+	--tw-sort: pointer-events;
+	--ergo-defaults: off;
+}
