@@ -5,16 +5,15 @@
 
 <DocsHead
 	title="Element Defaults"
-	description="Every element unit at once, @ergoui/ergoui/more/elements: plain HTML, styled inside ergo-base or under ergo-yolo. Each category is also a page and an entry point of its own, and data-ergo-defaults=&quot;off&quot; stops the units on a subtree."
+	description="Every element unit at once, @ergoui/ergoui/more/elements: plain HTML, styled where the defaults are on. Each category is also a page and an entry point of its own, and data-ergo-defaults turns the units on or off, the nearest one deciding."
 />
 
 <header class="docs-page-header">
 	<h1 class="docs-page-title">Element Defaults</h1>
 	<p class="docs-lede">
-		Every element unit at once, <code>@ergoui/ergoui/more/elements</code>: plain HTML, styled inside
-		<code>ergo-base</code>
-		or under <code>ergo-yolo</code>. Each category is also a page and an entry point of its own, and
-		<code>data-ergo-defaults="off"</code> stops the units on a subtree.
+		Every element unit at once, <code>@ergoui/ergoui/more/elements</code>: plain HTML, styled where
+		the defaults are on. Each category is also a page and an entry point of its own, and
+		<code>data-ergo-defaults</code> turns the units on or off, the nearest one deciding.
 	</p>
 </header>
 

@@ -12,11 +12,12 @@
  * look alike. No two units set the same property on the same element at the
  * same specificity, so the order below is free.
  *
- * Each unit is a class per element (ergo-hr), which the plain tag takes inside
- * ergo-base or under ergo-yolo. `data-ergo-defaults="off"` inside one stops the
- * units on an element and everything in it, and nothing restarts them there; it
- * stops rules, not inheritance, so the body unit gives back what markup without
- * the units would inherit.
+ * Each unit is a class per element (ergo-hr), which the plain tag takes where
+ * the defaults are on: under ergo-yolo, or in `data-ergo-defaults="on"` or
+ * ergo-base, which are the same. `"off"` turns them off. They nest to any
+ * depth and the nearest decides (base/defaults-variants.css). Off stops rules,
+ * not inheritance, so the body unit gives back what markup without the units
+ * would inherit.
  *
  * Your own rules win over both. A plain tag's are in the base layer and add no
  * specificity, so an element rule after the library wins by order. A class

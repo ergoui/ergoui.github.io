@@ -90,8 +90,12 @@ own, and a Tailwind utility beside it wins.
 </html>
 ```
 
-`@ergoui/ergoui/more/elements` brings in every element unit. `data-ergo-defaults="off"` on a
-wrapper stops the element defaults inside it, for markup you did not write.
+`@ergoui/ergoui/more/elements` brings in every element unit.
+
+`data-ergo-defaults` is the switch behind both classes: `"on"` styles the plain HTML inside it, as
+`ergo-base` does, and `"off"` leaves it alone, for markup you did not write. They nest to any depth,
+and the nearest one decides. The switch needs container style queries: Chrome 111, Safari 18 or
+Firefox 151. In an older browser plain HTML stays Tailwind's, and the element classes still work.
 
 ### JavaScript utilities
 

@@ -671,10 +671,9 @@ test.describe('Entry points', () => {
 
 /* Rules a unit may state outside the ergo-base variant: they are about a container or the root. */
 const OUTSIDE_THE_VARIANT = [
-	":root:has(dialog:modal:not(.ergo-no-scroll-lock):is(:is(.ergo-base, .ergo-yolo):not([data-ergo-defaults='off']) *):not(:not(:root)[data-ergo-defaults='off'], :not(:root)[data-ergo-defaults='off'] *))",
-	"html:where(.ergo-base, .ergo-yolo):where(:not([data-ergo-defaults='off']))",
-	":where(.ergo-base:not(:root, [data-ergo-defaults='off'], :not(:root)[data-ergo-defaults='off'] *))",
-	":where(:is(.ergo-base, .ergo-yolo) [data-ergo-defaults='off'])"
+	/^@container (not )?style\(--ergo-defaults: on\)$/, // where the switch turns, in body.css
+	/^html:where\(\.ergo-base,\.ergo-yolo,/, // the root's leading
+	/^:root:has\(dialog:modal/ // the page behind a dialog
 ];
 
 const squash = (css) =>
@@ -728,7 +727,7 @@ test.describe('Entry points: ergo-base and data-ergo-defaults', () => {
 		const strays = [];
 		for (const unit of units()) {
 			for (const [selector, body] of topLevelRules(unit)) {
-				if (OUTSIDE_THE_VARIANT.map(squash).includes(squash(selector))) continue;
+				if (OUTSIDE_THE_VARIANT.some((rule) => rule.test(squash(selector)))) continue;
 				if (/^\s*@variant ergo-base \{[^{}]*\}\s*$/.test(body)) continue;
 				strays.push(`${unit}: "${squash(selector)}" applies without ergo-base`);
 			}
@@ -791,6 +790,114 @@ test.describe('Entry points: ergo-base and data-ergo-defaults', () => {
 		const hole = await styles(page, inside);
 
 		expect(differences(none, hole, DERIVED)).toEqual([]);
+	});
+
+	/*
+	 * The nearest switch decides, at any depth: outermost first, `h1` last. A
+	 * token on the h1 itself is after the colon.
+	 */
+	const NESTED = [
+		['', false],
+		['on', true],
+		['base', true],
+		['off', false],
+		['on off', false],
+		['base off', false],
+		['on off on', true],
+		['on off base', true],
+		['base off on', true],
+		['off base off', false],
+		['on off on off', false],
+		['on off on off on off', false],
+		['on off on off on off on', true],
+		['on on off', false],
+		['on off off on', true],
+		['on:off', false],
+		['off:on', true],
+		['on off:base', true]
+	];
+	const SWITCH = {
+		on: 'data-ergo-defaults="on"',
+		off: 'data-ergo-defaults="off"',
+		base: 'class="ergo-base"'
+	};
+	/** `inner` in one div per switch of a NESTED row; `inner` takes the last one's attribute. */
+	const nest = (row, inner) => {
+		const [around, own] = row.split(':');
+		return around
+			.split(' ')
+			.filter(Boolean)
+			.reduceRight((html, name) => `<div ${SWITCH[name]}>${html}</div>`, inner(SWITCH[own] ?? ''));
+	};
+
+	for (const root of ['', 'class="ergo-yolo"', 'class="ergo-yolo" data-ergo-defaults="off"']) {
+		test(`the nearest switch decides, on <html ${root}>`, async ({ page }) => {
+			const css = await compileEntries(['index.css'], { candidates: ['ergo-yolo'] });
+			const wrong = [];
+			for (const [row, on] of NESTED) {
+				await render(
+					page,
+					css,
+					nest(row, (own) => `<h1 ${own}>Text</h1>`),
+					root
+				);
+				const styled = await page.evaluate(
+					() => getComputedStyle(document.querySelector('h1')).fontWeight === '700'
+				);
+				const expected = row ? on : root === 'class="ergo-yolo"';
+				if (styled !== expected) wrong.push(`${row || 'no switch'}: ${styled ? 'styled' : 'bare'}`);
+			}
+			expect(wrong).toEqual([]);
+		});
+	}
+
+	test('the scroll lock follows the nearest switch, to four of them', async ({ page }) => {
+		const css = await compile(WITH);
+		const wrong = [];
+		for (const [row, on] of NESTED) {
+			if (row.split(/[ :]/).length > 4) continue;
+			await render(
+				page,
+				css,
+				nest(row, (own) => `<dialog ${own}>Text</dialog>`)
+			);
+			const locked = await page.evaluate(() => {
+				document.querySelector('dialog').showModal();
+				return getComputedStyle(document.documentElement).overflowY === 'hidden';
+			});
+			if (locked !== on) wrong.push(`${row || 'no switch'}: ${locked ? 'locked' : 'free'}`);
+		}
+		expect(wrong).toEqual([]);
+	});
+
+	test('text in a region switched back on is body text, and a second on changes nothing', async ({
+		page
+	}) => {
+		const css = await compile(WITH);
+		const text = async (row) => {
+			await render(
+				page,
+				css,
+				nest(row, () => '<span>Text</span>')
+			);
+			return page.evaluate(() => {
+				const { fontSize, fontSizeAdjust, lineHeight, hyphens } = getComputedStyle(
+					document.querySelector('span')
+				);
+				return { fontSize, fontSizeAdjust, lineHeight, hyphens };
+			});
+		};
+		const [bare, on] = [await text(''), await text('on')];
+		expect(on).not.toEqual(bare);
+		expect(await text('on off'), 'off gives back the bare text').toEqual(bare);
+		expect(await text('on off on')).toEqual(on);
+		// A redundant on inside a caption-sized run must not reset its size.
+		await render(
+			page,
+			css,
+			`<div ${SWITCH.on}><div style="font-size: 10px"><div ${SWITCH.on}><span>Text</span></div></div></div>`
+		);
+		expect(await page.locator('span').evaluate((el) => getComputedStyle(el).fontSize)).toBe('10px');
 	});
 
 	test("a consumer's own element rule, written after the library in the same layer, still wins", async ({

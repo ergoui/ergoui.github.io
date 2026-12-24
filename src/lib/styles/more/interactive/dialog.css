@@ -27,12 +27,41 @@
 		}
 	}
 
-	/* The page behind stops scrolling. The ergo-base variant's own condition, on
-	   the dialog, because the rule is the root's. */
+	/*
+	 * The page behind stops scrolling. The rule is the root's, and a style query
+	 * cannot look down to the dialog, so its switches are spelled out here: on
+	 * and not off since, then on again and not off since. Exact to four, nested.
+	 */
 	:root:has(
 		dialog:modal:not(.ergo-no-scroll-lock):is(
-				:is(.ergo-base, .ergo-yolo):not([data-ergo-defaults='off']) *
-			):not(:not(:root)[data-ergo-defaults='off'], :not(:root)[data-ergo-defaults='off'] *)
+				:is(.ergo-base, .ergo-yolo, [data-ergo-defaults='on']):not([data-ergo-defaults='off']),
+				:is(.ergo-base, .ergo-yolo, [data-ergo-defaults='on']):not([data-ergo-defaults='off']) *
+			):not(
+				:is(.ergo-base, .ergo-yolo, [data-ergo-defaults='on']):not([data-ergo-defaults='off'])
+					[data-ergo-defaults='off'],
+				:is(.ergo-base, .ergo-yolo, [data-ergo-defaults='on']):not([data-ergo-defaults='off'])
+					[data-ergo-defaults='off']
+					*
+			),
+		dialog:modal:not(.ergo-no-scroll-lock):is(
+				:is(.ergo-base, .ergo-yolo, [data-ergo-defaults='on']):not([data-ergo-defaults='off'])
+					[data-ergo-defaults='off']
+					:is(.ergo-base, .ergo-yolo, [data-ergo-defaults='on']):not([data-ergo-defaults='off']),
+				:is(.ergo-base, .ergo-yolo, [data-ergo-defaults='on']):not([data-ergo-defaults='off'])
+					[data-ergo-defaults='off']
+					:is(.ergo-base, .ergo-yolo, [data-ergo-defaults='on']):not([data-ergo-defaults='off'])
+					*
+			):not(
+				:is(.ergo-base, .ergo-yolo, [data-ergo-defaults='on']):not([data-ergo-defaults='off'])
+					[data-ergo-defaults='off']
+					:is(.ergo-base, .ergo-yolo, [data-ergo-defaults='on']):not([data-ergo-defaults='off'])
+					[data-ergo-defaults='off'],
+				:is(.ergo-base, .ergo-yolo, [data-ergo-defaults='on']):not([data-ergo-defaults='off'])
+					[data-ergo-defaults='off']
+					:is(.ergo-base, .ergo-yolo, [data-ergo-defaults='on']):not([data-ergo-defaults='off'])
+					[data-ergo-defaults='off']
+					*
+			)
 	) {
 		@apply ergo-scroll-lock;
 	}

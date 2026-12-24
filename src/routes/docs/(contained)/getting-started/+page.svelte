@@ -109,8 +109,10 @@ announce('Saved'); // for screen readers`;
 			>{partHtmlSnippet}</code
 		></pre>
 	<p>
-		For markup you did not write, <code>data-ergo-defaults="off"</code> on a wrapper stops the element
-		defaults inside it.
+		<code>data-ergo-defaults</code> is the switch behind those classes: <code>"on"</code> is
+		<code>ergo-base</code>, and <code>"off"</code> leaves markup you did not write alone. They nest to
+		any depth, and the nearest one decides. It needs Chrome 111, Safari 18 or Firefox 151; in an older
+		browser plain HTML stays Tailwind's.
 	</p>
 </section>
 
