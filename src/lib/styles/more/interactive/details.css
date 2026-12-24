@@ -8,7 +8,7 @@
 
 @utility ergo-details {
 	--tw-sort: container-type;
-	@apply mb-(--ergo-line);
+	@apply mt-(--ergo-line);
 }
 
 /*

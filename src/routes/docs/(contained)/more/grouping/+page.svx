@@ -19,7 +19,7 @@ A plain element is styled inside `ergo-base`, or anywhere under `ergo-yolo`. Eac
 
 ## Paragraphs
 
-A paragraph is trimmed to its x-height and baseline, with one line below it, so every baseline sits on a ruler line in any face. `ergo-trim-off` on a subtree turns the trim off.
+A paragraph is trimmed to its x-height and baseline, with no margin and its first line indented by one body line, so every baseline sits on a ruler line in any face. `ergo-trim-off` on a subtree turns the trim off.
 
 The line between paragraphs separates them without breaking the rhythm of the text.
 
@@ -37,7 +37,7 @@ Disc markers, then circle and square as lists nest.
 
 ## Ordered lists
 
-A wider indent, because a number is wider than a bullet. A nested list counts from 1 again, and has no margin of its own, so it stays in its item's lines. The text of an item holding a list is not trimmed, so it sits between the lines; the lists around and inside it stay on them.
+A wider indent, because a number is wider than a bullet. A nested list counts from 1 again, and has no margin of its own, so it stays in its item's lines. An item holding a list is trimmed like any other, so its text and the list inside it are on the lines.
 
 1. First step
 2. Second step, with steps of its own
@@ -106,7 +106,7 @@ A block that scrolls needs `tabindex="0"`, `role="region"` and an `aria-label` i
 
 ## The rule
 
-An `hr` is one line, with the rule at the top of it. The space above is the margin of the block before, so the rule sits on a line, and so does the text after it. A theme sets `--ergo-hr-color` and `--ergo-hr-thickness`.
+An `hr` is one line, with the rule at the foot of it, so the rule sits on a line, and so does the text after it. It has no margin: the space below is the margin of the block after. A theme sets `--ergo-hr-color` and `--ergo-hr-thickness`.
 
 ---
 

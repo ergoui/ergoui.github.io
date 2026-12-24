@@ -24,8 +24,8 @@
 		data-testid="error-cover"
 	>
 		<div class="ergo-lt-center px-4">
-			<h1 class="mb-0">{page.status}</h1>
-			<p>{page.error?.message}</p>
+			<h1 class="mt-0">{page.status}</h1>
+			<p class="mt-0">{page.error?.message}</p>
 			<ul>
 				<li>Incident reported</li>
 			</ul>

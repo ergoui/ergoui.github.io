@@ -235,8 +235,13 @@ text, not reading.
   top padding. Its cost: Chromium and WebKit can lay a block out 1/64px short where its edge is not a
   whole layout unit, which a cap edge rarely is, so a long cap-trimmed flow drifts about twice as far
   (measured). Not fixed by rounding the padding up, which overshoots in Chromium and Firefox.
-- **An `li`, `dd` or `address` holding a block stays untrimmed:** the trim cannot end its own text, and the
-  block below would start off the lines by the face's descent, which CSS cannot compute.
+- **A block after an element's own text starts at the bottom of that text's line box, not at its
+  baseline:** lower by half the leading plus the face's descent, which no CSS unit names, and the trim
+  ends only a box's last line. `ergo-trim-holder`, which `li`, `dd` and `address` apply, takes the amount
+  back for a list it holds: the list opens with an empty line, trimmed at its baseline and pulled up one
+  line, so what is left of it is that amount (measured on the lines in both engines). A holder with a
+  paragraph or a heading inside stays untrimmed and leaves the trim to it, so text of its own beside
+  one is off the lines.
 - **A container owns its spacing:** half a line of padding keeps it whole lines.
 - **The trim wraps prettily as a repair, not a style:** Chromium drops a trimmed block's start trim
   after an edit inside it, and pretty wrapping avoids it (measured).

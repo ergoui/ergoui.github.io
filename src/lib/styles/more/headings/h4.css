@@ -7,7 +7,7 @@
 
 @utility ergo-h4 {
 	--tw-sort: container-type;
-	@apply my-0 ergo-trim-box ergo-text-lg font-semibold;
+	@apply mt-(--ergo-line) ergo-trim-box ergo-text-lg leading-(--ergo-line) font-semibold;
 }
 
 @layer base {

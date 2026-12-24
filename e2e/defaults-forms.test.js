@@ -9,53 +9,67 @@ import { VIEWPORTS } from './fixtures.js';
 const URL = '/docs/more/forms';
 
 test.describe('Form Defaults', () => {
-	test('form controls have vertical rhythm (margin-bottom)', async ({ page }) => {
+	test('a control keeps a line above it, and none under its own label', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.mobile);
 		await page.goto(URL, { waitUntil: 'networkidle' });
 
 		const margins = await page.evaluate(() => {
-			const textInput = document.querySelector('input[type="text"]');
-			const textarea = document.querySelector('textarea');
-			const select = document.querySelector('select:not([multiple])');
-			return {
-				textInput: parseFloat(getComputedStyle(textInput).marginBottom),
-				textarea: parseFloat(getComputedStyle(textarea).marginBottom),
-				select: parseFloat(getComputedStyle(select).marginBottom)
+			const host = document.createElement('div');
+			host.innerHTML =
+				'<label>Name</label><input type="text" /><input type="text" /><textarea></textarea><select></select>';
+			document.querySelector('.docs-shell-body').append(host);
+			const out = {
+				line: parseFloat(getComputedStyle(document.body).lineHeight),
+				controls: [...host.querySelectorAll('input, textarea, select')].map((el) => {
+					const computed = getComputedStyle(el);
+					return [parseFloat(computed.marginTop), parseFloat(computed.marginBottom)];
+				})
 			};
+			host.remove();
+			return out;
 		});
 
-		expect(margins.textInput).toBeGreaterThan(0);
-		expect(margins.textarea).toBeGreaterThan(0);
-		expect(margins.select).toBeGreaterThan(0);
+		const [labelled, ...others] = margins.controls;
+		expect(labelled, 'under its label').toEqual([0, 0]);
+		for (const margin of others) expect(margin).toEqual([margins.line, 0]);
 	});
 
-	test('labels have margin-top for separation from previous control', async ({ page }) => {
+	test('a label keeps a line above it, unless it is first', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.mobile);
 		await page.goto(URL, { waitUntil: 'networkidle' });
 
 		const margins = await page.evaluate(() => {
-			const secondLabel = document.querySelector('label[for="email-input"]');
-			const firstLabel = document.querySelector('label[for="text-input"]');
-			return {
-				firstLabelMarginTop: parseFloat(getComputedStyle(firstLabel).marginTop),
-				secondLabelMarginTop: parseFloat(getComputedStyle(secondLabel).marginTop)
+			const host = document.createElement('div');
+			host.innerHTML =
+				'<label>One</label><input type="text" /><label>Two</label><input type="text" />';
+			document.querySelector('.docs-shell-body').append(host);
+			const out = {
+				line: parseFloat(getComputedStyle(document.body).lineHeight),
+				labels: [...host.querySelectorAll('label')].map((el) =>
+					parseFloat(getComputedStyle(el).marginTop)
+				)
 			};
+			host.remove();
+			return out;
 		});
 
-		expect(margins.firstLabelMarginTop).toBe(0);
-		expect(margins.secondLabelMarginTop).toBeGreaterThan(0);
+		expect(margins.labels).toEqual([0, margins.line]);
 	});
 
-	test('fieldset has bottom margin for vertical rhythm', async ({ page }) => {
+	test('a fieldset keeps a line above it, and none below', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.mobile);
 		await page.goto(URL, { waitUntil: 'networkidle' });
 
-		const marginBottom = await page.evaluate(() => {
-			const fieldset = document.querySelector('fieldset');
-			return parseFloat(getComputedStyle(fieldset).marginBottom);
+		const margin = await page.evaluate(() => {
+			const computed = getComputedStyle(document.querySelector('fieldset'));
+			return {
+				line: parseFloat(getComputedStyle(document.body).lineHeight),
+				top: parseFloat(computed.marginTop),
+				bottom: parseFloat(computed.marginBottom)
+			};
 		});
 
-		expect(marginBottom).toBeGreaterThan(0);
+		expect([margin.top, margin.bottom]).toEqual([margin.line, 0]);
 	});
 
 	test('text input has border and adequate touch target', async ({ page }) => {

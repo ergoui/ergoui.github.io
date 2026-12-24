@@ -6,7 +6,7 @@
 
 @utility ergo-figure {
 	--tw-sort: container-type;
-	@apply mb-(--ergo-line) flex flex-col items-center;
+	@apply mt-(--ergo-line) flex flex-col items-center;
 }
 
 @utility ergo-figcaption {

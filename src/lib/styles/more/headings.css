@@ -6,8 +6,9 @@
  * Each is a step of the type scale, by its utility, so a heading is the same
  * size wherever it sits.
  *
- * Leading is the step's own, whole lines. No margin, so the text under a
- * heading starts on the next line and keeps the lines.
+ * Leading is one body line at every level, set here: the 24u and 20u steps'
+ * own is two. One line of margin above, as every
+ * block has, and none below.
  */
 
 @import './headings/h1.css';

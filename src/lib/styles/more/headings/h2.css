@@ -1,13 +1,13 @@
 /**
  * h2 — @ergoui/ergoui/more/h2
  *
- * ergo-h2, for a plain <h2> in ergo-base: ergo-text-2xl, 20u, on two lines.
+ * ergo-h2, for a plain <h2> in ergo-base: ergo-text-2xl, 20u, on one line.
  * Needs @ergoui/ergoui/more/base. Why: more/headings.css.
  */
 
 @utility ergo-h2 {
 	--tw-sort: container-type;
-	@apply my-0 ergo-trim-box ergo-text-2xl font-bold;
+	@apply mt-(--ergo-line) ergo-trim-box ergo-text-2xl leading-(--ergo-line) font-bold;
 }
 
 @layer base {

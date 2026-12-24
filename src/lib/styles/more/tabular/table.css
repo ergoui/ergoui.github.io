@@ -11,7 +11,7 @@
 	--tw-sort: container-type;
 	/* Separate, not collapsed: a collapsed border is shared, half in each
 	   cell, so a cell could not pay for its own. */
-	@apply mb-(--ergo-line) w-full border-separate border-spacing-0 tabular-nums;
+	@apply mt-(--ergo-line) w-full border-separate border-spacing-0 tabular-nums;
 }
 
 @utility ergo-caption {

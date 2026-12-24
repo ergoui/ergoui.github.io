@@ -91,3 +91,32 @@
 		text-wrap-style: var(--ergo-trim,) pretty;
 	}
 }
+
+/*
+ * ergo-trim-holder: ergo-trim-box for a box that may hold blocks after its own
+ * text, as an li, a dd and an address do.
+ */
+@utility ergo-trim-holder {
+	@apply ergo-trim-box;
+
+	/* Holding a paragraph or a heading, it leaves the trim to it: its padding
+	   would add to theirs. */
+	&:where(:has(> :is(p, h1, h2, h3, h4, h5, h6))) {
+		text-box: none;
+		padding-block: 0;
+	}
+
+	/* The trim's trick, for the list it holds. Its text's line box runs on under
+	   the baseline by an amount no unit names, so the list opens with an empty
+	   line, trimmed at its baseline and pulled up a whole line: what is left of
+	   it is that amount, taken back. */
+	@supports (text-box: trim-both ex alphabetic) {
+		&:where(:not(:has(> :is(p, h1, h2, h3, h4, h5, h6))))
+			> :where(ul, ol, menu, dl):where(:not(:where(ul, ol, menu, dl) ~ *))::before {
+			content: var(--ergo-trim,) '\200B' / '';
+			display: block;
+			text-box: var(--ergo-trim,) trim-end ex alphabetic;
+			margin-top: var(--ergo-trim,) -1lh;
+		}
+	}
+}

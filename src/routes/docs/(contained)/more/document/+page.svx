@@ -27,7 +27,7 @@ Words wrap inside the line: a word wider than the column breaks, and with a `lan
 
 ## Address
 
-Contact information, upright rather than the browser's italic, which is harder to read at length, and with a line below it, like a paragraph.
+Contact information, upright rather than the browser's italic, which is harder to read at length, and with a line above it, like a paragraph.
 
 <address>
 	123 Ergonomic Way<br />

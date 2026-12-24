@@ -521,7 +521,7 @@ test.describe('Entry points', () => {
 
 	/*
 	 * Tailwind orders utilities by property, shorthands first, so a class setting
-	 * margin-bottom would beat m-1 without its sort key.
+	 * margin-top would beat m-1 without its sort key.
 	 */
 	test("a Tailwind utility beside an element's class wins", async ({ page }) => {
 		const files = units();

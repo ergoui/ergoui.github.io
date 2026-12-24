@@ -7,8 +7,9 @@
  */
 
 /*
- * The 1px border is paid out of the block padding, so the two are whole
- * grid steps. With a legend the top border runs through it and adds no
+ * Half a line of padding, as a card's, so text inside takes the compact trim
+ * and its baselines land on the lines. The 1px border is paid out of the block
+ * padding, so the two are half a line. With a legend the top border runs through it and adds no
  * height, so only the bottom pays.
  *
  * `min-inline-size: 0` undoes the UA's `min-content`, which made a fieldset
@@ -16,13 +17,13 @@
  */
 @utility ergo-fieldset {
 	--tw-sort: container-type;
-	@apply mb-(--ergo-line) rounded-(--ergo-radius-md);
+	@apply mt-(--ergo-line) rounded-(--ergo-radius-md) ergo-trim-ex-compact ergo-trim-rest;
 	border: 1px solid var(--ergo-border-subtle-color);
-	padding: calc(var(--ergo-space-4) - 1px) var(--ergo-space-4);
+	padding: calc(var(--ergo-half-line) - 1px) var(--ergo-half-line);
 	min-inline-size: 0;
 
 	&:where(:has(> legend)) {
-		padding-block-start: var(--ergo-space-4);
+		padding-block-start: var(--ergo-half-line);
 	}
 }
 

@@ -7,7 +7,7 @@
 
 @utility ergo-blockquote {
 	--tw-sort: container-type;
-	@apply mb-(--ergo-line) ps-8 opacity-85;
+	@apply mt-(--ergo-line) ps-8 opacity-85;
 	border-inline-start: var(--ergo-space-2) solid currentColor;
 }
 

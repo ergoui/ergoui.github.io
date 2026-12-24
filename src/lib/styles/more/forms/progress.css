@@ -7,7 +7,7 @@
 
 @utility ergo-progress {
 	--tw-sort: container-type;
-	@apply mb-(--ergo-line) block h-(--ergo-half-line) w-full overflow-hidden rounded-(--ergo-radius-md);
+	@apply ergo-control-margin block h-(--ergo-half-line) w-full overflow-hidden rounded-(--ergo-radius-md);
 	accent-color: currentColor;
 }
 

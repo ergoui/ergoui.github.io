@@ -9,22 +9,25 @@
  */
 
 /*
- * One line of flow, the rule at the top of it: the border, half a line
- * of padding less its thickness, half a line of margin. So the lines
- * after it do not shift. The space above is the margin of the block before.
- * A border, not a background or shadow, which forced colours removes.
+ * One line of flow, the rule at the foot of it, on the line after the block
+ * before: a line of padding less the rule's thickness, then the border. So the
+ * lines after it do not shift, and it has no margin: the space below is the
+ * margin of the block after. A border, not a background or shadow, which forced
+ * colours removes.
  */
 @utility ergo-hr {
 	--tw-sort: container-type;
 	border: none;
-	border-top: var(--ergo-hr-thickness, 1px) solid
+	border-bottom: var(--ergo-hr-thickness, 1px) solid
 		var(--ergo-hr-color, var(--ergo-border-subtle-color));
 	height: 0;
-	padding: 0 0 calc(var(--ergo-half-line) - var(--ergo-hr-thickness, 1px));
-	@apply mx-0 mt-0 mb-(--ergo-half-line);
-	/* Half its thickness higher, to a whole pixel, so the rule is centred on the
-	   line and a 1px one stays sharp; the box still pays it from its padding. */
-	translate: 0 calc(-1 * round(down, calc(var(--ergo-hr-thickness, 1px) / 2), 1px));
+	padding: calc(var(--ergo-line) - var(--ergo-hr-thickness, 1px)) 0 0;
+	@apply m-0;
+	/* Down to the line and half its thickness back up, to a whole pixel, so the
+	   rule is centred on the line and a 1px one stays sharp; the box still pays
+	   it from its padding. */
+	translate: 0
+		calc(var(--ergo-hr-thickness, 1px) - round(down, calc(var(--ergo-hr-thickness, 1px) / 2), 1px));
 
 	&:where([aria-orientation='vertical']) {
 		align-self: stretch;

@@ -7,7 +7,7 @@
 
 @utility ergo-form {
 	--tw-sort: container-type;
-	@apply mb-(--ergo-line);
+	@apply mt-(--ergo-line);
 }
 
 @layer base {

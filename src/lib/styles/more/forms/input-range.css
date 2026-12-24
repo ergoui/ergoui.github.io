@@ -8,7 +8,7 @@
 
 @utility ergo-input-range {
 	--tw-sort: container-type;
-	@apply mb-(--ergo-line) min-h-(--ergo-touch-min) w-full cursor-pointer;
+	@apply ergo-control-margin min-h-(--ergo-touch-min) w-full cursor-pointer;
 	accent-color: currentColor;
 
 	/*

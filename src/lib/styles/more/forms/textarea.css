@@ -10,7 +10,7 @@
    min-height, a border on each edge would put it 2px off the grid. */
 @utility ergo-textarea {
 	--tw-sort: container-type;
-	@apply mb-(--ergo-line) ergo-field;
+	@apply ergo-control-margin ergo-field;
 	min-height: calc(var(--ergo-touch-min) * 2);
 	resize: vertical;
 

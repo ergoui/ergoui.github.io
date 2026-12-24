@@ -8,6 +8,7 @@
  *                  colours repaints in its place
  *   ergo-field     the box a text field draws: input, textarea, select
  *   ergo-disabled  how a disabled control looks
+ *   ergo-control-margin  the line a control keeps from the block before it
  *
  * A single value several units share is a token, not a utility.
  */
@@ -38,6 +39,17 @@
 	font: inherit;
 	color: inherit;
 	transition: border-color var(--ergo-duration-fast);
+}
+
+/*
+ * None under its own label, which names it: the label keeps the line instead.
+ */
+@utility ergo-control-margin {
+	@apply mt-(--ergo-line);
+
+	:where(label) + & {
+		@apply mt-0;
+	}
 }
 
 @utility ergo-disabled {

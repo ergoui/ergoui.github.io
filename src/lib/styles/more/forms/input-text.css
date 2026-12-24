@@ -7,7 +7,7 @@
 
 @utility ergo-input-text {
 	--tw-sort: container-type;
-	@apply mb-(--ergo-line) ergo-field;
+	@apply ergo-control-margin ergo-field;
 
 	&:focus-visible {
 		@apply ergo-ring;

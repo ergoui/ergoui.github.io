@@ -22,7 +22,7 @@
  * specificity, so an element rule after the library wins by order. A class
  * starts with `--tw-sort: container-type`, Tailwind's own sort key, never
  * emitted: it puts the class before every utility, so `ergo-p m-0` has no
- * margin. Without it `m-0` sorts before margin-bottom and loses. For the same
+ * margin. Without it `m-0` sorts before margin-top and loses. For the same
  * reason a nested condition is in `:where()`. e2e/entry-points.test.js holds
  * all of it.
  */

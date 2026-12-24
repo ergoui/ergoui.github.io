@@ -8,7 +8,7 @@
 
 @utility ergo-select {
 	--tw-sort: container-type;
-	@apply mb-(--ergo-line) ergo-field;
+	@apply ergo-control-margin ergo-field;
 	/* The border is paid out of the block padding, as ergo-field does. */
 	padding-block: calc(var(--ergo-space-4) - 1px);
 	padding-inline: var(--ergo-space-6) var(--ergo-space-16);

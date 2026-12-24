@@ -7,13 +7,7 @@
 
 @utility ergo-address {
 	--tw-sort: container-type;
-	@apply mb-(--ergo-line) ergo-trim-box not-italic;
-
-	/* Holding a block, it is not the text: the block trims, as in an li. */
-	&:where(:has(> :is(p, ul, ol, menu, dl))) {
-		text-box: none;
-		@apply py-0;
-	}
+	@apply ergo-trim-holder mt-(--ergo-line) not-italic;
 }
 
 @layer base {

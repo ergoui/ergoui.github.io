@@ -1,14 +1,14 @@
 ---
 title: Headings
-lede: 'Six levels, each a step of the type scale on whole body lines, with no margin.'
+lede: 'Six levels, each a step of the type scale on whole body lines, a line below the block before.'
 ---
 
 <script>
 	import ScrollRegion from '../../../ScrollRegion.svelte';
 
 	const levels = [
-		{ tag: 'h1', step: '3xl', units: 24, lines: 2, weight: '700' },
-		{ tag: 'h2', step: '2xl', units: 20, lines: 2, weight: '700' },
+		{ tag: 'h1', step: '3xl', units: 24, lines: 1, weight: '700' },
+		{ tag: 'h2', step: '2xl', units: 20, lines: 1, weight: '700' },
 		{ tag: 'h3', step: 'xl', units: 16, lines: 1, weight: '700' },
 		{ tag: 'h4', step: 'lg', units: 14, lines: 1, weight: '600' },
 		{ tag: 'h5', step: 'base', units: 12, lines: 1, weight: '600' },
@@ -67,10 +67,10 @@ Each level applies its `ergo-text-*` step, so it is the same size in any face, w
 
 ## With text
 
-A heading has no margin: the text it introduces starts on the next line, and the block before it keeps its own line below. So the heading sits with its text, and both stay on the lines.
+A heading keeps one line above it, as every block does, and none below: the text it introduces brings its own line. So both stay on the lines.
 
 <h3 role="none">Subsection heading</h3>
-<p>This paragraph starts on the line below its heading, and ends one line above the next.</p>
+<p>This paragraph keeps a line from its heading, and the next heading keeps a line from it.</p>
 <h4 role="none">Detail heading</h4>
 <p>An h4 is one step smaller than an h3, and lighter.</p>
 
@@ -79,4 +79,14 @@ A heading has no margin: the text it introduces starts on the next line, and the
 Leading is whole body lines, not a multiple of the font size, so a wrapped heading keeps to the lines in any face and at every tier.
 
 <h1 role="none">A longer heading that may wrap to several lines on smaller viewports</h1>
-<h2 role="none">Another heading long enough to wrap, two body lines to each of its lines</h2>
+<h2 role="none">Another heading long enough to wrap, one body line to each of its lines</h2>
+<h3 role="none">A third-level heading long enough to wrap, one body line to each of its lines</h3>
+<h4 role="none">
+	A fourth-level heading, long enough to wrap onto a second line at the full line width
+</h4>
+<h5 role="none">
+	A fifth-level heading is the size of body text, so it fills a line of the column and then wraps
+</h5>
+<h6 role="none">
+	A sixth-level heading is the size of a fifth, in italics, and wraps on the lines as the fifth does
+</h6>

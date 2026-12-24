@@ -10,7 +10,7 @@ import { VIEWPORTS, waitForStyleSettle } from './fixtures.js';
 const URL = '/docs/more/elements';
 
 test.describe('Element Defaults', () => {
-	test('block elements have bottom margin for vertical rhythm', async ({ page }) => {
+	test('a block keeps a line above it, and none below', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.mobile);
 		await page.goto(URL, { waitUntil: 'networkidle' });
 
@@ -30,19 +30,22 @@ test.describe('Element Defaults', () => {
 			};
 			const result = {};
 			for (const [name, el] of Object.entries(elements)) {
-				result[name] = el ? parseFloat(getComputedStyle(el).marginBottom) : 0;
+				const computed = getComputedStyle(el);
+				result[name] = [parseFloat(computed.marginTop), parseFloat(computed.marginBottom)];
 			}
+			result.line = parseFloat(getComputedStyle(document.body).lineHeight);
 			return result;
 		});
 
-		for (const [element, margin] of Object.entries(margins)) {
-			expect(margin, `${element} should have bottom margin`).toBeGreaterThan(0);
+		const { line, ...blocks } = margins;
+		for (const [element, margin] of Object.entries(blocks)) {
+			expect(margin, `${element}: one line above, none below`).toEqual([line, 0]);
 		}
 	});
 
 	/*
-	 * Text trims by default and is spaced in whole lines: a paragraph keeps a
-	 * line below it; a heading has no margin, so its text is on the next line.
+	 * Text trims by default and is spaced in whole lines: a paragraph has no
+	 * margin and a first line indented by one line; a heading keeps a line above.
 	 */
 	test('text trims by default and is spaced in whole lines', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.mobile);
@@ -56,18 +59,18 @@ test.describe('Element Defaults', () => {
 			const out = {
 				line: parseFloat(getComputedStyle(document.body).lineHeight),
 				trimmed: p.textBoxTrim,
-				pBottom: parseFloat(p.marginBottom),
-				h2Top: parseFloat(h2.marginTop),
-				h2Bottom: parseFloat(h2.marginBottom)
+				p: [parseFloat(p.marginTop), parseFloat(p.marginBottom)],
+				indent: parseFloat(p.textIndent),
+				h2: [parseFloat(h2.marginTop), parseFloat(h2.marginBottom)]
 			};
 			host.remove();
 			return out;
 		});
 
 		expect(measured.trimmed, 'text trims by default').toBe('trim-both');
-		expect(measured.pBottom, 'a paragraph: one line below').toBe(measured.line);
-		expect(measured.h2Top, 'an h2: none above').toBe(0);
-		expect(measured.h2Bottom, 'and none below').toBe(0);
+		expect(measured.p, 'a paragraph: no margin').toEqual([0, 0]);
+		expect(measured.indent, 'its first line indented by one line').toBe(measured.line);
+		expect(measured.h2, 'an h2: one line above, none below').toEqual([measured.line, 0]);
 	});
 
 	test('each term after the first is a line below the pair before it', async ({ page }) => {
@@ -384,8 +387,8 @@ test.describe('Element Defaults', () => {
 		expect(weight).toBeGreaterThanOrEqual(700);
 	});
 
-	// One line: the rule, half a line of padding less the rule, half a line of margin.
-	test('hr is one line, its rule at the top of it', async ({ page }) => {
+	// One line: a line of padding less the rule, then the rule. No margin.
+	test('hr is one line, its rule at the foot of it', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.mobile);
 		await page.goto(URL, { waitUntil: 'networkidle' });
 
@@ -394,9 +397,9 @@ test.describe('Element Defaults', () => {
 			const computed = getComputedStyle(hr);
 			return {
 				line: parseFloat(getComputedStyle(document.body).lineHeight),
-				rule: parseFloat(computed.borderTopWidth),
-				ruleStyle: computed.borderTopStyle,
-				ruleBelow: parseFloat(computed.borderBottomWidth),
+				rule: parseFloat(computed.borderBottomWidth),
+				ruleStyle: computed.borderBottomStyle,
+				ruleAbove: parseFloat(computed.borderTopWidth),
 				paddingTop: parseFloat(computed.paddingTop),
 				paddingBottom: parseFloat(computed.paddingBottom),
 				marginTop: parseFloat(computed.marginTop),
@@ -406,13 +409,10 @@ test.describe('Element Defaults', () => {
 
 		expect(styles.rule).toBeGreaterThan(0);
 		expect(styles.ruleStyle).toBe('solid');
-		expect(styles.marginTop).toBe(0);
-		expect(styles.paddingTop, 'nothing above the rule').toBe(0);
-		expect(styles.ruleBelow).toBe(0);
-		expect(styles.rule + styles.paddingBottom, 'the rule is paid from the padding').toBe(
-			styles.line / 2
-		);
-		expect(styles.marginBottom, 'the other half line').toBe(styles.line / 2);
+		expect(styles.ruleAbove).toBe(0);
+		expect(styles.paddingBottom, 'nothing below the rule').toBe(0);
+		expect(styles.paddingTop + styles.rule, 'the rule is paid from the padding').toBe(styles.line);
+		expect([styles.marginTop, styles.marginBottom], 'no margin').toEqual([0, 0]);
 	});
 
 	test('address has normal font-style (not italic)', async ({ page }) => {

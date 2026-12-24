@@ -8,7 +8,7 @@
 
 @utility ergo-input-file {
 	--tw-sort: container-type;
-	@apply mb-(--ergo-line) block min-h-(--ergo-touch-min) w-full cursor-pointer px-(--ergo-space-6) py-(--ergo-space-4);
+	@apply ergo-control-margin block min-h-(--ergo-touch-min) w-full cursor-pointer px-(--ergo-space-6) py-(--ergo-space-4);
 	font: inherit;
 	color: inherit;
 

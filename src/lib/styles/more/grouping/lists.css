@@ -19,7 +19,7 @@
  */
 @utility ergo-ul {
 	--tw-sort: container-type;
-	@apply mb-(--ergo-line) list-disc ps-8;
+	@apply mt-(--ergo-line) list-disc ps-8;
 
 	:where(ul, menu, ol) & {
 		@apply my-0;
@@ -35,7 +35,7 @@
 
 @utility ergo-ol {
 	--tw-sort: container-type;
-	@apply mb-(--ergo-line) list-decimal ps-12;
+	@apply mt-(--ergo-line) list-decimal ps-12;
 
 	:where(ul, menu, ol) & {
 		@apply my-0;
@@ -44,15 +44,7 @@
 
 @utility ergo-li {
 	--tw-sort: container-type;
-	@apply mb-0 ergo-trim-box;
-
-	/* Holding a block, an item's own text is not its last line, so the trim
-	   cannot end it: the block below would start off the lines by the
-	   face's descent. Untrimmed, its box stays whole lines; the blocks trim. */
-	&:where(:has(> :is(p, ul, ol, menu, dl, h1, h2, h3, h4, h5, h6))) {
-		text-box: none;
-		@apply py-0;
-	}
+	@apply ergo-trim-holder mb-0;
 }
 
 @layer base {

@@ -9,7 +9,7 @@
    paragraph it heads. */
 @utility ergo-h6 {
 	--tw-sort: container-type;
-	@apply my-0 ergo-trim-box ergo-text-base font-semibold italic;
+	@apply mt-(--ergo-line) ergo-trim-box ergo-text-base leading-(--ergo-line) font-semibold italic;
 }
 
 @layer base {

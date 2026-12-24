@@ -1,13 +1,13 @@
 /**
  * p — @ergoui/ergoui/more/p
  *
- * ergo-p, for a plain <p> in ergo-base. A paragraph: the block margin, which every block element's unit carries
- * from the same token. Needs @ergoui/ergoui/more/base.
+ * ergo-p, for a plain <p> in ergo-base. A paragraph: trimmed text on whole lines, its first line indented by one
+ * body line, with no margin: the indent, not a gap, marks where it starts. Needs @ergoui/ergoui/more/base.
  */
 
 @utility ergo-p {
 	--tw-sort: container-type;
-	@apply mb-(--ergo-line) ergo-trim-box;
+	@apply ergo-trim-box indent-(--ergo-line);
 }
 
 @layer base {

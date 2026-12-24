@@ -136,12 +136,7 @@
 	flex: 1;
 }
 
-.docs-page-header {
-	margin-block-end: var(--ergo-space-12);
-}
-
-/* No margins: the lede follows the title on the next line, so it sits on a
-   ruler line, not the mid-line a heading's half line below would put it on. */
+/* First on the page, so no line above it: the shell's gap is its space. */
 .docs-page-title {
 	margin-block: 0;
 }
@@ -153,9 +148,10 @@
 }
 
 /* A cover's hero starts two lines down, so its trimmed title sits on the third
-   line and an error's title where the landing's is. */
+   line and an error's title where the landing's is. One line below it holds
+   the link's padding, which would otherwise run past the cover. */
 .docs-cover {
-	padding-block-start: calc(2 * var(--ergo-space-12));
+	padding-block: calc(2 * var(--ergo-space-12)) var(--ergo-space-12);
 }
 
 /*
@@ -200,8 +196,8 @@
 		var(--ergo-space-4),
 		calc((100% - var(--ergo-line-width)) / 2 - var(--ergo-space-12))
 	);
-	/* A formatting context, so its last paragraph's margin stays on the cover:
-	   collapsed through it, the margin left a line of ruled page below. */
+	/* A formatting context, so a block's margin stays on the cover: collapsed
+	   through it, the margin moved the cover by a line of ruled page. */
 	display: flow-root;
 	position: relative;
 	background-image: url('../lib/assets/cover-grain.webp');
@@ -333,11 +329,11 @@
 .docs-table-scroll {
 	position: relative;
 	overflow-x: auto;
-	margin-block-end: var(--ergo-space-12);
+	margin-block-start: var(--ergo-space-12);
 }
 
 .docs-table-scroll > table {
-	margin-block-end: 0;
+	margin-block-start: 0;
 }
 
 /* The breadcrumb and the pager take their colour from currentColor: both

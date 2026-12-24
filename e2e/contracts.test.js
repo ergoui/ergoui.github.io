@@ -880,10 +880,18 @@ test.describe('Contract: element defaults use the type scale', () => {
 /**
  * Elements whose line-height is a baseline-to-baseline distance, with the grid
  * step each is documented at, written out rather than read from the CSS. Each
- * is a whole number of body lines (12 steps), so a wrapped line stays on them.
+ * is one body line (12 steps), so a wrapped line is on the next ruler line.
  */
-const LEADING_STEPS = { p: 12, h1: 24, h2: 24, h3: 12, h4: 12, h5: 12, h6: 12, pre: 12 };
+const LEADING_STEPS = { p: 12, h1: 12, h2: 12, h3: 12, h4: 12, h5: 12, h6: 12, pre: 12 };
 const GRID_QUANTUM_REM = 0.25;
+
+/**
+ * Headings whose ink is taller than their leading, each with its reason. A
+ * heading here is asserted to overlap, so an entry that stops being true fails.
+ */
+const INK_OVERLAP_ACCEPTED = {
+	h1: 'wrapped lines sit on consecutive ruler lines, so a descender can meet an ascender below it'
+};
 
 test.describe('Contract: leading is on the spacing grid', () => {
 	test.beforeEach(async ({ page }) => {
@@ -955,6 +963,13 @@ test.describe('Contract: leading is on the spacing grid', () => {
 
 		for (const { tag, lineHeight, ink } of measured) {
 			expect(ink, `canvas reported no ink for ${tag}, so this proves nothing`).toBeGreaterThan(0);
+			if (tag in INK_OVERLAP_ACCEPTED) {
+				expect(
+					ink,
+					`${tag} clears its leading now, so it no longer belongs in INK_OVERLAP_ACCEPTED`
+				).toBeGreaterThan(lineHeight);
+				continue;
+			}
 			expect(
 				lineHeight,
 				`${tag} leading ${lineHeight}px does not clear its ${ink.toFixed(1)}px of ink`
@@ -2133,7 +2148,7 @@ test.describe('Contract: hr', () => {
 
 	/*
 	 * One grey for dividers: the hr draws the token itself, not a fade of
-	 * currentColor. Its rule is its top border.
+	 * currentColor. Its rule is its bottom border.
 	 */
 	test('hr draws the divider colour, at full opacity', async ({ page }) => {
 		const host = await layIn(
@@ -2148,7 +2163,7 @@ test.describe('Contract: hr', () => {
 				color: cs.getPropertyValue(`border-${side}-color`)
 			});
 			return {
-				hr: read(getComputedStyle(hr), 'top'),
+				hr: read(getComputedStyle(hr), 'bottom'),
 				opacity: getComputedStyle(hr).opacity,
 				token: read(getComputedStyle(token), 'top')
 			};
@@ -2181,7 +2196,7 @@ test.describe('Contract: hr', () => {
 				const hr = root.firstElementChild;
 				return {
 					opacity: getComputedStyle(hr).opacity,
-					rule: toRgb(getComputedStyle(hr).borderTopColor),
+					rule: toRgb(getComputedStyle(hr).borderBottomColor),
 					page: toRgb(getComputedStyle(root).backgroundColor)
 				};`
 			)
