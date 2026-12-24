@@ -65,10 +65,8 @@
  * applying it here double-counts. Measured: with the browser default at
  * 24px, the mobile-tier root stays the calibrated one.
  *
- * The reader's lever is zoom. It scales CSS px, so type, spacing, leading,
- * targets and line width grow together and keep their relationships. They
- * grow by less than the zoom where the narrower viewport drops a tier: at 200%
- * in a 1920x950 window, 1.40x (measured in Chromium, zoom emulated).
+ * The reader's lever is zoom: type, spacing, leading, targets and line width
+ * keep their relationships.
  * Accepted: a reader who has set a font-size preference and does not know
  * about zoom gets nothing from it here.
  *

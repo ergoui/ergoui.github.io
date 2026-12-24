@@ -137,9 +137,8 @@ is 0.43–0.48°, and a 24" 1080p at 60cm is 0.53°, over the draft's 30′ (com
   (measured: with the default at 24px, the mobile root stays 14px). The root is the channel the
   calibration travels on, and the preference corrects for sites that do not calibrate, so applying
   it on top double-counts. Not percentages, because that removes the calibration. The reader's lever
-  is zoom, which scales type, spacing, targets and line width together, but by less than the zoom:
-  zooming narrows the viewport, so the tier can drop. At 200% in a 1920×950 window text is 1.40×, and
-  2.10× at 300% (measured in Chromium, zoom emulated). A narrower window drops the tier the same way.
+  is zoom. A zoomed or narrowed window can drop a tier, an accepted limit. Not `device-width`, because
+  it is deprecated.
 - **The calibration is opt-in, on `<html class="ergo-responsive-rem">`** (`core/responsive-rem-utilities`), which `ergo-yolo`, the whole library's umbrella in `index.css`, brings in: overriding
   the reader's preference is the page's decision, so the page says it out loud. Without the class,
   rem is the browser's. The docs put it in `src/app.html`.

@@ -126,9 +126,7 @@ scripts: `initTabs`, `initAllTabs`, `initDropdown` and `initTooltips`.
 
 rem is the x-height, about 0.38° of visual angle (22.8 arcminutes) at each tier's typical viewing
 distance, from 34–36cm for a phone to 68–73cm for a 2× desktop display. The root is in px on
-purpose: rem means degrees, so the reader's lever is zoom, not the browser's font-size setting. Zoom
-enlarges by less than its figure where the narrower viewport drops a tier: 200% in a 1920×950 window
-draws text 1.40× (measured in Chromium, zoom emulated). A
+purpose: rem means degrees, so the reader's lever is zoom, not the browser's font-size setting. A
 14–20px root also keeps Tailwind's own numbers (`p-4`, `rounded-lg`, `max-w-md`) near the sizes they
 were designed at.
 
