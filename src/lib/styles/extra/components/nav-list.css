@@ -24,8 +24,7 @@
  * four levels, deeper than a sidebar should go.
  *
  * The links are underlined on hover only: block targets in a list of targets,
- * not links in prose. See
- * docs/decisions/2026-08-09-navigation-underline-inversion.md.
+ * not links in prose.
  */
 
 @layer components {

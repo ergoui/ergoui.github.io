@@ -6,7 +6,7 @@
  * inside its parent (fieldset and legend).
  *
  * The focus ring, the field box and the disabled look are shared, so each is a
- * utility in controls.css (ergo-ring, ergo-field, ergo-disabled), applied with
+ * utility in controls-utilities.css (ergo-ring, ergo-field, ergo-disabled), applied with
  * `@apply`, never copied.
  */
 

@@ -10,27 +10,30 @@
  * leading, for the same reason.
  */
 
+@utility ergo-sub {
+	--tw-sort: container-type;
+	@apply relative bottom-(--ergo-sub-offset) align-baseline;
+	font-size: calc(var(--ergo-text-relative-fine) * 1em);
+	line-height: 0;
+}
+
+@utility ergo-sup {
+	--tw-sort: container-type;
+	@apply relative top-(--ergo-sup-offset) align-baseline;
+	font-size: calc(var(--ergo-text-relative-fine) * 1em);
+	line-height: 0;
+}
+
 @layer base {
-	/* The boundary; each rule names its subject with &. See docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md. */
-	:where(
-		:root:not([data-ergo-defaults='off']) *,
-		[data-ergo-defaults='on'],
-		[data-ergo-defaults='on'] *
-	):not(:where(:not(:root)[data-ergo-defaults='off'], :not(:root)[data-ergo-defaults='off'] *)) {
-		sub&,
-		sup& {
-			font-size: calc(var(--ergo-text-relative-fine) * 1em);
-			line-height: 0;
-			position: relative;
-			vertical-align: baseline;
+	sub {
+		@variant ergo-base {
+			@apply ergo-sub;
 		}
+	}
 
-		sup& {
-			top: var(--ergo-sup-offset);
-		}
-
-		sub& {
-			bottom: var(--ergo-sub-offset);
+	sup {
+		@variant ergo-base {
+			@apply ergo-sup;
 		}
 	}
 }

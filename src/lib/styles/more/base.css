@@ -1,14 +1,9 @@
 /*
  * @ergoui/ergoui/more/base: what more's units share, imported once, after core
  * and before any of them: the tokens, the font families, the line width, and
- * the control, overlay and screen-reader utilities. Inert until named. See
- * docs/decisions/2026-12-14-core-more-extra.md.
+ * the control, overlay and screen-reader utilities, and ergo-base. Inert until named.
  */
 
-@import './base/tokens.css';
 @import './base/theme.css';
-@import './base/typography.css';
-@import './base/containers.css';
-@import './base/sr-only.css';
-@import './base/controls.css';
-@import './base/overlays.css';
+@import './base/variants.css';
+@import './base/utilities.css';

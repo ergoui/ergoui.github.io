@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { isExperimental } from '../src/routes/docs/nav.js';
 
 /**
- * Viewport presets for the device tiers in core/breakpoints.css. Desktop 4K
+ * Viewport presets for the device tiers in core/breakpoints-variants.css. Desktop 4K
  * is not tested, a CI limitation.
  */
 export const VIEWPORTS = {

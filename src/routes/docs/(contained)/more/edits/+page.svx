@@ -1,0 +1,30 @@
+---
+title: Edits
+lede: 'Insertions and deletions, the edits a document records, beside the underlines and strikes that look like them.'
+---
+
+## Applying them
+
+A plain `ins` or `del` is styled inside `ergo-base`, or anywhere under `ergo-yolo`. For one alone, use its class, `ergo-ins` or `ergo-del`.
+
+## Four underlines, four meanings
+
+A link takes the colour of its text, so its underline is all that marks it, and any other solid underline would look clickable. So each of the others has its own stroke.
+
+<p data-testid="underline-demo">
+	A <a href="/docs/more/text-level">link</a> is solid. An <ins>insertion</ins> is doubled. An <abbr
+		title="abbreviation"
+	>abbr</abbr> is dotted. A <u>non-textual annotation</u> is wavy.
+</p>
+
+Setting `--ergo-link-color` gives links a second channel. The strokes still differ, because colour alone fails WCAG 1.4.1.
+
+## Struck text
+
+`del` and `s` are struck through by a line never thinner than 1px. A hairline can be missed at the small end of the scale, and a deletion nobody sees reverses the sentence.
+
+The meeting is <del>cancelled</del> <ins>moved to Thursday</ins>. Prices shown are <s>recommended retail</s> as sold.
+
+<p class="ergo-text-xs" data-testid="strike-demo-xs">
+	The same pair at the smallest step: <del>cancelled</del> <ins>moved to Thursday</ins>.
+</p>

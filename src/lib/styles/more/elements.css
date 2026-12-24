@@ -12,26 +12,19 @@
  * look alike. No two units set the same property on the same element at the
  * same specificity, so the order below is free.
  *
- * The boundary: `data-ergo-defaults="off"` stops the units on an element and
- * everything inside it. On <html> it makes them opt-in, and "on" marks the
- * regions that get them; an "off" inside a region stops them again, and
- * nothing restarts them inside any other "off". Every unit wraps its rules in
- * one condition by CSS nesting, with `&` on each rule's subject:
+ * Each unit is a class per element (ergo-hr), which the plain tag takes inside
+ * ergo-base or under ergo-yolo. `data-ergo-defaults="off"` inside one stops the
+ * units on an element and everything in it, and nothing restarts them there; it
+ * stops rules, not inheritance, so the body unit gives back what markup without
+ * the units would inherit.
  *
- *   :where(:root:not([data-ergo-defaults='off']) *,
- *          [data-ergo-defaults='on'], [data-ergo-defaults='on'] *)
- *   :not(:where(:not(:root)[data-ergo-defaults='off'],
- *               :not(:root)[data-ergo-defaults='off'] *)) {
- *     h2& { … }
- *   }
- *
- * It adds no specificity, so a consumer's own element rule after the library,
- * in the same layer, wins by order. Not @scope: scope proximity outranks
- * order, and a consumer's later `@layer base { h2 { … } }` lost to a scoped
- * library rule (measured, both engines). The boundary stops rules, not
- * inheritance; the body unit gives back what markup without the units would
- * inherit. e2e/entry-points.test.js holds all of it. See
- * docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md.
+ * Your own rules win over both. A plain tag's are in the base layer and add no
+ * specificity, so an element rule after the library wins by order. A class
+ * starts with `--tw-sort: container-type`, Tailwind's own sort key, never
+ * emitted: it puts the class before every utility, so `ergo-p m-0` has no
+ * margin. Without it `m-0` sorts before margin-bottom and loses. For the same
+ * reason a nested condition is in `:where()`. e2e/entry-points.test.js holds
+ * all of it.
  */
 
 @import './document.css';

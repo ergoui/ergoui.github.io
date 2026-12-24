@@ -1,0 +1,16 @@
+/*
+ * The two ratios that set text below its context (more/base). Not @theme:
+ * ergo-text-* takes its steps from --ergo-text-*, and would make a class of
+ * each.
+ */
+@layer theme {
+	:root {
+		/*
+		 * The only text set below its context, each with its reason: `small` means
+		 * smaller than the text around it, and sub/sup at full size would read as
+		 * baseline text and push the lines apart. Smaller than body needs a reason.
+		 */
+		--ergo-text-relative-small: 0.875;
+		--ergo-text-relative-fine: 0.75;
+	}
+}

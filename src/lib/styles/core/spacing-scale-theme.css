@@ -1,0 +1,36 @@
+/*
+ * @ergoui/ergoui/core/spacing-scale-theme: the grid. 1u is 1/12 rem, a step is
+ * 3u, and a body line is 3rem.
+ */
+
+@theme static {
+	/*
+	 * Spacing is rem, never em, in every scale: gaps, padding, radius. An em
+	 * follows the nearest font-size, so one token would subtend a different
+	 * angle in a heading than in a caption, and the tier calibration would
+	 * reach it only by accident. Leading is spacing too: a unitless
+	 * line-height is a multiple of font-size, which the type scale exists not
+	 * to trust.
+	 *
+	 * A step is Tailwind's quantum, 0.25rem, which is 3u of the type scale
+	 * (1u = 1/12 rem), so spacing and type share one grid. Built on --spacing,
+	 * so `gap-4` and ergo-lt-stack agree; the fallback works without Tailwind.
+	 * Declared on :root, so a --spacing set on a subtree does not reach them.
+	 */
+	--ergo-space-0-5: calc(var(--spacing, 0.25rem) * 0.5); /* 0.125rem — 1.5u */
+	--ergo-space-1: calc(var(--spacing, 0.25rem) * 1); /* 0.25rem  — 3u */
+	--ergo-space-2: calc(var(--spacing, 0.25rem) * 2); /* 0.5rem   — 6u */
+	--ergo-space-3: calc(var(--spacing, 0.25rem) * 3); /* 0.75rem  — 9u */
+	--ergo-space-4: calc(var(--spacing, 0.25rem) * 4); /* 1rem     — 12u */
+	--ergo-space-6: calc(var(--spacing, 0.25rem) * 6); /* 1.5rem   — 18u */
+	--ergo-space-7: calc(var(--spacing, 0.25rem) * 7); /* 1.75rem  — 21u */
+	--ergo-space-8: calc(var(--spacing, 0.25rem) * 8); /* 2rem     — 24u */
+	--ergo-space-9: calc(var(--spacing, 0.25rem) * 9); /* 2.25rem  — 27u */
+	--ergo-space-10: calc(var(--spacing, 0.25rem) * 10); /* 2.5rem   — 30u */
+	--ergo-space-12: calc(var(--spacing, 0.25rem) * 12); /* 3rem     — 36u */
+	--ergo-space-14: calc(var(--spacing, 0.25rem) * 14); /* 3.5rem   — 42u */
+	--ergo-space-16: calc(var(--spacing, 0.25rem) * 16); /* 4rem     — 48u */
+	--ergo-space-20: calc(var(--spacing, 0.25rem) * 20); /* 5rem     — 60u */
+	--ergo-space-24: calc(var(--spacing, 0.25rem) * 24); /* 6rem     — 72u */
+	--ergo-space-32: calc(var(--spacing, 0.25rem) * 32); /* 8rem     — 96u */
+}

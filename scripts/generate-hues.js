@@ -9,8 +9,7 @@
  * eigengrau's contrast table is every family's. Chroma is the gamut's most from
  * 300 to 950 and at most 0.6 x (1 - L) from 50 to 200, so surfaces stay paper.
  * sRGB and Display P3 are each solved to that luminance, not left to the
- * browser, because clipping moves luminance. See
- * docs/decisions/2026-10-11-hue-families.md.
+ * browser, because clipping moves luminance.
  */
 
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -181,7 +180,7 @@ const HEADER = `/**
  * Utilities: bg-ergo-hue-255-600, text-ergo-hue-30-300, ... Aliases for
  * hand-written CSS: var(--ergo-hue-255-600). The roles drawn from these
  * (--ergo-accent, --ergo-danger, --ergo-warning, --ergo-success, --ergo-info) live in
- * semantic.css. See docs/decisions/2026-10-11-hue-families.md.
+ * semantic.css.
  */
 `;
 

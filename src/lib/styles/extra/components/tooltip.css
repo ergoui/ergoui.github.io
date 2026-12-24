@@ -23,8 +23,6 @@
  * which would point the wrong way after a flip. --ergo-tooltip-max-width caps
  * the width (32rem by default). The text is the base step whatever the
  * trigger's size, because it is read.
- *
- * See docs/decisions/2026-10-11-ergo-tooltip.md.
  */
 
 @layer components {

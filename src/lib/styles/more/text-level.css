@@ -12,17 +12,9 @@
  * a stated baseline: italic inside italic hides the author's emphasis. One unit
  * each, since icon fonts commonly use <i>.
  *
- * SMALLER RUNS INSIDE A LINE. Leading is a length and inherits as one, so
- * small, inline code, kbd and samp would carry their line's leading around a
- * smaller or different face, sit lower and grow the line (measured +1-2px).
- * They take half a rem less: `round(down, calc(1lh - var(--ergo-space-2)),
- * 1px)`, where `1lh` is the parent's leading. Rounded down because Chromium
- * rounds a fractional half-leading outward. The unrounded calc() comes first:
- * Chromium has had `lh` since 109 and `round()` only since 125, and an engine
- * in between drops the rounded declaration whole. Not `line-height: 0`, as
- * sub and sup use: that collapses the element's own lines once it is made
- * block (`<small class="block">`). See
- * docs/decisions/2026-10-10-rendered-vertical-rhythm.md.
+ * SMALLER RUNS INSIDE A LINE. small, inline code, kbd, samp, strong and b take
+ * less leading than their line, or they grow it: ergo-inline-leading, in
+ * more/base.
  */
 
 @import './text-level/a.css';

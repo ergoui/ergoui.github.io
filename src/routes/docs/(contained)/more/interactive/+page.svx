@@ -1,0 +1,45 @@
+---
+title: Interactive
+lede: 'The elements that open and close: details, and the native dialog.'
+---
+
+## Applying them
+
+A plain element is styled inside `ergo-base`, or anywhere under `ergo-yolo`. For one alone, `ergo-details` and `ergo-summary` are classes; a dialog's is `ergo-dialog`, the component, which has a header, a body and a footer.
+
+## Details and summary
+
+The browser's triangle shows that a summary opens, and turns when it does. A summary is a whole touch target, half a rem more than its line. The extra is taken back below it, so what follows stays on the lines.
+
+<details>
+	<summary>What is Critical Print Size?</summary>
+	<p>
+		The smallest print at which reading reaches its full speed. ErgoUI treats it as a floor, not a target: every step of the type scale clears it.
+	</p>
+</details>
+
+<details>
+	<summary>Why x-height anchoring?</summary>
+	<p>
+		The same font-size draws a different x-height in every face: at 1rem, 0.56rem in B612 and 0.45rem in Times New Roman (measured). The scale sets the x-height instead, so a step is the same size in any face.
+	</p>
+</details>
+
+<details open>
+	<summary>This one starts open</summary>
+	<p>It has the <code>open</code> attribute.</p>
+</details>
+
+## Dialog
+
+A dialog is the raised surface, as wide as its content up to the line width. Opened modally, it dims and blurs the page behind, which stops scrolling. `ergo-no-scroll-lock` on the dialog keeps the page scrolling, and Tailwind's `backdrop:` variant changes the overlay.
+
+<button onclick={() => document.getElementById('demo-dialog')?.showModal()}>Open the dialog</button>
+
+<dialog id="demo-dialog" aria-labelledby="demo-dialog-title">
+	<h3 id="demo-dialog-title">Dialog title</h3>
+	<p>A native dialog, opened modally. Esc closes it, and so does the button.</p>
+	<form method="dialog">
+		<button>Close</button>
+	</form>
+</dialog>

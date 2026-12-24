@@ -1,12 +1,9 @@
 /*
- * ErgoUI tokens as Tailwind theme values (more/base). Declarations only:
- * importing this changes no pixel.
+ * more/base's tokens, in Tailwind's theme layer, so an override on :root in
+ * any later layer, or in none, wins.
  */
 
-@theme {
-	/* Safe area insets (0px fallback for non-notched devices) */
-	--safe-area-inset-top: env(safe-area-inset-top, 0px);
-	--safe-area-inset-right: env(safe-area-inset-right, 0px);
-	--safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
-	--safe-area-inset-left: env(safe-area-inset-left, 0px);
-}
+@import './tokens-theme.css';
+@import './typography-theme.css';
+@import './containers-theme.css';
+@import './safe-area-theme.css';

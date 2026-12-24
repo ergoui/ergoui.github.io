@@ -6,7 +6,7 @@ lede: 'One grid for type and space: 1u is a twelfth of a rem, a step is 3u, and 
 <script>
 	import ScrollRegion from '../../../ScrollRegion.svelte';
 
-	// The steps core/spacing-scale.css declares; rem and u follow from 1 step = 0.25rem = 3u.
+	// The steps core/spacing-scale-theme.css declares; rem and u follow from 1 step = 0.25rem = 3u.
 	const steps = [0.5, 1, 2, 3, 4, 6, 7, 8, 9, 10, 12, 14, 16, 20, 24, 32];
 	const name = (step) => `--ergo-space-${String(step).replace('.', '-')}`;
 </script>
@@ -17,7 +17,7 @@ A step is Tailwind's spacing quantum, 0.25rem, so `gap-4`, `p-12` and every othe
 
 ## Tokens
 
-`--ergo-space-*` is the step count, built on Tailwind's `--spacing` and declared on the root, so a `--spacing` set lower down does not retune them.
+`--ergo-space-*` is the step count, built on Tailwind's `--spacing` and declared on the root by `@ergoui/ergoui/core/spacing-scale-theme`, so a `--spacing` set lower down does not retune them.
 
 <ScrollRegion label="Spacing tokens">
 	<table>

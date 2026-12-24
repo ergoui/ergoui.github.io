@@ -4,8 +4,7 @@
  * status, a surface or a brand colour, and no token derives from it. Its hue
  * travels 216° along the ramp, so no stop has a darker version of itself,
  * which every role colour needs; those come from one-hue ramps.
- * palette-ledger.test.js enforces this. See
- * docs/decisions/2026-10-10-viridis-is-for-data.md.
+ * palette-ledger.test.js enforces this.
  *
  * Raw Tailwind colours only (fill-viridis-500); the `--ergo-viridis-*` aliases
  * are in colors.css.

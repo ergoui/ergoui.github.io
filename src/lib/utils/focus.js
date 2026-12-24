@@ -22,7 +22,7 @@ const FOCUSABLE_SELECTOR = [
 	'iframe',
 	'object',
 	'[tabindex]:not([tabindex="-1"])',
-	'[contenteditable="true"]',
+	'[contenteditable]',
 	'audio[controls]',
 	'video[controls]',
 	'details > summary'
@@ -45,14 +45,38 @@ function byTabIndexOrder(a, b) {
 }
 
 /**
- * Gets all focusable elements within a container, in sequential focus order
+ * Whether two elements are one stop for Tab: the same element, or radios of one group.
+ * @param {Element} a
+ * @param {Element} b
+ * @returns {boolean}
+ */
+function isSameStop(a, b) {
+	if (a === b) return true;
+	return (
+		a instanceof HTMLInputElement &&
+		b instanceof HTMLInputElement &&
+		a.type === 'radio' &&
+		b.type === 'radio' &&
+		a.name !== '' &&
+		a.name === b.name &&
+		a.form === b.form
+	);
+}
+
+/**
+ * Gets all focusable elements within a container, in sequential focus order. A radio group is one
+ * element, as it is for Tab: its checked radio, or its first.
  * @param {HTMLElement} container - The container element
  * @returns {HTMLElement[]} Array of focusable elements
  */
 export function getFocusableElements(container) {
 	if (!container) return [];
-	return Array.from(container.querySelectorAll(FOCUSABLE_SELECTOR))
-		.filter(isFocusable)
+	const focusables = Array.from(container.querySelectorAll(FOCUSABLE_SELECTOR)).filter(isFocusable);
+	return focusables
+		.filter((element) => {
+			const group = focusables.filter((other) => isSameStop(element, other));
+			return element === (group.find((radio) => radio.checked) ?? group[0]);
+		})
 		.sort(byTabIndexOrder);
 }
 
@@ -77,9 +101,31 @@ export function getLastFocusable(container) {
 }
 
 /**
+ * Whether Tab from `active` would leave the container.
+ * @param {Element} active - The focused element, inside the container
+ * @param {HTMLElement[]} stops - The container's focusable elements, in order; at least one
+ * @param {boolean} backward - Shift+Tab
+ * @returns {boolean}
+ */
+function isAtEdge(active, stops, backward) {
+	const index = stops.findIndex((stop) => isSameStop(stop, active));
+	if (index !== -1) return index === (backward ? 0 : stops.length - 1);
+	// Not a stop itself (a heading with tabindex="-1", the container): is any stop left that way?
+	const side = backward ? Node.DOCUMENT_POSITION_PRECEDING : Node.DOCUMENT_POSITION_FOLLOWING;
+	return !stops.some((stop) => active.compareDocumentPosition(stop) & side);
+}
+
+/**
+ * The active traps, newest last. Only the newest acts: two that both pull focus back recurse.
+ * @type {object[]}
+ */
+const traps = [];
+
+/**
  * Keeps Tab and Shift+Tab inside a container. Its listeners are on document, so the trap holds
- * after focus leaves by a click, an iframe or a stray `.focus()`, and pulls it back. The returned
- * function releases it and puts focus back where it was before.
+ * after focus leaves by a click, an iframe or a stray `.focus()`, and pulls it back. A trap set
+ * over another suspends it until released. A container with nothing focusable takes focus itself.
+ * The returned function releases the trap and puts focus back where it was before.
  * @param {HTMLElement} container - The container to trap focus within
  * @param {Object} [options] - Options
  * @param {boolean} [options.autoFocus=true] - Whether to focus the first element automatically
@@ -89,82 +135,99 @@ export function getLastFocusable(container) {
 export function trapFocus(container, options = {}) {
 	const { autoFocus = true, initialFocus } = options;
 
-	const focusableElements = getFocusableElements(container);
-	const firstElement = focusableElements[0];
-
 	const previouslyFocused = document.activeElement;
+	const trap = {};
+	const isNewest = () => traps[traps.length - 1] === trap;
 
 	// Where focus last was inside, so an escape returns there and not to the top.
 	let lastInside = null;
+	let addedTabIndex = false;
+	// While a Tab press is moving focus: 'forward' or 'backward'.
+	let tabbing = null;
+
+	function focusContainer() {
+		if (!container.hasAttribute('tabindex')) {
+			container.setAttribute('tabindex', '-1');
+			addedTabIndex = true;
+		}
+		container.focus();
+	}
 
 	/**
 	 * @param {KeyboardEvent} event
 	 */
 	function handleKeydown(event) {
-		if (event.key !== 'Tab') return;
+		if (event.key !== 'Tab' || !isNewest()) return;
 
-		const currentFocusables = getFocusableElements(container);
-		if (currentFocusables.length === 0) return;
-
-		const first = currentFocusables[0];
-		const last = currentFocusables[currentFocusables.length - 1];
-
-		// Focus is outside (it escaped, or autoFocus was off): Tab re-enters rather than moving on.
-		if (!container.contains(document.activeElement)) {
+		const stops = getFocusableElements(container);
+		if (stops.length === 0) {
 			event.preventDefault();
-			(event.shiftKey ? last : first).focus();
+			focusContainer();
 			return;
 		}
 
-		if (event.shiftKey) {
-			if (document.activeElement === first) {
-				event.preventDefault();
-				last.focus();
-			}
-		} else {
-			if (document.activeElement === last) {
-				event.preventDefault();
-				first.focus();
-			}
+		// Outside (it escaped, or autoFocus was off), Tab re-enters rather than moving on.
+		const active = document.activeElement;
+		if (!container.contains(active) || isAtEdge(active, stops, event.shiftKey)) {
+			event.preventDefault();
+			stops[event.shiftKey ? stops.length - 1 : 0].focus();
+			return;
 		}
+
+		tabbing = event.shiftKey ? 'backward' : 'forward';
+		setTimeout(() => (tabbing = null));
 	}
 
 	/**
 	 * @param {FocusEvent} event
 	 */
 	function handleFocusIn(event) {
+		if (!isNewest()) return;
+
 		const target = event.target;
 		if (target instanceof HTMLElement && container.contains(target)) {
 			lastInside = target;
 			return;
 		}
 
-		// Focus escaped by a route Tab never saw: pull it back.
-		const fallback = getFocusableElements(container)[0];
-		const returnTo = lastInside && container.contains(lastInside) ? lastInside : fallback;
-		returnTo?.focus();
+		// Tab left early, because Safari's skips buttons and radios by default: wrap. By any other
+		// route, back to where focus was.
+		let returnTo = lastInside && container.contains(lastInside) ? lastInside : null;
+		if (tabbing || !returnTo) {
+			returnTo =
+				tabbing === 'backward' ? getLastFocusable(container) : getFirstFocusable(container);
+		}
+		if (returnTo) returnTo.focus();
+		else focusContainer();
 	}
 
 	// Not on the container, which hears nothing once focus is outside: when the trap matters.
 	document.addEventListener('keydown', handleKeydown);
 	document.addEventListener('focusin', handleFocusIn);
+	traps.push(trap);
 
 	if (autoFocus) {
-		const elementToFocus = initialFocus || firstElement;
-		elementToFocus?.focus();
-		lastInside = elementToFocus ?? null;
+		const elementToFocus = initialFocus || getFirstFocusable(container);
+		if (elementToFocus) elementToFocus.focus();
+		else focusContainer();
+		lastInside = elementToFocus;
 	} else if (previouslyFocused instanceof HTMLElement && container.contains(previouslyFocused)) {
 		lastInside = previouslyFocused;
 	}
 
 	return function releaseTrap() {
+		const index = traps.indexOf(trap);
+		if (index === -1) return;
+
 		// Detach first, or handleFocusIn drags focus back into the container being released.
+		const wasNewest = isNewest();
+		traps.splice(index, 1);
 		document.removeEventListener('keydown', handleKeydown);
 		document.removeEventListener('focusin', handleFocusIn);
+		if (addedTabIndex) container.removeAttribute('tabindex');
 
-		if (previouslyFocused instanceof HTMLElement) {
-			previouslyFocused.focus();
-		}
+		// Under a newer trap, focus is that trap's.
+		if (wasNewest && previouslyFocused instanceof HTMLElement) previouslyFocused.focus();
 	};
 }
 
@@ -175,7 +238,7 @@ export function trapFocus(container, options = {}) {
  */
 export function focusNext(container, wrap = true) {
 	const focusables = getFocusableElements(container);
-	const currentIndex = focusables.indexOf(document.activeElement);
+	const currentIndex = focusables.findIndex((stop) => isSameStop(stop, document.activeElement));
 
 	let nextIndex = currentIndex + 1;
 	if (nextIndex >= focusables.length) {
@@ -192,7 +255,7 @@ export function focusNext(container, wrap = true) {
  */
 export function focusPrevious(container, wrap = true) {
 	const focusables = getFocusableElements(container);
-	const currentIndex = focusables.indexOf(document.activeElement);
+	const currentIndex = focusables.findIndex((stop) => isSameStop(stop, document.activeElement));
 
 	let prevIndex = currentIndex - 1;
 	if (prevIndex < 0) {

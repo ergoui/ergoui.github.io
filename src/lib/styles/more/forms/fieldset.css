@@ -1,40 +1,47 @@
 /**
  * Field groups: fieldset, legend — @ergoui/ergoui/more/fieldset
  *
+ * ergo-fieldset and ergo-legend, for the plain tags in ergo-base.
  * One unit, because a legend exists only inside a fieldset. Needs
  * @ergoui/ergoui/more/base.
  */
 
+/*
+ * The 1px border is paid out of the block padding, so the two are whole
+ * grid steps. With a legend the top border runs through it and adds no
+ * height, so only the bottom pays.
+ *
+ * `min-inline-size: 0` undoes the UA's `min-content`, which made a fieldset
+ * as wide as its widest unbreakable content, wider than a phone.
+ */
+@utility ergo-fieldset {
+	--tw-sort: container-type;
+	@apply mb-(--ergo-line) rounded-(--ergo-radius-md);
+	border: 1px solid var(--ergo-border-subtle-color);
+	padding: calc(var(--ergo-space-4) - 1px) var(--ergo-space-4);
+	min-inline-size: 0;
+
+	&:where(:has(> legend)) {
+		padding-block-start: var(--ergo-space-4);
+	}
+}
+
+@utility ergo-legend {
+	--tw-sort: container-type;
+	@apply font-bold;
+	padding: 0 var(--ergo-space-2);
+}
+
 @layer base {
-	/* The boundary; each rule names its subject with &. See docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md. */
-	:where(
-		:root:not([data-ergo-defaults='off']) *,
-		[data-ergo-defaults='on'],
-		[data-ergo-defaults='on'] *
-	):not(:where(:not(:root)[data-ergo-defaults='off'], :not(:root)[data-ergo-defaults='off'] *)) {
-		/*
-		 * The 1px border is paid out of the block padding, so the two are whole
-		 * grid steps. With a legend the top border runs through it and adds no
-		 * height, so only the bottom pays.
-		 *
-		 * `min-inline-size: 0` undoes the UA's `min-content`, which made a fieldset
-		 * as wide as its widest unbreakable content, wider than a phone.
-		 */
-		fieldset& {
-			margin-bottom: var(--ergo-space-12);
-			border: 1px solid var(--ergo-border-subtle-color);
-			border-radius: var(--ergo-radius-md);
-			padding: calc(var(--ergo-space-4) - 1px) var(--ergo-space-4);
-			min-inline-size: 0;
+	fieldset {
+		@variant ergo-base {
+			@apply ergo-fieldset;
 		}
+	}
 
-		fieldset:has(> legend)& {
-			padding-block-start: var(--ergo-space-4);
-		}
-
-		legend& {
-			font-weight: 700;
-			padding: 0 var(--ergo-space-2);
+	legend {
+		@variant ergo-base {
+			@apply ergo-legend;
 		}
 	}
 }

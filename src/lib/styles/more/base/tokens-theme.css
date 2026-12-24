@@ -1,0 +1,135 @@
+/*
+ * ErgoUI design tokens that are not colour, type or spacing: touch targets,
+ * radius, glyph offsets, borders, motion, the focus ring, line width and
+ * z-index, in Tailwind's theme layer. Values only; the radii read core/spacing-scale-theme.
+ */
+
+@theme static {
+	/*
+	 * Touch targets are rem, not px: do not move them to px. A target is found
+	 * and aimed at by eye, so it scales with the tier like everything else
+	 * (49px on a phone to 70px at desktop). WCAG 2.5.5 (AAA) asks 44 CSS px and
+	 * 2.5.8 (AA) 24; a consumer who shrinks the root drops below them.
+	 */
+	--ergo-touch-min: 3.5rem; /* 49px at mobile — over WCAG 2.5.5 (AAA), fourteen grid steps */
+
+	/* Guidance for consumers sizing their own controls; nothing in the library reads them. */
+	--ergo-touch-comfortable: 4rem; /* 56px at mobile (not consumed by the library) */
+	--ergo-touch-large: 4.5rem; /* 63px at mobile — generous (not consumed by the library) */
+
+	/* Corner radius: the same grid. */
+	--ergo-radius-xs: var(--ergo-space-1); /* 0.25rem */
+	--ergo-radius-sm: var(--ergo-space-2); /* 0.5rem  */
+	--ergo-radius-md: var(--ergo-space-3); /* 0.75rem */
+	--ergo-radius-lg: var(--ergo-space-4); /* 1rem    */
+
+	/*
+	 * Fully round ends at any height (ergo-badge): the browser scales an
+	 * oversized radius down to half the box. px, so it means the same at every
+	 * tier. Not calc(infinity * 1px), which is newer than the build's target,
+	 * Chrome 111.
+	 */
+	--ergo-radius-full: 9999px;
+
+	/*
+	 * The four tokens that stay em, on purpose: they belong to the glyph, not
+	 * a box. An underline has to clear the descenders of its own text, and a
+	 * strike has to stay visible at the small end of the scale.
+	 * spacing-scale.test.js names them.
+	 */
+	--ergo-underline-offset: 0.15em;
+	--ergo-rule-thickness: max(1px, 0.0625em);
+	--ergo-sup-offset: -0.5em;
+	--ergo-sub-offset: -0.25em;
+
+	/*
+	 * A control's border is --ergo-border (colors/semantic.css), 3:1 on every
+	 * surface. The subtle colour stays currentColor-derived on purpose:
+	 * grouping (fieldset, dividers) has no WCAG 1.4.11 floor, and it only has
+	 * to read lighter than its text.
+	 */
+	--ergo-border-subtle-mix: 30%;
+	--ergo-border-subtle-color: color-mix(
+		in srgb,
+		currentColor var(--ergo-border-subtle-mix),
+		transparent
+	);
+
+	/* Motion. Zero under reduced motion, below. */
+	--ergo-duration-instant: 0ms;
+	--ergo-duration-fast: 100ms;
+	--ergo-duration-normal: 200ms;
+	--ergo-duration-slow: 300ms;
+	--ergo-duration-slower: 500ms;
+
+	/*
+	 * Every rule that draws --ergo-ring also draws a transparent outline of
+	 * the same geometry, which forced colours repaints when it removes the
+	 * shadow (more/focus.css). The offset is Canvas, not a surface token: only
+	 * currentColor and system colours resolve at the focused element, so a
+	 * token would carry the root's scheme into every [data-theme] region.
+	 */
+	--ergo-ring-width: 2px;
+	--ergo-ring-offset: 2px;
+	--ergo-ring-color: currentColor;
+	--ergo-ring-offset-color: Canvas;
+	--ergo-ring:
+		0 0 0 var(--ergo-ring-offset) var(--ergo-ring-offset-color),
+		0 0 0 calc(var(--ergo-ring-offset) + var(--ergo-ring-width)) var(--ergo-ring-color);
+
+	/*
+	 * Line width: 54 x-heights, 756 / 864 / 972 / 1080 / 1080px across the
+	 * tiers. The token is an angle written in rem: 19.6-21.0° wherever the
+	 * line fits, computed from each device's panel at the distances
+	 * core/responsive-rem-utilities.css gives. A retune that changes what a rem subtends
+	 * has to recompute it. A phone or a tablet in portrait is narrower than
+	 * the line, and there the line is the screen.
+	 *
+	 * The angular framing is ErgoUI's own extension, not a cited result. The
+	 * reading literature reports characters per line, never degrees: a floor
+	 * of 13 and no ceiling (Atilgan, Xiong & Legge 2020, PNAS 117:30276); 55
+	 * better than 100 for comprehension (Dyson & Haselgrove 2001, IJHCS
+	 * 54:585); a consensus of about 70 at most (Visible Language 2005 review).
+	 * Tinker & Paterson's 75-90mm cannot be converted, as viewing distance was
+	 * not fixed. Print size is what the field does state angularly (Legge &
+	 * Bigelow 2011, J. Vision 11(5):8). The argument for extending it: cpl
+	 * depends on the face, and two lines of one angle can differ ~30% in cpl
+	 * by typeface alone.
+	 *
+	 * Working hypothesis, untested here: a comfortable line is one the eyes
+	 * traverse without turning the head, so the limit is oculomotor, a fact
+	 * about the reader that no cpl figure can express. The customary
+	 * oculomotor range is usually put at about +/-15° (~30° total); that figure
+	 * is quoted from memory, not checked against a primary source, and reading
+	 * is a run of saccades rather than one gaze shift, so it may not transfer.
+	 * The line sits inside it: 19.6-21.0°, and 28.0° on a 24" 1080p at 60cm.
+	 * The hypothesis predicts a ceiling near 30°; if that fails, the framing
+	 * loses its mechanism and rests on the font-independence argument alone.
+	 *
+	 * Measured in Chromium at the base step, the same at every tier where the
+	 * line fits: 60.4 characters a line in B612 and 64.1 in Roboto, above
+	 * Dyson's 55 and inside the review's 70.
+	 */
+	--ergo-line-width: 54rem;
+
+	/*
+	 * z-index for in-flow chrome; nothing in the library reads these. None
+	 * for modals, popovers or tooltips: they belong in the top layer
+	 * (showModal(), `popover`), which paints above every z-index.
+	 */
+	--ergo-z-dropdown: 1000;
+	--ergo-z-sticky: 1100;
+	--ergo-z-fixed: 1200;
+}
+
+@layer theme {
+	@media (prefers-reduced-motion: reduce) {
+		:root {
+			--ergo-duration-instant: 0ms;
+			--ergo-duration-fast: 0ms;
+			--ergo-duration-normal: 0ms;
+			--ergo-duration-slow: 0ms;
+			--ergo-duration-slower: 0ms;
+		}
+	}
+}

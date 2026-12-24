@@ -6,9 +6,21 @@
  * order, which no directory listing can give. `e2e/docs-nav.test.js` asserts
  * the list and the filesystem agree in both directions. A page's URL is its
  * source path under src/lib/styles: /docs/core/text-scale, /docs/more/tabular.
+ * A core page leaves out its files' suffix (-theme, -utilities, -variants).
  */
 
 export const sections = [
+	{
+		title: 'Thesis',
+		blurb: 'Why an interface is sized in degrees, in 300 words, with its sources.',
+		links: [
+			{
+				href: '/docs/thesis',
+				label: 'Thesis',
+				desc: 'the unit, the distance, the line, and what would prove it wrong'
+			}
+		]
+	},
 	{
 		title: 'Getting started',
 		blurb: 'Install the package, import it, and what changes.',
@@ -17,17 +29,6 @@ export const sections = [
 				href: '/docs/getting-started',
 				label: 'Getting started',
 				desc: 'install, import, take only part, and the JS utilities'
-			}
-		]
-	},
-	{
-		title: 'How it works',
-		blurb: 'Why one rem is an angle, and what it is the angle of.',
-		links: [
-			{
-				href: '/docs/x-height',
-				label: 'x-height',
-				desc: 'the letter x beside a line of the same visual angle, measured live'
 			}
 		]
 	},
@@ -69,7 +70,8 @@ export const sections = [
 	},
 	{
 		title: 'More',
-		blurb: 'The defaults built on core: what plain HTML looks like before you write a class.',
+		blurb:
+			'The defaults built on core: what plain HTML looks like inside ergo-base, or under ergo-yolo.',
 		links: [
 			{
 				href: '/docs/more/base',
@@ -107,7 +109,7 @@ export const sections = [
 			{
 				href: '/docs/more/text-level',
 				label: 'Text-level',
-				desc: 'a, strong, em, small, mark, abbr, sub, sup, code, kbd, samp',
+				desc: 'a, strong, em, small, mark, abbr, u, s, sub, sup, code, kbd, samp',
 				indent: true
 			},
 			{

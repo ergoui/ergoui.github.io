@@ -5,7 +5,7 @@
  *     <p>Centred content at the line width</p>
  *   </div>
  *
- * --ergo-line-width   maximum width (default 54rem, from tokens.css: 19.6-21.0°
+ * --ergo-line-width   maximum width (default 54rem, from tokens-theme.css: 19.6-21.0°
  *                     where it fits, the whole screen on a phone or a tablet in
  *                     portrait), or a Tailwind max-w-* utility.
  *

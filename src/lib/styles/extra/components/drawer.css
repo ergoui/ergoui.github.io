@@ -36,13 +36,11 @@
  * dir="rtl" page in any other language and an RTL region in an LTR page.
  * Direction comes from logical properties. No drag handle, because nothing
  * drags.
- *
- * See docs/decisions/2026-10-11-ergo-drawer.md.
  */
 
 @layer components {
 	.ergo-drawer {
-		/* The surface, edge, shadow and backdrop: see overlays.css. */
+		/* The surface, edge, shadow and backdrop: see overlays-utilities.css. */
 		@apply ergo-dialog-surface;
 		/* The deeper side inset: which side the drawer meets depends on the direction. */
 		--ergo-drawer-inset-side: max(var(--safe-area-inset-left), var(--safe-area-inset-right));

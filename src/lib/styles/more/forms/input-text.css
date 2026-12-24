@@ -1,93 +1,51 @@
 /**
  * Text inputs: every text-like input type, and input with no type — @ergoui/ergoui/more/input-text
  *
+ * ergo-input-text, for the plain tags in ergo-base.
  * One unit, because they must look alike. Needs @ergoui/ergoui/more/base.
  */
 
+@utility ergo-input-text {
+	--tw-sort: container-type;
+	@apply mb-(--ergo-line) ergo-field;
+
+	&:focus-visible {
+		@apply ergo-ring;
+	}
+
+	&:disabled {
+		@apply ergo-disabled;
+	}
+
+	/*
+	 * A placeholder is text, so WCAG 1.4.3 applies: 0.65 clears 4.5:1 against
+	 * the field, where 0.5 measured 3.30:1. axe does not check ::placeholder;
+	 * e2e/contracts.test.js does.
+	 */
+	&::placeholder {
+		color: currentColor;
+		opacity: 0.65;
+	}
+}
+
 @layer base {
-	/* The boundary; each rule names its subject with &. See docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md. */
-	:where(
-		:root:not([data-ergo-defaults='off']) *,
-		[data-ergo-defaults='on'],
-		[data-ergo-defaults='on'] *
-	):not(:where(:not(:root)[data-ergo-defaults='off'], :not(:root)[data-ergo-defaults='off'] *)) {
-		input:where(
-				[type='text'],
-				[type='email'],
-				[type='password'],
-				[type='number'],
-				[type='tel'],
-				[type='url'],
-				[type='search'],
-				[type='date'],
-				[type='time'],
-				[type='datetime-local'],
-				[type='month'],
-				[type='week'],
-				:not([type])
-			)& {
-			@apply ergo-field;
-			margin-bottom: var(--ergo-space-12);
-		}
-
-		input:where(
-				[type='text'],
-				[type='email'],
-				[type='password'],
-				[type='number'],
-				[type='tel'],
-				[type='url'],
-				[type='search'],
-				[type='date'],
-				[type='time'],
-				[type='datetime-local'],
-				[type='month'],
-				[type='week'],
-				:not([type])
-			):focus-visible& {
-			@apply ergo-ring;
-		}
-
-		input:where(
-				[type='text'],
-				[type='email'],
-				[type='password'],
-				[type='number'],
-				[type='tel'],
-				[type='url'],
-				[type='search'],
-				[type='date'],
-				[type='time'],
-				[type='datetime-local'],
-				[type='month'],
-				[type='week'],
-				:not([type])
-			):disabled& {
-			@apply ergo-disabled;
-		}
-
-		/*
-		 * A placeholder is text, so WCAG 1.4.3 applies: 0.65 clears 4.5:1 against
-		 * the field, where 0.5 measured 3.30:1. axe does not check ::placeholder;
-		 * e2e/contracts.test.js does.
-		 */
-		input:where(
-				[type='text'],
-				[type='email'],
-				[type='password'],
-				[type='number'],
-				[type='tel'],
-				[type='url'],
-				[type='search'],
-				[type='date'],
-				[type='time'],
-				[type='datetime-local'],
-				[type='month'],
-				[type='week'],
-				:not([type])
-			)&::placeholder {
-			color: currentColor;
-			opacity: 0.65;
+	input:where(
+		[type='text'],
+		[type='email'],
+		[type='password'],
+		[type='number'],
+		[type='tel'],
+		[type='url'],
+		[type='search'],
+		[type='date'],
+		[type='time'],
+		[type='datetime-local'],
+		[type='month'],
+		[type='week'],
+		:not([type])
+	) {
+		@variant ergo-base {
+			@apply ergo-input-text;
 		}
 	}
 }

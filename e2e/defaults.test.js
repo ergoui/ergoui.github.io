@@ -42,7 +42,7 @@ test.describe('Element Defaults', () => {
 
 	/*
 	 * Text trims by default and is spaced in whole lines: a paragraph keeps a
-	 * line below it; a heading has none above and half a line below.
+	 * line below it; a heading has no margin, so its text is on the next line.
 	 */
 	test('text trims by default and is spaced in whole lines', async ({ page }) => {
 		await page.setViewportSize(VIEWPORTS.mobile);
@@ -67,7 +67,7 @@ test.describe('Element Defaults', () => {
 		expect(measured.trimmed, 'text trims by default').toBe('trim-both');
 		expect(measured.pBottom, 'a paragraph: one line below').toBe(measured.line);
 		expect(measured.h2Top, 'an h2: none above').toBe(0);
-		expect(measured.h2Bottom, 'and half a line below').toBe(measured.line / 2);
+		expect(measured.h2Bottom, 'and none below').toBe(0);
 	});
 
 	test('each term after the first is a line below the pair before it', async ({ page }) => {
@@ -349,7 +349,7 @@ test.describe('Element Defaults', () => {
 
 		expect(styles).not.toBeNull();
 		expect(styles.padding).toBeGreaterThan(0);
-		// Transparent, for forced colours to repaint (ergo-dialog-surface, overlays.css).
+		// Transparent, for forced colours to repaint (ergo-dialog-surface, overlays-utilities.css).
 		expect(styles.borderColor).toMatch(/rgba\(0, 0, 0, 0\)|transparent/);
 	});
 

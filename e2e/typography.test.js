@@ -7,28 +7,6 @@ import { expect, test } from '@playwright/test';
 import { VIEWPORTS, installUsedFontSize, waitForStyleSettle } from './fixtures.js';
 
 test.describe('Typography', () => {
-	test('ergo-font-Roboto applies Roboto font family', async ({ page }) => {
-		await page.setViewportSize(VIEWPORTS.desktop);
-		await page.goto('/docs/core/text-scale', { waitUntil: 'networkidle' });
-		await waitForStyleSettle(page);
-
-		const robotoElement = page.locator('.ergo-font-Roboto').first();
-		const fontFamily = await robotoElement.evaluate((el) => getComputedStyle(el).fontFamily);
-
-		expect(fontFamily).toMatch(/Roboto|sans-serif/i);
-	});
-
-	test('ergo-font-Inter applies Inter font family', async ({ page }) => {
-		await page.setViewportSize(VIEWPORTS.desktop);
-		await page.goto('/docs/core/text-scale', { waitUntil: 'networkidle' });
-		await waitForStyleSettle(page);
-
-		const interElement = page.locator('.ergo-font-Inter').first();
-		const fontFamily = await interElement.evaluate((el) => getComputedStyle(el).fontFamily);
-
-		expect(fontFamily).toMatch(/Inter|sans-serif/i);
-	});
-
 	test('ergo-text-base draws the face in use at the base step at mobile', async ({ page }) => {
 		await installUsedFontSize(page);
 		await page.setViewportSize(VIEWPORTS.mobile);

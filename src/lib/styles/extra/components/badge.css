@@ -12,8 +12,6 @@
  * weight set it apart. A label, not a control: a filter or a removable tag is a
  * button. A status needs its word, and a count needs words around it ("Inbox,
  * 12 unread", or an ergo-sr-only span).
- *
- * See docs/decisions/2026-10-12-ergo-badge.md.
  */
 
 @layer components {
@@ -28,12 +26,8 @@
 		font-weight: 600;
 		/* A count going from 9 to 10 does not shift the line. */
 		font-variant-numeric: tabular-nums;
-		/*
-		 * Half a rem less than the line's leading, so the line keeps its height.
-		 * Unrounded first, for engines without round(): see more/text-level.css.
-		 */
-		line-height: calc(1lh - var(--ergo-space-2));
-		line-height: round(down, calc(1lh - var(--ergo-space-2)), 1px);
+		/* So the line keeps its height. */
+		@apply ergo-inline-leading;
 		white-space: nowrap;
 	}
 

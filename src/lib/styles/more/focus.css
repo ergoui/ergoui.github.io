@@ -1,7 +1,6 @@
 /*
  * @ergoui/ergoui/more/focus: the fallback focus ring, for every focusable
- * element without one of its own. See
- * docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md.
+ * element without one of its own.
  */
 
 @layer base {

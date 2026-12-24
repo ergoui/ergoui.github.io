@@ -1,0 +1,60 @@
+/*
+ * @ergoui/ergoui/core/text-scale-utilities: the x-height type scale, ergo-text-*. Needs
+ * core/text-scale-theme, which holds the steps and the leading.
+ *
+ *   <p class="ergo-text-lg">...</p>
+ *
+ * Each step is an x-height, counted in u (1/12 rem). rem is one x-height, so
+ * `base` (12u) is the x-height core/responsive-rem-utilities calibrates. The scale
+ * moves in octaves, 2u a step up to 16u and 4u above it, so every doubling
+ * holds four steps. Angles at 0.380° for `base`, the middle of the
+ * calibration's band (±3.4%):
+ *
+ *   xs    8u   0.25°   15′   under the HFES draft's 16′ minimum: labels, not reading
+ *   sm   10u   0.32°   19′   under the draft's 22′ for comfort: secondary text
+ *   base 12u   0.38°   22.8′ body text: the calibrated x-height, one rem
+ *   lg   14u   0.44°   26.6′
+ *   xl   16u   0.51°   30.4′ just over the draft's 30′ ceiling for reading text
+ *   2xl  20u   0.63°   38′
+ *   3xl  24u   0.76°   45.6′ twice base, h1
+ *   4xl  28u   0.89°   53.2′
+ *   5xl  32u   1.01°   60.8′ twice xl
+ *
+ * Critical Print Size (0.200°, Legge & Bigelow 2011) is a floor, not a
+ * target: every step clears it, `xs` by 1.27x. The margin is the reserve for
+ * readers outside normal sight, ageing eyes, fatigue and glare.
+ *
+ * The browser sizes each face. ergo-text-* sets a font-size of twice the step
+ * and `font-size-adjust: 0.5`, and the browser draws the face in use with its
+ * x-height at half that font-size, read from its own glyphs: San Francisco,
+ * B612, B612 Mono, Georgia and Times New Roman each draw a 15.98-16.02px x at
+ * a 32px font-size (measured in Chromium and WebKit). Nothing is configured
+ * per face. The computed font-size, and so `em`, stays nominal.
+ *
+ * No text is sized by hand: under the adjust a 14px font-size is a 7px
+ * x-height, on no step. Use ergo-text-*, in markup and in element
+ * defaults, and 1em for the size of the context. e2e/type-scale-ledger.test.js reads every font-size.
+ *
+ * Without font-size-adjust (Chrome before 127) each face is drawn at its
+ * nominal size, off its step by its own proportion: San Francisco +1.6%,
+ * Georgia -3.7%, Times New Roman -10.6%, B612 +11.7% (measured). Layout and
+ * leading are unaffected.
+ */
+
+/*
+ * ergo-text-*: the step's x-height in any face, and its leading. The adjust
+ * inherits, so a face changed further down lands on the step of its text.
+ * It must set leading because a length inherits as a length: body's 3rem
+ * would reach ergo-text-5xl unchanged and the lines would overlap.
+ * contracts.test.js measures the ink at every step, in several faces.
+ */
+@utility ergo-text-* {
+	font-size: calc(2 * --value(--ergo-text-*));
+	font-size-adjust: 0.5;
+	/* Three of the step's x-heights, to the nearest whole body line. */
+	line-height: round(
+		nearest,
+		calc(var(--ergo-leading-x-heights) * --value(--ergo-text-*)),
+		var(--ergo-line)
+	);
+}

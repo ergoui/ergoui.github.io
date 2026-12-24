@@ -1,45 +1,41 @@
 /**
  * File input — @ergoui/ergoui/more/input-file
  *
+ * ergo-input-file, for the plain tag in ergo-base.
  * A touch target tall, its button drawn like the library's buttons. Needs
  * @ergoui/ergoui/more/base.
  */
 
+@utility ergo-input-file {
+	--tw-sort: container-type;
+	@apply mb-(--ergo-line) block min-h-(--ergo-touch-min) w-full cursor-pointer px-(--ergo-space-6) py-(--ergo-space-4);
+	font: inherit;
+	color: inherit;
+
+	&::file-selector-button {
+		font: inherit;
+		padding: var(--ergo-space-2) var(--ergo-space-6);
+		border: 1px solid var(--ergo-border);
+		border-radius: var(--ergo-radius-md);
+		background: color-mix(in srgb, currentColor 5%, transparent);
+		color: inherit;
+		cursor: pointer;
+		margin-inline-end: var(--ergo-space-6);
+	}
+
+	&:focus-visible {
+		@apply ergo-ring;
+	}
+
+	&:disabled {
+		@apply ergo-disabled;
+	}
+}
+
 @layer base {
-	/* The boundary; each rule names its subject with &. See docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md. */
-	:where(
-		:root:not([data-ergo-defaults='off']) *,
-		[data-ergo-defaults='on'],
-		[data-ergo-defaults='on'] *
-	):not(:where(:not(:root)[data-ergo-defaults='off'], :not(:root)[data-ergo-defaults='off'] *)) {
-		input[type='file']& {
-			margin-bottom: var(--ergo-space-12);
-			display: block;
-			width: 100%;
-			min-height: var(--ergo-touch-min);
-			padding: var(--ergo-space-4) var(--ergo-space-6);
-			font: inherit;
-			color: inherit;
-			cursor: pointer;
-		}
-
-		input[type='file']&::file-selector-button {
-			font: inherit;
-			padding: var(--ergo-space-2) var(--ergo-space-6);
-			border: 1px solid var(--ergo-border);
-			border-radius: var(--ergo-radius-md);
-			background: color-mix(in srgb, currentColor 5%, transparent);
-			color: inherit;
-			cursor: pointer;
-			margin-inline-end: var(--ergo-space-6);
-		}
-
-		input[type='file']:focus-visible& {
-			@apply ergo-ring;
-		}
-
-		input[type='file']:disabled& {
-			@apply ergo-disabled;
+	input[type='file'] {
+		@variant ergo-base {
+			@apply ergo-input-file;
 		}
 	}
 }

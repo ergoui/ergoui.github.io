@@ -4,8 +4,6 @@
  *
  *   import { dialsDock } from './src/devtools/dials/vite.js';
  *   plugins: [dialsDock(), ...]
- *
- * See docs/decisions/2026-12-15-tuning-bench.md.
  */
 
 // dialkit's own panel glyph (ICON_PANEL in its build, not exported), so the dock

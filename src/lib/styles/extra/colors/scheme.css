@@ -3,8 +3,7 @@
  * colour scheme. The root maps the tokens onto dark under an OS dark preference, declares
  * `color-scheme: light dark` and paints itself from the tokens; selection is
  * inverse video. Without it the root's tokens stay light, `[data-theme]`
- * regions still work, and the page keeps its own colours. See
- * docs/decisions/2026-12-14-core-more-extra.md.
+ * regions still work, and the page keeps its own colours.
  */
 
 @layer base {
@@ -16,7 +15,6 @@
 		 * And Lightning CSS lowers a consumer's light-dark() to custom
 		 * properties it emits only beside a `color-scheme` declaration; without
 		 * one, both branches are substituted and the declaration is dropped.
-		 * See docs/decisions/2026-08-09-color-scheme-light.md.
 		 */
 		color-scheme: light dark;
 

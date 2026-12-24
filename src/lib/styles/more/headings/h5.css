@@ -1,24 +1,19 @@
 /**
  * h5 — @ergoui/ergoui/more/h5
  *
- * 12u against the 12u body (base), by ratio; leading and margins on the
- * grid. Needs @ergoui/ergoui/more/base. Why: more/headings.css.
+ * ergo-h5, for a plain <h5> in ergo-base: ergo-text-base, 12u, on one line.
+ * Needs @ergoui/ergoui/more/base. Why: more/headings.css.
  */
 
+@utility ergo-h5 {
+	--tw-sort: container-type;
+	@apply my-0 ergo-trim-box ergo-text-base font-semibold;
+}
+
 @layer base {
-	/* The boundary; each rule names its subject with &. See docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md. */
-	:where(
-		:root:not([data-ergo-defaults='off']) *,
-		[data-ergo-defaults='on'],
-		[data-ergo-defaults='on'] *
-	):not(:where(:not(:root)[data-ergo-defaults='off'], :not(:root)[data-ergo-defaults='off'] *)) {
-		h5& {
-			@apply ergo-trim-box;
-			font-size: calc(12 / 12 * 1em); /* base */
-			font-weight: 600;
-			line-height: var(--ergo-space-12); /* one line */
-			margin-top: 0;
-			margin-bottom: var(--ergo-space-6); /* half a line */
+	h5 {
+		@variant ergo-base {
+			@apply ergo-h5;
 		}
 	}
 }

@@ -1,0 +1,36 @@
+---
+title: Document
+lede: 'The body, whose text every element inherits, and the address, for contact information.'
+---
+
+## Applying them
+
+Under `ergo-yolo`, `body` holds the page's text. An `ergo-base` container is the body of what is inside it, so its text is the same on a page that styles nothing else. `ergo-body` and `ergo-address` are the classes for one element alone.
+
+```html label="Applying the body text"
+<div class="ergo-base">
+	<p>Body text, whatever the page around it is.</p>
+</div>
+```
+
+## Body
+
+Body text is the base step, with a leading of one line. Under `ergo-yolo` the root has the same leading, so `1rlh` is one line anywhere on the page.
+
+Words wrap inside the line: a word wider than the column breaks, and with a `lang` on the page it hyphenates. Code never hyphenates.
+
+<div class="max-w-60">
+	<p>
+		A narrow column still holds <code>getFocusableElements</code>, and hyphenates incomprehensibilities.
+	</p>
+</div>
+
+## Address
+
+Contact information, upright rather than the browser's italic, which is harder to read at length, and with a line below it, like a paragraph.
+
+<address>
+	123 Ergonomic Way<br />
+	San Francisco, CA 94102<br />
+	United States
+</address>

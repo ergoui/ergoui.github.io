@@ -23,8 +23,7 @@
  *   --ergo-tabs-indicator  thickness of the selected-tab bar (default 3px)
  *
  * Selection is styled from aria-selected, not from a class the script also
- * keeps, so the tab that looks selected is the one announced. See
- * docs/decisions/2026-08-09-aria-roles-from-behaviour.md.
+ * keeps, so the tab that looks selected is the one announced.
  */
 
 @layer components {

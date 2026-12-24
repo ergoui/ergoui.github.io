@@ -1,0 +1,69 @@
+/*
+ * @ergoui/ergoui/core/orientation-variants: variants for the four Screen
+ * Orientation API types: portrait-primary, portrait-secondary (upside down),
+ * landscape-primary and landscape-secondary. They need a class or attribute on an ancestor, which
+ * initOrientationExtended() sets:
+ *
+ *   <html data-orientation-extended="portrait-primary">
+ *   <html class="orientation-extended-portrait-primary">
+ *   <div class="portrait-primary:pb-16 landscape-primary:pr-16">
+ *
+ * Which way primary and secondary rotate varies by device, so the variants
+ * expose the primitive and the layout decides what it means (the direction a
+ * reader rotates to can hint at handedness).
+ */
+
+@custom-variant portrait-primary {
+	&:where(
+		.orientation-extended-portrait-primary,
+		.orientation-extended-portrait-primary *,
+		[data-orientation-extended='portrait-primary'],
+		[data-orientation-extended='portrait-primary'] *
+	) {
+		@slot;
+	}
+}
+
+@custom-variant portrait-secondary {
+	&:where(
+		.orientation-extended-portrait-secondary,
+		.orientation-extended-portrait-secondary *,
+		[data-orientation-extended='portrait-secondary'],
+		[data-orientation-extended='portrait-secondary'] *
+	) {
+		@slot;
+	}
+}
+
+@custom-variant landscape-primary {
+	&:where(
+		.orientation-extended-landscape-primary,
+		.orientation-extended-landscape-primary *,
+		[data-orientation-extended='landscape-primary'],
+		[data-orientation-extended='landscape-primary'] *
+	) {
+		@slot;
+	}
+}
+
+@custom-variant landscape-secondary {
+	&:where(
+		.orientation-extended-landscape-secondary,
+		.orientation-extended-landscape-secondary *,
+		[data-orientation-extended='landscape-secondary'],
+		[data-orientation-extended='landscape-secondary'] *
+	) {
+		@slot;
+	}
+}
+
+/*
+ * Without script no variant applies. Write a default in the markup, so
+ * orientation styles (ergo-app-shell--navbar) work before the script runs and
+ * without it; initOrientationExtended() replaces it with the real value:
+ *
+ *   <html lang="en" data-orientation-extended="portrait-primary">
+ *
+ * Script is needed at all because @media (orientation) cannot tell primary
+ * from secondary.
+ */

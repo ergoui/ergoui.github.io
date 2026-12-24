@@ -33,7 +33,7 @@
  * size, masked to the centred --ergo-line-width, or the screen where that is
  * narrower: a background cannot stop a horizontal repeat.
  *
- * No mid-line: text below a heading's half-line margin sits between two lines.
+ * No mid-line: text sits on the lines.
  * The lines are centred on their grid positions, as an hr is.
  *
  * One colour, the text's mixed into the surface at 10%, opaque so crossing
@@ -677,20 +677,19 @@
 
 /*
  * The docs faces. A family is all a face needs: font-size-adjust has the
- * browser measure each one (see core/text-scale.css). B612 is Regular and Bold
+ * browser measure each one (see core/text-scale-utilities.css). B612 is Regular and Bold
  * only, so 500 renders at 400 and 600 at 700. Atkinson Hyperlegible Next is
  * variable, loaded 400-700 with its italic. Roboto, Inter and EB Garamond are
  * specimens on the typography page.
  */
 @theme inline {
-	--ergo-font-family-B612: 'B612', sans-serif;
-	--ergo-font-family-B612_Mono: 'B612 Mono', ui-monospace, monospace;
+	--font-B612: 'B612', sans-serif;
 	/* Tailwind's mono, and through preflight code, kbd, samp and pre. */
-	--font-mono: var(--ergo-font-family-B612_Mono);
-	--ergo-font-family-Atkinson_Hyperlegible_Next: 'Atkinson Hyperlegible Next', sans-serif;
-	--ergo-font-family-Roboto: 'Roboto', sans-serif;
-	--ergo-font-family-Inter: 'Inter', sans-serif;
-	--ergo-font-family-EB_Garamond: 'EB Garamond', serif;
+	--font-mono: 'B612 Mono', ui-monospace, monospace;
+	--font-Atkinson_Hyperlegible_Next: 'Atkinson Hyperlegible Next', sans-serif;
+	--font-Roboto: 'Roboto', sans-serif;
+	--font-Inter: 'Inter', sans-serif;
+	--font-EB_Garamond: 'EB Garamond', serif;
 }
 
 /*
@@ -705,7 +704,7 @@
  */
 @layer base {
 	.docs-headings :where(h1, h2, h3, h4, h5, h6) {
-		@apply ergo-font-Atkinson_Hyperlegible_Next;
+		@apply font-Atkinson_Hyperlegible_Next;
 		letter-spacing: 0.03em;
 	}
 }

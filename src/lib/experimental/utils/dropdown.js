@@ -17,8 +17,6 @@
  *
  * No initAllDropdowns(): which dropdowns are menus is decided per instance, and enhancing every
  * one would turn site navigation into application menus.
- *
- * See docs/decisions/2026-10-11-ergo-dropdown.md and 2026-08-09-aria-roles-from-behaviour.md.
  */
 
 const ITEM_SELECTOR = ':scope > li > a[href], :scope > li > button:not(:disabled)';

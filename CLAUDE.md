@@ -7,7 +7,9 @@ The principles are perceptual (hierarchy, contrast, legibility), motoric (touch 
 focus), cognitive (predictability, low load) and semantic (ARIA, screen readers).
 
 This file holds the project's fundamental choices, each with its reason. It holds no CSS or JS: the
-code says how, and the records in `docs/decisions/` say why at length and keep the history.
+code says how, `src/routes/docs/(contained)/thesis/+page.svx` argues the thesis in 300 words, and
+`git log` keeps the history. The decision records the thesis replaced, rejected alternatives
+included, are at `git show 356bc11:docs/decisions/README.md`.
 
 ## Purpose
 
@@ -25,8 +27,7 @@ newcomer can follow, and a correction made in public.
   https://ergoui.github.io/, and the library is on npm as `@ergoui/ergoui`: scoped, not `ergoui`,
   because npm refuses a name that `ergo-ui` already holds once punctuation is removed.
 - **A received convention is checked against the premise before it is applied:** "never set the
-  root font-size in px" and "touch targets are physical" were each imported whole and retracted
-  (see [root-font-scaling](./docs/decisions/2026-02-22-root-font-scaling.md)).
+  root font-size in px" and "touch targets are physical" were each imported whole and retracted.
 
 ## Hard Rules — read these before writing anything
 
@@ -37,7 +38,7 @@ in every face (a 1rem font-size measured as a 0.56rem x-height in B612, 0.51rem 
 
 - markup uses `ergo-text-*`, never Tailwind's text-size classes or an inline font-size. ESLint
   rejects them with no autofix, because the nearest step is a different size;
-- an element default is a ratio between steps, or the size of its context;
+- an element default applies `ergo-text-*`, or is the size of its context;
 - body text is the base step;
 - nothing sets `font-size-adjust` but the scale and the opt-out boundary: it inherits, so one reset
   takes every face below it off the scale, and so does the `font` shorthand.
@@ -55,38 +56,37 @@ assumed for a 16:10 one, and a system face's x-height assumed rather than read f
 
 ## Prose
 
-Applies to everything a person or agent reads: commit messages, ADRs, CLAUDE.md, spec-page text,
+Applies to everything a person or agent reads: commit messages, CLAUDE.md, spec-page text,
 JSDoc, CSS and JS comments.
 
-**Reader rule.** Write for someone with the code and the ADR one click away. Say what changed for
-them, and leave out what the code, an ADR or `git log` already holds. The exception is CLAUDE.md,
+**Reader rule.** Write for someone with the code one click away. Say what changed for
+them, and leave out what the code, this file or `git log` already holds. The exception is CLAUDE.md,
 whose reader is an agent with the repo open and no history.
 
 **Two project rules outrank the cuts below.** A figure keeps its source (see Hard Rules), so cut the
-run log around it, never the "measured" or "computed by". History lives in ADRs as dated addenda.
+run log around it, never the "measured" or "computed by". History lives in `git log`.
 Everywhere else, state the current decision, and give a rejected alternative as "not X, because Y",
 which stops the next reader proposing it again.
 
-| Kind              | Limit                                                                                                                                            |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Commit subject    | `feat:` / `fix:` / `docs:` / `test:` and one line on what changed for the library's or the docs' reader. No closing period.                      |
-| Commit body       | Optional. 1–3 sentences on what was wrong and what the change does, then any figure that moved, with its source.                                 |
-| Merge subject     | `Merge <what changed>`, with the phase or decision in parentheses.                                                                               |
-| ADR               | The sections in `docs/decisions/README.md`. The one place for history and dates; a revision is a dated addendum.                                 |
-| CLAUDE.md         | Solid fundamental choices, each with its reason, and the traps behind them. No CSS or JS code. Keep ADR, file and test names as search keys.     |
-| CSS or JS header  | What a consumer needs: what it is, its markup, its variants, and any oddity someone would "fix" back into a bug. Link the ADR for the reasoning. |
-| Inline comment    | Only where someone would otherwise simplify the code back into the bug. 1–2 lines.                                                               |
-| JSDoc             | What it does, its arguments, its return value, what it throws. 1–3 lines.                                                                        |
-| Spec-page section | What it does, when it matters to the reader, how to opt out. Under 10 lines; the specimen shows the rest.                                        |
+| Kind              | Limit                                                                                                                                   |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Commit subject    | `feat:` / `fix:` / `docs:` / `test:` and one line on what changed for the library's or the docs' reader. No closing period.             |
+| Commit body       | Optional. 1–3 sentences on what was wrong and what the change does, then any figure that moved, with its source.                        |
+| Merge subject     | `Merge <what changed>`, with the phase or decision in parentheses.                                                                      |
+| CLAUDE.md         | Solid fundamental choices, each with its reason, and the traps behind them. No CSS or JS code. Keep file and test names as search keys. |
+| CSS or JS header  | What a consumer needs: what it is, its markup, its variants, and any oddity someone would "fix" back into a bug.                        |
+| Inline comment    | Only where someone would otherwise simplify the code back into the bug. 1–2 lines.                                                      |
+| JSDoc             | What it does, its arguments, its return value, what it throws. 1–3 lines.                                                               |
+| Spec-page section | What it does, when it matters to the reader, how to opt out. Under 10 lines; the specimen shows the rest.                               |
 
 **Cut these:**
 
 - How the code works inside, unless the caller has to know it.
-- History outside an ADR: "until 2026-12-05", "was 0.875", "previously", "the roadmap's", quotes of
+- History: "until 2026-12-05", "was 0.875", "previously", "the roadmap's", quotes of
   the user.
 - Test tallies ("1328 passed"), snapshot counts, OS and tool versions. A browser version stays where
   a bug was seen in it.
-- Text that repeats the code, an ADR or another comment. Link the ADR instead.
+- Text that repeats the code or another comment.
 - Hedges and asides: "note that", "notably", chains of "e.g.".
 - Every affected file, token or selector when one category name will do.
 
@@ -136,7 +136,7 @@ is ±3.4%, as wide as whole-pixel rounding.
   calibration travels on, and the preference corrects for sites that do not calibrate, so applying
   it on top double-counts. Not percentages, because that removes the calibration. The reader's lever
   is zoom, which scales type, spacing, targets and line width together.
-- **The calibration is opt-in, on `<html class="ergo-yolo">`** (`core/responsive-rem`): overriding
+- **The calibration is opt-in, on `<html class="ergo-responsive-rem">`** (`core/responsive-rem-utilities`), which `ergo-yolo`, the whole library's umbrella in `index.css`, brings in: overriding
   the reader's preference is the page's decision, so the page says it out loud. Without the class,
   rem is the browser's. The docs put it in `src/app.html`.
 - **Anything not in rem opts out of the calibration**, invisibly at the default tier, so spacing and
@@ -144,13 +144,10 @@ is ±3.4%, as wide as whole-pixel rounding.
   borders and ring widths.
 - **Touch targets are angles too:** 3.5rem, 49 / 56 / 63 / 70 / 70px across the tiers, at least 44
   CSS px everywhere (WCAG 2.5.5). A target is found by eye, and with targets and distances both in
-  rem, Fitts's D/W is the same at every tier. Not px (withdrawn, 2026-10-10 addendum).
+  rem, Fitts's D/W is the same at every tier. Not px, because reaches would get harder on larger tiers.
 - **The cost, accepted:** a 390px phone is 27.9rem wide, about 28 characters a line in B612
   (measured). Long words wrap and hyphenate (never in code), wide tables scroll in a labelled region,
   and a flex or grid item holding an unbreakable word needs a zero minimum width.
-
-See [root-font-scaling](./docs/decisions/2026-02-22-root-font-scaling.md) and
-[breakpoint-system](./docs/decisions/2026-02-22-breakpoint-system.md).
 
 ## Type Scale
 
@@ -158,7 +155,7 @@ See [root-font-scaling](./docs/decisions/2026-02-22-root-font-scaling.md) and
 Print Size is a floor for normal sight, not a target, and every step clears it.
 
 **Octaves:** 2u a step up to 16u, 4u a step above it, so every doubling holds four steps and the
-ratios between neighbours repeat. Every step is whole u, so its leading is whole grid steps. Not
+ratios between neighbours repeat. Every step is whole u, and its leading is whole body lines. Not
 linear, because at +2u a step the top steps are nearly indistinguishable.
 
 | Name | Units | ~visual angle |
@@ -181,16 +178,13 @@ text, not reading.
   each face is drawn at its nominal size.
 - **A canvas ignores the adjust**, so a test measuring ink measures at the drawn size, read from
   layout.
-- **Element defaults are ratios to the base step**, so a heading follows the text around it, in any
-  face. `h1`–`h6` are 24 / 20 / 16 / 14 / 12 / 12u; `h6` matches `h5` and differs by style, because
+- **Element defaults apply the scale's own utilities**, so a heading is its step wherever it sits.
+  `h1`–`h6` are 24 / 20 / 16 / 14 / 12 / 12u; `h6` matches `h5` and differs by style, because
   smaller would drop below its paragraph. No heading is smaller than body text.
 - **Text smaller than body needs a reason beside it.** `small` (the element means smaller) and
   `sub`/`sup` (a raised full-size glyph reads as baseline text) have one. Inline code, `pre`,
   captions, badges and tooltips are the size of their context; hierarchy comes from colour, weight
   and position.
-
-See [typography-scale-design](./docs/decisions/2026-02-21-typography-scale-design.md) and
-[element-defaults-on-the-type-scale](./docs/decisions/2026-08-10-element-defaults-on-the-type-scale.md).
 
 ## Spacing, Leading and Rhythm
 
@@ -202,9 +196,11 @@ See [typography-scale-design](./docs/decisions/2026-02-21-typography-scale-desig
 - **The spacing bridge is root-scoped**, a limitation: a Tailwind spacing step set lower down does
   not retune ErgoUI spacing.
 - **Leading is spacing, so it is rem, in whole body lines:** body one line, `h1` and `h2` two,
-  `h3`–`h6` one. Every absolute font-size states its own leading, because a length inherits as a
-  length (body's leading once overlapped the largest step, measured). Three x-heights a line is
-  forced: it is the only ratio that puts every step's leading on the grid.
+  `h3`–`h6` one. The body line is `--ergo-line`, derived from the leading, and `--ergo-half-line` half of it. The trim rounds to it, and every
+  margin, leading and padding that means a line or half a line is written from it, never as a spacing step, so
+  the two cannot drift apart. Every absolute font-size states its own leading, because a length inherits as a
+  length (body's leading once overlapped the largest step, measured). A step's
+  leading is three of its x-heights to the nearest whole line, so a heading needs none of its own.
 - **No runtime collision floor.** A contract measures rendered ink in three faces instead. What
   collides is cap height plus descender, not ascent plus descent, which is mostly empty.
 - **An inline run in another face or box takes half a rem less leading than its line** (`small`,
@@ -218,8 +214,8 @@ See [typography-scale-design](./docs/decisions/2026-02-21-typography-scale-desig
 **Vertical rhythm is whole lines** (the user's model):
 
 - Untrimmed text is whole lines by itself: every line box is its leading.
-- A block's margin is whole lines. A heading has none above and half a line below, so it sits
-  nearer its text than the block before it, with no first-child exception to break a section gap.
+- A block's margin is whole lines. A heading has none, so its text starts on the next line
+  and the block before it keeps a line away. Not half a line below, which put all that followed between the lines.
 - **Text elements trim by default** (`p`, `h1`–`h6`, `li`, `dt`, `dd`, `figcaption`, `address`):
   text is trimmed to its x-height and baseline with all its padding on top, the whole lines that
   hold its capitals less its x-height. So the box is whole lines and every baseline sits on a ruler
@@ -227,7 +223,7 @@ See [typography-scale-design](./docs/decisions/2026-02-21-typography-scale-desig
 - **The nearest of five utilities sets it for a subtree,** each naming the edge the text is trimmed
   to (`ex` or `cap`) and the lines its padding rounds to (`tall`, whole lines, or `compact`, half
   lines, for text in a box padded by half a line): `ergo-trim-ex-tall`, `ergo-trim-ex-compact`,
-  `ergo-trim-cap-tall`, `ergo-trim-cap-compact`, and `ergo-trim-off`. `ergo-trim-box` trims any
+  `ergo-trim-cap-tall`, `ergo-trim-cap-compact`, and `ergo-trim-off`. `ergo-trim-rest`, on a box padded by half a line (the card and the region apply it), has each compact block give its half line back below. `ergo-trim-box` trims any
   other box holding text, never one holding text elements, whose padding would add to its own.
   Components opt their lists and titles out.
 - **A cap trim draws the same box and baselines as an x-height trim** (measured, within 1/64px), so
@@ -236,20 +232,17 @@ See [typography-scale-design](./docs/decisions/2026-02-21-typography-scale-desig
   top padding. Its cost: Chromium and WebKit can lay a block out 1/64px short where its edge is not a
   whole layout unit, which a cap edge rarely is, so a long cap-trimmed flow drifts about twice as far
   (measured). Not fixed by rounding the padding up, which overshoots in Chromium and Firefox.
-- **An `li` or `dd` holding a block stays untrimmed:** the trim cannot end its own text, and the
+- **An `li`, `dd` or `address` holding a block stays untrimmed:** the trim cannot end its own text, and the
   block below would start off the lines by the face's descent, which CSS cannot compute.
 - **A container owns its spacing:** half a line of padding keeps it whole lines.
 - **The trim wraps prettily as a repair, not a style:** Chromium drops a trimmed block's start trim
   after an edit inside it, and pretty wrapping avoids it (measured).
 - The trim does not reach a flex container's text; `ergo-trim-box` on the item does.
 
-See [spacing-scale-in-rem](./docs/decisions/2026-08-09-spacing-scale-in-rem.md) and
-[rendered-vertical-rhythm](./docs/decisions/2026-10-10-rendered-vertical-rhythm.md).
-
 ## Line Width
 
 **`--ergo-line-width` is 54rem, an angle: 19.6–21.0° wherever it fits** at the calibrated
-distances (28.0° on a 24" 1080p at 60cm), inside the ~30° oculomotor ceiling `tokens.css` states as
+distances (28.0° on a 24" 1080p at 60cm), inside the ~30° oculomotor ceiling `tokens-theme.css` states as
 a working hypothesis. A retune that changes what a rem subtends must recompute it. The laptop line
 is 972px, the whole rem nearest the ~960px the user set. Measured: 60.4 characters a line in B612
 and 64.1 in Roboto at the base step, inside the ≤70 review consensus.
@@ -257,7 +250,7 @@ and 64.1 in Roboto at the base step, inside the ≤70 review consensus.
 **The angular framing of line length is ErgoUI's own extension, not a cited result.** Reading studies
 report characters per line, and the strongest modern result (Atilgan, Xiong & Legge 2020) is a floor
 of 13 with no upper bound. The argument for degrees (character count depends on the face) is stated
-in `tokens.css` so it can be argued with.
+in `tokens-theme.css` so it can be argued with.
 
 ## Colour
 
@@ -265,16 +258,14 @@ Colour is extra, `@ergoui/ergoui/extra/colors`, and still held by its contracts.
 aggregated by `extra/colors/colors.css`:
 
 - **Eigengrau** is the neutral ramp, in OKLCH, its lightness deliberately uneven: 50–300 close
-  together for several surfaces, 300–500 carrying the big steps. See
-  [eigengrau-lightness-distribution](./docs/decisions/2026-08-09-eigengrau-lightness-distribution.md).
+  together for several surfaces, 300–500 carrying the big steps.
 - **Viridis is for data visualisation only:** never text, a surface, a control, an accent, a status
   or a brand colour, and no token derives from it. Its hue moves with its lightness, so it has no
-  darker version of any colour. See [viridis-is-for-data](./docs/decisions/2026-10-10-viridis-is-for-data.md).
+  darker version of any colour.
 - **Twelve hue families**, named by OKLCH angle, each stop at the WCAG luminance of the same
   eigengrau stop, so eigengrau's contrast table is every family's. `hues.css` is generated: change
   `scripts/generate-hues.js` and run `bun run generate:hues`, never the file. Under red-green colour
-  blindness the warm half all but merges, so status always needs a word or icon. See
-  [hue-families](./docs/decisions/2026-10-11-hue-families.md).
+  blindness the warm half all but merges, so status always needs a word or icon.
 
 **Semantic tokens** (surface, raised, sunken, on-surface, muted, border) are held by contract to
 4.5:1 for text and 3:1 for borders on every surface in both schemes. Each has a raw value per
@@ -288,8 +279,8 @@ with its colour, its text colour and its surface.
 - **The Tailwind colour utilities read the token on the element, not on the root**, or the root's
   scheme is carried into every region. That is why the theme block is `inline`.
 - **Not `light-dark()`:** a custom property holding it resolves where it is declared, so a dark
-  subtree under a light root stays light (measured). So the dark mapping is written twice, once per
-  trigger, and a contract asserts both agree.
+  subtree under a light root stays light (measured). So the dark mapping is written once per
+  trigger, and a contract asserts the copies agree.
 - **Dark is not an inversion:** surfaces keep their order in both schemes, because in dark lightness
   is the only elevation cue.
 - **Muted text is a position between text and surface, not a stop**, because the stops do not mirror
@@ -304,14 +295,11 @@ with its colour, its text colour and its surface.
 - **`::selection` is never inside `:where()`**, where a pseudo-element is invalid and silently
   dropped.
 - **A theme preset is a file of token overrides on `[data-ergo-theme]`** (`@ergoui/ergoui/themes/moleskine`,
-  experimental), imported after the library. An override of a token `tokens.css` declares unlayered must be
-  unlayered too, or the root's declaration wins: the moleskine ruling held only inside regions
-  (measured).
+  experimental), imported after the library. Its overrides are in the
+  base layer, which beats the `theme` layer the tokens are in.
 - **The docs wear the moleskine theme, light in every OS setting,** so a `data-theme="light"` region
   inside shows the theme's paper. Colour that names a role is a token or a tint of the text; palette
   colours belong only on specimens that paint their own surface and text.
-
-See [semantic-token-layer](./docs/decisions/2026-10-10-semantic-token-layer.md).
 
 ## Focus
 
@@ -321,8 +309,7 @@ outlines, so the outline is the ring there. The ring's gap is the system colour 
 the focused element, deliberately: a token on the root would bake the root's surface into every
 themed region. The page fallback has zero specificity, so a component's ring always wins. A range
 input takes an outline in the ring's tokens instead, because a box-shadow wraps a slider's track
-awkwardly. See
-[focus-ring-box-shadow](./docs/decisions/2026-02-22-focus-ring-box-shadow.md).
+awkwardly.
 
 ## Integration
 
@@ -330,13 +317,14 @@ awkwardly. See
 consumer who skipped it is not tested for.
 
 **A rule on an element reaches markup the page did not write, so each way of integrating is its own
-entry point**, in layers that lean only on those below
-([core-more-extra](./docs/decisions/2026-12-14-core-more-extra.md)):
+entry point**, in layers that lean only on those below:
 
-- **core** (`src/lib/styles/core/`): six parts, each its own entry point, `@ergoui/ergoui/core/<part>`.
-  Inert until named, `ergo-yolo` included. A part never imports another; the parts each needs are
+- **core** (`src/lib/styles/core/`): its parts are each an entry point, `@ergoui/ergoui/core/<part>`.
+  The `-theme` parts hold the tokens, in Tailwind's `theme` layer so an override in any layer wins;
+  the others are utilities (`-utilities`) and variants (`-variants`), each after the theme it reads. Each suffix has a hub, imported in this order: `core/theme`, `core/variants`, `core/utilities`.
+  Inert until named, `ergo-responsive-rem` included. A part never imports another; the parts each needs are
   recorded in `e2e/entry-points.test.js`, read from the source.
-- **more** (`src/lib/styles/more/`): `more/base` (tokens, font families, line width, the control,
+- **more** (`src/lib/styles/more/`): `more/base` (tokens, line width, the control,
   overlay and screen-reader utilities), imported once before any unit and inert; then `more/focus`, and
   one unit per element (`more/hr`), grouped in the HTML specification's content
   categories (`more/grouping`, folders of the same name); `more/elements` is every unit.
@@ -344,22 +332,25 @@ entry point**, in layers that lean only on those below
   and the scheme) and the experimental layouts, components and themes. Colour comes before more in
   the whole library because the element units still read its tokens.
 
-The 0.0.1 entry points `infrastructure` and `page` are gone. The `exports` map in `package.json` is the interface; the file layout is not.
+The `exports` map in `package.json` is the interface; the file layout is not.
 
-- **`data-ergo-defaults="off"` stops the element units on a subtree**; on the root it makes them
-  opt-in, with `"on"` marking the regions that get them. Not `@scope`, because its proximity
-  outranked a consumer's later rules (measured, both engines). The boundary gives back what markup
-  without the units would inherit.
+- **Importing a unit styles nothing.** Each element has a class (`ergo-hr`), and its plain tag takes
+  that class inside `ergo-base` or under `ergo-yolo`. `data-ergo-defaults="off"` stops the units on a
+  subtree and gives back what markup without them would inherit. Not `@scope`, because its proximity
+  outranked a consumer's later rules (measured, both engines).
+- **A consumer's utility beats an element's class.** Tailwind orders utilities by property, so every
+  element class starts with its sort key, `--tw-sort`, and a nested condition is in `:where()`;
+  without either, `ergo-p m-0` keeps its margin (measured).
 - **A component depends on core, the colours and `more/base` only** and renders the same with no element rules
   (`e2e/experimental/entry-points.test.js`).
+- **A unit is written in utilities on core's tokens** (`@apply` of `ergo-text-*`, `font-bold`,
+  `mb-(--ergo-half-line)`), and a declaration by hand is for what no utility says.
 - **An element rule lives in its element's unit, or in more's focus unit**, never in a component or layout. A
   declaration several units share is a `more/base` utility, never a copy.
 - **A unit never imports what comes before it:** Tailwind does not deduplicate imports (measured), and a
   copy after a theme resets the theme.
 - **No `!important` inside a layer:** it reverses the layer order and beats everything a consumer
   writes.
-
-See [granular-opt-in-and-opt-out](./docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md).
 
 ## Experimental
 
@@ -386,8 +377,7 @@ link can mark one.
 ## Element Defaults
 
 - **Every rendered element is styled or opted out with a reason** (`e2e/element-coverage.test.js`),
-  so an unstyled element is a gap in a known list. See
-  [element-coverage-ledger](./docs/decisions/2026-08-09-element-coverage-ledger.md).
+  so an unstyled element is a gap in a known list.
 - **Keyboard-only rings** (`:focus-visible`), targets at least a touch target, native checkboxes and
   radios, and borders tinted from the text colour so they fit any theme.
 - **Shared declarations are utilities** (the ring, the field box, the disabled look), so the controls
@@ -419,7 +409,7 @@ up, so the content starts on a line.
 **Navigation (breadcrumb, nav list, pagination)** is semantic markup and a class, no JS.
 
 - **Inside a navigation landmark the underline rule inverts:** discrete targets in a list drop it at
-  rest. See [navigation-underline-inversion](./docs/decisions/2026-08-09-navigation-underline-inversion.md).
+  rest.
 - **A nested nav list indents the label, not the box**, so the deepest targets keep their full size.
   The active bar is on every item, so marking one never reflows.
 - **Pagination sets a minimum width too**, or a one-digit page is a target one glyph wide. The
@@ -428,7 +418,7 @@ up, so the content starts on a line.
 **Tabs** are the APG pattern, with behaviour from `initTabs()`.
 
 - **Roles come from the code that implements them**: the markup is a working table of contents
-  without script. See [aria-roles-from-behaviour](./docs/decisions/2026-08-09-aria-roles-from-behaviour.md).
+  without script.
 - **Selection is styled from `aria-selected`**, so what looks selected is what is announced.
 - **Automatic activation by default**; manual for expensive panels. Vertical needs both the class
   and the attribute: the script does not infer behaviour from class names.
@@ -455,8 +445,6 @@ containment and Esc.
 - **A strip of page always shows**, at least a touch target wide, and every drawer needs a close
   button, because WebKit cannot close one from the strip. No drag handle, because nothing drags.
 
-See [ergo-drawer](./docs/decisions/2026-10-11-ergo-drawer.md).
-
 **Dropdown** is a popover held against its button by anchor positioning.
 
 - **A disclosure without script, a menu only on request:** enhancing a list of links would make it an
@@ -465,13 +453,10 @@ See [ergo-drawer](./docs/decisions/2026-10-11-ergo-drawer.md).
 - **Its edge is the border token**, the only line that holds on every surface.
 - **Open:** a menu taller than the space on both sides of its button runs off the screen.
 
-See [ergo-dropdown](./docs/decisions/2026-10-11-ergo-dropdown.md).
-
 **Tooltip** is a native hint popover shown on interest, with a script fallback where the platform
 lacks it (WebKit), on Chromium's timings. It meets WCAG 1.4.13 in both paths, spans its trigger
 rather than centring on it (a wide hint would overflow), has no arrow (which would point wrong after
-a flip), uses inverse colours, and is body size, because it is read. See
-[ergo-tooltip](./docs/decisions/2026-10-11-ergo-tooltip.md).
+a flip), uses inverse colours, and is body size, because it is read.
 
 **Card** is a box on the raised surface, with an edge, that spaces what is in it.
 
@@ -486,30 +471,28 @@ a flip), uses inverse colours, and is body size, because it is read. See
   its footer sits at the bottom of a stretched card; a card without them stays a block, where
   margins collapse.
 
-See [ergo-card](./docs/decisions/2026-10-12-ergo-card.md).
-
 **Badge** is a word or number set apart in a line. **One size:** 1em of its context. It keeps the
 line's height, has round ends so it does not look like a button, and is a label, not a control. No
-accent variant: accent is the colour of links and buttons. See
-[ergo-badge](./docs/decisions/2026-10-12-ergo-badge.md).
+accent variant: accent is the colour of links and buttons.
 
 **Divider** is a label with a rule either side, on the element the label already is. No separator
 role, which would hide the label from screen readers. A vertical rule is drawn from
 `aria-orientation`, so the rule drawn is the rule announced. The rule is a colour, not an opacity,
-which forced colours would keep. See [ergo-divider](./docs/decisions/2026-10-12-ergo-divider.md).
+which forced colours would keep.
 
 ## JS Utilities
 
 - **`announce()` inserts an empty live region before its text**, because screen readers must
-  register the region first, and styles itself inline so it works without the CSS.
+  register the region first, and styles itself inline so it works without the CSS. Under a modal
+  dialog the region goes inside it, because the rest of the page is inert.
 - **`trapFocus` listens on the document**, not the container, or the trap ends the moment focus
-  leaves by a route it did not mediate.
+  leaves by a route it did not mediate. Traps stack and only the newest acts, because two that both
+  pull focus back recurse.
 - **`getFocusableElements` returns tab order, not DOM order**, or wrapping goes wrong whenever a
   positive tabindex is present.
 - **Orientation:** the Screen Orientation API with a Safari fallback that polls, because Safari fires
   the change event before the value updates. Initialisation is refcounted, and teardown restores the
-  attribute, because markup may hardcode it as the pre-script fallback. See
-  [orientation-detection](./docs/decisions/2026-02-22-orientation-detection.md).
+  attribute, because markup may hardcode it as the pre-script fallback.
 
 ## Browser Traps That Shape Choices
 
@@ -523,10 +506,11 @@ which forced colours would keep. See [ergo-divider](./docs/decisions/2026-10-12-
 ## The Docs Site
 
 - **`src/routes/docs/nav.js` is the single source of truth for navigation**, in reading order, not
-  scanned from the filesystem; a test holds the two equal. Its sections follow the layers: Getting
-  started, How it works, Core, More, JS utilities, Extra.
+  scanned from the filesystem; a test holds the two equal. Its sections follow the layers: Thesis, Getting
+  started, Core, More, JS utilities, Extra.
 - **A page's URL is its source path** under `src/lib/styles` (`/docs/core/text-scale`,
   `/docs/more/forms/input-text`, `/docs/extra/components/card`), so a URL names its layer and entry.
+  A core page is named for its topic, without the `-theme`, `-utilities` or `-variants` of its files.
   A page that covers more than one unit sits under the nearest one until it is split.
 - **The docs dogfood the library's navigation**: a breadcrumb above every page and a pager below.
 - **Chrome is classes in `src/routes/layout.css`**, not utility strings, and **no card wrappers**: a
@@ -558,12 +542,11 @@ which forced colours would keep. See [ergo-divider](./docs/decisions/2026-10-12-
   `InteractionSounds` in the root layout. The cover is left out, because it has its own sounds. A dev
   dependency, so the library ships no sound.
 - **Spec pages open alike:** a title with no margins, the lede on the next line, then an `hr`, so
-  the lede sits on a ruler line. Below any other heading's half-line margin, text sits on the
-  mid-lines. The index has no lede.
+  the lede sits on a ruler line. The index has no lede.
 - **Faces:** B612 for text, B612 Mono for code, Atkinson Hyperlegible Next for headings, one cut in
   both schemes. The adjust draws them all at the x-height of the sentence they are in.
 - **Spec pages do not override the type scale:** the element defaults size their headings.
-- **The core pages are markdown** (`+page.svx`, mdsvex, opened by `DocsTemplate.svelte` from their
+- **The thesis, the core pages and every `more` page but `base`, `focus`, `elements` and the forms are markdown** (`+page.svx`, mdsvex, opened by `DocsTemplate.svelte` from their
   frontmatter's title and lede), so their prose is bare elements and only the element defaults can
   style it: a default that looks wrong there is fixed in the library, not on the page. A class on one
   is `ergo-*` or a specimen's, named with its reason in `e2e/docs-markdown.test.js`. Every fence
@@ -576,7 +559,7 @@ which forced colours would keep. See [ergo-divider](./docs/decisions/2026-10-12-
   build holds dialkit (`e2e/devtools.test.js`). Its entry in the Vite DevTools dock, in the Svelte
   tools' group, opens it in a browser the dock trusts; one it does not trust keeps dialkit's own
   button, which is why the layout still mounts it. No Save: a moved figure goes into the tokens by
-  hand, with its record. See [tuning-bench](./docs/decisions/2026-12-15-tuning-bench.md).
+  hand, with its reason in the commit.
 - **A specimen heading is `role="none"`**, so a page's outline is its own title and sections, and a
   full-width demo, which has no title on screen, has a visually hidden `h1`.
 - **A wide table goes in `ScrollRegion.svelte`**, which gives the scrolling box its focus, role and
@@ -591,8 +574,7 @@ which forced colours would keep. See [ergo-divider](./docs/decisions/2026-10-12-
 ## Testing
 
 - **Contracts over snapshots:** computed values asserted in `e2e/contracts.test.js` are the
-  load-bearing suite. See
-  [contract-tests-over-snapshots](./docs/decisions/2026-08-09-contract-tests-over-snapshots.md).
+  load-bearing suite.
 - **Snapshots are a local tool, not a gate:** no baselines are committed, and
   `e2e/snapshots.test.js` is out of the default run. `npm run snapshots:record` before a change,
   `npm run snapshots:compare` after. It walks every stable route, in both schemes at every tier,
@@ -608,6 +590,8 @@ which forced colours would keep. See [ergo-divider](./docs/decisions/2026-10-12-
   it passes text the colour of its background, so those claims belong in contracts.
 - **A snapshot's per-pixel threshold is blind to a change of grey** under about 53 levels (computed
   from pixelmatch), so measure such changes instead.
+- **The focus trap and `announce()` are tested in a browser** (`e2e/js-utilities.test.js`), because
+  jsdom moves no focus on Tab, computes no visibility and has no modal dialogs.
 - **Chromium runs everything; WebKit re-runs the contracts**, because `:has()`, `color-mix()`,
   `:modal`, the scrollbar gutter and starting styles are load-bearing and one engine cannot vouch
   for them.

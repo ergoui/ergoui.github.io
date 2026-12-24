@@ -1,0 +1,93 @@
+/*
+ * @ergoui/ergoui/core/text-box-trim-utilities: the trim regimes. Needs
+ * core/text-scale-theme before it, for the body line, --ergo-line.
+ *
+ * The trim: text trimmed to an edge (its x-height or its cap line) and its
+ * baseline, with all its padding on top, the lines that hold its capitals less
+ * the edge. So the box is whole lines and every baseline sits on a line, in any
+ * face. Without text-box, nothing trims.
+ *
+ * On by default for the text elements (p, h1–h6, li, dt, dd, figcaption,
+ * address), which apply ergo-trim-box. Five utilities set it for a whole
+ * subtree, the nearest winning:
+ *
+ *   ergo-trim-ex-tall      x-height, whole lines (--ergo-line), the default
+ *   ergo-trim-ex-compact   x-height, half lines: body text is
+ *                          half a line tall, so its baselines sit on the lines
+ *                          inside a box padded by half a line
+ *   ergo-trim-cap-tall     cap line, whole lines
+ *   ergo-trim-cap-compact  cap line, half lines
+ *   ergo-trim-off          off
+ *
+ * A cap trim draws the same box and baselines as an ex trim, because the
+ * padding takes back what the trim takes off. Only the content box starts
+ * higher, at the capitals, which shows where something reads it, such as your
+ * own padding-top in place of the trim's.
+ *
+ * ergo-trim-box makes any other box, such as a div or a flex item holding
+ * text, trim as the text elements do. Not on a box holding text elements,
+ * whose padding would add to its own.
+ *
+ * ergo-trim-rest is for a box padded by half a line, and ergo-card and
+ * ergo-region apply it: a compact block in it gives back below what it saves
+ * above, so each block, and the box, stays whole lines.
+ */
+@utility ergo-trim-ex-tall {
+	--ergo-trim: initial;
+	--ergo-trim-edge: initial;
+	--ergo-trim-edge-height: initial;
+	--ergo-trim-step: initial;
+}
+
+@utility ergo-trim-ex-compact {
+	--ergo-trim: initial;
+	--ergo-trim-edge: initial;
+	--ergo-trim-edge-height: initial;
+	--ergo-trim-step: calc(var(--ergo-line) / 2);
+}
+
+@utility ergo-trim-cap-tall {
+	--ergo-trim: initial;
+	--ergo-trim-edge: cap;
+	--ergo-trim-edge-height: 1cap;
+	--ergo-trim-step: initial;
+}
+
+@utility ergo-trim-cap-compact {
+	--ergo-trim: initial;
+	--ergo-trim-edge: cap;
+	--ergo-trim-edge-height: 1cap;
+	--ergo-trim-step: calc(var(--ergo-line) / 2);
+}
+
+@utility ergo-trim-off {
+	--ergo-trim: none;
+}
+
+@utility ergo-trim-rest {
+	--ergo-trim-rest: 1;
+}
+
+@utility ergo-trim-box {
+	@supports (text-box: trim-both ex alphabetic) {
+		/* Unset, var(--ergo-trim,) is empty. ergo-trim-off sets it to none, which
+		   makes each declaration invalid, so each falls back to unset. The edge's
+		   height resolves here, in this box's face, not where the utility set it. */
+		text-box: var(--ergo-trim,) trim-both var(--ergo-trim-edge, ex) alphabetic;
+		padding-block: var(--ergo-trim,)
+			calc(
+				round(up, 1cap, var(--ergo-trim-step, var(--ergo-line))) - var(--ergo-trim-edge-height, 1ex)
+			)
+			calc(
+				var(--ergo-trim-rest, 0) *
+					(
+						round(up, 1cap, var(--ergo-line)) -
+							round(up, 1cap, var(--ergo-trim-step, var(--ergo-line)))
+					)
+			);
+		/* Not a style choice: Chromium 160 drops the start trim of a block whose
+		   content changes after layout (10.5px at 20px text, measured), and not
+		   under pretty wrapping. */
+		text-wrap-style: var(--ergo-trim,) pretty;
+	}
+}

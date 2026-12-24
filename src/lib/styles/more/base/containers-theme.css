@@ -1,0 +1,18 @@
+/*
+ * Container widths per tier, for consumers who need explicit per-tier
+ * overrides in their own layouts:
+ *
+ *   .my-container { max-width: var(--ergo-container-laptop); }
+ *
+ * Tablet and laptop are the reading measure, --ergo-line-width; desktop and
+ * desktop-4k are wider, for layouts holding more than a column of text. Like
+ * the line, they are angles written in rem, so a retune of the calibration
+ * has to recompute them.
+ */
+
+@theme static {
+	--ergo-container-tablet: 54rem;
+	--ergo-container-laptop: 54rem;
+	--ergo-container-desktop: 62rem;
+	--ergo-container-desktop-4k: 62rem;
+}

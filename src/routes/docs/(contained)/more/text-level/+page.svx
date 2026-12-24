@@ -1,0 +1,78 @@
+---
+title: Text-level
+lede: 'Links, emphasis, code, keys and the rest of the inline elements. Each says what its text is, and its style says it again.'
+---
+
+## Applying them
+
+A plain element is styled inside `ergo-base`, or anywhere under `ergo-yolo`. Each is a class too, named for its element, for one alone.
+
+```html label="Applying the text-level styles"
+<p class="ergo-base">Press <kbd>Enter</kbd> to save.</p>
+
+<a class="ergo-a" href="/pricing">Pricing</a>
+```
+
+## Links
+
+A link takes the colour of its text, so its underline is all that marks it (WCAG 1.4.1), and nothing else here wears a plain solid one. Hover thickens it. Set `--ergo-link-color` for a second channel.
+
+The colours a link can take are on [the semantic colours page](/docs/extra/colors/semantic), and the ring it takes from the keyboard on [the focus page](/docs/more/focus).
+
+## Strong and bold
+
+`strong` and `b` are weight 700, with half a rem less leading than their line, so a bold face cannot grow it.
+
+This text has **strong importance**, and <b>bold text</b> for attention.
+
+## Italics, and italics inside italics
+
+`em`, `i`, `cite`, `dfn` and `var` are italic, and upright again inside another italic, so emphasis inside emphasis still shows.
+
+<p data-testid="italic-nesting">
+	<em>An emphasised clause containing <em>a further emphasis</em> that stays visible.</em>
+</p>
+
+<cite>The Elements of Typographic Style</cite> defines <dfn>the measure</dfn> as the width of a text block, usually written <var>l</var>.
+
+## Small text
+
+`small` is 0.875em of the text around it, because the element means smaller.
+
+Regular text, then <small>small text for a side comment</small>.
+
+## Highlight
+
+`mark` paints in the system colours Mark and MarkText.
+
+A search result might <mark>highlight matching terms</mark> in its text.
+
+## Abbreviations
+
+An `abbr` with a `title` has a dotted underline, never a link's solid one, and the help cursor.
+
+<abbr title="HyperText Markup Language">HTML</abbr> and <abbr title="Cascading Style Sheets">CSS</abbr> are the foundation of the web.
+
+## Annotation and strikethrough
+
+`u` marks an annotation, such as a misspelling, with a wavy line, so it is not taken for a link. `s` strikes through what is no longer accurate, never thinner than 1px, because a strike that is missed reverses the meaning.
+
+The sign said <u>recieve</u>. The price is <s>40</s> 30.
+
+## Subscript and superscript
+
+`sub` and `sup` are 0.75em, because at full size a raised glyph reads as baseline text. They take no part in the line's height, so they do not push the lines apart.
+
+Water is H<sub>2</sub>O, and E = mc<sup>2</sup>.
+
+## Inline code
+
+Code is the size of its sentence, on a 7% tint of the text colour. It never hyphenates, because a hyphen in an identifier reads as part of it.
+
+Variables like `--ergo-ring-width` and `--ergo-touch-min` are in `tokens-theme.css`.
+
+## Keys and output
+
+`kbd` is drawn as a key, with a border and a 1px shadow below. `samp`, a program's output, is in the monospace face alone.
+
+Press <kbd>Ctrl</kbd> + <kbd>C</kbd> to stop the server, which printed <samp>Local: http://localhost:5173/</samp>.

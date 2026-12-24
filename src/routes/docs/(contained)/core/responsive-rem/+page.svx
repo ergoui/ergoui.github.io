@@ -25,7 +25,7 @@ What matters is how large something looks, an angle at the eye, and CSS cannot s
 
 ## Opt in
 
-It overrides the reader's font-size preference, so a page asks for it: put `ergo-yolo` on the root element, `<html class="ergo-yolo">`. It comes with the whole library, or alone with `@ergoui/ergoui/core/responsive-rem` after `core/breakpoints`. Without it rem is the browser's, and ErgoUI's sizes keep their proportions but not their angles. The reader's lever is zoom, which scales type, spacing, targets and line width together.
+It overrides the reader's font-size preference, so a page asks for it: put `ergo-responsive-rem` on the root element, `<html class="ergo-responsive-rem">`. It comes with `@ergoui/ergoui/core/responsive-rem-utilities`, after `core/breakpoints-theme` and `core/breakpoints-variants`. With the whole library, `ergo-yolo` brings it in. Without it rem is the browser's, and ErgoUI's sizes keep their proportions but not their angles. The reader's lever is zoom, which scales type, spacing, targets and line width together.
 
 ## Scale
 

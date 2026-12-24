@@ -2,44 +2,46 @@
  * body — @ergoui/ergoui/more/body
  *
  * The document's text: the base step of the type scale, with its leading on
- * the spacing grid, and the same leading on the root, so 1rlh is one line.
- * Needs @ergoui/ergoui/more/base.
+ * the spacing grid, for <body> under ergo-yolo and for any ergo-base container,
+ * which is the body of what it holds. Under ergo-yolo the root has the same
+ * leading, so 1rlh is one line. Needs @ergoui/ergoui/more/base.
  */
 
+/*
+ * ergo-text-base's font-size-adjust inherits, so every face below keeps the
+ * step of its text. Its leading is a length on the grid, not preflight's
+ * unitless 1.5, so anything that sets a larger font-size sets its own leading
+ * too.
+ *
+ * Words wrap inside the line: a docs card on a phone holds about 26 characters
+ * (measured), so an identifier or a URL can be wider than the screen. Hyphens
+ * need a `lang` on the page; code takes none.
+ */
+@utility ergo-body {
+	--tw-sort: container-type;
+	@apply ergo-text-base wrap-break-word hyphens-auto;
+}
+
 @layer base {
-	/* The boundary; each rule names its subject with &. See docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md. */
-	:where(
-		:root:not([data-ergo-defaults='off']) *,
-		[data-ergo-defaults='on'],
-		[data-ergo-defaults='on'] *
-	):not(:where(:not(:root)[data-ergo-defaults='off'], :not(:root)[data-ergo-defaults='off'] *)) {
-		/*
-		 * ergo-text-base's font-size-adjust inherits, so every face below keeps
-		 * the step of its text, and headings are ratios to it. Its 3rem leading is
-		 * a length on the grid, not preflight's unitless 1.5, so anything that
-		 * sets a larger font-size sets its own leading too. See
-		 * docs/decisions/2026-08-10-element-defaults-on-the-type-scale.md.
-		 *
-		 * Words wrap inside the line: a docs card on a phone holds about 26
-		 * characters (measured), so an identifier or a URL can be wider than the
-		 * screen. `hyphens: auto` needs a `lang` on the page; code takes none.
-		 */
-		body& {
-			@apply ergo-text-base; /* font-size, the adjust, and the 3rem leading */
-			overflow-wrap: break-word;
-			hyphens: auto;
+	body {
+		@variant ergo-base {
+			@apply ergo-body;
 		}
+	}
+
+	/* The container itself, which the variant, for what is inside it, leaves out. */
+	:where(
+		.ergo-base:not(:root, [data-ergo-defaults='off'], :not(:root)[data-ergo-defaults='off'] *)
+	) {
+		@apply ergo-body;
 	}
 
 	/*
 	 * The root's leading is the body line, so 1rlh is one line of text anywhere
 	 * on the page. 1em, not 1rem: here it is the root's own font-size, and WebKit
-	 * resolves rem in the root's own properties against 16px (measured). In this
-	 * unit, not page/, so a page without it keeps preflight's ratio for text at
-	 * the root's size, which this length would double-space. Off when the root is
-	 * "off": an "on" region's line is its own.
+	 * resolves rem in the root's own properties against 16px (measured).
 	 */
-	html:where(:not([data-ergo-defaults='off'])) {
+	html:where(.ergo-base, .ergo-yolo):where(:not([data-ergo-defaults='off'])) {
 		line-height: calc(var(--ergo-leading-x-heights) * 1em);
 	}
 
@@ -47,25 +49,14 @@
 	 * An "off" boundary gets back what markup without the element units would
 	 * inherit: the root's font-size with no adjust (a give-back, not a size
 	 * anyone chose; the type-scale ledger names both), preflight's leading ratio
-	 * and the default wrapping. Otherwise body's leading reaches markup that may
-	 * enlarge its text without setting one. An "on" region under an "off" root
-	 * is the body of its content, unless it sits inside another "off". Both in
-	 * :where(), so neither adds specificity.
+	 * and the default wrapping. Otherwise the body's leading reaches markup that
+	 * may enlarge its text without setting one.
 	 */
-	:where(:not(:root)[data-ergo-defaults='off']) {
+	:where(:is(.ergo-base, .ergo-yolo) [data-ergo-defaults='off']) {
 		font-size: 1rem;
 		font-size-adjust: none;
 		line-height: 1.5;
 		overflow-wrap: normal;
 		hyphens: manual;
-	}
-
-	:where(
-		:root[data-ergo-defaults='off']
-			[data-ergo-defaults='on']:not(:not(:root)[data-ergo-defaults='off'] *)
-	) {
-		@apply ergo-text-base;
-		overflow-wrap: break-word;
-		hyphens: auto;
 	}
 }

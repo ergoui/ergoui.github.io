@@ -384,7 +384,7 @@ test.describe('Entry points: the experimental components', () => {
 					append: DOCS_CSS
 				}
 			);
-			// The same rem: without core/responsive-rem.css the root would be the
+			// The same rem: without core/responsive-rem-utilities.css the root would be the
 			// browser's default.
 			await render(page, `${css}\n:root { font-size: ${rootSize}; }`, html, attributes);
 			const alone = await measure(page, own);

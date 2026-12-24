@@ -1,33 +1,29 @@
 /**
  * Colour input — @ergoui/ergoui/more/input-color
  *
+ * ergo-input-color, for the plain tag in ergo-base.
  * A touch target, with a visible edge around the swatch. Needs
  * @ergoui/ergoui/more/base.
  */
 
+@utility ergo-input-color {
+	--tw-sort: container-type;
+	@apply mb-(--ergo-line) min-h-(--ergo-touch-min) min-w-(--ergo-touch-min) cursor-pointer rounded-(--ergo-radius-md) p-(--ergo-space-2);
+	border: 1px solid var(--ergo-border);
+
+	&:focus-visible {
+		@apply ergo-ring;
+	}
+
+	&:disabled {
+		@apply ergo-disabled;
+	}
+}
+
 @layer base {
-	/* The boundary; each rule names its subject with &. See docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md. */
-	:where(
-		:root:not([data-ergo-defaults='off']) *,
-		[data-ergo-defaults='on'],
-		[data-ergo-defaults='on'] *
-	):not(:where(:not(:root)[data-ergo-defaults='off'], :not(:root)[data-ergo-defaults='off'] *)) {
-		input[type='color']& {
-			margin-bottom: var(--ergo-space-12);
-			min-width: var(--ergo-touch-min);
-			min-height: var(--ergo-touch-min);
-			padding: var(--ergo-space-2);
-			border: 1px solid var(--ergo-border);
-			border-radius: var(--ergo-radius-md);
-			cursor: pointer;
-		}
-
-		input[type='color']:focus-visible& {
-			@apply ergo-ring;
-		}
-
-		input[type='color']:disabled& {
-			@apply ergo-disabled;
+	input[type='color'] {
+		@variant ergo-base {
+			@apply ergo-input-color;
 		}
 	}
 }

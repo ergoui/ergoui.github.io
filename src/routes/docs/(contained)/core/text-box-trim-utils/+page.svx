@@ -13,7 +13,7 @@ With the element defaults, `p`, `h1`–`h6`, `li`, `dt`, `dd`, `figcaption` and 
 
 ## For a subtree
 
-Five utilities set the trim for everything inside, the nearest winning. Each names the edge the text is trimmed to and the lines its padding rounds to. Compact is for text in a box padded by half a line, so its baselines still land on the lines.
+Five utilities set the trim for everything inside, the nearest winning. Each names the edge the text is trimmed to and the lines its padding rounds to. Compact is for text in a box padded by half a line, so its baselines still land on the lines. An `ergo-card` gives the half line back below each block, so the card is whole lines too; a box of your own does it with `ergo-trim-rest`.
 
 <dl>
 	<dt>`ergo-trim-ex-tall`</dt>
@@ -32,6 +32,8 @@ Five utilities set the trim for everything inside, the nearest winning. Each nam
 
 	In `ergo-trim-ex-compact`, in a card padded by half a line: each baseline on a line.
 
+	So is a second paragraph's.
+
 </div>
 
 ## To the cap line
@@ -47,6 +49,6 @@ A cap trim draws the same box and baselines as an x-height trim, because the pad
 `ergo-trim-box` trims a box the default does not reach, such as a `div` or a flex item holding text. Not on a box holding text elements, whose padding would add to its own.
 
 <div class="ergo-lt-cluster">
-	<span class="ergo-trim-box">A trimmed flex item</span>
-	<span>An untrimmed one</span>
+	<span class="ergo-trim-box">Trimmed</span>
+	<span>Untrimmed</span>
 </div>

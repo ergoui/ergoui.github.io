@@ -13,8 +13,7 @@
  *     eigengrau   98.5   96.7   92.8   87.2   70.7
  *
  * Chroma is derived, not picked: C = 0.001188 x (100 - L), so tint falls off
- * towards white and the near-white stops do not read as lavender. See
- * docs/decisions/2026-08-09-eigengrau-lightness-distribution.md.
+ * towards white and the near-white stops do not read as lavender.
  */
 
 @theme {

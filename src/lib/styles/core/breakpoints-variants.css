@@ -1,0 +1,23 @@
+/*
+ * @ergoui/ergoui/core/breakpoints-variants: the tablet, laptop, desktop and desktop-4k
+ * variants, by form factor rather than arbitrary widths. core/responsive-rem-utilities
+ * gives each tier its root, so rem keeps one visual angle across them.
+ *
+ * 507px is the iPad Split View half width, the narrowest viewport Safari
+ * gives a half-screen app on iPad, Air and mini. Under 507px on either axis
+ * is a phone or a small floating window; 507px on both is a tablet or larger.
+ * The widths are in core/breakpoints-theme, which makes the other three variants.
+ */
+
+/*
+ * Tablet needs min-width and min-height: a landscape phone can be 800px wide
+ * and 400px tall. 507px is written out because a media query cannot read a
+ * custom property. SYNC: --breakpoint-tablet in core/breakpoints-theme.
+ */
+@custom-variant tablet {
+	@media all and (min-width: 507px) and (min-height: 507px) {
+		& {
+			@slot;
+		}
+	}
+}

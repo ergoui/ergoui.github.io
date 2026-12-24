@@ -1,0 +1,95 @@
+/*
+ * @ergoui/ergoui/core/responsive-rem-utilities: the root font-size per device tier, so
+ * that rem means degrees. CSS cannot see viewing distance, so the tier stands
+ * in for it, and rem is one x-height of 0.367-0.393° (about 22.8′: the
+ * BSR/HFES 100-2026 draft, §4.9.1, asks at least 22′ for comfortable reading
+ * and under 30′). That is 0.380° ±3.4%, as wide as rounding to whole pixels.
+ *
+ * Opt-in, on the root element, because it overrides the reader's font-size
+ * preference (below) and the page should say so out loud:
+ *
+ *   <html class="ergo-responsive-rem">
+ *
+ * Importing it changes nothing until then. It reaches every rem on the page,
+ * the consumer's Tailwind spacing included, and needs core/breakpoints-theme and core/breakpoints-variants before
+ * it. Without it rem is the reader's, and ErgoUI's sizes keep their
+ * proportions but not their angles.
+ *
+ * The x-height is --ergo-responsive-rem-unit (2 CSS px) times the tier's
+ * multiplier, and rem is that x-height:
+ *
+ *   | Device     | Multiplier | x-height = root (1rem) |
+ *   |------------|------------|------------------------|
+ *   | Mobile     | ×7         | 14px                   |
+ *   | Tablet     | ×8         | 16px                   |
+ *   | Laptop     | ×9         | 18px                   |
+ *   | Desktop    | ×10        | 20px                   |
+ *   | Desktop 4K | ×10        | 20px                   |
+ *
+ * One x-height, not two, so Tailwind's numbers (`p-4`, `max-w-md`) land
+ * within 0.875-1.25x of the pixels they were designed at, and a widget built
+ * for Tailwind fits. 4K keeps ×10: ×11 would need 75-80cm.
+ *
+ * The distances follow: where each device's x-height subtends 0.367-0.393°,
+ * from physical width / CSS pixel width, computed from the makers' panel
+ * specs:
+ *
+ *   | Tier    | Device                                    | mm/CSSpx | x-height at 0.367-0.393° |
+ *   |---------|-------------------------------------------|----------|--------------------------|
+ *   | Mobile  | iPhone, any current (460 ppi, 3x)         | 0.166    | 34-36cm                  |
+ *   | Tablet  | iPad mini (744)                           | 0.156    | 36-39cm                  |
+ *   | Tablet  | iPad Air / Pro 11" (820)                  | 0.192    | 45-48cm                  |
+ *   | Laptop  | MacBook Air 13 (1470) / Pro 14 (1512)     | 0.197    | 52-56cm                  |
+ *   | Desktop | MacBook Air 15 (1710) / Pro 16 (1728)     | 0.19-0.2 | 56-62cm                  |
+ *   | Desktop | 24" 1080p at 100% (1920)                  | 0.277    | 81-86cm                  |
+ *   | 4K      | iMac 24, Studio Display, 27" QHD, 32" 6K  | 0.233    | 68-73cm                  |
+ *
+ * Measured viewing distances agree: phones are held at 32-37cm (Bababekova
+ * et al. 2011; Boccardo 2020), desk monitors sit at 56-62cm (Eye, 2024) and
+ * 67-71cm (Gallagher et al. 2021). The exception is a low-density screen
+ * with a scaled CSS pixel: a 14" 1920x1200 Windows laptop at 150% needs
+ * 62-66cm.
+ *
+ * It is a reserve, not what typical readers pick: normally sighted readers
+ * choose about 0.21°, near the Critical Print Size; this sizes for ageing
+ * eyes, reduced acuity, fatigue and glare as well. The sources are on
+ * the Responsive rem and Thesis pages. Line width: tokens-theme.css.
+ */
+
+/*
+ * The root is px on purpose: do not "fix" it to a percentage. The root's
+ * font-size is the one channel the calibration travels on, so deferring to
+ * the reader's font-size preference would remove the calibration, not repair
+ * it; and that preference corrects for sites that do not calibrate, so
+ * applying it here double-counts. Measured: with the browser default at
+ * 24px, the mobile-tier root stays the calibrated one.
+ *
+ * The reader's lever is zoom. It scales CSS px, so type, spacing, leading,
+ * targets and line width grow together and keep their relationships.
+ * Accepted: a reader who has set a font-size preference and does not know
+ * about zoom gets nothing from it here.
+ *
+ * --ergo-responsive-rem-unit moves every tier together; set it on :root,
+ * unlayered, which beats the utility's layer. Keep it in px: in rem or % it
+ * would carry the font-size preference into the root. It is a CSS pixel, which a 2x display
+ * draws with four device pixels.
+ *
+ * The tiers are the variants in core/breakpoints-variants. A wider tier comes
+ * later and wins; desktop-4k has no rule and keeps ×10.
+ */
+@utility ergo-responsive-rem {
+	--ergo-responsive-rem-unit: 2px;
+
+	/* rem = the x-height: the unit times the tier's multiplier */
+	font-size: calc(var(--ergo-responsive-rem-unit) * 7);
+
+	@variant tablet {
+		font-size: calc(var(--ergo-responsive-rem-unit) * 8);
+	}
+	@variant laptop {
+		font-size: calc(var(--ergo-responsive-rem-unit) * 9);
+	}
+	@variant desktop {
+		font-size: calc(var(--ergo-responsive-rem-unit) * 10);
+	}
+}

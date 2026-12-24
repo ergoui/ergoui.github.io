@@ -27,7 +27,7 @@ const ON_THE_SCALE = [
 	// The size of the context.
 	/^1em$/,
 	/^inherit$/,
-	// The relative steps, each with its reason in typography.css.
+	// The relative steps, each with its reason in typography-theme.css.
 	/^calc\(var\(--ergo-text-relative-(small|fine)\) \* 1em\)$/
 ];
 
@@ -38,17 +38,17 @@ const ON_THE_SCALE = [
  * loudly as a missing one.
  */
 const NOT_TEXT = {
-	'lib/styles/core/text-scale.css — font-size: calc(2 * --value(--ergo-text-*))':
+	'lib/styles/core/text-scale-utilities.css — font-size: calc(2 * --value(--ergo-text-*))':
 		'The type scale itself: twice the step’s x-height target, drawn under the adjust below.',
-	'lib/styles/core/text-scale.css — font-size-adjust: 0.5':
+	'lib/styles/core/text-scale-utilities.css — font-size-adjust: 0.5':
 		'The type scale itself: every face drawn with its x-height at half its font-size.',
-	'lib/styles/core/responsive-rem.css — font-size: calc(var(--ergo-responsive-rem-unit) * 7)':
+	'lib/styles/core/responsive-rem-utilities.css — font-size: calc(var(--ergo-responsive-rem-unit) * 7)':
 		'The root at the mobile tier. It is the grid unit, one x-height, not a text size.',
-	'lib/styles/core/responsive-rem.css — font-size: calc(var(--ergo-responsive-rem-unit) * 8)':
+	'lib/styles/core/responsive-rem-utilities.css — font-size: calc(var(--ergo-responsive-rem-unit) * 8)':
 		'The root at the tablet tier: the grid unit.',
-	'lib/styles/core/responsive-rem.css — font-size: calc(var(--ergo-responsive-rem-unit) * 9)':
+	'lib/styles/core/responsive-rem-utilities.css — font-size: calc(var(--ergo-responsive-rem-unit) * 9)':
 		'The root at the laptop tier: the grid unit.',
-	'lib/styles/core/responsive-rem.css — font-size: calc(var(--ergo-responsive-rem-unit) * 10)':
+	'lib/styles/core/responsive-rem-utilities.css — font-size: calc(var(--ergo-responsive-rem-unit) * 10)':
 		'The root at the desktop tiers: the grid unit.',
 	'lib/styles/more/document/body.css — font-size: 1rem':
 		'Given back on a data-ergo-defaults="off" boundary: what markup that asked ' +
@@ -60,7 +60,7 @@ const NOT_TEXT = {
 	'lib/styles/extra/components/dialog.css — font-size: var(--ergo-dialog-close-size, 1.5rem)':
 		'.ergo-dialog-close. The × is an icon drawn with a glyph, sized to its ' +
 		'touch target, never read as text.',
-	'routes/docs/(contained)/more/embedded/+page.svelte — font: 16px system-ui':
+	'routes/docs/(contained)/more/embedded/+page.svx — font: 16px system-ui':
 		'The document inside an <iframe> specimen. It loads no ErgoUI CSS, so it ' +
 		'has no root calibration and no scale to size by.'
 };
@@ -132,9 +132,8 @@ test.describe('Type scale ledger', () => {
 		const { offenders } = ledger();
 		expect(
 			offenders,
-			'Each of these sizes text outside the type scale. Use ergo-text-* in ' +
-				'markup, a ratio between steps (calc(N / 12 * 1em)) in an element ' +
-				'default, or 1em for the size of the context; never set ' +
+			'Each of these sizes text outside the type scale. Use ergo-text-*, ' +
+				'or 1em for the size of the context; never set ' +
 				'font-size-adjust. If it is not text, add it to NOT_TEXT with the reason.'
 		).toEqual([]);
 	});

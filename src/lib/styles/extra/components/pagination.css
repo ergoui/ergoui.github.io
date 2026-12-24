@@ -20,8 +20,8 @@
  * why it does nothing.
  *
  * Every target is at least --ergo-touch-min square, on the densest row of small
- * targets in most interfaces. The links are underlined on hover only; see
- * docs/decisions/2026-08-09-navigation-underline-inversion.md.
+ * targets in most interfaces. The links are underlined on hover only,
+ * as nav-list's are.
  */
 
 @layer components {

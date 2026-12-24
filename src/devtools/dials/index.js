@@ -9,14 +9,14 @@
  * so the tool holds no copy of the library's figures, and a value is set on
  * the root only while it differs. Tuned values persist in localStorage; Copy
  * puts them on the clipboard, and carrying one into the tokens is an edit
- * with its ADR. The grid overlay draws the spacing grid over the page in thin
+ * with its reason in the commit. The grid overlay draws the spacing grid over the page in thin
  * blue: a body line every twelve spacing steps, divided into a chosen number of
  * ticks, so text the leading takes off the grid shows against it.
  *
  * Framework-free and outside src/lib, so the package never holds it: the root
  * layout mounts it behind import.meta.env.DEV, with dialkit's own button, and
  * the Vite DevTools dock takes that button's place once it trusts the browser
- * (dock.js, registered by vite.js). See docs/decisions/2026-12-15-tuning-bench.md.
+ * (dock.js, registered by vite.js).
  */
 
 import { createDialKit, createDialRoot } from 'dialkit/vanilla';

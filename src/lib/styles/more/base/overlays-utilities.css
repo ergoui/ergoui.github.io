@@ -1,0 +1,58 @@
+/*
+ * ErgoUI overlay utilities (more/base): what a modal surface needs,
+ * written once and applied with `@apply` by the `dialog` element unit,
+ * ergo-dialog and ergo-drawer, so neither component depends on the element
+ * unit and the three cannot drift. Each is a class too.
+ *
+ *   ergo-dialog-surface  the raised surface, its text, edge, shadow, and a
+ *                        backdrop that dims and blurs the page
+ *   ergo-scroll-lock     the page behind a modal stops scrolling, without
+ *                        shifting sideways
+ *
+ * ergo-no-scroll-lock, on a dialog, opts it out of the lock the dialog unit
+ * and ergo-dialog set by default. It has no styles of its own: the lock's
+ * selectors skip it. ergo-drawer always locks.
+ */
+
+/*
+ * The border is transparent, not none. Forced colours removes the shadow and
+ * paints the background in Canvas, the page's colour, while the backdrop
+ * keeps its alpha, so nothing would separate the dialog from the page. It
+ * repaints a transparent border in CanvasText, and that is the edge. A
+ * border, not an outline: the focus fallback (more/focus.css) owns a focused
+ * dialog's outline.
+ *
+ * The surface is the raised token, not the UA's Canvas: in dark Canvas is the
+ * engine's colour (#121212 in Chromium), darker than the page, and the dialog
+ * vanishes into what it covers.
+ */
+@utility ergo-dialog-surface {
+	border: 1px solid transparent;
+	background-color: var(--ergo-surface-raised);
+	color: var(--ergo-on-surface);
+	box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+
+	/* The page behind is dimmed and blurred. Tailwind's backdrop variant changes
+	   it on one dialog (backdrop:backdrop-blur-none, backdrop:bg-black/20): its
+	   utilities outrank this layer. */
+	&::backdrop {
+		background: var(--ergo-backdrop-color);
+		backdrop-filter: blur(0.5rem);
+	}
+}
+
+/*
+ * For the root while a modal is open: `:root:has(dialog:modal) { @apply
+ * ergo-scroll-lock; }`. `:modal`, not `dialog[open]`, which also matches a
+ * non-modal show() and would freeze scrolling with no visible cause.
+ *
+ * scrollbar-gutter keeps the space of the scrollbar `overflow: hidden`
+ * removes, so the page does not jump sideways as the dialog opens; paired
+ * with the lock, so pages that never open a modal keep their layout. Not
+ * reproducible in headless Chromium on macOS, whose overlay scrollbars take
+ * no width.
+ */
+@utility ergo-scroll-lock {
+	overflow: hidden;
+	scrollbar-gutter: stable;
+}

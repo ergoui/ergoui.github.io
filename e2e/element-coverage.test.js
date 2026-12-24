@@ -10,6 +10,7 @@ import { expect, test } from '@playwright/test';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { compileEntries } from './compile.js';
 
 const MORE_DIR = fileURLToPath(new URL('../src/lib/styles/more', import.meta.url));
 /** The element units: every folder in more/ but base. */
@@ -17,11 +18,11 @@ const UNIT_DIRS = readdirSync(MORE_DIR)
 	.filter((entry) => entry !== 'base' && statSync(join(MORE_DIR, entry)).isDirectory())
 	.map((entry) => join(MORE_DIR, entry));
 const UTILITY_FILES = [
-	'more/base/controls.css',
-	'more/base/overlays.css',
-	'more/base/typography.css',
-	'core/text-scale.css',
-	'core/text-box-trim-utils.css'
+	'more/base/controls-utilities.css',
+	'more/base/overlays-utilities.css',
+	'more/base/inline-utilities.css',
+	'core/text-scale-utilities.css',
+	'core/text-box-trim-utilities.css'
 ].map((f) => fileURLToPath(new URL(`../src/lib/styles/${f}`, import.meta.url)));
 
 /**
@@ -135,6 +136,9 @@ const ALL_ELEMENTS = Object.values(ELEMENTS).flat();
  * decision that belongs to the consumer, or have no visible effect.
  */
 const OPT_OUT = {
+	thead: 'Its cells carry its border (ergo-th).',
+	tbody: 'Its rows carry the hover tint (ergo-tr).',
+	tfoot: 'Its cells carry its border (ergo-td).',
 	// Margins on a section would be the library deciding the consumer's layout;
 	// rhythm between sections is opt-in, via ergo-lt-stack and ergo-lt-prose.
 	article: 'Pure structure — spacing between sections belongs to the layout primitives.',
@@ -197,15 +201,19 @@ const SELECTOR_ELEMENTS = `
 const selectorElements = new Function(`${SELECTOR_ELEMENTS} return selectorElements;`)();
 
 /**
- * The properties each utility in UTILITY_FILES declares: a unit's `@apply
- * ergo-field` authors them as surely as spelling them out. A functional utility
- * is keyed with its `*` (`ergo-text-*`) and found by prefix.
+ * The properties each utility in UTILITY_FILES and the units declares: a unit's
+ * `@apply ergo-field` authors them as surely as spelling them out. A functional
+ * utility is keyed with its `*` (`ergo-text-*`) and found by prefix. `rest` is
+ * the source with the utilities cut out, which leaves the rules on elements.
  */
-function utilityProperties() {
-	const css = UTILITY_FILES.map((f) => readFileSync(f, 'utf8'))
+function readUtilities(files) {
+	const css = files
+		.map((f) => readFileSync(f, 'utf8'))
 		.join('\n')
 		.replace(/\/\*[\s\S]*?\*\//g, '');
 	const found = new Map();
+	let rest = '';
+	let end = 0;
 	for (const match of css.matchAll(/@utility\s+([-\w]+\*?)\s*\{/g)) {
 		// The body runs to the matching brace; nested rules (`&::backdrop`) count.
 		let depth = 1;
@@ -216,12 +224,56 @@ function utilityProperties() {
 			else if (css[i] === '}') depth--;
 		}
 		const body = css.slice(from, i - 1).replace(/[{}]/g, ';');
-		found.set(
-			match[1],
-			[...body.matchAll(/(?:^|;)\s*([-a-zA-Z]+)\s*:/g)].map((m) => m[1])
-		);
+		found.set(match[1], [
+			// --tw-sort is Tailwind's sort key, read and never emitted (more/elements.css).
+			...[...body.matchAll(/(?:^|;)\s*([-a-zA-Z]+)\s*:/g)]
+				.map((m) => m[1])
+				.filter((name) => name !== '--tw-sort'),
+			...[...body.matchAll(/@apply\s+([^;]+);/g)].flatMap((m) =>
+				m[1]
+					.trim()
+					.split(/\s+/)
+					.filter((n) => !n.startsWith('ergo-'))
+					.flatMap(tailwindProperties)
+			)
+		]);
+		rest += css.slice(end, match.index);
+		end = i;
+	}
+	return { found, rest: rest + css.slice(end) };
+}
+
+/** Tailwind's own utilities the units apply, each with the properties it sets. */
+const TAILWIND = await (async () => {
+	const names = new Set();
+	(function walk(dir) {
+		for (const entry of readdirSync(dir)) {
+			const path = join(dir, entry);
+			if (statSync(path).isDirectory()) walk(path);
+			else if (entry.endsWith('.css'))
+				for (const [, list] of readFileSync(path, 'utf8').matchAll(/@apply\s+([^;]+);/g))
+					for (const name of list.trim().split(/\s+/))
+						if (!name.startsWith('ergo-')) names.add(name);
+		}
+	})(MORE_DIR);
+	const css = await compileEntries(['core.css'], { candidates: [...names] });
+	const found = new Map();
+	for (const [, selector, body] of css.matchAll(/([^{};]+)\{([^{}]*)\}/g)) {
+		const name = selector.trim().replaceAll('\\', '').slice(1);
+		if (names.has(name))
+			found.set(
+				name,
+				[...body.matchAll(/(?:^|;)\s*([a-z][-a-z]*)\s*:/g)].map((m) => m[1])
+			);
 	}
 	return found;
+})();
+
+function tailwindProperties(name) {
+	// A variant's rule is nested in its media query, and its base utility says the property.
+	const props = TAILWIND.get(name) ?? TAILWIND.get(name.split(':').pop());
+	if (!props && !name.includes(':')) throw new Error(`@apply of an unknown utility: ${name}`);
+	return props ?? [];
 }
 
 /** Strip CSS comments, then collect every (element, property) pair authored in the element units. */
@@ -236,11 +288,12 @@ function styledElements() {
 			}
 		})(unitDir);
 
-	const utilities = utilityProperties();
+	const utilities = readUtilities([...UTILITY_FILES, ...files]).found;
 
 	const found = new Map(); // element -> Set of properties
 	for (const file of files) {
-		const css = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+		// An opt-in unit's rule on its element is under the ergo-base variant: unwrapped.
+		const css = readUtilities([file]).rest.replace(/@variant ergo-base\s*\{([^{}]*)\}/g, '$1');
 		for (const [, selector, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
 			const sel = selector.trim();
 			if (!sel || sel.startsWith('@')) continue;
@@ -250,8 +303,7 @@ function styledElements() {
 					const key = utilities.has(name)
 						? name
 						: [...utilities.keys()].find((k) => k.endsWith('*') && name.startsWith(k.slice(0, -1)));
-					if (!key) throw new Error(`@apply of an unknown utility: ${name}`);
-					props.push(...utilities.get(key));
+					props.push(...(key ? utilities.get(key) : tailwindProperties(name)));
 				}
 			}
 			if (!props.length) continue;

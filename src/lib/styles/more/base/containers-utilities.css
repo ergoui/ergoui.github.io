@@ -1,0 +1,8 @@
+/*
+ * ergo-container (more/base): --ergo-line-width at every tier, on purpose: the root scales with the tier,
+ * so one rem value keeps its angle (see tokens-theme.css). It does not read the
+ * per-tier tokens in containers-theme.
+ */
+@utility ergo-container {
+	@apply w-full tablet:max-w-[var(--ergo-line-width)] laptop:max-w-[var(--ergo-line-width)] desktop:max-w-[var(--ergo-line-width)] desktop-4k:max-w-[var(--ergo-line-width)];
+}

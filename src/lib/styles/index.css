@@ -2,7 +2,7 @@
  * ErgoUI, the whole library: `@import '@ergoui/ergoui'`. Each layer is its own
  * entry point too, for a project that wants less:
  *
- *   @ergoui/ergoui/core          the six parts the thesis rests on (always first)
+ *   @ergoui/ergoui/core          the parts the thesis rests on (always first)
  *   @ergoui/ergoui/extra/colors  the palettes, semantic tokens and scheme
  *   @ergoui/ergoui/more          the defaults built on core: more/base, the
  *                                focus ring, the element units
@@ -10,7 +10,7 @@
  * Colour comes before more while the element units read its tokens. Then the
  * rest of extra, experimental: viridis, the regions, every layout and every
  * component, which come only with the whole library and are outside the
- * default test run. See docs/decisions/2026-12-14-core-more-extra.md.
+ * default test run.
  */
 
 @import './core.css';
@@ -20,3 +20,11 @@
 @import './extra/regions.css';
 @import './extra/layouts.css';
 @import './extra/components.css';
+
+/*
+ * The umbrella, on <html>: the granular utilities, composed. It is the whole
+ * library's, so a project importing only some layers names the utilities itself.
+ */
+@utility ergo-yolo {
+	@apply ergo-responsive-rem;
+}

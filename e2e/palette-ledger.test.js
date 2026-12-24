@@ -6,8 +6,7 @@
  * - no currentColor tint behind text exceeds CURRENTCOLOR_TINT_CEILING, since a
  *   tint is paid out of the text's contrast (contracts.test.js holds the tokens
  *   to it);
- * - no token derives from viridis, and in the docs only its own page uses it
- *   (docs/decisions/2026-10-10-viridis-is-for-data.md);
+ * - no token derives from viridis, and in the docs only its own page uses it;
  * - hues.css is exactly what scripts/generate-hues.js produces.
  */
 
@@ -126,7 +125,7 @@ test.describe('Viridis is data', () => {
 		expect(
 			offenders,
 			'Viridis encodes data. Accent, status and surface colours come from ramps that hold ' +
-				'one hue (see docs/decisions/2026-10-10-viridis-is-for-data.md).'
+				'one hue (see viridis.css).'
 		).toEqual([]);
 	});
 
@@ -148,7 +147,7 @@ test.describe('Viridis is data', () => {
 
 		expect(
 			offenders,
-			'ADR 2026-10-10-viridis-is-for-data: no viridis outside data. A heading, a label or a panel in viridis is decoration.'
+			'No viridis outside data. A heading, a label or a panel in viridis is decoration.'
 		).toEqual([]);
 	});
 });

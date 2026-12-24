@@ -1,0 +1,103 @@
+---
+title: Tabular
+lede: 'Tables whose rows are whole lines, with aligned numbers, and the header and totals set off from the data.'
+---
+
+<script>
+	import ScrollRegion from '../../../ScrollRegion.svelte';
+
+	const tiers = [
+		{ name: 'Mobile', from: '0px', root: '14px', factor: '1.000' },
+		{ name: 'Tablet', from: '507px, both ways', root: '16px', factor: '1.143' },
+		{ name: 'Laptop', from: '1200px', root: '18px', factor: '1.286' },
+		{ name: 'Desktop', from: '1537px', root: '20px', factor: '1.429' },
+		{ name: 'Desktop 4K', from: '2049px', root: '20px', factor: '1.429' }
+	];
+	// Counted in src/lib/styles/more.
+	const units = [
+		['Document', 2],
+		['Headings', 6],
+		['Grouping', 7],
+		['Text-level', 17],
+		['Edits', 2],
+		['Embedded', 8],
+		['Tabular', 1],
+		['Interactive', 2],
+		['Forms', 14]
+	];
+	const total = units.reduce((sum, [, count]) => sum + count, 0);
+</script>
+
+## Applying them
+
+A plain table is styled inside `ergo-base`, or anywhere under `ergo-yolo`. The classes `ergo-table`, `ergo-caption`, `ergo-tr`, `ergo-th` and `ergo-td` each style their own element alone, so for one whole table put `ergo-base` around it.
+
+```html label="Applying the table styles"
+<div class="ergo-base">
+	<table>
+		<!-- styled, cells included -->
+	</table>
+</div>
+```
+
+## Rows and numbers
+
+A cell has half a line of padding above and below, and pays for its border out of it, so every row is whole lines. The header's border is 2px, double a row's. Figures are tabular, so digits line up down a column. The caption goes below, set apart by 70% opacity.
+
+<ScrollRegion label="Breakpoint thresholds and root font sizes">
+	<table>
+		<caption>Breakpoint thresholds and root font sizes</caption>
+		<thead>
+			<tr>
+				<th scope="col">Tier</th>
+				<th scope="col">From</th>
+				<th scope="col">Root</th>
+				<th scope="col">Against mobile</th>
+			</tr>
+		</thead>
+		<tbody>
+			{#each tiers as tier (tier.name)}
+				<tr>
+					<td>{tier.name}</td>
+					<td>{tier.from}</td>
+					<td>{tier.root}</td>
+					<td>{tier.factor}</td>
+				</tr>
+			{/each}
+		</tbody>
+	</table>
+</ScrollRegion>
+
+## Totals
+
+A `tfoot` has a doubled top border, as the header has below it, because a total misread as one more row changes what the number means. Hovering a body row tints it 4%, which keeps the eye on one record across a wide row; the header and the total are not records, so they do not respond.
+
+<ScrollRegion label="Element units per HTML category">
+	<table data-testid="footer-table">
+		<caption>Element units per HTML category</caption>
+		<thead>
+			<tr>
+				<th scope="col">Category</th>
+				<th scope="col">Units</th>
+			</tr>
+		</thead>
+		<tbody>
+			{#each units as [category, count] (category)}
+				<tr>
+					<td>{category}</td>
+					<td>{count}</td>
+				</tr>
+			{/each}
+		</tbody>
+		<tfoot>
+			<tr>
+				<th scope="row">Total</th>
+				<td>{total}</td>
+			</tr>
+		</tfoot>
+	</table>
+</ScrollRegion>
+
+## Wide tables
+
+A table wider than the page needs a box around it that scrolls, with `tabindex="0"`, `role="region"` and an `aria-label`, as the tables here have. CSS cannot add those, and without them a keyboard cannot scroll it.
