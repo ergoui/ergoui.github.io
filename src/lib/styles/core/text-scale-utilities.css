@@ -39,9 +39,6 @@
  * nominal size, off its step by its own proportion: San Francisco +1.6%,
  * Georgia -3.7%, Times New Roman -10.6%, B612 +11.7% (measured). Layout and
  * leading are unaffected.
- *
- * See docs/decisions/2026-02-21-typography-scale-design.md and
- * docs/decisions/2026-02-22-root-font-scaling.md.
  */
 
 /*

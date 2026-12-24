@@ -24,7 +24,7 @@
  * emitted: it puts the class before every utility, so `ergo-p m-0` has no
  * margin. Without it `m-0` sorts before margin-bottom and loses. For the same
  * reason a nested condition is in `:where()`. e2e/entry-points.test.js holds
- * all of it. See docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md.
+ * all of it.
  */
 
 @import './document.css';

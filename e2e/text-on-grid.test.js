@@ -36,6 +36,12 @@ const PAGES = [
 		atLeast: 30
 	},
 	{
+		url: '/docs/thesis',
+		text: 'main :is(h1, h2, p, li:not(nav li))',
+		trimmed: 'main :is(h1, h2, p, li:not(nav li))',
+		atLeast: 12
+	},
+	{
 		url: '/docs/more/headings',
 		text: 'main :is(h1, h2, h3, h4, h5, h6, p)',
 		trimmed: 'main :is(h1, h2, h3, h4, h5, h6, p)',

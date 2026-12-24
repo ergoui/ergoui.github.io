@@ -16,8 +16,6 @@
  * An iPhone never reports portrait-secondary (an OS restriction, not a bug), and some Android
  * devices do not either. Playwright and Safari's Responsive Design Mode cannot emulate
  * orientation and Chrome DevTools is inconsistent: test on a device or a simulator.
- *
- * See docs/decisions/2026-02-22-orientation-detection.md.
  */
 
 // Claims outstanding: the first caller to release must not detach detection for the rest.

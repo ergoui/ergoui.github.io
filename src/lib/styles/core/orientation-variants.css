@@ -10,8 +10,7 @@
  *
  * Which way primary and secondary rotate varies by device, so the variants
  * expose the primitive and the layout decides what it means (the direction a
- * reader rotates to can hint at handedness). See
- * docs/decisions/2026-02-22-orientation-detection.md.
+ * reader rotates to can hint at handedness).
  */
 
 @custom-variant portrait-primary {

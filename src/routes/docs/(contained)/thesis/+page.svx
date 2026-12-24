@@ -1,0 +1,28 @@
+---
+title: Thesis
+lede: An interface should be sized by the angle it fills at the eye, not by pixels or characters.
+---
+
+## The unit is an angle
+
+An eye reads a screen from a distance, so what it gets is an angle. A pixel has no size until you know the screen and where the reader sits. Characters depend on the typeface.
+
+So one rem is the x-height of body text, and that x-height is about 0.38°, or 22.8 arcminutes. Reading speed peaks from about 0.2° in normal sight ([Legge and Bigelow, 2011](https://doi.org/10.1167/11.5.8)). A draft standard asks for 22 to 30 arcminutes for comfort ([BSR/HFES 100-2026](https://www.hfes.org/Portals/0/Uploads/BSR%20HFES%20100-2026%20Draft%20%28003%29.pdf), §4.9.1). The difference is a reserve, for eyes that are not at their best.
+
+## The device stands in for the distance
+
+CSS cannot see where you sit, but a phone is held near and a desktop stands far. So the root is 14px on a phone and 20px on a desktop, and a rem looks about the same size on both. Type, spacing, line width and touch targets are each stated once, in rem.
+
+## One line holds the page
+
+Leading and margins are whole body lines, and every face is drawn to the same x-height, so baselines meet the ruling whatever the typeface.
+
+## What is ours, not cited
+
+- The draft covers fixed desktop workstations. Taking its angles to a phone is our step.
+- Reading studies count characters, and the best recent one finds a floor of 13, for 80% of full speed, and no ceiling ([Atilgan, Xiong and Legge, 2020](https://doi.org/10.1073/pnas.2007514117)). A line width in degrees is our argument.
+- The distances are typical ones, worked out from devices. Yours may differ, and then so does your angle.
+
+## What would prove it wrong
+
+Readers at their own desks and phones who, given the choice, settle on sizes that keep no common angle.

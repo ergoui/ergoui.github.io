@@ -1,7 +1,6 @@
 /*
  * Every layout, experimental: in @ergoui/ergoui after the element units, and
- * in no other entry point. Each needs core, the colours and more/base. See
- * docs/decisions/2026-12-14-core-more-extra.md.
+ * in no other entry point. Each needs core, the colours and more/base.
  */
 
 @import './layouts/center.css';

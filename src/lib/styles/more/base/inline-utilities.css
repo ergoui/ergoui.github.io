@@ -9,8 +9,7 @@
  * `lh` since 109 and `round()` only since 125, and an engine in between drops
  * the rounded declaration whole. Not `line-height: 0`, as sub and sup use: that
  * collapses the element's own lines once it is made block
- * (`<small class="block">`). See
- * docs/decisions/2026-10-10-rendered-vertical-rhythm.md.
+ * (`<small class="block">`).
  */
 @utility ergo-inline-leading {
 	line-height: calc(1lh - var(--ergo-space-2));

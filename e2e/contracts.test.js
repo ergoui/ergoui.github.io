@@ -3,7 +3,6 @@
  * snapshots, because a snapshot ratifies whatever rendered when it was
  * captured: the select snapshots encoded a control with no arrow, and the
  * typography ones the wrong font. Each test names the claim it enforces.
- * See docs/decisions/2026-08-09-contract-tests-over-snapshots.md.
  */
 
 import { expect, test } from '@playwright/test';
@@ -1734,8 +1733,6 @@ test.describe('Contract: the root font-size belongs to the calibration', () => {
 	 *
 	 * Chromium only: the preference is simulated over CDP (`Page.setFontSizes`),
 	 * and Playwright exposes no WebKit equivalent.
-	 *
-	 * See docs/decisions/2026-02-22-root-font-scaling.md.
 	 */
 	test('a reader font-size preference does not reach the root', async ({
 		page,
@@ -1761,9 +1758,8 @@ test.describe('Contract: the root font-size belongs to the calibration', () => {
 			atRaised,
 			'The root font-size must stay on the tier value. If this now tracks the ' +
 				'reader preference, someone has changed core/responsive-rem-utilities.css to a relative unit — ' +
-				'which removes the angular calibration rather than fixing it. Read the ' +
-				'2026-08-14 addendum on docs/decisions/2026-02-22-root-font-scaling.md ' +
-				'before changing this test.'
+				'which removes the angular calibration rather than fixing it. Read its ' +
+				'header before changing this test.'
 		).toBeCloseTo(14, 1);
 	});
 
@@ -1815,8 +1811,7 @@ test.describe('Contract: the root font-size belongs to the calibration', () => {
 /*
  * The body unit gives the root the body line as its leading, so 1rlh is one
  * line of text. In em, the root's own font-size: rem on the root resolves
- * against 16px in WebKit. An opted-in root keeps preflight's ratio. See the
- * 2026-12-12 addendum on docs/decisions/2026-08-10-element-defaults-on-the-type-scale.md.
+ * against 16px in WebKit. An opted-in root keeps preflight's ratio.
  */
 test.describe('Contract: 1rlh is one body line', () => {
 	const measure = (page) =>
@@ -1858,7 +1853,6 @@ test.describe('Contract: 1rlh is one body line', () => {
  * A WebKit bug, held fixed. Playwright's WebKit 26.5, on a full load of a page
  * whose markup holds a <select> that was not the tab's first page, resolved
  * every rem length but font sizes against 16px; 27.2 is correct (measured).
- * See the root-font-scaling ADR.
  */
 test.describe('Contract: rem under a <select>, on a repeat load', () => {
 	const leadingAgainstRoot = (page) =>
@@ -2100,7 +2094,6 @@ for (const scheme of ['light', 'dark']) {
  * directions make six cases, and the right-to-left ones are the ones nobody
  * looks at: a drawer that rests on the correct side but slides in from the
  * wrong one looks fine in every still frame.
- * See docs/decisions/2026-10-11-ergo-drawer.md.
  */
 
 /*
@@ -2951,7 +2944,6 @@ test.describe('Contract: dark is not an inversion', () => {
  * without forcing colours, so a transparent outline stays transparent, and no
  * shipping WebKit has a forced-colours mode. WebKit's Tab also skips buttons
  * and links unless an OS keyboard setting is on.
- * See docs/decisions/2026-02-22-focus-ring-box-shadow.md.
  */
 
 const FOCUSABLES = [

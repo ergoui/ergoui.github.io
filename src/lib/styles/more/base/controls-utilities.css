@@ -9,8 +9,7 @@
  *   ergo-field     the box a text field draws: input, textarea, select
  *   ergo-disabled  how a disabled control looks
  *
- * A single value several units share is a token, not a utility. See
- * docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md.
+ * A single value several units share is a token, not a utility.
  */
 
 /*

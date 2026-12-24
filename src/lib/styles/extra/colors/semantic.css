@@ -38,8 +38,7 @@
  *
  * Not light-dark(): a custom property holding it resolves where it is
  * declared and inherits resolved, so a [data-theme="dark"] subtree under a
- * light :root stays light (measured). See
- * docs/decisions/2026-10-10-semantic-token-layer.md.
+ * light :root stays light (measured).
  */
 
 @layer base {
@@ -119,8 +118,7 @@
 		 * Accent 255, danger 30, warning 60 (orange, not amber), success 150, info
 		 * 225 (sky, not teal: 195 sits too close to success). Never the only
 		 * signal: under red-green colour blindness they all but merge, so status
-		 * needs a word or an icon too (WCAG 1.4.1). See
-		 * docs/decisions/2026-10-11-hue-families.md.
+		 * needs a word or an icon too (WCAG 1.4.1).
 		 */
 		--ergo-accent--light: var(--ergo-hue-255-600);
 		--ergo-accent--dark: var(--ergo-hue-255-300);

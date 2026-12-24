@@ -9,7 +9,7 @@
 	 * The body line, in x-heights of the base step. A step's leading is as many
 	 * of its own, to the nearest whole line, so every step keeps the lines: a
 	 * rem length, not a multiple of font-size, so the line box is the same in
-	 * every face. See docs/decisions/2026-08-10-leading-in-rem.md.
+	 * every face.
 	 */
 	--ergo-leading-x-heights: 3;
 

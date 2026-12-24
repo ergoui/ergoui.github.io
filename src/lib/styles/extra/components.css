@@ -1,8 +1,7 @@
 /*
  * Every component, experimental: in @ergoui/ergoui after the layouts, and in
  * no other entry point. Each needs core, the colours, more/base and
- * extra/regions.css, and some the layouts. See
- * docs/decisions/2026-12-14-core-more-extra.md.
+ * extra/regions.css, and some the layouts.
  */
 
 @import './components/badge.css';

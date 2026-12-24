@@ -5,8 +5,7 @@
  * @ergoui/ergoui/more/base. A plain <hr> takes it inside ergo-base or under
  * ergo-yolo; ergo-hr gives it to one element. Drawn in --ergo-hr-color and
  * --ergo-hr-thickness, which a theme sets; without them,
- * --ergo-border-subtle-color and 1px. See
- * docs/decisions/2026-10-12-ergo-divider.md.
+ * --ergo-border-subtle-color and 1px.
  */
 
 /*

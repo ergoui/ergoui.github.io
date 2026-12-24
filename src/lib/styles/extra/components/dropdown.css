@@ -26,8 +26,6 @@
  * edge it would cross. The anchor is implicit, so there is no anchor-name to
  * keep unique. Link items are underlined on hover only, as in ergo-nav-list;
  * button items never are, so the underline still tells a link from an action.
- *
- * See docs/decisions/2026-10-11-ergo-dropdown.md.
  */
 
 @layer components {

@@ -22,8 +22,6 @@
  *     <div class="ergo-card-body"><p>Programmable, in principle.</p></div>
  *     <footer class="ergo-card-footer"><p>Never finished.</p></footer>
  *   </article>
- *
- * See docs/decisions/2026-10-12-ergo-card.md.
  */
 
 @layer components {

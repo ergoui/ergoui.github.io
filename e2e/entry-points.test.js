@@ -5,7 +5,7 @@
  * one configuration, so each test compiles its own (e2e/compile.js), renders it
  * and compares computed styles, minus what comes from context: inherited
  * properties and derived geometry. Both engines, since the variant's selector
- * matching is the engine's. See docs/decisions/2026-12-14-core-more-extra.md.
+ * matching is the engine's.
  */
 
 import { expect, test } from '@playwright/test';
@@ -829,7 +829,7 @@ test.describe('Entry points: package exports', () => {
 		return null;
 	}
 
-	/** Every CSS entry point the ADR promises, by name, with the file it must reach. */
+	/** Every CSS entry point the library promises, by name, with the file it must reach. */
 	function promised() {
 		const out = [
 			['more', 'more.css'],

@@ -10,7 +10,7 @@
  * Colour comes before more while the element units read its tokens. Then the
  * rest of extra, experimental: viridis, the regions, every layout and every
  * component, which come only with the whole library and are outside the
- * default test run. See docs/decisions/2026-12-14-core-more-extra.md.
+ * default test run.
  */
 
 @import './core.css';

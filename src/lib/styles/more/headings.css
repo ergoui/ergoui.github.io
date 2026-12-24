@@ -4,12 +4,10 @@
  * h1–h6, one unit each: 24u / 20u / 16u / 14u / 12u / 12u.
  *
  * Each is a step of the type scale, by its utility, so a heading is the same
- * size wherever it sits. See
- * docs/decisions/2026-08-10-element-defaults-on-the-type-scale.md.
+ * size wherever it sits.
  *
- * Leading is whole lines, --ergo-line: h1, h5 and h6 take their step's, which
- * is, and h2 to h4 state theirs, because their steps' is not. No margin, so the text under a heading
- * starts on the next line and keeps the lines. See docs/decisions/2026-08-10-leading-in-rem.md.
+ * Leading is the step's own, whole lines. No margin, so the text under a
+ * heading starts on the next line and keeps the lines.
  */
 
 @import './headings/h1.css';

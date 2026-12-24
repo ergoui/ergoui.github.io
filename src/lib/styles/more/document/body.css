@@ -11,7 +11,7 @@
  * ergo-text-base's font-size-adjust inherits, so every face below keeps the
  * step of its text. Its leading is a length on the grid, not preflight's
  * unitless 1.5, so anything that sets a larger font-size sets its own leading
- * too. See docs/decisions/2026-08-10-element-defaults-on-the-type-scale.md.
+ * too.
  *
  * Words wrap inside the line: a docs card on a phone holds about 26 characters
  * (measured), so an identifier or a URL can be wider than the screen. Hyphens

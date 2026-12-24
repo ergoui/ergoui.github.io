@@ -6,8 +6,7 @@
  * 507px is the iPad Split View half width, the narrowest viewport Safari
  * gives a half-screen app on iPad, Air and mini. Under 507px on either axis
  * is a phone or a small floating window; 507px on both is a tablet or larger.
- * The widths are in core/breakpoints-theme, which makes the other three variants. See
- * docs/decisions/2026-02-22-breakpoint-system.md.
+ * The widths are in core/breakpoints-theme, which makes the other three variants.
  */
 
 /*

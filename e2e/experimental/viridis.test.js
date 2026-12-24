@@ -1,7 +1,6 @@
 /**
  * The viridis page treats the ramp as data: neutral
- * labels, each stop measured as a mark. See
- * docs/decisions/2026-10-10-viridis-is-for-data.md.
+ * labels, each stop measured as a mark.
  */
 
 import { expect, test } from '@playwright/test';

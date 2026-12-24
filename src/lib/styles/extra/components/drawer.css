@@ -36,8 +36,6 @@
  * dir="rtl" page in any other language and an RTL region in an LTR page.
  * Direction comes from logical properties. No drag handle, because nothing
  * drags.
- *
- * See docs/decisions/2026-10-11-ergo-drawer.md.
  */
 
 @layer components {

@@ -91,8 +91,7 @@ own, and a Tailwind utility beside it wins.
 ```
 
 `@ergoui/ergoui/more/elements` brings in every element unit. `data-ergo-defaults="off"` on a
-wrapper stops the element defaults inside it, for markup you did not write. See
-[granular-opt-in-and-opt-out](./docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md).
+wrapper stops the element defaults inside it, for markup you did not write.
 
 ### JavaScript utilities
 
@@ -124,7 +123,7 @@ rem is the x-height, about 0.38° of visual angle (22.8 arcminutes) at each tier
 distance, from 34–36cm for a phone to 68–73cm for a 2× desktop display. The root is in px on
 purpose: rem means degrees, so the reader's lever is zoom, not the browser's font-size setting. A
 14–20px root also keeps Tailwind's own numbers (`p-4`, `rounded-lg`, `max-w-md`) near the sizes they
-were designed at. See [root-font-scaling](./docs/decisions/2026-02-22-root-font-scaling.md).
+were designed at.
 
 ### Type scale
 
@@ -158,8 +157,7 @@ Leading is whole body lines. Text elements (`p`, `h1`–`h6`, `li`, `dt`, `dd`, 
 in any face. The nearest of `ergo-trim-ex-tall`, `ergo-trim-ex-compact`, `ergo-trim-cap-tall`,
 `ergo-trim-cap-compact` and `ergo-trim-off` sets it for a subtree: the text is trimmed to its x-height
 or its cap line, and padded to whole lines (tall) or half lines (compact, for text in a box padded by
-half a line). `ergo-trim-box` trims any other box that holds text. Without `text-box` support, nothing trims. See
-[rendered-vertical-rhythm](./docs/decisions/2026-10-10-rendered-vertical-rhythm.md).
+half a line). `ergo-trim-box` trims any other box that holds text. Without `text-box` support, nothing trims.
 
 ### Colour
 
@@ -167,7 +165,7 @@ The eigengrau neutral ramp, twelve hue families at its luminance, and viridis fo
 Semantic tokens (surface, raised, sunken, on-surface, muted, border) and five roles (accent, danger,
 warning, success, info) are held to 4.5:1 for text and 3:1 for borders in both schemes. Light by
 default, dark under the OS preference, and `data-theme="light"`, `"dark"` or `"system"` pins a
-region. See [semantic-token-layer](./docs/decisions/2026-10-10-semantic-token-layer.md).
+region.
 
 ### Element and form defaults
 
@@ -250,7 +248,9 @@ bun run snapshots:record                 # local screenshots before a change...
 bun run snapshots:compare                # ...compared after it
 ```
 
-The reasoning behind each choice is in [`docs/decisions/`](./docs/decisions/).
+The argument, in 300 words and with its sources, is the
+[thesis](https://ergoui.github.io/docs/thesis). Each choice and its reason is in
+[`CLAUDE.md`](./CLAUDE.md).
 
 ## License
 

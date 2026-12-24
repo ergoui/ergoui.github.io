@@ -22,7 +22,7 @@
  * in the markup, which every consumer would have to remember on every item.
  *
  * Its links keep their underline: a trail is a run of text, not a list of
- * targets. See docs/decisions/2026-08-09-navigation-underline-inversion.md.
+ * targets.
  */
 
 @layer components {

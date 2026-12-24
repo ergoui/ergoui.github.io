@@ -282,7 +282,6 @@ test.describe('Contract: palette', () => {
  * are checked as declared, and one test checks which tier is in effect. The
  * colour maths is written out here, not imported from the generator, so a
  * mistake there cannot pass by agreeing with itself.
- * See docs/decisions/2026-10-11-hue-families.md.
  */
 
 /** OKLCH (L 0–1) to linear sRGB, components unclamped; CSS Color 4 sample code. */
@@ -1240,7 +1239,6 @@ test.describe('Contract: ergo-drawer', () => {
  * button, from its inline-start edge, flipped away from any edge it would
  * cross, on screen, never narrower than the button. The keyboard model is
  * initDropdown()'s, held on the spec page in both engines.
- * See docs/decisions/2026-10-11-ergo-dropdown.md.
  */
 
 /**
@@ -1607,7 +1605,6 @@ test.describe('Contract: ergo-dropdown on the spec page', () => {
  * interestfor; WebKit has neither, and initTooltips() does it there. The
  * behaviour contracts run in both, so the native path and the fallback answer
  * to the same WCAG 1.4.13 claims: dismissible, hoverable, persistent.
- * See docs/decisions/2026-10-11-ergo-tooltip.md.
  */
 
 /** Browser-side: a trigger fixed at `place` and its hint, shown from it. */
@@ -1887,7 +1884,6 @@ test.describe('Contract: ergo-tooltip on the spec page', () => {
  * ergo-divider, and the hr whose rule it shares: the hr, an hr turned on its
  * side by aria-orientation, and a label with a rule either side. All three
  * draw one rule, in the subtle border colour tokens-theme.css names for dividers.
- * See docs/decisions/2026-10-12-ergo-divider.md.
  */
 test.describe('Contract: ergo-divider', () => {
 	test.beforeEach(async ({ page }) => {
@@ -2084,7 +2080,6 @@ test.describe('Contract: ergo-divider', () => {
 /*
  * ergo-badge: a short label inside a line of text, sized by that text. It must
  * not change the line's height, so everything after it stays on the grid.
- * See docs/decisions/2026-10-12-ergo-badge.md.
  */
 
 /** The bare class borrows the text's colour; each status takes its role and the role's surface. */
@@ -2319,7 +2314,6 @@ test.describe('Contract: ergo-badge', () => {
 /*
  * ergo-card: a box on the raised surface, with an edge, half a line of padding
  * on every side and one line below. It neither trims nor spaces its children.
- * See docs/decisions/2026-10-12-ergo-card.md.
  */
 
 /** The surface the card paints. */

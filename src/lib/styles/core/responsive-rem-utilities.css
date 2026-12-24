@@ -13,8 +13,7 @@
  * Importing it changes nothing until then. It reaches every rem on the page,
  * the consumer's Tailwind spacing included, and needs core/breakpoints-theme and core/breakpoints-variants before
  * it. Without it rem is the reader's, and ErgoUI's sizes keep their
- * proportions but not their angles. See
- * docs/decisions/2026-12-14-core-more-extra.md.
+ * proportions but not their angles.
  *
  * The x-height is --ergo-responsive-rem-unit (2 CSS px) times the tier's
  * multiplier, and rem is that x-height:
@@ -53,8 +52,8 @@
  *
  * It is a reserve, not what typical readers pick: normally sighted readers
  * choose about 0.21°, near the Critical Print Size; this sizes for ageing
- * eyes, reduced acuity, fatigue and glare as well. Sources and history:
- * docs/decisions/2026-02-22-root-font-scaling.md. Line width: tokens-theme.css.
+ * eyes, reduced acuity, fatigue and glare as well. The sources are on
+ * the Responsive rem and Thesis pages. Line width: tokens-theme.css.
  */
 
 /*
@@ -68,8 +67,7 @@
  * The reader's lever is zoom. It scales CSS px, so type, spacing, leading,
  * targets and line width grow together and keep their relationships.
  * Accepted: a reader who has set a font-size preference and does not know
- * about zoom gets nothing from it here. See the 2026-08-14 addendum on
- * docs/decisions/2026-02-22-root-font-scaling.md.
+ * about zoom gets nothing from it here.
  *
  * --ergo-responsive-rem-unit moves every tier together; set it on :root,
  * unlayered, which beats the utility's layer. Keep it in px: in rem or % it

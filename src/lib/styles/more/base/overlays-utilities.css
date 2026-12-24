@@ -12,8 +12,6 @@
  * ergo-no-scroll-lock, on a dialog, opts it out of the lock the dialog unit
  * and ergo-dialog set by default. It has no styles of its own: the lock's
  * selectors skip it. ergo-drawer always locks.
- *
- * See docs/decisions/2026-10-12-granular-opt-in-and-opt-out.md.
  */
 
 /*

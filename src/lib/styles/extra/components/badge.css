@@ -12,8 +12,6 @@
  * weight set it apart. A label, not a control: a filter or a removable tag is a
  * button. A status needs its word, and a count needs words around it ("Inbox,
  * 12 unread", or an ergo-sr-only span).
- *
- * See docs/decisions/2026-10-12-ergo-badge.md.
  */
 
 @layer components {

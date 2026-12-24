@@ -5,8 +5,7 @@
  * The trim: text trimmed to an edge (its x-height or its cap line) and its
  * baseline, with all its padding on top, the lines that hold its capitals less
  * the edge. So the box is whole lines and every baseline sits on a line, in any
- * face. Without text-box, nothing trims. See
- * docs/decisions/2026-10-10-rendered-vertical-rhythm.md.
+ * face. Without text-box, nothing trims.
  *
  * On by default for the text elements (p, h1–h6, li, dt, dd, figcaption,
  * address), which apply ergo-trim-box. Five utilities set it for a whole

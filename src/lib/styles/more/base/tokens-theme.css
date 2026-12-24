@@ -9,8 +9,7 @@
 	 * Touch targets are rem, not px: do not move them to px. A target is found
 	 * and aimed at by eye, so it scales with the tier like everything else
 	 * (49px on a phone to 70px at desktop). WCAG 2.5.5 (AAA) asks 44 CSS px and
-	 * 2.5.8 (AA) 24; a consumer who shrinks the root drops below them. See the
-	 * 2026-10-10 addendum on docs/decisions/2026-02-22-root-font-scaling.md.
+	 * 2.5.8 (AA) 24; a consumer who shrinks the root drops below them.
 	 */
 	--ergo-touch-min: 3.5rem; /* 49px at mobile — over WCAG 2.5.5 (AAA), fourteen grid steps */
 
@@ -109,8 +108,7 @@
 	 *
 	 * Measured in Chromium at the base step, the same at every tier where the
 	 * line fits: 60.4 characters a line in B612 and 64.1 in Roboto, above
-	 * Dyson's 55 and inside the review's 70. See
-	 * docs/decisions/2026-02-22-root-font-scaling.md.
+	 * Dyson's 55 and inside the review's 70.
 	 */
 	--ergo-line-width: 54rem;
 

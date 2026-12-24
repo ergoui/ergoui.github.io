@@ -11,6 +11,17 @@
 
 export const sections = [
 	{
+		title: 'Thesis',
+		blurb: 'Why an interface is sized in degrees, in 300 words, with its sources.',
+		links: [
+			{
+				href: '/docs/thesis',
+				label: 'Thesis',
+				desc: 'the unit, the distance, the line, and what would prove it wrong'
+			}
+		]
+	},
+	{
 		title: 'Getting started',
 		blurb: 'Install the package, import it, and what changes.',
 		links: [
@@ -59,7 +70,8 @@ export const sections = [
 	},
 	{
 		title: 'More',
-		blurb: 'The defaults built on core: what plain HTML looks like before you write a class.',
+		blurb:
+			'The defaults built on core: what plain HTML looks like inside ergo-base, or under ergo-yolo.',
 		links: [
 			{
 				href: '/docs/more/base',

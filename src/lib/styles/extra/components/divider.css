@@ -12,8 +12,6 @@
  * No role="separator": a separator's children are presentational, so the label
  * would not be read. The rules are empty generated content and add nothing to
  * what is read.
- *
- * See docs/decisions/2026-10-12-ergo-divider.md.
  */
 
 @layer components {

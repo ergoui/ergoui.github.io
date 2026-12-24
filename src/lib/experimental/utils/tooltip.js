@@ -10,8 +10,6 @@
  * and focus on Chromium's delays, keeps it while the pointer is on it, and closes it on Esc, as
  * WCAG 1.4.13 asks. It adds no roles or relationships: the markup states them. A touch pointer is
  * ignored, having no hover; a screen reader reads the description either way.
- *
- * See docs/decisions/2026-10-11-ergo-tooltip.md.
  */
 
 /** Chromium's `interest-delay-start: normal` and `interest-delay-end: normal`. */

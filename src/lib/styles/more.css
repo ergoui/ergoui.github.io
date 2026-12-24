@@ -1,7 +1,7 @@
 /*
  * @ergoui/ergoui/more: the defaults built on core. The shared base, the
  * fallback focus ring and every element unit. Needs
- * core before it. See docs/decisions/2026-12-14-core-more-extra.md.
+ * core before it.
  */
 
 @import './more/base.css';

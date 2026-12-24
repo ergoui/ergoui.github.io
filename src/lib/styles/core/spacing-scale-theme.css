@@ -16,7 +16,6 @@
 	 * (1u = 1/12 rem), so spacing and type share one grid. Built on --spacing,
 	 * so `gap-4` and ergo-lt-stack agree; the fallback works without Tailwind.
 	 * Declared on :root, so a --spacing set on a subtree does not reach them.
-	 * See docs/decisions/2026-08-09-spacing-scale-in-rem.md.
 	 */
 	--ergo-space-0-5: calc(var(--spacing, 0.25rem) * 0.5); /* 0.125rem — 1.5u */
 	--ergo-space-1: calc(var(--spacing, 0.25rem) * 1); /* 0.25rem  — 3u */

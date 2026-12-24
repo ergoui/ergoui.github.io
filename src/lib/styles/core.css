@@ -1,7 +1,6 @@
 /*
  * @ergoui/ergoui/core: the parts the thesis rests on, in the order they
  * need each other. Each is also its own entry point, @ergoui/ergoui/core/<part>.
- * See docs/decisions/2026-12-14-core-more-extra.md.
  */
 
 @import './core/theme.css';

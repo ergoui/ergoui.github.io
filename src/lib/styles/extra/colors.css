@@ -3,7 +3,6 @@
  * per-scheme values, the [data-theme] regions, and the scheme: the root
  * follows the OS into dark and paints itself from the tokens. Not core, and
  * not more: colour is bolted on. The element defaults still read its tokens.
- * See docs/decisions/2026-12-14-core-more-extra.md.
  */
 
 @import './colors/colors.css';
