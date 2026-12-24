@@ -20,7 +20,7 @@
  * are expensive to select: under automatic, arrowing to the last tab selects every one on the way.
  */
 
-const TAB_SELECTOR = '.ergo-tabs-list a[href^="#"]';
+const TAB_SELECTOR = 'a[href^="#"]';
 
 /** Attributes this module writes, so teardown can restore exactly these. */
 const MANAGED = [
@@ -50,7 +50,7 @@ let autoId = 0;
 
 /**
  * Enhance a `.ergo-tabs` container into an ARIA tablist. Does nothing without a
- * `.ergo-tabs-list` holding `#` links.
+ * `.ergo-tabs-list` holding `#` links. Tabs nested in a panel are left for their own call.
  *
  * @param {HTMLElement} container - the `.ergo-tabs` root
  * @param {{orientation?: 'horizontal'|'vertical', activation?: 'automatic'|'manual'}} [options]
@@ -59,9 +59,11 @@ let autoId = 0;
  *   unenhanced state and is a no-op if called again.
  */
 export function initTabs(container, options = {}) {
-	const list = container.querySelector('.ergo-tabs-list');
-	const tabs = [...container.querySelectorAll(TAB_SELECTOR)];
-	if (!list || tabs.length === 0) return () => {};
+	const scope = container.closest('.ergo-tabs');
+	const isOwn = (element) => element.closest('.ergo-tabs') === scope;
+	const list = [...container.querySelectorAll('.ergo-tabs-list')].find(isOwn);
+	const tabs = list ? [...list.querySelectorAll(TAB_SELECTOR)] : [];
+	if (tabs.length === 0) return () => {};
 
 	const orientation = options.orientation ?? container.dataset.ergoTabsOrientation ?? 'horizontal';
 	const activation = options.activation ?? container.dataset.ergoTabsActivation ?? 'automatic';
@@ -69,8 +71,13 @@ export function initTabs(container, options = {}) {
 
 	const restorers = [remember(list)];
 
-	// From the href, so panels need not follow the list or share its order.
-	const panels = tabs.map((tab) => container.querySelector(tab.getAttribute('href')));
+	// From the href, so panels need not follow the list or share its order. Compared as ids, not
+	// used as a selector, where `#1st` throws and `#a.b` means something else.
+	const withId = [...container.querySelectorAll('[id]')];
+	const panels = tabs.map((tab) => {
+		const id = tab.getAttribute('href').slice(1);
+		return id ? withId.find((element) => element.id === id) : undefined;
+	});
 
 	list.setAttribute('role', 'tablist');
 	if (vertical) list.setAttribute('aria-orientation', 'vertical');

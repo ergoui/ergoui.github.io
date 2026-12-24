@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect, afterEach } from 'vitest';
-import { initTabs } from './tabs.js';
+import { initAllTabs, initTabs } from './tabs.js';
 
 /** The unenhanced markup: a list of links to sections, usable on its own. */
 function build({ orientation, activation, current } = {}) {
@@ -241,5 +241,69 @@ describe('initTabs — teardown', () => {
 		const release = initTabs(root);
 		release();
 		expect(() => release()).not.toThrow();
+	});
+});
+
+describe('initTabs — nested tabs', () => {
+	const NESTED = `
+		<div class="ergo-tabs" id="outer">
+			<ul class="ergo-tabs-list"><li><a href="#a">A</a></li><li><a href="#b">B</a></li></ul>
+			<section class="ergo-tabs-panel" id="a">
+				<div class="ergo-tabs" id="inner">
+					<ul class="ergo-tabs-list"><li><a href="#x">X</a></li><li><a href="#y">Y</a></li></ul>
+					<section class="ergo-tabs-panel" id="x">x</section>
+					<section class="ergo-tabs-panel" id="y">y</section>
+				</div>
+			</section>
+			<section class="ergo-tabs-panel" id="b">b</section>
+		</div>`;
+	const $ = (id) => document.getElementById(id);
+	const visible = () => ['a', 'b', 'x', 'y'].filter((id) => !$(id).hidden).join(' ');
+
+	it('leaves the tabs inside a panel alone', () => {
+		document.body.innerHTML = NESTED;
+		const inner = $('inner').outerHTML;
+		initTabs($('outer'));
+		expect($('inner').outerHTML).toBe(inner);
+		expect(visible()).toBe('a x y');
+	});
+
+	it('works at both levels, each on its own, and releases both', () => {
+		document.body.innerHTML = NESTED;
+		const before = document.body.innerHTML;
+		const release = initAllTabs();
+		expect(visible()).toBe('a x');
+
+		const [x, y] = $('inner').querySelectorAll('a');
+		x.focus();
+		press(x, 'ArrowRight');
+		expect(document.activeElement).toBe(y);
+		expect(visible()).toBe('a y');
+
+		$('outer').querySelector('a[href="#b"]').click();
+		expect(visible()).toBe('b y');
+
+		release();
+		expect(document.body.innerHTML).toBe(before);
+	});
+});
+
+describe('initTabs — panel ids', () => {
+	it.each(['1st', 'a.b', 'a:b'])('finds the panel with the id "%s"', (id) => {
+		document.body.innerHTML = `<div class="ergo-tabs">
+			<ul class="ergo-tabs-list"><li><a href="#${id}">A</a></li></ul>
+			<section class="ergo-tabs-panel" id="${id}">a</section>
+		</div>`;
+		initTabs(document.querySelector('.ergo-tabs'));
+		expect(document.getElementById(id).getAttribute('role')).toBe('tabpanel');
+		expect(document.querySelector('a').getAttribute('aria-controls')).toBe(id);
+	});
+
+	it('takes a bare "#" as a tab without a panel', () => {
+		document.body.innerHTML = `<div class="ergo-tabs">
+			<ul class="ergo-tabs-list"><li><a href="#">A</a></li></ul>
+		</div>`;
+		initTabs(document.querySelector('.ergo-tabs'));
+		expect(document.querySelector('a').hasAttribute('aria-controls')).toBe(false);
 	});
 });
