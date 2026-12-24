@@ -198,27 +198,38 @@ text, not reading.
   offsets), named in `spacing-scale.test.js`.
 - **The spacing bridge is root-scoped**, a limitation: a Tailwind spacing step set lower down does
   not retune ErgoUI spacing.
-- **Leading is spacing, so it is rem, in whole body lines:** body one line, `h1` and `h2` two,
-  `h3`–`h6` one. The body line is `--ergo-line`, derived from the leading, and `--ergo-half-line` half of it. The trim rounds to it, and every
+- **Leading is spacing, so it is rem, in whole body lines:** one line for body text and for every
+  heading. The body line is `--ergo-line`, derived from the leading, and `--ergo-half-line` half of it. The trim rounds to it, and every
   margin, leading and padding that means a line or half a line is written from it, never as a spacing step, so
   the two cannot drift apart. Every absolute font-size states its own leading, because a length inherits as a
   length (body's leading once overlapped the largest step, measured). A step's
-  leading is three of its x-heights to the nearest whole line, so a heading needs none of its own.
-- **No runtime collision floor.** A contract measures rendered ink in three faces instead. What
+  leading is three of its x-heights to the nearest whole line, which is two lines from 20u up.
+- **A heading sets one line of leading itself,** so a wrapped heading's lines are on consecutive ruler
+  lines. Not the step's two lines, which left a ruler line empty between them. The cost: `h1`'s
+  ink, ascender to descender, is 63.3px on a 54px line at the laptop tier in the docs' heading face
+  (measured by the ink contract), so a descender can meet an ascender on the line below. Not a smaller
+  `h1`, because in three of the four faces measured the largest step that clears one line is 16u,
+  `h3`'s.
+- **No runtime collision floor.** A contract measures rendered ink in three faces instead; `h1` is
+  its one exemption, named there and asserted to overlap. What
   collides is cap height plus descender, not ascent plus descent, which is mostly empty.
 - **An inline run in another face or box takes half a rem less leading than its line** (`small`,
   code, bold, badges), or it grows the line box. Rounded down, because Chromium rounds a fractional
   half-leading outward.
 - **A hairline is paid out of the padding beside it**, inside the box, because margins collapse and
-  utilities replace them. Not a shadow, which forced colours removes. An `hr` is one line, the
-  rule centred on the ruler line it starts at and its thickness paid out of its own padding; a theme
+  utilities replace them. Not a shadow, which forced colours removes. An `hr` is one line with no margin, the rule centred on the ruler line at its foot and its
+  thickness paid out of its own padding; a theme
   sets its colour and thickness (`--ergo-hr-color`, `--ergo-hr-thickness`).
 
 **Vertical rhythm is whole lines** (the user's model):
 
 - Untrimmed text is whole lines by itself: every line box is its leading.
-- A block's margin is whole lines. A heading has none, so its text starts on the next line
-  and the block before it keeps a line away. Not half a line below, which put all that followed between the lines.
+- **A block's margin is one line above it and none below,** so the margins of two blocks never meet
+  and collapse. The cost: a block first in a padded box keeps its line.
+- **A paragraph has no margin and indents its first line by one body line,** so a heading sits on
+  the line above its text, and a paragraph after any other block starts on the next line, with no
+  gap. A control under its label has none either, nor a label after a legend or first in its
+  container.
 - **Text elements trim by default** (`p`, `h1`–`h6`, `li`, `dt`, `dd`, `figcaption`, `address`):
   text is trimmed to its x-height and baseline with all its padding on top, the whole lines that
   hold its capitals less its x-height. So the box is whole lines and every baseline sits on a ruler
@@ -226,7 +237,7 @@ text, not reading.
 - **The nearest of five utilities sets it for a subtree,** each naming the edge the text is trimmed
   to (`ex` or `cap`) and the lines its padding rounds to (`tall`, whole lines, or `compact`, half
   lines, for text in a box padded by half a line): `ergo-trim-ex-tall`, `ergo-trim-ex-compact`,
-  `ergo-trim-cap-tall`, `ergo-trim-cap-compact`, and `ergo-trim-off`. `ergo-trim-rest`, on a box padded by half a line (the card and the region apply it), has each compact block give its half line back below. `ergo-trim-box` trims any
+  `ergo-trim-cap-tall`, `ergo-trim-cap-compact`, and `ergo-trim-off`. `ergo-trim-rest`, on a box padded by half a line (the card, the region and the fieldset apply it), has each compact block give its half line back below. `ergo-trim-box` trims any
   other box holding text, never one holding text elements, whose padding would add to its own.
   Components opt their lists and titles out.
 - **A cap trim draws the same box and baselines as an x-height trim** (measured, within 1/64px), so
@@ -242,7 +253,9 @@ text, not reading.
   line, so what is left of it is that amount (measured on the lines in both engines). A holder with a
   paragraph or a heading inside stays untrimmed and leaves the trim to it, so text of its own beside
   one is off the lines.
-- **A container owns its spacing:** half a line of padding keeps it whole lines.
+- **A container owns its spacing:** half a line of padding keeps it whole lines. The fieldset is
+  one, and applies the compact trim itself, so text in a plain `fieldset` is on the lines. Its legend
+  is untrimmed, so off them.
 - **The trim wraps prettily as a repair, not a style:** Chromium drops a trimmed block's start trim
   after an edit inside it, and pretty wrapping avoids it (measured).
 - The trim does not reach a flex container's text; `ergo-trim-box` on the item does.
@@ -359,7 +372,7 @@ The `exports` map in `package.json` is the interface; the file layout is not.
 - **A component depends on core, the colours and `more/base` only** and renders the same with no element rules
   (`e2e/experimental/entry-points.test.js`).
 - **A unit is written in utilities on core's tokens** (`@apply` of `ergo-text-*`, `font-bold`,
-  `mb-(--ergo-half-line)`), and a declaration by hand is for what no utility says.
+  `mt-(--ergo-line)`), and a declaration by hand is for what no utility says.
 - **An element rule lives in its element's unit, or in more's focus unit**, never in a component or layout. A
   declaration several units share is a `more/base` utility, never a copy.
 - **A unit never imports what comes before it:** Tailwind does not deduplicate imports (measured), and a
@@ -539,8 +552,9 @@ which forced colours would keep.
   3.2–3.5%), the first line skipped. The moleskine ruling is darker than the tint budget, 1.32:1 on the paper, and every text colour still clears
   4.5:1 where a line crosses it (computed). The chrome is whole lines, and the pager's text is
   trimmed, but the pager sits a line below the page body, so it is on the lines only where the body
-  ends on one: CSS cannot round a height to whole lines, and a script that pads the body was
-  declined.
+  ends on one. Nothing rounds the body's height: `calc-size()` rounded an auto height up in
+  Playwright's Chromium and WebKit (measured; Firefox not tested) and is not applied, and a script
+  that pads the body was declined.
 - **The landing and the 500 page are a notebook's cover** (`.docs-cover`), the 404 its first page
   (`.docs-lost`). Leaving the landing opens the cover, with sound (`cover-sound.js`): glowing-ice
   keeps both pages on screen (`transition-rules.js`), and `layout.css` moves them. Its traps:
