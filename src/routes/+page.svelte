@@ -17,18 +17,19 @@
 
 <!-- The hero is the whole landing page, the notebook's cover, from its third
      line, on the grid: .docs-cover in layout.css. The heading is first, so it
-     drops its line above. -->
+     drops its line above; the taglines sit right under it, and give their line
+     to the action below them. -->
 <div class="docs-cover docs-headings min-h-dvh font-B612" data-theme="dark" data-testid="landing">
 	<div class="ergo-lt-center px-4">
 		<h1 class="mt-0">ErgoUI</h1>
-		<ul>
-			<li>Perfect vertical rhythm</li>
-			<li>Tailwind-compatible</li>
+		<ul class="mt-0">
 			<li>Device form-factor responsive</li>
 			<li>Built around Critical Print Size</li>
-			<li>Compliant with HFES 100-2026 (draft)</li>
+			<li>Perfect vertical rhythm</li>
+			<li>Tailwind-compatible</li>
+			<li>Compatible with HFES 100-2026 (draft)</li>
 		</ul>
-		<p class="ergo-text-xl">
+		<p class="mt-(--ergo-line) ergo-text-xl">
 			Read the <a class="docs-cover-action" href={resolve('/docs')}><span>Docs</span></a>
 		</p>
 	</div>
